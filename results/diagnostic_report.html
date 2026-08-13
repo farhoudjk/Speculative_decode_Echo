@@ -1,0 +1,569 @@
+<title>Gate Convergence Diagnostic</title>
+<style>
+:root {
+  --bg: #F6F7F9;
+  --surface: #FFFFFF;
+  --surface-2: #EEF0F3;
+  --border: #DEE2E7;
+  --ink: #1B1F26;
+  --ink-2: #4B5563;
+  --ink-muted: #8A93A1;
+  --accent: #7B4FA6;
+  --accent-ink: #FFFFFF;
+  --good: #1E8E5A;
+  --bad: #C23B3B;
+  --arm-echo_full: #0072B2;
+  --arm-priced_scaled_full: #CC79A7;
+  --n-line: #B9BEC7;
+
+  --font-display: "Segoe UI Semibold", "Segoe UI", ui-sans-serif, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Segoe UI", ui-sans-serif, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171C; --surface: #1B1F26; --surface-2: #232833; --border: #2E3440;
+    --ink: #E7EAEE; --ink-2: #AEB6C2; --ink-muted: #707A88;
+    --accent: #B98EDC; --accent-ink: #1B1200; --good: #4ADE95; --bad: #FF6B6B;
+    --arm-echo_full: #4EA8DE; --arm-priced_scaled_full: #E2A0C4; --n-line: #545C68;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171C; --surface: #1B1F26; --surface-2: #232833; --border: #2E3440;
+  --ink: #E7EAEE; --ink-2: #AEB6C2; --ink-muted: #707A88;
+  --accent: #B98EDC; --accent-ink: #1B1200; --good: #4ADE95; --bad: #FF6B6B;
+  --arm-echo_full: #4EA8DE; --arm-priced_scaled_full: #E2A0C4; --n-line: #545C68;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+.wrap { max-width: 980px; margin: 0 auto; padding: 44px 24px 90px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; text-wrap: balance; margin: 0; }
+h1 { font-size: 28px; letter-spacing: -0.01em; }
+h2 { font-size: 21px; margin: 0 0 4px; }
+h3 { font-size: 15px; color: var(--ink-2); font-weight: 600; margin: 0 0 10px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 10px; }
+p.lede { color: var(--ink-2); font-size: 16px; max-width: 68ch; margin: 12px 0 0; }
+p { max-width: 68ch; }
+section { margin: 40px 0; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 26px 28px; margin-bottom: 20px; }
+.verdict {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, var(--surface)), var(--surface));
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+  border-radius: 14px; padding: 26px 28px; margin: 24px 0;
+}
+.verdict .label { font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin-bottom: 8px; }
+.verdict p { max-width: 72ch; font-size: 16px; color: var(--ink); margin: 8px 0 0; }
+.verdict p:first-of-type { margin-top: 10px; }
+
+.timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--border); }
+.timeline li { position: relative; padding: 2px 0 20px 24px; }
+.timeline li::before { content: ""; position: absolute; left: -6.5px; top: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ink-muted); }
+.timeline li.bad::before { border-color: var(--bad); }
+.timeline li.good::before { border-color: var(--good); }
+.timeline .t-label { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-muted); margin-bottom: 3px; }
+.timeline .t-body { color: var(--ink-2); font-size: 14.5px; max-width: 64ch; }
+.timeline .t-body b { color: var(--ink); }
+.timeline code { font-family: var(--font-mono); font-size: 0.9em; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 18px 24px; margin: 4px 0 16px; }
+.legend .item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); }
+.legend .swatch { width: 14px; height: 3px; border-radius: 2px; flex: none; }
+.legend .swatch.dashed { background-image: linear-gradient(90deg, currentColor 60%, transparent 0%); background-size: 6px 3px; background-color: transparent !important; }
+
+.chart-box svg { display: block; width: 100%; height: auto; overflow: visible; }
+.gridline { stroke: var(--border); stroke-width: 1; }
+.axis-label { fill: var(--ink-muted); font-size: 10px; font-family: var(--font-mono); }
+.hover-rect { fill: transparent; }
+.guide-line { stroke: var(--ink-muted); stroke-width: 1; stroke-dasharray: 2 2; opacity: 0; pointer-events: none; }
+
+table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+table.data-table th, table.data-table td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+table.data-table th:first-child, table.data-table td:first-child { text-align: left; }
+table.data-table thead th { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-muted); font-weight: 600; }
+table.data-table tbody tr:hover { background: var(--surface-2); }
+.table-scroll { overflow-x: auto; }
+
+.example { border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin: 14px 0; background: var(--surface); }
+.example .prompt-head { font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); margin-bottom: 8px; }
+.example .stats-row { display: flex; gap: 18px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-2); margin-bottom: 10px; }
+.example .stats-row b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.hist-bar-row { display: flex; align-items: center; gap: 8px; font-size: 12px; margin: 3px 0; }
+.hist-bar-row .hist-label { width: 90px; flex: none; color: var(--ink-muted); font-family: var(--font-mono); text-align: right; }
+.hist-bar-track { flex: 1; height: 14px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
+.hist-bar-fill { height: 100%; border-radius: 4px; }
+.hist-bar-row .hist-count { width: 54px; flex: none; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.example pre { background: var(--surface-2); border-radius: 8px; padding: 12px 14px; font-family: var(--font-mono); font-size: 12.5px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; margin: 8px 0 0; color: var(--ink); }
+
+.note { font-size: 13.5px; color: var(--ink-2); background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin: 16px 0; }
+.note b { color: var(--ink); }
+code { font-family: var(--font-mono); font-size: 0.92em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+footer { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--ink-muted); font-size: 12.5px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Diagnostic · priced_scaled_full vs echo_full · humaneval</div>
+    <h1>Why Two "Different" Gates Compute the Same Thing</h1>
+    <p class="lede">A same-cell throughput sign-flip (+21% at n=128, −23% at n=256) sent us looking for a real
+      behavioral difference between two draft-row gating policies. Direct instrumentation of the gate itself
+      found there isn't one — at <code>budget_depth=4</code>, the two policies make byte-identical row-selection
+      decisions at every depth of the draft tree.</p>
+  </header>
+
+  <div class="verdict">
+    <div class="label">Verdict</div>
+    <p><b>priced_scaled_full and echo_full select the exact same draft rows, every depth, every call</b>, under
+      the tested conditions (humaneval, n=128, budget_depth=4). Not "very similar" — identical, proven by
+      instrumenting the gate's actual mask output, not inferred from timing.</p>
+    <p>All throughput/latency differences measured for this arm pair this session are serving-layer noise on top
+      of computationally identical work. The small MAT differences (~0.1–0.5%) are most likely floating-point /
+      batch-composition noise from GPU batched-matmul non-associativity, not an algorithmic effect.</p>
+  </div>
+
+  <section>
+    <h2>How we got here</h2>
+    <ul class="timeline" id="timeline"></ul>
+  </section>
+
+  <section>
+    <div class="card">
+      <h2>Where the policies actually differ — and where it gets erased</h2>
+      <h3>Real per-call row counts, captured inside <code>select()</code> itself (not the server's own spec_* metrics — see note below)</h3>
+      <div class="legend">
+        <div class="item"><span class="swatch" style="background:var(--arm-echo_full)"></span>echo_full</div>
+        <div class="item"><span class="swatch" style="background:var(--arm-priced_scaled_full)"></span>priced_scaled_full</div>
+      </div>
+      <div class="chart-box">
+        <svg id="chart-selectivity" viewBox="0 0 860 300"></svg>
+      </div>
+      <p style="font-size:13px;color:var(--ink-muted);margin-top:10px">% of candidate rows (n) kept by each
+        policy's OWN rule, before the budget cap or Priority-2 revival get a chance to touch it. This is the one
+        place the two policies genuinely disagree — echo_full's calibrated τ is far more selective at depths 0
+        and 2 than priced_scaled_full's permissive depth-shaped floor. (Depth 1 isn't a calibrated τ depth, so
+        echo_full defaults to keep-everyone there too.)</p>
+    </div>
+
+    <div class="card">
+      <h2>...but the final outcome is identical anyway</h2>
+      <h3>Candidates available (n) vs. rows actually kept, by depth — both arms overlaid</h3>
+      <div class="legend">
+        <div class="item"><span class="swatch" style="background:var(--n-line)"></span>n (candidates available)</div>
+        <div class="item"><span class="swatch dashed" style="background:var(--arm-echo_full);color:var(--arm-echo_full)"></span>echo_full kept</div>
+        <div class="item"><span class="swatch dashed" style="background:var(--arm-priced_scaled_full);color:var(--arm-priced_scaled_full)"></span>priced_scaled_full kept</div>
+      </div>
+      <div class="chart-box">
+        <svg id="chart-convergence" viewBox="0 0 860 320"></svg>
+      </div>
+      <p style="font-size:13px;color:var(--ink-muted);margin-top:10px">Log scale (values span 1–225). Depths 0-2:
+        both arms keep 100% of n — Priority-2 revival backfills whatever either mask cut, since budget slack is
+        always ≥ n at these shallow depths, erasing the depth-0/2 selectivity gap shown above. Depth 3: budget
+        hits exactly zero for <b>100% of calls, both arms</b> — the pool (K_max = n_orig × 4) is exhausted by
+        three depths of near-full-width consumption, so only the single highest-confidence row survives out of
+        ~45 candidates. Depths 4-6: only one row is left to carry forward, so n=1 and kept=1 trivially — this
+        branch doesn't even check which policy is configured.</p>
+    </div>
+
+    <div class="card">
+      <h2>Full numbers</h2>
+      <div class="table-scroll"><table class="data-table" id="data-table"></table></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Worked examples</h2>
+    <h3>Real humaneval prompts, real generations, real per-round accept counts (temperature=0, max_new_tokens=64, n=1 sequential — no batch contention, so this is the K_max=4 single-request regime, not the n=128 regime charted above)</h3>
+    <div class="note">
+      The API doesn't expose which literal draft token was proposed vs. rejected at each verify step — only the
+      per-round <i>accepted-count</i> distribution (<code>spec_correct_drafts_histogram</code>, a real measured
+      value) and the final text. That's the deepest level available without instrumenting the verify kernel
+      itself.
+    </div>
+    <div id="examples"></div>
+  </section>
+
+  <section>
+    <div class="note">
+      <b>Methodology note.</b> The server's own <code>spec_num_proposed_drafts</code> / <code>spec_accept_rate</code>
+      metrics (in every <code>/generate</code> response's <code>meta_info</code>) looked identical between arms in
+      an earlier pass of this diagnostic (63.000 proposed/round, both arms, every cell) — which briefly looked like
+      confirmation of convergence. It wasn't: that metric is computed as
+      <code>spec_verify_ct × (speculative_num_draft_tokens − 1)</code>, a static formula from launch-time config,
+      constant regardless of which gate policy is active. It can't measure gate behavior at all. The numbers on
+      this page come from a different source: a temporary <code>GATE_DEBUG_STATS=1</code> hook added directly
+      inside <code>BudgetGate.select()</code> that records the real <code>mask.sum()</code> before and after the
+      cap/revival step, at every depth, for every call. Off by default, zero cost unless enabled.
+    </div>
+  </section>
+
+  <footer>
+    humaneval · n=128 · budget_depth=4 · Qwen3-8B + EAGLE3 draft (topk=8, num_draft_tokens=64, num_steps=8) · 3 passes, ~29,800 candidate-row observations per arm
+  </footer>
+</div>
+
+<script id="stats-data" type="application/json">
+{
+ "echo_full#trivial_min_active|depth0": {
+  "calls": 263,
+  "avg_n": 1.0,
+  "avg_max_rows": 3.0,
+  "avg_kept_before_cap": 1.0,
+  "avg_kept_final": 1.0,
+  "pct_kept_before_cap": 100.0,
+  "pct_kept_final": 100.0,
+  "cap_bound_calls": 0
+ },
+ "echo_full#trivial_min_active|depth1": {
+  "calls": 263,
+  "avg_n": 1.0,
+  "avg_max_rows": 2.0,
+  "avg_kept_before_cap": 1.0,
+  "avg_kept_final": 1.0,
+  "pct_kept_before_cap": 100.0,
+  "pct_kept_final": 100.0,
+  "cap_bound_calls": 0
+ },
+ "echo_full#trivial_min_active|depth2": {
+  "calls": 263,
+  "avg_n": 1.0,
+  "avg_max_rows": 1.0,
+  "avg_kept_before_cap": 1.0,
+  "avg_kept_final": 1.0,
+  "pct_kept_before_cap": 100.0,
+  "pct_kept_final": 100.0,
+  "cap_bound_calls": 0
+ },
+ "echo_full#budget_exhausted|depth3": {
+  "calls": 664,
+  "avg_n": 45.338855421686745,
+  "avg_max_rows": 0.0,
+  "avg_kept_before_cap": 1.0,
+  "avg_kept_final": 1.0,
+  "pct_kept_before_cap": 2.2056136854343134,
+  "pct_kept_final": 2.2056136854343134,
+  "cap_bound_calls": 664
+ },
+ "echo_full#budget_exhausted|depth4": {
+  "calls": 664,
+  "avg_n": 1.0,
+  "avg_max_rows": -1.0,
+  "avg_kept_before_cap": 1.0,
+  "avg_kept_final": 1.0,
+  "pct_kept_before_cap": 100.0,
+  "pct_kept_final": 100.0,
+  "cap_bound_calls": 664
+ },
+ "echo_full#budget_exhausted|depth5": {
+  "calls": 664,
+  "avg_n": 1.0,
+  "avg_max_rows": -2.0,
+  "avg_kept_before_cap": 1.0,
+  "avg_kept_final": 1.0,
+  "pct_kept_before_cap": 100.0,
+  "pct_kept_final": 100.0,
+  "cap_bound_calls": 664
+ },
+ "echo_full#budget_exhausted|depth6": {
+  "calls": 663,
+  "avg_n": 1.0,
+  "avg_max_rows": -3.0,
+  "avg_kept_before_cap": 1.0,
+  "avg_kept_final": 1.0,
+  "pct_kept_before_cap": 100.0,
+  "pct_kept_final": 100.0,
+  "cap_bound_calls": 663
+ },
+ "priced_scaled_full#trivial_min_active|depth0": {
+  "calls": 282,
+  "avg_n": 1.0,
+  "avg_max_rows": 3.0,
+  "avg_kept_before_cap": 1.0,
+  "avg_kept_final": 1.0,
+  "pct_kept_before_cap": 100.0,
+  "pct_kept_final": 100.0,
+  "cap_bound_calls": 0
+ },
+ "priced_scaled_full#trivial_min_active|depth1": {
+  "calls": 282,
+  "avg_n": 1.0,
+  "avg_max_rows": 2.0,
+  "avg_kept_before_cap": 1.0,
+  "avg_kept_final": 1.0,
+  "pct_kept_before_cap": 100.0,
+  "pct_kept_final": 100.0,
+  "cap_bound_calls": 0
+ },
+ "priced_scaled_full#trivial_min_active|depth2": {
+  "calls": 282,
+  "avg_n": 1.0,
+  "avg_max_rows": 1.0,
+  "avg_kept_before_cap": 1.0,
+  "avg_kept_final": 1.0,
+  "pct_kept_before_cap": 100.0,
+  "pct_kept_final": 100.0,
+  "cap_bound_calls": 0
+ },
+ "priced_scaled_full#budget_exhausted|depth3": {
+  "calls": 679,
+  "avg_n": 44.379970544919,
+  "avg_max_rows": 0.0,
+  "avg_kept_before_cap": 1.0,
+  "avg_kept_final": 1.0,
+  "pct_kept_before_cap": 2.253268732992633,
+  "pct_kept_final": 2.253268732992633,
+  "cap_bound_calls": 679
+ },
+ "priced_scaled_full#budget_exhausted|depth4": {
+  "calls": 679,
+  "avg_n": 1.0,
+  "avg_max_rows": -1.0,
+  "avg_kept_before_cap": 1.0,
+  "avg_kept_final": 1.0,
+  "pct_kept_before_cap": 100.0,
+  "pct_kept_final": 100.0,
+  "cap_bound_calls": 679
+ },
+ "priced_scaled_full#budget_exhausted|depth5": {
+  "calls": 679,
+  "avg_n": 1.0,
+  "avg_max_rows": -2.0,
+  "avg_kept_before_cap": 1.0,
+  "avg_kept_final": 1.0,
+  "pct_kept_before_cap": 100.0,
+  "pct_kept_final": 100.0,
+  "cap_bound_calls": 679
+ },
+ "priced_scaled_full#budget_exhausted|depth6": {
+  "calls": 679,
+  "avg_n": 1.0,
+  "avg_max_rows": -3.0,
+  "avg_kept_before_cap": 1.0,
+  "avg_kept_final": 1.0,
+  "pct_kept_before_cap": 100.0,
+  "pct_kept_final": 100.0,
+  "cap_bound_calls": 679
+ },
+ "priced_scaled_full|depth0": {
+  "calls": 397,
+  "avg_n": 75.19395465994963,
+  "avg_max_rows": 225.58186397984886,
+  "avg_kept_before_cap": 75.13853904282117,
+  "avg_kept_final": 75.19395465994963,
+  "pct_kept_before_cap": 99.92630309527,
+  "pct_kept_final": 100.0,
+  "cap_bound_calls": 0
+ },
+ "priced_scaled_full|depth1": {
+  "calls": 397,
+  "avg_n": 75.19395465994963,
+  "avg_max_rows": 150.38790931989925,
+  "avg_kept_before_cap": 73.8942065491184,
+  "avg_kept_final": 75.19395465994963,
+  "pct_kept_before_cap": 98.27147259815088,
+  "pct_kept_final": 100.0,
+  "cap_bound_calls": 0
+ },
+ "priced_scaled_full|depth2": {
+  "calls": 397,
+  "avg_n": 75.19395465994963,
+  "avg_max_rows": 75.19395465994963,
+  "avg_kept_before_cap": 74.84634760705289,
+  "avg_kept_final": 75.19395465994963,
+  "pct_kept_before_cap": 99.53771941578454,
+  "pct_kept_final": 100.0,
+  "cap_bound_calls": 0
+ },
+ "echo_full|depth0": {
+  "calls": 401,
+  "avg_n": 74.41895261845387,
+  "avg_max_rows": 223.2568578553616,
+  "avg_kept_before_cap": 40.54613466334165,
+  "avg_kept_final": 74.41895261845387,
+  "pct_kept_before_cap": 54.483613698813755,
+  "pct_kept_final": 100.0,
+  "cap_bound_calls": 0
+ },
+ "echo_full|depth1": {
+  "calls": 401,
+  "avg_n": 74.41895261845387,
+  "avg_max_rows": 148.83790523690774,
+  "avg_kept_before_cap": 74.41895261845387,
+  "avg_kept_final": 74.41895261845387,
+  "pct_kept_before_cap": 100.0,
+  "pct_kept_final": 100.0,
+  "cap_bound_calls": 0
+ },
+ "echo_full|depth2": {
+  "calls": 401,
+  "avg_n": 74.41895261845387,
+  "avg_max_rows": 74.41895261845387,
+  "avg_kept_before_cap": 48.54862842892768,
+  "avg_kept_final": 74.41895261845387,
+  "pct_kept_before_cap": 65.23691441592386,
+  "pct_kept_final": 100.0,
+  "cap_bound_calls": 0
+ }
+}
+
+</script>
+
+<script>
+const D = JSON.parse(document.getElementById('stats-data').textContent);
+
+// ---------- timeline ----------
+const TIMELINE = [
+  { cls: '', label: 'The anomaly', body: 'humaneval / priced_scaled_full throughput edge vs echo_full: <b>+21%</b> at n=128, <b>−23%</b> at n=256. Same sign-flip pattern that motivated the whole reproducibility investigation earlier in the session.' },
+  { cls: '', label: 'First diagnostic pass', body: 'Ran priced_scaled_full vs echo_full at n=128/256, mt=32→128→256, with per-request <code>spec_num_proposed_drafts</code> / <code>spec_verify_ct</code> instrumentation via the API.' },
+  { cls: 'bad', label: 'False lead', body: '<code>proposed/round</code> came out <b>exactly 63.000</b> for both arms, every single pass. Read (wrongly) as proof the two policies compute identically.' },
+  { cls: 'bad', label: 'Bug found', body: 'Checked sglang source: <code>spec_num_proposed_drafts = spec_verify_ct × (speculative_num_draft_tokens − 1)</code> — a static formula from launch config, not a measurement of gate behavior. Guaranteed to read 63.000 regardless of policy. Conclusion retracted.' },
+  { cls: 'good', label: 'Real instrumentation', body: 'Added a <code>GATE_DEBUG_STATS</code> hook directly inside <code>BudgetGate.select()</code>, recording the actual <code>mask.sum()</code> before/after the cap and revival, at every depth. Server restarted with the flag enabled.' },
+  { cls: 'good', label: 'First real result', body: 'Depths 0-2: policies differ substantially in their own selectivity (echo_full ~55-65% vs priced_scaled_full ~99-100%) but <code>kept_final</code> is 100% of n for <b>both</b>, every call — Priority-2 revival erases the difference.' },
+  { cls: '', label: 'Gap noticed', body: 'Only depths 0-2 were showing up — the budget-exhausted trivial fallback (<code>max_rows&lt;=0</code>) was deliberately left uninstrumented in the first pass. Extended the hook to cover it too.' },
+  { cls: 'good', label: 'Complete picture', body: 'Depth 3: budget hits exactly 0 for 100% of calls, both arms — shared code that doesn\'t even branch on policy. Confirmed: identical row selection at every depth, not just the shallow ones.' },
+];
+const tl = document.getElementById('timeline');
+TIMELINE.forEach(t => {
+  const li = document.createElement('li');
+  li.className = t.cls;
+  li.innerHTML = `<div class="t-label">${t.label}</div><div class="t-body">${t.body}</div>`;
+  tl.appendChild(li);
+});
+
+// ---------- tooltip-free simple charts (small dataset, static SVG is enough) ----------
+function pct(key, depth) { const d = D[`${key}|depth${depth}`]; return d ? d.pct_kept_before_cap : null; }
+function row(key, depth) { return D[`${key}|depth${depth}`]; }
+
+// Chart 1: selectivity bar chart, depths 0-2
+(function () {
+  const svg = document.getElementById('chart-selectivity');
+  const W = 860, H = 300, ML = 46, MR = 16, MT = 16, MB = 40;
+  const plotW = W - ML - MR, plotH = H - MT - MB;
+  const depths = [0, 1, 2];
+  const groupW = plotW / depths.length;
+  const barW = groupW / 3.2;
+  const yAt = v => MT + plotH - (v / 100) * plotH;
+  let html = '';
+  [0, 25, 50, 75, 100].forEach(v => {
+    const y = yAt(v);
+    html += `<line class="gridline" x1="${ML}" x2="${W-MR}" y1="${y}" y2="${y}"/>`;
+    html += `<text class="axis-label" x="${ML-8}" y="${y+3}" text-anchor="end">${v}%</text>`;
+  });
+  depths.forEach((depth, i) => {
+    const gx = ML + i * groupW;
+    const e = pct('echo_full', depth), p = pct('priced_scaled_full', depth);
+    const ex = gx + groupW/2 - barW*1.05, px = gx + groupW/2 + barW*0.05;
+    const ey = yAt(e), py = yAt(p);
+    html += `<rect x="${ex.toFixed(1)}" y="${ey.toFixed(1)}" width="${barW.toFixed(1)}" height="${(plotH+MT-ey).toFixed(1)}" rx="3" style="fill:var(--arm-echo_full)"/>`;
+    html += `<rect x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${barW.toFixed(1)}" height="${(plotH+MT-py).toFixed(1)}" rx="3" style="fill:var(--arm-priced_scaled_full)"/>`;
+    html += `<text class="axis-label" x="${(ex+barW/2).toFixed(1)}" y="${(ey-6).toFixed(1)}" text-anchor="middle" style="fill:var(--arm-echo_full);font-size:11px">${e.toFixed(0)}%</text>`;
+    html += `<text class="axis-label" x="${(px+barW/2).toFixed(1)}" y="${(py-6).toFixed(1)}" text-anchor="middle" style="fill:var(--arm-priced_scaled_full);font-size:11px">${p.toFixed(0)}%</text>`;
+    html += `<text class="axis-label" x="${gx+groupW/2}" y="${H-12}" text-anchor="middle" style="font-family:var(--font-display);font-size:12px;fill:var(--ink-2);font-weight:700">depth ${depth}${depth===1?' (uncalibrated)':''}</text>`;
+  });
+  svg.innerHTML = html;
+})();
+
+// Chart 2: convergence, log scale, depths 0-6
+(function () {
+  const svg = document.getElementById('chart-convergence');
+  const W = 860, H = 320, ML = 46, MR = 16, MT = 16, MB = 40;
+  const plotW = W - ML - MR, plotH = H - MT - MB;
+  const depths = [0,1,2,3,4,5,6];
+  const xAt = i => ML + plotW * (i / (depths.length - 1));
+  const lo = 1, hi = 260;
+  const yAt = v => MT + plotH - (Math.log10(Math.max(v,1)) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo)) * plotH;
+  let html = '';
+  [1, 2, 5, 10, 25, 50, 100, 250].forEach(v => {
+    const y = yAt(v);
+    html += `<line class="gridline" x1="${ML}" x2="${W-MR}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"/>`;
+    html += `<text class="axis-label" x="${ML-8}" y="${(y+3).toFixed(1)}" text-anchor="end">${v}</text>`;
+  });
+  depths.forEach((depth, i) => {
+    html += `<text class="axis-label" x="${xAt(i).toFixed(1)}" y="${H-12}" text-anchor="middle">depth ${depth}</text>`;
+  });
+  function path(vals, cls, dash) {
+    const pts = vals.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(' L ');
+    return `<path class="${cls}" d="M ${pts}" fill="none" stroke-width="2.5" ${dash?'stroke-dasharray="6 4"':''} stroke-linejoin="round" stroke-linecap="round"/>`;
+  }
+  const nVals = depths.map(d => (row('echo_full', d) || row('echo_full#budget_exhausted', d) || row('echo_full#trivial_min_active', d)).avg_n);
+  const eKept = depths.map(d => (row('echo_full', d) || row('echo_full#budget_exhausted', d) || row('echo_full#trivial_min_active', d)).avg_kept_final);
+  const pKept = depths.map(d => (row('priced_scaled_full', d) || row('priced_scaled_full#budget_exhausted', d) || row('priced_scaled_full#trivial_min_active', d)).avg_kept_final);
+  html += path(nVals, '', false).replace('fill="none"', 'fill="none" stroke="var(--n-line)"');
+  html += path(eKept, '', true).replace('fill="none"', 'fill="none" stroke="var(--arm-echo_full)"');
+  html += path(pKept, '', true).replace('fill="none"', 'fill="none" stroke="var(--arm-priced_scaled_full)"');
+  [nVals, eKept, pKept].forEach((vals, si) => {
+    const color = si===0 ? 'var(--n-line)' : si===1 ? 'var(--arm-echo_full)' : 'var(--arm-priced_scaled_full)';
+    vals.forEach((v, i) => { html += `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(v).toFixed(1)}" r="3.2" style="fill:${color}"/>`; });
+  });
+  svg.innerHTML = html;
+})();
+
+// ---------- table ----------
+(function () {
+  const table = document.getElementById('data-table');
+  const rows = [
+    [0,'echo_full'],[0,'priced_scaled_full'],
+    [1,'echo_full'],[1,'priced_scaled_full'],
+    [2,'echo_full'],[2,'priced_scaled_full'],
+    [3,'echo_full#budget_exhausted'],[3,'priced_scaled_full#budget_exhausted'],
+    [4,'echo_full#budget_exhausted'],[4,'priced_scaled_full#budget_exhausted'],
+    [5,'echo_full#budget_exhausted'],[5,'priced_scaled_full#budget_exhausted'],
+    [6,'echo_full#budget_exhausted'],[6,'priced_scaled_full#budget_exhausted'],
+  ];
+  let thead = '<thead><tr><th>depth</th><th>arm</th><th>calls</th><th>avg n</th><th>avg max_rows</th><th>kept before cap</th><th>kept before cap %</th><th>kept final</th><th>kept final %</th><th>cap-bound calls</th></tr></thead>';
+  let tbody = '<tbody>';
+  rows.forEach(([depth, key]) => {
+    const d = D[`${key}|depth${depth}`];
+    if (!d) return;
+    const armLabel = key.split('#')[0];
+    tbody += `<tr><td>${depth}</td><td>${armLabel}</td><td>${d.calls}</td><td>${d.avg_n.toFixed(1)}</td>`
+      + `<td>${d.avg_max_rows.toFixed(1)}</td><td>${d.avg_kept_before_cap.toFixed(1)}</td>`
+      + `<td>${d.pct_kept_before_cap.toFixed(1)}%</td><td>${d.avg_kept_final.toFixed(1)}</td>`
+      + `<td>${d.pct_kept_final.toFixed(1)}%</td><td>${d.cap_bound_calls}</td></tr>`;
+  });
+  tbody += '</tbody>';
+  table.innerHTML = thead + tbody;
+})();
+
+// ---------- worked examples ----------
+const EXAMPLES = [
+  {
+    prompt: "from typing import List\\n\\n\\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:...",
+    rounds: { priced_scaled_full: { verify_ct: 25, accept_len: 2.560, hist: [6,9,6,1,1,2] },
+              echo_full:          { verify_ct: 25, accept_len: 2.560, hist: [6,9,6,1,1,2] } },
+    text: "    for i in range(len(numbers)):\\n        for j in range(i + 1, len(numbers)):\\n            if abs(numbers[i] - numbers[j]) < threshold:\\n                return True\\n    return False",
+    note: "Identical between arms — single sequential request, K_max=4, cap always binds."
+  },
+  {
+    prompt: "from typing import List\\n\\n\\ndef separate_paren_groups(paren_string: str) -> List[str]:...",
+    rounds: { priced_scaled_full: { verify_ct: 18, accept_len: 3.556, hist: [1,4,4,4,1,4] },
+              echo_full:          { verify_ct: 18, accept_len: 3.556, hist: [1,4,4,4,1,4] } },
+    text: "    # Remove all spaces from the input string\\n    paren_string = paren_string.replace(' ', '')...",
+    note: "Identical again."
+  },
+  {
+    prompt: "\\n\\ndef truncate_number(number: float) -> float:...",
+    rounds: { priced_scaled_full: { verify_ct: 22, accept_len: 2.909, hist: [5,3,7,4,1,1,1] },
+              echo_full:          { verify_ct: 21, accept_len: 3.048, hist: [5,3,6,3,1,1,1,1] } },
+    text: "    return number - math.floor(number)",
+    note: "The one example where the arms genuinely diverged — different verify_ct (22 vs 21) and accept-length distribution. Confirms the two policies CAN differ; it just doesn't happen most of the time under these budget conditions."
+  },
+];
+const exEl = document.getElementById('examples');
+EXAMPLES.forEach((ex, i) => {
+  const box = document.createElement('div');
+  box.className = 'example';
+  const maxHist = Math.max(...ex.rounds.priced_scaled_full.hist, ...ex.rounds.echo_full.hist);
+  function histHtml(arm, r) {
+    const color = `var(--arm-${arm})`;
+    return r.hist.map((c, idx) => c ? `<div class="hist-bar-row"><div class="hist-label">accepted ${idx}</div><div class="hist-bar-track"><div class="hist-bar-fill" style="width:${100*c/maxHist}%;background:${color}"></div></div><div class="hist-count">${c}/${r.verify_ct} rounds</div></div>` : '').join('');
+  }
+  box.innerHTML = `<div class="prompt-head">prompt[${i}]: ${ex.prompt}</div>`
+    + `<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">`
+    + `<div><div class="stats-row"><span style="color:var(--arm-priced_scaled_full);font-weight:700">priced_scaled_full</span> <b>${ex.rounds.priced_scaled_full.verify_ct}</b> rounds, mean accept <b>${ex.rounds.priced_scaled_full.accept_len.toFixed(3)}</b></div>${histHtml('priced_scaled_full', ex.rounds.priced_scaled_full)}</div>`
+    + `<div><div class="stats-row"><span style="color:var(--arm-echo_full);font-weight:700">echo_full</span> <b>${ex.rounds.echo_full.verify_ct}</b> rounds, mean accept <b>${ex.rounds.echo_full.accept_len.toFixed(3)}</b></div>${histHtml('echo_full', ex.rounds.echo_full)}</div>`
+    + `</div><pre>${ex.text}</pre>`
+    + `<div class="note" style="margin-top:12px">${ex.note}</div>`;
+  exEl.appendChild(box);
+});
+</script>

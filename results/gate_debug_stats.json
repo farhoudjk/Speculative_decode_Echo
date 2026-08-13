@@ -1,0 +1,182 @@
+{
+ "echo_full#trivial_min_active|depth0": {
+  "calls": 287,
+  "sum_n": 287,
+  "sum_max_rows": 861,
+  "sum_kept_before_cap": 287,
+  "sum_kept_final": 287,
+  "cap_bound_calls": 0,
+  "slack_calls": 287
+ },
+ "echo_full#trivial_min_active|depth1": {
+  "calls": 287,
+  "sum_n": 287,
+  "sum_max_rows": 574,
+  "sum_kept_before_cap": 287,
+  "sum_kept_final": 287,
+  "cap_bound_calls": 0,
+  "slack_calls": 287
+ },
+ "echo_full#trivial_min_active|depth2": {
+  "calls": 287,
+  "sum_n": 287,
+  "sum_max_rows": 287,
+  "sum_kept_before_cap": 287,
+  "sum_kept_final": 287,
+  "cap_bound_calls": 0,
+  "slack_calls": 287
+ },
+ "echo_full#budget_exhausted|depth3": {
+  "calls": 705,
+  "sum_n": 30426,
+  "sum_max_rows": 0,
+  "sum_kept_before_cap": 705,
+  "sum_kept_final": 705,
+  "cap_bound_calls": 705,
+  "slack_calls": 0
+ },
+ "echo_full#budget_exhausted|depth4": {
+  "calls": 705,
+  "sum_n": 705,
+  "sum_max_rows": -705,
+  "sum_kept_before_cap": 705,
+  "sum_kept_final": 705,
+  "cap_bound_calls": 705,
+  "slack_calls": 0
+ },
+ "echo_full#budget_exhausted|depth5": {
+  "calls": 705,
+  "sum_n": 705,
+  "sum_max_rows": -1410,
+  "sum_kept_before_cap": 705,
+  "sum_kept_final": 705,
+  "cap_bound_calls": 705,
+  "slack_calls": 0
+ },
+ "echo_full#budget_exhausted|depth6": {
+  "calls": 705,
+  "sum_n": 705,
+  "sum_max_rows": -2115,
+  "sum_kept_before_cap": 705,
+  "sum_kept_final": 705,
+  "cap_bound_calls": 705,
+  "slack_calls": 0
+ },
+ "priced_scaled_full#trivial_min_active|depth0": {
+  "calls": 287,
+  "sum_n": 287,
+  "sum_max_rows": 861,
+  "sum_kept_before_cap": 287,
+  "sum_kept_final": 287,
+  "cap_bound_calls": 0,
+  "slack_calls": 287
+ },
+ "priced_scaled_full#trivial_min_active|depth1": {
+  "calls": 287,
+  "sum_n": 287,
+  "sum_max_rows": 574,
+  "sum_kept_before_cap": 287,
+  "sum_kept_final": 287,
+  "cap_bound_calls": 0,
+  "slack_calls": 287
+ },
+ "priced_scaled_full#trivial_min_active|depth2": {
+  "calls": 287,
+  "sum_n": 287,
+  "sum_max_rows": 287,
+  "sum_kept_before_cap": 287,
+  "sum_kept_final": 287,
+  "cap_bound_calls": 0,
+  "slack_calls": 287
+ },
+ "priced_scaled_full#budget_exhausted|depth3": {
+  "calls": 838,
+  "sum_n": 46463,
+  "sum_max_rows": 0,
+  "sum_kept_before_cap": 838,
+  "sum_kept_final": 838,
+  "cap_bound_calls": 838,
+  "slack_calls": 0
+ },
+ "priced_scaled_full#budget_exhausted|depth4": {
+  "calls": 838,
+  "sum_n": 838,
+  "sum_max_rows": -838,
+  "sum_kept_before_cap": 838,
+  "sum_kept_final": 838,
+  "cap_bound_calls": 838,
+  "slack_calls": 0
+ },
+ "priced_scaled_full#budget_exhausted|depth5": {
+  "calls": 838,
+  "sum_n": 838,
+  "sum_max_rows": -1676,
+  "sum_kept_before_cap": 838,
+  "sum_kept_final": 838,
+  "cap_bound_calls": 838,
+  "slack_calls": 0
+ },
+ "priced_scaled_full#budget_exhausted|depth6": {
+  "calls": 837,
+  "sum_n": 837,
+  "sum_max_rows": -2511,
+  "sum_kept_before_cap": 837,
+  "sum_kept_final": 837,
+  "cap_bound_calls": 837,
+  "slack_calls": 0
+ },
+ "priced_scaled_full|depth0": {
+  "calls": 551,
+  "sum_n": 46176,
+  "sum_max_rows": 138528,
+  "sum_kept_before_cap": 46146,
+  "sum_kept_final": 46176,
+  "cap_bound_calls": 0,
+  "slack_calls": 551
+ },
+ "priced_scaled_full|depth1": {
+  "calls": 551,
+  "sum_n": 46176,
+  "sum_max_rows": 92352,
+  "sum_kept_before_cap": 45454,
+  "sum_kept_final": 46176,
+  "cap_bound_calls": 0,
+  "slack_calls": 551
+ },
+ "priced_scaled_full|depth2": {
+  "calls": 551,
+  "sum_n": 46176,
+  "sum_max_rows": 46176,
+  "sum_kept_before_cap": 45981,
+  "sum_kept_final": 46176,
+  "cap_bound_calls": 0,
+  "slack_calls": 551
+ },
+ "echo_full|depth0": {
+  "calls": 418,
+  "sum_n": 30139,
+  "sum_max_rows": 90417,
+  "sum_kept_before_cap": 16380,
+  "sum_kept_final": 30139,
+  "cap_bound_calls": 0,
+  "slack_calls": 418
+ },
+ "echo_full|depth1": {
+  "calls": 418,
+  "sum_n": 30139,
+  "sum_max_rows": 60278,
+  "sum_kept_before_cap": 30139,
+  "sum_kept_final": 30139,
+  "cap_bound_calls": 0,
+  "slack_calls": 418
+ },
+ "echo_full|depth2": {
+  "calls": 418,
+  "sum_n": 30139,
+  "sum_max_rows": 30139,
+  "sum_kept_before_cap": 19600,
+  "sum_kept_final": 30139,
+  "cap_bound_calls": 0,
+  "slack_calls": 418
+ }
+}
