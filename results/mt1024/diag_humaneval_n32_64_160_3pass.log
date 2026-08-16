@@ -1,0 +1,55 @@
+[pass0] n=  32 priced_scaled_full  MAT=3.2268 proposed/round=63.000 proposed/req=19992.66 verify/req=317.34 accept_rate=0.0411 tput= 235.43 wall/req_mean=97.417s p95=133.560s fail=0
+[pass0] n=  32 echo_full           MAT=3.2444 proposed/round=63.000 proposed/req=19884.38 verify/req=315.62 accept_rate=0.0415 tput= 230.64 wall/req_mean=99.894s p95=136.571s fail=0
+[pass1] n=  32 echo_full           MAT=3.2644 proposed/round=63.000 proposed/req=19762.31 verify/req=313.69 accept_rate=0.0420 tput= 236.99 wall/req_mean=96.910s p95=132.775s fail=0
+[pass1] n=  32 priced_scaled_full  MAT=3.0405 proposed/round=63.000 proposed/req=21217.22 verify/req=336.78 accept_rate=0.0401 tput= 220.46 wall/req_mean=99.800s p95=145.854s fail=0
+[pass2] n=  32 priced_scaled_full  MAT=3.0542 proposed/round=63.000 proposed/req=21122.72 verify/req=335.28 accept_rate=0.0405 tput= 221.22 wall/req_mean=99.175s p95=144.814s fail=0
+[pass2] n=  32 echo_full           MAT=3.0051 proposed/round=63.000 proposed/req=21467.25 verify/req=340.75 accept_rate=0.0394 tput= 218.66 wall/req_mean=100.969s p95=146.653s fail=0
+[pass0] n=  64 priced_scaled_full  MAT=3.4450 proposed/round=63.000 proposed/req=18604.69 verify/req=295.31 accept_rate=0.0424 tput= 205.28 wall/req_mean=260.308s p95=280.892s fail=0
+[pass0] n=  64 echo_full           MAT=3.4253 proposed/round=63.000 proposed/req=18834.05 verify/req=298.95 accept_rate=0.0421 tput= 158.11 wall/req_mean=350.222s p95=374.634s fail=0
+[pass1] n=  64 echo_full           MAT=3.3267 proposed/round=63.000 proposed/req=19392.19 verify/req=307.81 accept_rate=0.0416 tput= 257.68 wall/req_mean=197.329s p95=211.859s fail=0
+[pass1] n=  64 priced_scaled_full  MAT=3.4474 proposed/round=63.000 proposed/req=18712.97 verify/req=297.03 accept_rate=0.0423 tput= 256.64 wall/req_mean=205.965s p95=220.030s fail=0
+[pass2] n=  64 priced_scaled_full  MAT=3.4558 proposed/round=63.000 proposed/req=18566.30 verify/req=294.70 accept_rate=0.0426 tput= 272.93 wall/req_mean=187.590s p95=202.601s fail=0
+[pass2] n=  64 echo_full           MAT=3.4756 proposed/round=63.000 proposed/req=18561.38 verify/req=294.62 accept_rate=0.0428 tput= 274.61 wall/req_mean=185.813s p95=198.316s fail=0
+[pass0] n= 160 priced_scaled_full  MAT=3.6271 proposed/round=63.000 proposed/req=17747.49 verify/req=281.71 accept_rate=0.0435 tput= 129.54 wall/req_mean=1092.859s p95=1226.159s fail=0
+[pass0] n= 160 echo_full           MAT=3.5722 proposed/round=63.000 proposed/req=18019.97 verify/req=286.03 accept_rate=0.0432 tput= 144.19 wall/req_mean=986.935s p95=1097.869s fail=0
+[pass1] n= 160 echo_full           MAT=3.5749 proposed/round=63.000 proposed/req=18045.96 verify/req=286.44 accept_rate=0.0433 tput= 154.75 wall/req_mean=907.138s p95=1021.203s fail=0
+[pass1] n= 160 priced_scaled_full  MAT=3.5593 proposed/round=63.000 proposed/req=18083.76 verify/req=287.04 accept_rate=0.0430 tput= 137.56 wall/req_mean=1007.109s p95=1152.718s fail=0
+[pass2] n= 160 priced_scaled_full  MAT=3.6192 proposed/round=63.000 proposed/req=17768.36 verify/req=282.04 accept_rate=0.0433 tput= 153.32 wall/req_mean=915.088s p95=1032.254s fail=0
+[pass2] n= 160 echo_full           MAT=3.5803 proposed/round=63.000 proposed/req=18018.39 verify/req=286.01 accept_rate=0.0433 tput= 169.10 wall/req_mean=827.163s p95=931.220s fail=0
+
+=== per-item MEDIAN over passes ===
+n=  32 priced_scaled_full  mat=3.0542 proposed_per_round=63.0000 proposed_per_request=21122.7188 verify_per_request=335.2812 accept_rate_mean=0.0405 throughput=221.2187 wall_per_req_mean=99.1746 wall_per_req_p95=144.8143
+n=  32 echo_full           mat=3.2444 proposed_per_round=63.0000 proposed_per_request=19884.3750 verify_per_request=315.6250 accept_rate_mean=0.0415 throughput=230.6406 wall_per_req_mean=99.8939 wall_per_req_p95=136.5714
+n=  64 priced_scaled_full  mat=3.4474 proposed_per_round=63.0000 proposed_per_request=18604.6875 verify_per_request=295.3125 accept_rate_mean=0.0424 throughput=256.6368 wall_per_req_mean=205.9653 wall_per_req_p95=220.0304
+n=  64 echo_full           mat=3.4253 proposed_per_round=63.0000 proposed_per_request=18834.0469 verify_per_request=298.9531 accept_rate_mean=0.0421 throughput=257.6831 wall_per_req_mean=197.3289 wall_per_req_p95=211.8588
+n= 160 priced_scaled_full  mat=3.6192 proposed_per_round=63.0000 proposed_per_request=17768.3625 verify_per_request=282.0375 accept_rate_mean=0.0433 throughput=137.5591 wall_per_req_mean=1007.1091 wall_per_req_p95=1152.7179
+n= 160 echo_full           mat=3.5749 proposed_per_round=63.0000 proposed_per_request=18019.9688 verify_per_request=286.0312 accept_rate_mean=0.0433 throughput=154.7488 wall_per_req_mean=907.1376 wall_per_req_p95=1021.2028
+
+=== priced_scaled_full vs echo_full (median-of-medians ratio) ===
+n=32:
+    mat                    priced_scaled_full=3.0542  echo_full=3.2444  diff=-5.86%
+    proposed_per_round     priced_scaled_full=63.0000  echo_full=63.0000  diff=+0.00%
+    proposed_per_request   priced_scaled_full=21122.7188  echo_full=19884.3750  diff=+6.23%
+    verify_per_request     priced_scaled_full=335.2812  echo_full=315.6250  diff=+6.23%
+    accept_rate_mean       priced_scaled_full=0.0405  echo_full=0.0415  diff=-2.31%
+    throughput             priced_scaled_full=221.2187  echo_full=230.6406  diff=-4.09%
+    wall_per_req_mean      priced_scaled_full=99.1746  echo_full=99.8939  diff=-0.72%
+    wall_per_req_p95       priced_scaled_full=144.8143  echo_full=136.5714  diff=+6.04%
+n=64:
+    mat                    priced_scaled_full=3.4474  echo_full=3.4253  diff=+0.65%
+    proposed_per_round     priced_scaled_full=63.0000  echo_full=63.0000  diff=+0.00%
+    proposed_per_request   priced_scaled_full=18604.6875  echo_full=18834.0469  diff=-1.22%
+    verify_per_request     priced_scaled_full=295.3125  echo_full=298.9531  diff=-1.22%
+    accept_rate_mean       priced_scaled_full=0.0424  echo_full=0.0421  diff=+0.61%
+    throughput             priced_scaled_full=256.6368  echo_full=257.6831  diff=-0.41%
+    wall_per_req_mean      priced_scaled_full=205.9653  echo_full=197.3289  diff=+4.38%
+    wall_per_req_p95       priced_scaled_full=220.0304  echo_full=211.8588  diff=+3.86%
+n=160:
+    mat                    priced_scaled_full=3.6192  echo_full=3.5749  diff=+1.24%
+    proposed_per_round     priced_scaled_full=63.0000  echo_full=63.0000  diff=+0.00%
+    proposed_per_request   priced_scaled_full=17768.3625  echo_full=18019.9688  diff=-1.40%
+    verify_per_request     priced_scaled_full=282.0375  echo_full=286.0312  diff=-1.40%
+    accept_rate_mean       priced_scaled_full=0.0433  echo_full=0.0433  diff=+0.16%
+    throughput             priced_scaled_full=137.5591  echo_full=154.7488  diff=-11.11%
+    wall_per_req_mean      priced_scaled_full=1007.1091  echo_full=907.1376  diff=+11.02%
+    wall_per_req_p95       priced_scaled_full=1152.7179  echo_full=1021.2028  diff=+12.88%
