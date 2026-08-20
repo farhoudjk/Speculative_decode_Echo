@@ -1,0 +1,78 @@
+[n=128 rate 4 pass0] entropy_v3   MAT=3.2929 tput= 468.25 fail=0
+[n=128 rate 4 pass0] entropy_v2   MAT=3.3653 tput= 478.72 fail=0
+[n=128 rate 4 pass0] echo_full    MAT=3.3341 tput= 460.18 fail=0
+[n=128 rate 4 pass1] entropy_v2   MAT=3.3622 tput= 492.49 fail=0
+[n=128 rate 4 pass1] echo_full    MAT=3.3220 tput= 460.54 fail=0
+[n=128 rate 4 pass1] entropy_v3   MAT=3.2939 tput= 450.59 fail=0
+[n=128 rate 4 pass2] echo_full    MAT=3.2883 tput= 450.64 fail=0
+[n=128 rate 4 pass2] entropy_v3   MAT=3.2999 tput= 471.67 fail=0
+[n=128 rate 4 pass2] entropy_v2   MAT=3.3577 tput= 460.02 fail=0
+[n=128 rate 4 pass3] entropy_v3   MAT=3.2986 tput= 455.24 fail=0
+[n=128 rate 4 pass3] entropy_v2   MAT=3.3733 tput= 468.05 fail=0
+[n=128 rate 4 pass3] echo_full    MAT=3.3294 tput= 461.73 fail=0
+[n=128 rate 4 pass4] entropy_v2   MAT=3.3365 tput= 464.39 fail=0
+[n=128 rate 4 pass4] echo_full    MAT=3.3206 tput= 489.41 fail=0
+[n=128 rate 4 pass4] entropy_v3   MAT=3.2896 tput= 465.47 fail=0
+
+=== n=128 rate=4 per-arm MEDIAN over 5 passes ===
+entropy_v3   mat=3.2939 throughput=465.4742
+entropy_v2   mat=3.3622 throughput=468.0476
+echo_full    mat=3.3220 throughput=460.5373
+  entropy_v3   vs echo_full: throughput=+1.07%  mat=-0.84%
+  entropy_v2   vs echo_full: throughput=+1.63%  mat=+1.21%
+
+[n=128 rate 8 pass0] entropy_v3   MAT=3.2979 tput= 442.43 fail=0
+[n=128 rate 8 pass0] entropy_v2   MAT=3.3461 tput= 449.76 fail=0
+[n=128 rate 8 pass0] echo_full    MAT=3.3086 tput= 455.68 fail=0
+[n=128 rate 8 pass1] entropy_v2   MAT=3.3498 tput= 463.89 fail=0
+[n=128 rate 8 pass1] echo_full    MAT=3.3112 tput= 481.33 fail=0
+[n=128 rate 8 pass1] entropy_v3   MAT=3.3042 tput= 465.96 fail=0
+[n=128 rate 8 pass2] echo_full    MAT=3.3156 tput= 458.82 fail=0
+[n=128 rate 8 pass2] entropy_v3   MAT=3.3102 tput= 463.82 fail=0
+[n=128 rate 8 pass2] entropy_v2   MAT=3.3636 tput= 453.98 fail=0
+[n=128 rate 8 pass3] entropy_v3   MAT=3.2913 tput= 439.77 fail=0
+[n=128 rate 8 pass3] entropy_v2   MAT=3.3560 tput= 450.39 fail=0
+[n=128 rate 8 pass3] echo_full    MAT=3.3213 tput= 451.60 fail=0
+[n=128 rate 8 pass4] entropy_v2   MAT=3.3636 tput= 474.82 fail=0
+[n=128 rate 8 pass4] echo_full    MAT=3.2867 tput= 448.36 fail=0
+[n=128 rate 8 pass4] entropy_v3   MAT=3.2966 tput= 444.92 fail=0
+
+=== n=128 rate=8 per-arm MEDIAN over 5 passes ===
+entropy_v3   mat=3.2979 throughput=444.9199
+entropy_v2   mat=3.3560 throughput=453.9776
+echo_full    mat=3.3112 throughput=455.6771
+  entropy_v3   vs echo_full: throughput=-2.36%  mat=-0.40%
+  entropy_v2   vs echo_full: throughput=-0.37%  mat=+1.35%
+
+[n=128 rate16 pass0] entropy_v3   MAT=3.2976 tput= 461.58 fail=0
+[n=128 rate16 pass0] entropy_v2   MAT=3.3622 tput= 448.23 fail=0
+[n=128 rate16 pass0] echo_full    MAT=3.3122 tput= 440.92 fail=0
+[n=128 rate16 pass1] entropy_v2   MAT=3.3834 tput= 450.81 fail=0
+[n=128 rate16 pass1] echo_full    MAT=3.3176 tput= 460.10 fail=0
+[n=128 rate16 pass1] entropy_v3   MAT=3.2660 tput= 440.11 fail=0
+[n=128 rate16 pass2] echo_full    MAT=3.2824 tput= 445.02 fail=0
+[n=128 rate16 pass2] entropy_v3   MAT=3.2690 tput= 434.62 fail=0
+[n=128 rate16 pass2] entropy_v2   MAT=3.3653 tput= 464.88 fail=0
+[n=128 rate16 pass3] entropy_v3   MAT=3.2589 tput= 439.56 fail=0
+[n=128 rate16 pass3] entropy_v2   MAT=3.3297 tput= 444.82 fail=0
+[n=128 rate16 pass3] echo_full    MAT=3.2883 tput= 440.40 fail=0
+[n=128 rate16 pass4] entropy_v2   MAT=3.3715 tput= 455.10 fail=0
+[n=128 rate16 pass4] echo_full    MAT=3.2916 tput= 461.15 fail=0
+[n=128 rate16 pass4] entropy_v3   MAT=3.2926 tput= 452.47 fail=0
+
+=== n=128 rate=16 per-arm MEDIAN over 5 passes ===
+entropy_v3   mat=3.2690 throughput=440.1100
+entropy_v2   mat=3.3653 throughput=450.8102
+echo_full    mat=3.2916 throughput=445.0241
+  entropy_v3   vs echo_full: throughput=-1.10%  mat=-0.69%
+  entropy_v2   vs echo_full: throughput=+1.30%  mat=+2.24%
+
+
+=== SUMMARY: edge vs echo_full ===
+   n  rate arm           tput_diff  mat_diff
+ 128     4 entropy_v3       +1.07%    -0.84%
+ 128     4 entropy_v2       +1.63%    +1.21%
+ 128     8 entropy_v3       -2.36%    -0.40%
+ 128     8 entropy_v2       -0.37%    +1.35%
+ 128    16 entropy_v3       -1.10%    -0.69%
+ 128    16 entropy_v2       +1.30%    +2.24%

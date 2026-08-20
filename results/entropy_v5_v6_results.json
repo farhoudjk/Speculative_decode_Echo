@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen3-8B target + Tengyunw/qwen3_8b_eagle3 draft (EAGLE3)",
+    "gpu": "L40S 46068 MiB",
+    "dataset": "Alpaca instruction-following prompts (prompts/prompts_alpaca.json)",
+    "mt": 256,
+    "npass": 5,
+    "methodology": "mean of per-pass percentage diff (arm vs echo_full), paired within each pass -- NOT diff of independently-taken medians (shown unreliable at n=5 samples: n=128/rate=4 read +0.06% via diff-of-medians vs the real +1.25% via paired per-pass mean)",
+    "scripts": [
+      "scripts/diag_entropy_v5_v6.py",
+      "scripts/diag_entropy_v6_full_metrics.py"
+    ]
+  },
+  "entropy_v5": {
+    "description": "Per-request adaptive tau: scales echo_full's tau[depth] schedule by a per-row multiplier derived from that row's own depth-0 entropy, held fixed for the request. REJECTED -- consistently and substantially negative on throughput/MAT at every cell tested, likely a depth-0-vs-h_mean calibration mismatch (h_ref=1.372 was measured as h_mean averaged across ALL depths, applied here to depth-0-only entropy).",
+    "results": {
+      "n64_rate4": {
+        "mat": -11.735,
+        "throughput": -9.719,
+        "n_passes": 5
+      },
+      "n64_rate8": {
+        "mat": -11.106,
+        "throughput": -10.195,
+        "n_passes": 5
+      },
+      "n64_rate16": {
+        "mat": -11.56,
+        "throughput": -11.445,
+        "n_passes": 5
+      },
+      "n128_rate4": {
+        "mat": -11.556,
+        "throughput": -9.301,
+        "n_passes": 5
+      },
+      "n128_rate8": {
+        "mat": -11.471,
+        "throughput": -8.939,
+        "n_passes": 5
+      },
+      "n128_rate16": {
+        "mat": -11.488,
+        "throughput": -9.412,
+        "n_passes": 5
+      }
+    }
+  },
+  "entropy_v6": {
+    "description": "Batch-composition-adaptive budget_depth: scales budget_depth by the ACTIVE BATCH's mean depth-0 entropy (read once per draft_forward call). Mostly-confident batch -> deeper budget_depth; mostly-uncertain batch -> shallower. Best result of the session -- positive on every metric at every cell tested (throughput, MAT, e2e latency; ITL roughly flat to slightly positive).",
+    "results": {
+      "n64_rate0": {
+        "mat": 2.602,
+        "throughput": 1.975,
+        "e2e_p50_ms": -3.867,
+        "itl_mean_ms": -1.261,
+        "e2e_p95_ms": -2.014,
+        "itl_p95_ms": 0.068,
+        "n_passes": 5
+      },
+      "n64_rate4": {
+        "mat": 2.037,
+        "throughput": 2.07,
+        "n_passes": 5
+      },
+      "n64_rate8": {
+        "mat": 2.032,
+        "throughput": 3.398,
+        "n_passes": 5,
+        "e2e_p50_ms": -4.856,
+        "itl_mean_ms": -3.161,
+        "e2e_p95_ms": -3.705,
+        "itl_p95_ms": -2.15
+      },
+      "n64_rate16": {
+        "mat": 2.507,
+        "throughput": 1.769,
+        "n_passes": 5
+      },
+      "n128_rate4": {
+        "mat": 2.292,
+        "throughput": 1.248,
+        "n_passes": 5
+      },
+      "n128_rate8": {
+        "mat": 2.627,
+        "throughput": 0.694,
+        "n_passes": 5
+      },
+      "n128_rate16": {
+        "mat": 2.971,
+        "throughput": 2.409,
+        "n_passes": 5
+      },
+      "n256_rate4": {
+        "mat": 2.09,
+        "throughput": 1.842,
+        "e2e_p50_ms": -4.004,
+        "itl_mean_ms": -0.078,
+        "n_passes": 5
+      },
+      "n256_rate8": {
+        "mat": 2.463,
+        "throughput": 1.926,
+        "e2e_p50_ms": -3.506,
+        "itl_mean_ms": 0.405,
+        "n_passes": 5
+      },
+      "n256_rate16": {
+        "mat": 2.268,
+        "throughput": 2.693,
+        "e2e_p50_ms": -3.98,
+        "itl_mean_ms": -0.876,
+        "n_passes": 5
+      }
+    }
+  }
+}

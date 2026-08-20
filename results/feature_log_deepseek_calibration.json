@@ -1,0 +1,19 @@
+{
+  "model": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B target + yuhuili/EAGLE3-DeepSeek-R1-Distill-LLaMA-8B draft",
+  "method": "scripts/calibrate_h_ref.py, 200 uniform-mode requests across Alpaca+HumanEval+GSM8K prompt pools, mt=128",
+  "n_rows": 13316,
+  "median_h_mean": 1.7368478775024414,
+  "mean_h_mean": 1.6742507088610488,
+  "percentiles": {
+    "10": 1.32486093044281,
+    "25": 1.535954236984253,
+    "50": 1.7368550300598145,
+    "75": 1.8643168210983276,
+    "90": 1.9348628520965576
+  },
+  "comparison": {
+    "qwen3_8b_h_ref": 1.372,
+    "deepseek_r1_distill_llama_8b_h_ref": 1.7368,
+    "note": "DeepSeek draft entropy runs systematically higher -- its draft distributions are more uncertain on average than Qwen3s, at the same sampling temperature/config."
+  }
+}

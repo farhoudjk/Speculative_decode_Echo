@@ -1,0 +1,147 @@
+{
+  "meta": {
+    "model": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B target + yuhuili/EAGLE3-DeepSeek-R1-Distill-LLaMA-8B draft (EAGLE3)",
+    "gpu": "L40S 46068 MiB",
+    "dataset": "GSM8K grade-school math word problems (prompts/prompts_gsm8k.json)",
+    "mem_fraction_static": "0.60 for n<=128, 0.52 for n=256 (0.60 OOMs at n=256, same class of failure as Qwen3)",
+    "mt": 128,
+    "npass": 5,
+    "methodology": "mean of per-pass percentage diff (entropy_v6 vs echo_full), paired within each pass",
+    "script": "scripts/diag_entropy_v6_deepseek_gsm8k.py",
+    "entropy_v6_h_ref": 1.7368,
+    "calibration_note": "Recalibrated for this model -- DeepSeek's real measured median h_mean (results/feature_log_deepseek_calibration.json, n=13316) is 1.7368, notably higher than Qwen3-8B's 1.372. An uncalibrated first attempt (reusing Qwen3's h_ref=1.372) measured flat-to-negative results (mat -0.31% to +0.27% at n=32). After recalibration, MAT is positive in all 16/16 cells (+1.14% to +2.77%), though the effect is smaller and throughput/latency metrics are noisier than on Qwen3."
+  },
+  "entropy_v6": {
+    "description": "MAT positive in every cell (16/16), +1.14% to +2.77%. Throughput and e2e_p50 are positive in most cells but with real exceptions (rate=4 is a consistently weaker cell across every batch size tested). Effect strengthens with batch size, same trend as Qwen3, but overall magnitude is smaller and less consistent than on Qwen3.",
+    "results": {
+      "n32_rate0": {
+        "mat": 1.9,
+        "throughput": 0.71,
+        "e2e_p50": -1.38,
+        "e2e_p95": -0.42,
+        "itl_mean": 0.14,
+        "itl_p95": 0.67
+      },
+      "n32_rate4": {
+        "mat": 1.99,
+        "throughput": -0.15,
+        "e2e_p50": 0.43,
+        "e2e_p95": 1.26,
+        "itl_mean": 1.92,
+        "itl_p95": 2.42
+      },
+      "n32_rate8": {
+        "mat": 1.14,
+        "throughput": 0.22,
+        "e2e_p50": -1.18,
+        "e2e_p95": 0.08,
+        "itl_mean": 0.21,
+        "itl_p95": 1.13
+      },
+      "n32_rate16": {
+        "mat": 1.82,
+        "throughput": 0.24,
+        "e2e_p50": -0.49,
+        "e2e_p95": -0.98,
+        "itl_mean": 0.83,
+        "itl_p95": 1.47
+      },
+      "n64_rate0": {
+        "mat": 2.77,
+        "throughput": 1.72,
+        "e2e_p50": -2.47,
+        "e2e_p95": -0.96,
+        "itl_mean": 0.46,
+        "itl_p95": 1.46
+      },
+      "n64_rate4": {
+        "mat": 1.83,
+        "throughput": -1.06,
+        "e2e_p50": 1.72,
+        "e2e_p95": 2.7,
+        "itl_mean": 3.66,
+        "itl_p95": 3.7
+      },
+      "n64_rate8": {
+        "mat": 1.9,
+        "throughput": 0.77,
+        "e2e_p50": -1.31,
+        "e2e_p95": -0.97,
+        "itl_mean": 0.18,
+        "itl_p95": 0.65
+      },
+      "n64_rate16": {
+        "mat": 2.46,
+        "throughput": 3.26,
+        "e2e_p50": -3.78,
+        "e2e_p95": -3.27,
+        "itl_mean": -1.81,
+        "itl_p95": -1.43
+      },
+      "n128_rate0": {
+        "mat": 2.51,
+        "throughput": 3.14,
+        "e2e_p50": -3.02,
+        "e2e_p95": -2.86,
+        "itl_mean": -1.54,
+        "itl_p95": -0.57
+      },
+      "n128_rate4": {
+        "mat": 2.66,
+        "throughput": 2.57,
+        "e2e_p50": -3.71,
+        "e2e_p95": -2.64,
+        "itl_mean": -0.83,
+        "itl_p95": -0.87
+      },
+      "n128_rate8": {
+        "mat": 2.2,
+        "throughput": 1.55,
+        "e2e_p50": -2.04,
+        "e2e_p95": -1.72,
+        "itl_mean": -0.28,
+        "itl_p95": -0.24
+      },
+      "n128_rate16": {
+        "mat": 2.49,
+        "throughput": 2.21,
+        "e2e_p50": -2.71,
+        "e2e_p95": -2.17,
+        "itl_mean": -0.47,
+        "itl_p95": 0.52
+      },
+      "n256_rate0": {
+        "mat": 2.13,
+        "throughput": 2.73,
+        "e2e_p50": -5.37,
+        "e2e_p95": -2.88,
+        "itl_mean": -4.72,
+        "itl_p95": -7.17
+      },
+      "n256_rate4": {
+        "mat": 2.23,
+        "throughput": 0.59,
+        "e2e_p50": 1.36,
+        "e2e_p95": -0.94,
+        "itl_mean": 1.39,
+        "itl_p95": 2.92
+      },
+      "n256_rate8": {
+        "mat": 2.34,
+        "throughput": 2.56,
+        "e2e_p50": -2.47,
+        "e2e_p95": -2.83,
+        "itl_mean": -0.67,
+        "itl_p95": 0.05
+      },
+      "n256_rate16": {
+        "mat": 2.21,
+        "throughput": 1.83,
+        "e2e_p50": -6.06,
+        "e2e_p95": -1.15,
+        "itl_mean": 2.02,
+        "itl_p95": 0.79
+      }
+    }
+  }
+}

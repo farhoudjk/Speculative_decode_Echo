@@ -1,0 +1,87 @@
+[floor=-1.0 pass0] entropy_v2   MAT=3.1231 tput= 425.17 fail=0
+[floor=-1.0 pass0] echo_full    MAT=3.1678 tput= 408.94 fail=0
+[floor=-1.0 pass1] echo_full    MAT=3.1913 tput= 437.01 fail=0
+[floor=-1.0 pass1] entropy_v2   MAT=3.1154 tput= 427.39 fail=0
+[floor=-1.0 pass2] entropy_v2   MAT=3.0768 tput= 412.17 fail=0
+[floor=-1.0 pass2] echo_full    MAT=3.1672 tput= 409.70 fail=0
+[floor=-1.0 pass3] echo_full    MAT=3.1801 tput= 432.99 fail=0
+[floor=-1.0 pass3] entropy_v2   MAT=3.1261 tput= 422.60 fail=0
+[floor=-1.0 pass4] entropy_v2   MAT=3.0768 tput= 395.67 fail=0
+[floor=-1.0 pass4] echo_full    MAT=3.2006 tput= 434.05 fail=0
+
+=== entropy_score_floor=-1.0 per-arm MEDIAN over 5 passes (n=64, rate=8) ===
+entropy_v2   mat=3.1154 throughput=422.5982
+echo_full    mat=3.1801 throughput=432.9895
+  entropy_v2 vs echo_full: throughput=-2.40%  mat=-2.03%
+
+[floor=-1.5 pass0] entropy_v2   MAT=3.1869 tput= 439.69 fail=0
+[floor=-1.5 pass0] echo_full    MAT=3.1672 tput= 433.74 fail=0
+[floor=-1.5 pass1] echo_full    MAT=3.1196 tput= 426.44 fail=0
+[floor=-1.5 pass1] entropy_v2   MAT=3.1888 tput= 413.80 fail=0
+[floor=-1.5 pass2] entropy_v2   MAT=3.1907 tput= 426.31 fail=0
+[floor=-1.5 pass2] echo_full    MAT=3.1623 tput= 421.54 fail=0
+[floor=-1.5 pass3] echo_full    MAT=3.1758 tput= 418.21 fail=0
+[floor=-1.5 pass3] entropy_v2   MAT=3.1611 tput= 412.65 fail=0
+[floor=-1.5 pass4] entropy_v2   MAT=3.1944 tput= 435.58 fail=0
+[floor=-1.5 pass4] echo_full    MAT=3.1581 tput= 435.56 fail=0
+
+=== entropy_score_floor=-1.5 per-arm MEDIAN over 5 passes (n=64, rate=8) ===
+entropy_v2   mat=3.1888 throughput=426.3149
+echo_full    mat=3.1623 throughput=426.4359
+  entropy_v2 vs echo_full: throughput=-0.03%  mat=+0.84%
+
+[floor=-2.0 pass0] entropy_v2   MAT=3.1956 tput= 435.92 fail=0
+[floor=-2.0 pass0] echo_full    MAT=3.1820 tput= 432.92 fail=0
+[floor=-2.0 pass1] echo_full    MAT=3.1684 tput= 414.18 fail=0
+[floor=-2.0 pass1] entropy_v2   MAT=3.2151 tput= 415.46 fail=0
+[floor=-2.0 pass2] entropy_v2   MAT=3.1532 tput= 434.91 fail=0
+[floor=-2.0 pass2] echo_full    MAT=3.1654 tput= 434.39 fail=0
+[floor=-2.0 pass3] echo_full    MAT=3.1605 tput= 428.78 fail=0
+[floor=-2.0 pass3] entropy_v2   MAT=3.1605 tput= 420.80 fail=0
+[floor=-2.0 pass4] entropy_v2   MAT=3.1981 tput= 412.07 fail=0
+[floor=-2.0 pass4] echo_full    MAT=3.1715 tput= 422.90 fail=0
+
+=== entropy_score_floor=-2.0 per-arm MEDIAN over 5 passes (n=64, rate=8) ===
+entropy_v2   mat=3.1956 throughput=420.8008
+echo_full    mat=3.1684 throughput=428.7835
+  entropy_v2 vs echo_full: throughput=-1.86%  mat=+0.86%
+
+[floor=-2.5 pass0] entropy_v2   MAT=3.1869 tput= 417.78 fail=0
+[floor=-2.5 pass0] echo_full    MAT=3.1617 tput= 409.26 fail=0
+[floor=-2.5 pass1] echo_full    MAT=3.1770 tput= 422.08 fail=0
+[floor=-2.5 pass1] entropy_v2   MAT=3.1611 tput= 410.65 fail=0
+[floor=-2.5 pass2] entropy_v2   MAT=3.1678 tput= 414.84 fail=0
+[floor=-2.5 pass2] echo_full    MAT=3.1770 tput= 421.46 fail=0
+[floor=-2.5 pass3] echo_full    MAT=3.1411 tput= 429.00 fail=0
+[floor=-2.5 pass3] entropy_v2   MAT=3.1453 tput= 427.50 fail=0
+[floor=-2.5 pass4] entropy_v2   MAT=3.1789 tput= 425.77 fail=0
+[floor=-2.5 pass4] echo_full    MAT=3.1190 tput= 416.53 fail=0
+
+=== entropy_score_floor=-2.5 per-arm MEDIAN over 5 passes (n=64, rate=8) ===
+entropy_v2   mat=3.1678 throughput=417.7836
+echo_full    mat=3.1617 throughput=421.4639
+  entropy_v2 vs echo_full: throughput=-0.87%  mat=+0.19%
+
+[floor=-3.0 pass0] entropy_v2   MAT=3.1721 tput= 407.60 fail=0
+[floor=-3.0 pass0] echo_full    MAT=3.1875 tput= 427.32 fail=0
+[floor=-3.0 pass1] echo_full    MAT=3.1752 tput= 422.21 fail=0
+[floor=-3.0 pass1] entropy_v2   MAT=3.1721 tput= 426.12 fail=0
+[floor=-3.0 pass2] entropy_v2   MAT=3.1196 tput= 411.34 fail=0
+[floor=-3.0 pass2] echo_full    MAT=3.1684 tput= 410.85 fail=0
+[floor=-3.0 pass3] echo_full    MAT=3.1697 tput= 425.81 fail=0
+[floor=-3.0 pass3] entropy_v2   MAT=3.1758 tput= 425.68 fail=0
+[floor=-3.0 pass4] entropy_v2   MAT=3.1913 tput= 419.38 fail=0
+[floor=-3.0 pass4] echo_full    MAT=3.1838 tput= 407.93 fail=0
+
+=== entropy_score_floor=-3.0 per-arm MEDIAN over 5 passes (n=64, rate=8) ===
+entropy_v2   mat=3.1721 throughput=419.3754
+echo_full    mat=3.1752 throughput=422.2066
+  entropy_v2 vs echo_full: throughput=-0.67%  mat=-0.10%
+
+
+=== SUMMARY: entropy_v2 edge vs echo_full by entropy_score_floor (n=64, rate=8) ===
+floor= -1.0  throughput_diff=-2.40%  mat_diff=-2.03%
+floor= -1.5  throughput_diff=-0.03%  mat_diff=+0.84%
+floor= -2.0  throughput_diff=-1.86%  mat_diff=+0.86%
+floor= -2.5  throughput_diff=-0.87%  mat_diff=+0.19%
+floor= -3.0  throughput_diff=-0.67%  mat_diff=-0.10%

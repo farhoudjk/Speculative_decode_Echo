@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen3-8B target + Tengyunw/qwen3_8b_eagle3 draft (EAGLE3)",
+    "gpu": "L40S 46068 MiB",
+    "dataset": "HumanEval code-completion prompts (prompts/prompts_humaneval.json)",
+    "mem_fraction_static": 0.7,
+    "mt": 256,
+    "npass": 5,
+    "methodology": "mean of per-pass percentage diff (entropy_v6 vs echo_full), paired within each pass",
+    "script": "scripts/diag_entropy_v6_humaneval.py",
+    "note": "Full grid now complete: n in {32,64,128,256} x rate in {0,4,8,16}. n<=128 at mem-fraction=0.70, n=256 at mem-fraction=0.55 (0.70 OOMs at n=256, confirmed)."
+  },
+  "entropy_v6": {
+    "description": "Best result of the session: positive on MAT and throughput at every cell (16/16), negative (faster) on e2e_p50 at every cell (16/16). Edge strengthens with batch size -- n=32 avg MAT ~+2.7%, n=64 avg ~+4.6%, n=128 avg ~+5.6%, n=256 avg ~+5.2%. ITL metrics are noisier/mixed but n=128/rate=4 shows them strongly positive too (-5.24%/-8.76%). n=256 cells run at mem-fraction-static=0.55 (n<=128 cells ran at 0.70 -- both confirmed safe for their batch sizes).",
+    "results": {
+      "n32_rate0": {
+        "mat": 3.34,
+        "throughput": 2.91,
+        "e2e_p50": -4.11,
+        "e2e_p95": -3.33,
+        "itl_mean": -1.47,
+        "itl_p95": -1.35
+      },
+      "n32_rate4": {
+        "mat": 2.21,
+        "throughput": 1.19,
+        "e2e_p50": -3.48,
+        "e2e_p95": 1.97,
+        "itl_mean": -0.95,
+        "itl_p95": -2.58
+      },
+      "n32_rate8": {
+        "mat": 2.87,
+        "throughput": 1.17,
+        "e2e_p50": -2.67,
+        "e2e_p95": -1.65,
+        "itl_mean": 0.23,
+        "itl_p95": 3.44
+      },
+      "n32_rate16": {
+        "mat": 2.45,
+        "throughput": 1.75,
+        "e2e_p50": -2.84,
+        "e2e_p95": -2.12,
+        "itl_mean": -1.09,
+        "itl_p95": -0.62
+      },
+      "n64_rate0": {
+        "mat": 5.15,
+        "throughput": 3.33,
+        "e2e_p50": -4.5,
+        "e2e_p95": -3.89,
+        "itl_mean": -0.13,
+        "itl_p95": 1.44
+      },
+      "n64_rate4": {
+        "mat": 4.31,
+        "throughput": 1.96,
+        "e2e_p50": -3.61,
+        "e2e_p95": -1.55,
+        "itl_mean": 0.21,
+        "itl_p95": 0.23
+      },
+      "n64_rate8": {
+        "mat": 4.4,
+        "throughput": 2.71,
+        "e2e_p50": -4.44,
+        "e2e_p95": -2.77,
+        "itl_mean": -0.41,
+        "itl_p95": 2.48
+      },
+      "n64_rate16": {
+        "mat": 4.52,
+        "throughput": 2.89,
+        "e2e_p50": -4.09,
+        "e2e_p95": -2.88,
+        "itl_mean": -0.4,
+        "itl_p95": 0.74
+      },
+      "n128_rate0": {
+        "mat": 6.15,
+        "throughput": 2.66,
+        "e2e_p50": -3.13,
+        "e2e_p95": -2.69,
+        "itl_mean": 2.03,
+        "itl_p95": 2.38
+      },
+      "n128_rate4": {
+        "mat": 5.43,
+        "throughput": 5.11,
+        "e2e_p50": -9.54,
+        "e2e_p95": -6.86,
+        "itl_mean": -5.24,
+        "itl_p95": -8.76
+      },
+      "n128_rate8": {
+        "mat": 5.54,
+        "throughput": 4.53,
+        "e2e_p50": -5.87,
+        "e2e_p95": -4.3,
+        "itl_mean": -0.85,
+        "itl_p95": 1.22
+      },
+      "n128_rate16": {
+        "mat": 5.22,
+        "throughput": 4.24,
+        "e2e_p50": -5.43,
+        "e2e_p95": -4.42,
+        "itl_mean": -0.87,
+        "itl_p95": 0.63
+      },
+      "n256_rate0": {
+        "mat": 4.94,
+        "throughput": 3.18,
+        "e2e_p50": -5.47,
+        "e2e_p95": -3.5,
+        "itl_mean": 1.59,
+        "itl_p95": -0.9
+      },
+      "n256_rate4": {
+        "mat": 5.51,
+        "throughput": 3.55,
+        "e2e_p50": -5.28,
+        "e2e_p95": -5.19,
+        "itl_mean": 0.65,
+        "itl_p95": 2.14
+      },
+      "n256_rate8": {
+        "mat": 4.95,
+        "throughput": 3.38,
+        "e2e_p50": -6.96,
+        "e2e_p95": -4.64,
+        "itl_mean": 0.59,
+        "itl_p95": 0.91
+      },
+      "n256_rate16": {
+        "mat": 5.34,
+        "throughput": 3.59,
+        "e2e_p50": -3.37,
+        "e2e_p95": -4.5,
+        "itl_mean": 1.92,
+        "itl_p95": 4.49
+      }
+    }
+  }
+}

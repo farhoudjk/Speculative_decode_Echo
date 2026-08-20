@@ -1,0 +1,596 @@
+<title>Draft Tree Explorer</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg: #f4f5f7;
+    --panel: #ffffff;
+    --panel-2: #eceef2;
+    --border: #d8dbe2;
+    --text: #1c1f26;
+    --text-dim: #5b616e;
+    --text-faint: #8b909c;
+    --accent-echo: #3f5fb0;
+    --accent-echo-bg: #e8ecf8;
+    --accent-v2: #a8721e;
+    --accent-v2-bg: #f7ecd9;
+    --accent-v3: #1c8577;
+    --accent-v3-bg: #dff2ee;
+    --cut: #b23b3b;
+    --cut-bg: #fbe6e6;
+    --accept: #1c8577;
+    --code-bg: #eceef2;
+    --shadow: 0 1px 2px rgba(20,23,28,0.06), 0 4px 16px rgba(20,23,28,0.05);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14171c;
+      --panel: #1b1f26;
+      --panel-2: #21262f;
+      --border: #2d333e;
+      --text: #dde1e8;
+      --text-dim: #9aa1ad;
+      --text-faint: #656c78;
+      --accent-echo: #7f9ce8;
+      --accent-echo-bg: #232a3f;
+      --accent-v2: #d6a355;
+      --accent-v2-bg: #332a1a;
+      --accent-v3: #4fc3b3;
+      --accent-v3-bg: #17302c;
+      --cut: #e07575;
+      --cut-bg: #3a2020;
+      --accept: #4fc3b3;
+      --code-bg: #14171c;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 4px 20px rgba(0,0,0,0.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14171c;
+    --panel: #1b1f26;
+    --panel-2: #21262f;
+    --border: #2d333e;
+    --text: #dde1e8;
+    --text-dim: #9aa1ad;
+    --text-faint: #656c78;
+    --accent-echo: #7f9ce8;
+    --accent-echo-bg: #232a3f;
+    --accent-v2: #d6a355;
+    --accent-v2-bg: #332a1a;
+    --accent-v3: #4fc3b3;
+    --accent-v3-bg: #17302c;
+    --cut: #e07575;
+    --cut-bg: #3a2020;
+    --accept: #4fc3b3;
+    --code-bg: #14171c;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 4px 20px rgba(0,0,0,0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 40px 28px 96px; }
+
+  /* ---------- header ---------- */
+  header { margin-bottom: 32px; }
+  .eyebrow {
+    font: 600 11px/1 'JetBrains Mono', monospace;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: clamp(28px, 3.4vw, 40px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 10px;
+    text-wrap: balance;
+  }
+  .subhead {
+    color: var(--text-dim);
+    font-size: 15px;
+    max-width: 760px;
+    margin: 0;
+  }
+  .subhead code { font-family: 'JetBrains Mono', monospace; font-size: 0.92em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  .dataset-link { color: var(--accent-echo); text-decoration: none; border-bottom: 1px dotted var(--accent-echo); }
+  .dataset-link:hover { border-bottom-style: solid; }
+
+  /* ---------- legend / mechanism summary ---------- */
+  .mechanism {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 28px 0 32px;
+  }
+  .arm-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+  .arm-card .arm-name {
+    font: 700 13px 'JetBrains Mono', monospace;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .arm-card p { margin: 0 0 10px; font-size: 13.5px; color: var(--text-dim); }
+  .arm-card .stat-row {
+    display: flex;
+    gap: 16px;
+    font: 500 12px 'JetBrains Mono', monospace;
+    color: var(--text-faint);
+    border-top: 1px dashed var(--border);
+    padding-top: 10px;
+  }
+  .arm-card .stat-row b { color: var(--text); font-weight: 700; }
+
+  .echo .dot, .echo-text { color: var(--accent-echo); }
+  .echo .dot { background: var(--accent-echo); }
+  .v2 .dot { background: var(--accent-v2); }
+  .v2-text { color: var(--accent-v2); }
+  .v3 .dot { background: var(--accent-v3); }
+  .v3-text { color: var(--accent-v3); }
+
+  /* ---------- controls ---------- */
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    position: sticky;
+    top: 12px;
+    z-index: 10;
+    box-shadow: var(--shadow);
+  }
+  .controls label {
+    font: 600 11px 'JetBrains Mono', monospace;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  select, input[type="text"] {
+    font: 500 13px 'JetBrains Mono', monospace;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 6px;
+    padding: 6px 10px;
+  }
+  .toggle-btn {
+    font: 600 12px 'Inter', sans-serif;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    border-radius: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+  .toggle-btn.active { background: var(--accent-echo-bg); color: var(--accent-echo); border-color: var(--accent-echo); }
+  .count-pill {
+    margin-left: auto;
+    font: 600 12px 'JetBrains Mono', monospace;
+    color: var(--text-faint);
+  }
+
+  /* ---------- request rows ---------- */
+  .req-block {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .req-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .req-idx {
+    font: 700 12px 'JetBrains Mono', monospace;
+    color: var(--text-faint);
+    background: var(--panel-2);
+    border-radius: 5px;
+    padding: 2px 8px;
+  }
+  .req-prompt {
+    font: 500 13px 'JetBrains Mono', monospace;
+    color: var(--text-dim);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+    min-width: 200px;
+  }
+  .req-generated {
+    font: 400 12px 'JetBrains Mono', monospace;
+    color: var(--text-faint);
+    padding: 8px 20px 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .req-generated b { color: var(--accept); font-weight: 700; }
+
+  .tree-cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .tree-col {
+    padding: 16px 18px;
+    border-right: 1px solid var(--border);
+  }
+  .tree-col:last-child { border-right: none; }
+  .tree-col-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .tree-col-head .name {
+    font: 700 11px 'JetBrains Mono', monospace;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tree-col-head .accept-badge {
+    font: 700 11px 'JetBrains Mono', monospace;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: var(--panel-2);
+    color: var(--text-dim);
+  }
+  .tree-col-head .accept-badge.hi { background: var(--accent-v3-bg); color: var(--accept); }
+
+  .chain {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .node {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font: 500 12.5px 'JetBrains Mono', monospace;
+    padding: 5px 8px;
+    border-radius: 6px;
+    position: relative;
+  }
+  .node .depth-tag {
+    font: 600 10px 'JetBrains Mono', monospace;
+    color: var(--text-faint);
+    width: 16px;
+    flex: none;
+    text-align: right;
+  }
+  .node .tok {
+    white-space: pre;
+    color: var(--text);
+    background: var(--panel-2);
+    padding: 1px 7px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  .node .score {
+    color: var(--text-faint);
+    font-size: 10.5px;
+    margin-left: auto;
+  }
+  .node.accepted .tok { border-color: var(--accept); background: color-mix(in srgb, var(--accept) 14%, var(--panel-2)); }
+  .node.cut { color: var(--cut); }
+  .node.cut .tok {
+    background: var(--cut-bg);
+    color: var(--cut);
+    border-color: var(--cut);
+    border-style: dashed;
+  }
+  .node .diverge-flag {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--accent-v3);
+    background: var(--accent-v3-bg);
+    border-radius: 4px;
+    padding: 0 5px;
+    letter-spacing: 0.03em;
+  }
+  .connector {
+    width: 1px;
+    height: 6px;
+    background: var(--border);
+    margin-left: 24px;
+  }
+
+  .alts-toggle {
+    font: 500 10.5px 'JetBrains Mono', monospace;
+    color: var(--text-faint);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 2px 0 2px 24px;
+    text-align: left;
+  }
+  .alts-toggle:hover { color: var(--accent-echo); }
+  .alts-list {
+    display: none;
+    flex-direction: column;
+    gap: 1px;
+    margin: 2px 0 4px 24px;
+    padding-left: 8px;
+    border-left: 2px solid var(--border);
+  }
+  .alts-list.open { display: flex; }
+  .alt-row {
+    display: flex;
+    justify-content: space-between;
+    font: 400 11px 'JetBrains Mono', monospace;
+    color: var(--text-faint);
+    padding: 1px 4px;
+  }
+  .alt-row .alt-tok { color: var(--text-dim); white-space: pre; }
+
+  .cut-note {
+    margin-top: 6px;
+    font: 500 11px 'Inter', sans-serif;
+    color: var(--cut);
+    background: var(--cut-bg);
+    border-radius: 6px;
+    padding: 6px 10px;
+  }
+
+  footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--text-faint);
+    font-size: 12.5px;
+  }
+  footer code { font-family: 'JetBrains Mono', monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+
+  @media (max-width: 900px) {
+    .mechanism { grid-template-columns: 1fr; }
+    .tree-cols { grid-template-columns: 1fr; }
+    .tree-col { border-right: none; border-bottom: 1px solid var(--border); }
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">EAGLE3 draft-row scheduling · Qwen3-8B + qwen3_8b_eagle3</div>
+    <h1>Draft Tree Explorer</h1>
+    <p class="subhead">
+      Real captured draft trees for the same 16 Alpaca instruction-following prompts, batched together and replayed
+      under three gating policies: <code>echo_full</code> (baseline), <code>entropy_v2</code> (verifier-side
+      entropy-floor pruning), and <code>entropy_v3</code> (draft-time width narrowing). Each column follows the
+      single best-scoring branch (the "spine") at every depth, terminating in red where the shared row-budget pool
+      cut that request. A <span class="diverge-flag" style="display:inline">Δ</span> marks a depth where the arm's
+      <em>full</em> candidate-score array differs from <code>echo_full</code>'s, even when the spine token still
+      matches — open "alternatives" at that node to see the reshaped distribution. Captured live via
+      <code>TREE_DUMP</code> instrumentation, first decode step, <code>topk=8</code>, <code>num_steps=8</code>.
+      Chat/instruction prompts chosen over code-completion (HumanEval) because their higher per-token entropy
+      exercises the entropy-gated arms more than boilerplate code continuations do — see the
+      <a href="#dataset-note" class="dataset-link">note below</a>.
+    </p>
+  </header>
+
+  <div class="mechanism" id="mechanism"></div>
+
+  <div class="controls">
+    <label for="filter-cut">Filter</label>
+    <select id="filter-cut">
+      <option value="all">All 16 requests</option>
+      <option value="early-cut">entropy_v2 cut early (depth ≤ 2)</option>
+      <option value="no-cut">Never cut (any arm)</option>
+    </select>
+    <label for="sort-by">Sort</label>
+    <select id="sort-by">
+      <option value="idx">Request order</option>
+      <option value="accept-echo">Accept length (echo_full)</option>
+    </select>
+    <button class="toggle-btn active" id="toggle-alts">Show alternatives on click</button>
+    <span class="count-pill" id="count-pill"></span>
+  </div>
+
+  <div id="requests"></div>
+
+  <footer id="dataset-note">
+    <p><b>Dataset:</b> Alpaca instruction-following prompts (<code>prompts/prompts_alpaca.json</code>), not
+    HumanEval. An earlier pass of this report used HumanEval code-completion prompts, whose continuations are mostly
+    low-entropy boilerplate (<code>for i in range(...)</code>) — that made <code>echo_full</code> and
+    <code>entropy_v3</code> look nearly indistinguishable, since there was little high-entropy content for
+    generation-time width-narrowing to act on. Alpaca's open-ended chat answers surface real divergence: 10/16
+    requests here show <code>entropy_v3</code> reshaping the candidate distribution away from <code>echo_full</code>
+    (Δ markers above), including cases like request 8 ("What is the capital of France?") that diverge from depth 1
+    onward without ever being cut.</p>
+    <p style="margin-top:10px">
+    Data: <code>results/tree_dump_{echo_full,entropy_v2,entropy_v3}_alpaca.json</code>, prepared by
+    <code>scripts/render_tree_report.py</code>. Sentinel score <code>-1e9</code> marks a row cut from the shared
+    <code>K_max = orig_batch_size × budget_depth</code> row-step budget pool before that depth executed — visible directly in
+    the raw per-depth tree arrays, not inferred. <code>accept_len</code> is the verify-time accepted-token count from
+    <code>GenerationBatchResult.accept_lens</code> (ground truth, not reconstructed). Δ is computed by diffing each
+    arm's full flattened per-depth score array against <code>echo_full</code>'s at the same request/depth — a
+    stricter check than comparing just the rendered spine, since the spine can coincide even when the underlying
+    distribution shifted.
+    </p>
+  </footer>
+</div>
+
+<script id="tree-data" type="application/json">{"echo_full":{"n_requests":16,"num_steps":8,"topk":8,"requests":[{"req_idx":0,"prompt_tail":"Give three tips for staying healthy.","prompt_full":"Give three tips for staying healthy.","generated_text":" 1. Eat a balanced diet with plenty of fruits and vegetables. 2. Exercise regularly and maintain a healthy weight. 3. Get enough sleep and","accept_len":1,"verify_ct":11,"cut_at_depth":4,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" ","best_score":0.47671,"alts":[{"text":" ","score":0.47671},{"text":" three","score":0.07782},{"text":" one","score":0.05025},{"text":" each","score":0.02373},{"text":" be","score":0.01792}]},{"depth":1,"cut":false,"diverges":false,"best_text":" one","best_score":0.04301,"alts":[{"text":" one","score":0.04301},{"text":" them","score":0.03456},{"text":" three","score":0.0305},{"text":" each","score":0.02956},{"text":" ","score":0.02302}]},{"depth":2,"cut":false,"diverges":false,"best_text":" to","best_score":0.00585,"alts":[{"text":" to","score":0.00585},{"text":" for","score":0.00229},{"text":" one","score":0.00202},{"text":" as","score":0.00178},{"text":" them","score":0.00148}]},{"depth":3,"cut":false,"diverges":false,"best_text":" to","best_score":0.00103,"alts":[{"text":" to","score":0.00103},{"text":" them","score":0.00049},{"text":" one","score":0.0004},{"text":" three","score":0.00028},{"text":" as","score":0.00026}]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":1,"prompt_tail":"What are the three primary colors?","prompt_full":"What are the three primary colors?","generated_text":" What are the three secondary colors? What are the three tertiary colors? What is the difference between warm and cool colors? What is the difference between a primary and","accept_len":4,"verify_ct":11,"cut_at_depth":4,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" are","best_score":0.43535,"alts":[{"text":" are","score":0.43535},{"text":" is","score":0.17048},{"text":"'s","score":0.06272},{"text":" three","score":0.03574},{"text":" do","score":0.02307}]},{"depth":1,"cut":false,"diverges":false,"best_text":" the","best_score":0.15231,"alts":[{"text":" the","score":0.15231},{"text":" three","score":0.14308},{"text":" they","score":0.02194},{"text":" them","score":0.01069},{"text":" colors","score":0.00807}]},{"depth":2,"cut":false,"diverges":false,"best_text":" three","best_score":0.04611,"alts":[{"text":" three","score":0.04611},{"text":" the","score":0.0175},{"text":" primary","score":0.00827},{"text":" colors","score":0.00471},{"text":" are","score":0.00403}]},{"depth":3,"cut":false,"diverges":false,"best_text":" colors","best_score":0.03564,"alts":[{"text":" colors","score":0.03564},{"text":",","score":0.00311},{"text":":","score":0.00108},{"text":" the","score":0.00095},{"text":" primary","score":0.00069}]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":2,"prompt_tail":"Describe the structure of an atom.","prompt_full":"Describe the structure of an atom.","generated_text":" The structure of an atom consists of a nucleus at the center, which contains protons and neutrons. Surrounding the nucleus are electrons that move in specific energy","accept_len":4,"verify_ct":12,"cut_at_depth":4,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" structure","best_score":0.08686,"alts":[{"text":" structure","score":0.08686},{"text":" an","score":0.06765},{"text":" process","score":0.0597},{"text":" answer","score":0.0351},{"text":" list","score":0.03002}]},{"depth":1,"cut":false,"diverges":false,"best_text":" of","best_score":0.0769,"alts":[{"text":" of","score":0.0769},{"text":" is","score":0.00434},{"text":",","score":0.00117},{"text":" includes","score":0.00059},{"text":" consists","score":0.00039}]},{"depth":2,"cut":false,"diverges":false,"best_text":" a","best_score":0.01809,"alts":[{"text":" a","score":0.01809},{"text":" the","score":0.01597},{"text":" an","score":0.01168},{"text":" its","score":0.00803},{"text":" is","score":0.00295}]},{"depth":3,"cut":false,"diverges":false,"best_text":" of","best_score":0.0038,"alts":[{"text":" of","score":0.0038},{"text":" major","score":0.00164},{"text":" different","score":0.00077},{"text":" matter","score":0.00073},{"text":" is","score":0.0007}]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":3,"prompt_tail":"How can we reduce air pollution?","prompt_full":"How can we reduce air pollution?","generated_text":" What are the main sources of air pollution, and how can we address them? What are the health effects of air pollution, and how can we protect ourselves?","accept_len":3,"verify_ct":10,"cut_at_depth":4,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" we","best_score":0.31436,"alts":[{"text":" we","score":0.31436},{"text":" can","score":0.12311},{"text":" is","score":0.12311},{"text":" are","score":0.07014},{"text":" I","score":0.05463}]},{"depth":1,"cut":false,"diverges":false,"best_text":" do","best_score":0.11078,"alts":[{"text":" do","score":0.11078},{"text":" can","score":0.03596},{"text":" need","score":0.02049},{"text":" are","score":0.01323},{"text":" suggest","score":0.00968}]},{"depth":2,"cut":false,"diverges":false,"best_text":" to","best_score":0.02169,"alts":[{"text":" to","score":0.02169},{"text":" that","score":0.01091},{"text":" reducing","score":0.00962},{"text":" as","score":0.0075},{"text":",","score":0.00484}]},{"depth":3,"cut":false,"diverges":false,"best_text":" use","best_score":0.00148,"alts":[{"text":" use","score":0.00148},{"text":" reduce","score":0.00139},{"text":" be","score":0.00115},{"text":" that","score":0.00102},{"text":" can","score":0.0007}]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":4,"prompt_tail":"Describe a time when you had to make a difficult decision.","prompt_full":"Describe a time when you had to make a difficult decision.","generated_text":" What was the situation, and what factors did you consider? How did you ultimately decide, and what was the outcome? Please provide specific details to illustrate your answer","accept_len":2,"verify_ct":12,"cut_at_depth":4,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" was","best_score":0.37432,"alts":[{"text":" was","score":0.37432},{"text":" I","score":0.22704},{"text":" you","score":0.15604},{"text":" would","score":0.06505},{"text":" had","score":0.0574}]},{"depth":1,"cut":false,"diverges":false,"best_text":" you","best_score":0.14981,"alts":[{"text":" you","score":0.14981},{"text":" a","score":0.1242},{"text":" in","score":0.01789},{"text":" of","score":0.00845},{"text":" when","score":0.00701}]},{"depth":2,"cut":false,"diverges":false,"best_text":" to","best_score":0.02285,"alts":[{"text":" to","score":0.02285},{"text":" had","score":0.02017},{"text":",","score":0.01386},{"text":" was","score":0.01223},{"text":" were","score":0.0079}]},{"depth":3,"cut":false,"diverges":false,"best_text":" you","best_score":0.00569,"alts":[{"text":" you","score":0.00569},{"text":",","score":0.00269},{"text":" to","score":0.00223},{"text":" was","score":0.00153},{"text":" in","score":0.00144}]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":5,"prompt_tail":"Write a short story in third person narration about a protagonist who has to make an impor","prompt_full":"Write a short story in third person narration about a protagonist who has to make an important career decision.","generated_text":" The story should include a pivotal moment where the protagonist is faced with a difficult choice between two options, and the resolution should show the consequences of that decision. The","accept_len":3,"verify_ct":10,"cut_at_depth":4,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" story","best_score":0.2728,"alts":[{"text":" story","score":0.2728},{"text":" short","score":0.11022},{"text":" protagonist","score":0.10036},{"text":" character","score":0.0393},{"text":" main","score":0.03692}]},{"depth":1,"cut":false,"diverges":false,"best_text":" should","best_score":0.1086,"alts":[{"text":" should","score":0.1086},{"text":" is","score":0.07464},{"text":" will","score":0.01565},{"text":" must","score":0.01075},{"text":"'s","score":0.00739}]},{"depth":2,"cut":false,"diverges":false,"best_text":" a","best_score":0.02351,"alts":[{"text":" a","score":0.02351},{"text":" be","score":0.01949},{"text":" of","score":0.01182},{"text":" in","score":0.00653},{"text":" show","score":0.00409}]},{"depth":3,"cut":false,"diverges":false,"best_text":" of","best_score":0.00419,"alts":[{"text":" of","score":0.00419},{"text":" different","score":0.00337},{"text":" where","score":0.00116},{"text":" b","score":0.001},{"text":" that","score":0.00085}]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":6,"prompt_tail":"Render a 3D model of a house","prompt_full":"Render a 3D model of a house","generated_text":" with a garden and a tree using Three.js. The house should have a roof, walls, and a door. The garden should have grass and flowers. The","accept_len":2,"verify_ct":14,"cut_at_depth":4,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" a","best_score":0.3409,"alts":[{"text":" a","score":0.3409},{"text":" that","score":0.2004},{"text":" ","score":0.05228},{"text":" and","score":0.04201},{"text":" the","score":0.02887}]},{"depth":1,"cut":false,"diverges":false,"best_text":" ","best_score":0.04902,"alts":[{"text":" ","score":0.04902},{"text":" house","score":0.02465},{"text":" simple","score":0.01591},{"text":" structure","score":0.01591},{"text":" complex","score":0.01542}]},{"depth":2,"cut":false,"diverges":false,"best_text":" ","best_score":0.00933,"alts":[{"text":" ","score":0.00933},{"text":" structure","score":0.00229},{"text":" design","score":0.00184},{"text":" house","score":0.00173},{"text":" and","score":0.00126}]},{"depth":3,"cut":false,"diverges":false,"best_text":",","best_score":0.00101,"alts":[{"text":",","score":0.00101},{"text":" and","score":0.0007},{"text":"'s","score":0.00068},{"text":" is","score":0.00068},{"text":" of","score":0.00036}]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":7,"prompt_tail":"How did Julius Caesar die?","prompt_full":"How did Julius Caesar die?","generated_text":" What were the circumstances? What was the cause of death? What was the significance of his death? What were the consequences of his death? What was the role","accept_len":1,"verify_ct":15,"cut_at_depth":4,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" was","best_score":0.274,"alts":[{"text":" was","score":0.274},{"text":"'s","score":0.12943},{"text":" I","score":0.12943},{"text":" is","score":0.07609},{"text":" had","score":0.04202}]},{"depth":1,"cut":false,"diverges":false,"best_text":" that","best_score":0.07663,"alts":[{"text":" that","score":0.07663},{"text":" in","score":0.03296},{"text":" when","score":0.02732},{"text":" by","score":0.01606},{"text":" the","score":0.01037}]},{"depth":2,"cut":false,"diverges":false,"best_text":" by","best_score":0.00409,"alts":[{"text":" by","score":0.00409},{"text":" he","score":0.00384},{"text":" do","score":0.00361},{"text":" that","score":0.00339},{"text":" it","score":0.00256}]},{"depth":3,"cut":false,"diverges":false,"best_text":" that","best_score":0.00127,"alts":[{"text":" that","score":0.00127},{"text":" he","score":0.0008},{"text":" do","score":0.0008},{"text":" when","score":0.00077},{"text":" by","score":0.00072}]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":8,"prompt_tail":"What is the capital of France?","prompt_full":"What is the capital of France?","generated_text":" What is the largest country in the world by area? What is the chemical symbol for water? What is the square root of 64? What is the","accept_len":3,"verify_ct":13,"cut_at_depth":null,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" is","best_score":0.6227,"alts":[{"text":" is","score":0.6227},{"text":"'s","score":0.35481},{"text":" would","score":0.00506},{"text":" are","score":0.00254},{"text":" can","score":0.00211}]},{"depth":1,"cut":false,"diverges":false,"best_text":" the","best_score":0.3687,"alts":[{"text":" the","score":0.3687},{"text":" it","score":0.09923},{"text":" a","score":0.04836},{"text":" ","score":0.0143},{"text":" is","score":0.01185}]},{"depth":2,"cut":false,"diverges":false,"best_text":" capital","best_score":0.33084,"alts":[{"text":" capital","score":0.33084},{"text":" the","score":0.00457},{"text":" Capital","score":0.00295},{"text":" principal","score":0.00191},{"text":" is","score":0.00174}]},{"depth":3,"cut":false,"diverges":false,"best_text":" of","best_score":0.29846,"alts":[{"text":" of","score":0.29846},{"text":" is","score":0.00482},{"text":",","score":0.00482},{"text":".","score":0.004},{"text":".\n\n","score":0.00207}]},{"depth":4,"cut":false,"diverges":false,"best_text":" the","best_score":0.10335,"alts":[{"text":" the","score":0.10335},{"text":" French","score":0.07103},{"text":" France","score":0.06269},{"text":" Paris","score":0.00848},{"text":" a","score":0.00726}]},{"depth":5,"cut":false,"diverges":false,"best_text":" French","best_score":0.03526,"alts":[{"text":" French","score":0.03526},{"text":" France","score":0.00739},{"text":" capital","score":0.00558},{"text":" the","score":0.00541},{"text":" cities","score":0.00328}]},{"depth":6,"cut":false,"diverges":false,"best_text":" French","best_score":0.00579,"alts":[{"text":" French","score":0.00579},{"text":" is","score":0.00241},{"text":".\n\n","score":0.00234},{"text":".","score":0.00188},{"text":" of","score":0.00182}]},{"depth":7,"cut":false,"diverges":false,"best_text":" French","best_score":0.00483,"alts":[{"text":" French","score":0.00483},{"text":" the","score":0.00293},{"text":" France","score":0.00042},{"text":" Paris","score":0.00031},{"text":" a","score":0.00022}]}]},{"req_idx":9,"prompt_tail":"Generate a list of ten items a person might need for a camping trip","prompt_full":"Generate a list of ten items a person might need for a camping trip","generated_text":", including at least one item that is not typically associated with camping. One of the items should be a book. Here's a list of ten items a person","accept_len":2,"verify_ct":13,"cut_at_depth":4,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" including","best_score":0.08734,"alts":[{"text":" including","score":0.08734},{"text":" and","score":0.08205},{"text":" in","score":0.05639},{"text":" specifically","score":0.05297},{"text":" ","score":0.04531}]},{"depth":1,"cut":false,"diverges":false,"best_text":" a","best_score":0.03805,"alts":[{"text":" a","score":0.03805},{"text":" ","score":0.0116},{"text":" essential","score":0.00798},{"text":" the","score":0.00454},{"text":" of","score":0.00178}]},{"depth":2,"cut":false,"diverges":false,"best_text":" list","best_score":0.01688,"alts":[{"text":" list","score":0.01688},{"text":" backpack","score":0.00276},{"text":" essential","score":0.00058},{"text":" of","score":0.00053},{"text":" ","score":0.00048}]},{"depth":3,"cut":false,"diverges":false,"best_text":" of","best_score":0.01428,"alts":[{"text":" of","score":0.01428},{"text":".","score":0.00103},{"text":" essential","score":0.00081},{"text":",","score":0.00073},{"text":" to","score":0.00057}]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":10,"prompt_tail":"Discuss the causes of the Great Depression","prompt_full":"Discuss the causes of the Great Depression","generated_text":", the New Deal, and the impact of the New Deal on the American economy and society. Additionally, explain the role of the United States in World War II","accept_len":2,"verify_ct":15,"cut_at_depth":4,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" and","best_score":0.30102,"alts":[{"text":" and","score":0.30102},{"text":" of","score":0.17152},{"text":" which","score":0.10403},{"text":" starting","score":0.04337},{"text":" as","score":0.03377}]},{"depth":1,"cut":false,"diverges":false,"best_text":" of","best_score":0.07929,"alts":[{"text":" of","score":0.07929},{"text":" that","score":0.04244},{"text":" the","score":0.02134},{"text":" to","score":0.01883},{"text":" from","score":0.01378}]},{"depth":2,"cut":false,"diverges":false,"best_text":" of","best_score":0.04221,"alts":[{"text":" of","score":0.04221},{"text":",","score":0.00711},{"text":" the","score":0.00381},{"text":" in","score":0.00325},{"text":" that","score":0.00253}]},{"depth":3,"cut":false,"diverges":false,"best_text":" of","best_score":0.00646,"alts":[{"text":" of","score":0.00646},{"text":" the","score":0.00458},{"text":" key","score":0.00163},{"text":" major","score":0.00153},{"text":" it","score":0.00131}]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":11,"prompt_tail":"Explain the use of word embeddings in Natural Language Processing","prompt_full":"Explain the use of word embeddings in Natural Language Processing","generated_text":" (NLP) and provide an example of how they can be applied in a real-world scenario. Word embeddings are a type of word representation that allows words with","accept_len":2,"verify_ct":12,"cut_at_depth":4,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":"N","best_score":0.30937,"alts":[{"text":"N","score":0.30937},{"text":" and","score":0.06092},{"text":" N","score":0.02969},{"text":" like","score":0.02703},{"text":" tasks","score":0.02172}]},{"depth":1,"cut":false,"diverges":false,"best_text":" of","best_score":0.05612,"alts":[{"text":" of","score":0.05612},{"text":" like","score":0.0213},{"text":")","score":0.0114},{"text":" what","score":0.0114},{"text":",","score":0.01105}]},{"depth":2,"cut":false,"diverges":false,"best_text":" of","best_score":0.00555,"alts":[{"text":" of","score":0.00555},{"text":" a","score":0.00461},{"text":" text","score":0.0037},{"text":" what","score":0.00288},{"text":" the","score":0.00198}]},{"depth":3,"cut":false,"diverges":false,"best_text":" text","best_score":0.00092,"alts":[{"text":" text","score":0.00092},{"text":" of","score":0.00074},{"text":" this","score":0.00056},{"text":" a","score":0.00046},{"text":" the","score":0.00031}]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":12,"prompt_tail":"Describe the function of a computer motherboard","prompt_full":"Describe the function of a computer motherboard","generated_text":" and its components. The motherboard is the main circuit board of a computer, serving as the central hub that connects all the components together. It provides the necessary pathways","accept_len":3,"verify_ct":13,"cut_at_depth":4,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" in","best_score":0.13784,"alts":[{"text":" in","score":0.13784},{"text":" the","score":0.08361},{"text":" its","score":0.05569},{"text":" that","score":0.05398},{"text":" of","score":0.03828}]},{"depth":1,"cut":false,"diverges":false,"best_text":" the","best_score":0.08233,"alts":[{"text":" the","score":0.08233},{"text":" a","score":0.02359},{"text":" its","score":0.00983},{"text":" that","score":0.00265},{"text":" how","score":0.00241}]},{"depth":2,"cut":false,"diverges":false,"best_text":" of","best_score":0.01959,"alts":[{"text":" of","score":0.01959},{"text":" the","score":0.01116},{"text":" its","score":0.00374},{"text":" that","score":0.0032},{"text":",","score":0.00274}]},{"depth":3,"cut":false,"diverges":false,"best_text":" the","best_score":0.0047,"alts":[{"text":" the","score":0.0047},{"text":" its","score":0.0039},{"text":" a","score":0.00173},{"text":" it","score":0.00119},{"text":" work","score":0.00087}]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":13,"prompt_tail":"Propose an ethical solution to the problem of data privacy","prompt_full":"Propose an ethical solution to the problem of data privacy","generated_text":" in the context of AI development. Propose an ethical solution to the problem of data privacy in the context of AI development.\n\nOkay, so I need to come","accept_len":2,"verify_ct":9,"cut_at_depth":4,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" the","best_score":0.2384,"alts":[{"text":" the","score":0.2384},{"text":" how","score":0.09049},{"text":" that","score":0.07985},{"text":" data","score":0.0441},{"text":".\n\n","score":0.02149}]},{"depth":1,"cut":false,"diverges":false,"best_text":" following","best_score":0.09466,"alts":[{"text":" following","score":0.09466},{"text":" issue","score":0.0476},{"text":" way","score":0.00518},{"text":" data","score":0.00457},{"text":" of","score":0.00391}]},{"depth":2,"cut":false,"diverges":false,"best_text":" of","best_score":0.08179,"alts":[{"text":" of","score":0.08179},{"text":" that","score":0.00159},{"text":" in","score":0.00088},{"text":" where","score":0.00085},{"text":".\n\n","score":0.00071}]},{"depth":3,"cut":false,"diverges":false,"best_text":" under","best_score":0.00541,"alts":[{"text":" under","score":0.00541},{"text":" the","score":0.00524},{"text":" of","score":0.00435},{"text":" is","score":0.00281},{"text":" that","score":0.00199}]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":14,"prompt_tail":"Generate three verbs that mean the same as \"to apologize\"","prompt_full":"Generate three verbs that mean the same as \"to apologize\"","generated_text":" and are commonly used in English.\n1. Sorry\n2. Apologize\n3. Regret\n4. Sorry\n5. Apologize\n","accept_len":2,"verify_ct":15,"cut_at_depth":4,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" in","best_score":0.25451,"alts":[{"text":" in","score":0.25451},{"text":" are","score":0.08795},{"text":" to","score":0.06045},{"text":" the","score":0.05504},{"text":" a","score":0.04423}]},{"depth":1,"cut":false,"diverges":false,"best_text":" the","best_score":0.07176,"alts":[{"text":" the","score":0.07176},{"text":" a","score":0.03841},{"text":" \"","score":0.02724},{"text":" three","score":0.01413},{"text":" that","score":0.00689}]},{"depth":2,"cut":false,"diverges":false,"best_text":" three","best_score":0.00508,"alts":[{"text":" three","score":0.00508},{"text":" they","score":0.00448},{"text":" of","score":0.00434},{"text":" given","score":0.00349},{"text":" is","score":0.0028}]},{"depth":3,"cut":false,"diverges":false,"best_text":" of","best_score":0.00053,"alts":[{"text":" of","score":0.00053},{"text":" they","score":0.0005},{"text":" to","score":0.00039},{"text":" is","score":0.00024},{"text":" that","score":0.00023}]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":15,"prompt_tail":"What does DNA stand for?","prompt_full":"What does DNA stand for?","generated_text":" What is the function of DNA? What is the structure of DNA? What is the role of DNA in heredity? What is the difference between DNA and","accept_len":3,"verify_ct":11,"cut_at_depth":4,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" is","best_score":0.30518,"alts":[{"text":" is","score":0.30518},{"text":" are","score":0.16335},{"text":" do","score":0.08214},{"text":" does","score":0.07961},{"text":"'s","score":0.066}]},{"depth":1,"cut":false,"diverges":false,"best_text":" a","best_score":0.09532,"alts":[{"text":" a","score":0.09532},{"text":" the","score":0.03618},{"text":" DNA","score":0.03399},{"text":" it","score":0.01556},{"text":" and","score":0.01005}]},{"depth":2,"cut":false,"diverges":false,"best_text":" part","best_score":0.00531,"alts":[{"text":" part","score":0.00531},{"text":" made","score":0.00455},{"text":" do","score":0.00441},{"text":" like","score":0.00377},{"text":" is","score":0.00322}]},{"depth":3,"cut":false,"diverges":false,"best_text":" of","best_score":0.00155,"alts":[{"text":" of","score":0.00155},{"text":" that","score":0.00061},{"text":" like","score":0.00033},{"text":",","score":0.00024},{"text":" called","score":0.00022}]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]}]},"entropy_v2":{"n_requests":16,"num_steps":8,"topk":8,"requests":[{"req_idx":0,"prompt_tail":"Give three tips for staying healthy.","prompt_full":"Give three tips for staying healthy.","generated_text":" 1. Eat a balanced diet with plenty of fruits and vegetables. 2. Exercise regularly and maintain a healthy weight. 3. Get enough sleep and","accept_len":1,"verify_ct":12,"cut_at_depth":2,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" ","best_score":0.47671,"alts":[{"text":" ","score":0.47671},{"text":" three","score":0.07782},{"text":" one","score":0.05025},{"text":" each","score":0.02373},{"text":" be","score":0.01792}]},{"depth":1,"cut":false,"diverges":true,"best_text":" one","best_score":0.04303,"alts":[{"text":" one","score":0.04303},{"text":" them","score":0.03457},{"text":" three","score":0.03051},{"text":" each","score":0.02957},{"text":" ","score":0.02303}]},{"depth":2,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":3,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":1,"prompt_tail":"What are the three primary colors?","prompt_full":"What are the three primary colors?","generated_text":" What are the three secondary colors? What are the three tertiary colors? What is the difference between warm and cool colors? What is the difference between a primary and","accept_len":4,"verify_ct":11,"cut_at_depth":null,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" are","best_score":0.43535,"alts":[{"text":" are","score":0.43535},{"text":" is","score":0.17048},{"text":"'s","score":0.06272},{"text":" three","score":0.03574},{"text":" do","score":0.02307}]},{"depth":1,"cut":false,"diverges":true,"best_text":" the","best_score":0.15217,"alts":[{"text":" the","score":0.15217},{"text":" three","score":0.14295},{"text":" they","score":0.02192},{"text":" them","score":0.01068},{"text":" colors","score":0.00806}]},{"depth":2,"cut":false,"diverges":true,"best_text":" three","best_score":0.04623,"alts":[{"text":" three","score":0.04623},{"text":" the","score":0.01701},{"text":" primary","score":0.00829},{"text":" colors","score":0.00472},{"text":" are","score":0.00404}]},{"depth":3,"cut":false,"diverges":true,"best_text":" colors","best_score":0.03566,"alts":[{"text":" colors","score":0.03566},{"text":",","score":0.00312},{"text":":","score":0.00108},{"text":" the","score":0.00095},{"text":" primary","score":0.0007}]},{"depth":4,"cut":false,"diverges":true,"best_text":",","best_score":0.01295,"alts":[{"text":",","score":0.01295},{"text":":","score":0.00348},{"text":" of","score":0.00225},{"text":" and","score":0.00211},{"text":" are","score":0.00165}]},{"depth":5,"cut":false,"diverges":true,"best_text":" the","best_score":0.00482,"alts":[{"text":" the","score":0.00482},{"text":" which","score":0.00147},{"text":" and","score":0.00058},{"text":" but","score":0.00045},{"text":" in","score":0.00038}]},{"depth":6,"cut":false,"diverges":true,"best_text":" are","best_score":0.00033,"alts":[{"text":" are","score":0.00033},{"text":" the","score":0.00028},{"text":" in","score":0.00024},{"text":" and","score":0.00021},{"text":" three","score":0.00021}]},{"depth":7,"cut":false,"diverges":true,"best_text":" the","best_score":0.0002,"alts":[{"text":" the","score":0.0002},{"text":" are","score":0.0002},{"text":" can","score":5e-05},{"text":" of","score":2e-05},{"text":" a","score":1e-05}]}]},{"req_idx":2,"prompt_tail":"Describe the structure of an atom.","prompt_full":"Describe the structure of an atom.","generated_text":" The structure of an atom consists of a nucleus at the center, which contains protons and neutrons. Surrounding the nucleus are electrons that move in specific energy","accept_len":2,"verify_ct":13,"cut_at_depth":1,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" structure","best_score":0.08686,"alts":[{"text":" structure","score":0.08686},{"text":" an","score":0.06765},{"text":" process","score":0.0597},{"text":" answer","score":0.0351},{"text":" list","score":0.03002}]},{"depth":1,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":2,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":3,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":3,"prompt_tail":"How can we reduce air pollution?","prompt_full":"How can we reduce air pollution?","generated_text":" What are the main sources of air pollution, and how can we address them? What are the health effects of air pollution, and how can we protect ourselves?","accept_len":2,"verify_ct":12,"cut_at_depth":1,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" we","best_score":0.31436,"alts":[{"text":" we","score":0.31436},{"text":" can","score":0.12311},{"text":" is","score":0.12311},{"text":" are","score":0.07014},{"text":" I","score":0.05463}]},{"depth":1,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":2,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":3,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":4,"prompt_tail":"Describe a time when you had to make a difficult decision.","prompt_full":"Describe a time when you had to make a difficult decision.","generated_text":" What was the situation, and what factors did you consider? How did you ultimately decide, and what was the outcome? Please provide specific details to illustrate your answer","accept_len":2,"verify_ct":12,"cut_at_depth":3,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" was","best_score":0.37432,"alts":[{"text":" was","score":0.37432},{"text":" I","score":0.22704},{"text":" you","score":0.15604},{"text":" would","score":0.06505},{"text":" had","score":0.0574}]},{"depth":1,"cut":false,"diverges":true,"best_text":" you","best_score":0.14982,"alts":[{"text":" you","score":0.14982},{"text":" a","score":0.1242},{"text":" in","score":0.01789},{"text":" of","score":0.00845},{"text":" when","score":0.00701}]},{"depth":2,"cut":false,"diverges":true,"best_text":" to","best_score":0.02277,"alts":[{"text":" to","score":0.02277},{"text":" had","score":0.02009},{"text":",","score":0.01381},{"text":" was","score":0.01219},{"text":" were","score":0.00787}]},{"depth":3,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":5,"prompt_tail":"Write a short story in third person narration about a protagonist who has to make an impor","prompt_full":"Write a short story in third person narration about a protagonist who has to make an important career decision.","generated_text":" The story should include a pivotal moment where the protagonist is faced with a difficult choice between two options, and the story should end with the protagonist making a decision that","accept_len":2,"verify_ct":11,"cut_at_depth":1,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" story","best_score":0.2728,"alts":[{"text":" story","score":0.2728},{"text":" short","score":0.11022},{"text":" protagonist","score":0.10036},{"text":" character","score":0.0393},{"text":" main","score":0.03692}]},{"depth":1,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":2,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":3,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":6,"prompt_tail":"Render a 3D model of a house","prompt_full":"Render a 3D model of a house","generated_text":" with a garden and a tree using Three.js. The house should have a roof, walls, and a door. The garden should have grass and flowers. The","accept_len":2,"verify_ct":15,"cut_at_depth":2,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" a","best_score":0.3409,"alts":[{"text":" a","score":0.3409},{"text":" that","score":0.2004},{"text":" ","score":0.05228},{"text":" and","score":0.04201},{"text":" the","score":0.02887}]},{"depth":1,"cut":false,"diverges":true,"best_text":" ","best_score":0.04898,"alts":[{"text":" ","score":0.04898},{"text":" house","score":0.02463},{"text":" simple","score":0.0159},{"text":" structure","score":0.0159},{"text":" complex","score":0.01541}]},{"depth":2,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":3,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":7,"prompt_tail":"How did Julius Caesar die?","prompt_full":"How did Julius Caesar die?","generated_text":" What were the circumstances? What was the cause of death? What was the significance of his death? What were the consequences of his death? What was the role","accept_len":1,"verify_ct":15,"cut_at_depth":1,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" was","best_score":0.274,"alts":[{"text":" was","score":0.274},{"text":"'s","score":0.12943},{"text":" I","score":0.12943},{"text":" is","score":0.07609},{"text":" had","score":0.04202}]},{"depth":1,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":2,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":3,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":8,"prompt_tail":"What is the capital of France?","prompt_full":"What is the capital of France?","generated_text":" What is the largest country in the world by area? What is the chemical symbol for water? What is the square root of 64? What is the","accept_len":3,"verify_ct":13,"cut_at_depth":null,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" is","best_score":0.6227,"alts":[{"text":" is","score":0.6227},{"text":"'s","score":0.35481},{"text":" would","score":0.00506},{"text":" are","score":0.00254},{"text":" can","score":0.00211}]},{"depth":1,"cut":false,"diverges":true,"best_text":" the","best_score":0.36887,"alts":[{"text":" the","score":0.36887},{"text":" it","score":0.09928},{"text":" a","score":0.04839},{"text":" ","score":0.01386},{"text":" is","score":0.01186}]},{"depth":2,"cut":false,"diverges":true,"best_text":" capital","best_score":0.33095,"alts":[{"text":" capital","score":0.33095},{"text":" the","score":0.00458},{"text":" Capital","score":0.00295},{"text":" principal","score":0.00197},{"text":" is","score":0.00174}]},{"depth":3,"cut":false,"diverges":true,"best_text":" of","best_score":0.29861,"alts":[{"text":" of","score":0.29861},{"text":" is","score":0.00483},{"text":",","score":0.00483},{"text":".","score":0.004},{"text":".\n\n","score":0.00201}]},{"depth":4,"cut":false,"diverges":true,"best_text":" the","best_score":0.10034,"alts":[{"text":" the","score":0.10034},{"text":" French","score":0.07341},{"text":" France","score":0.06478},{"text":" Paris","score":0.00824},{"text":" a","score":0.00704}]},{"depth":5,"cut":false,"diverges":true,"best_text":" French","best_score":0.03416,"alts":[{"text":" French","score":0.03416},{"text":" France","score":0.00739},{"text":" capital","score":0.00541},{"text":" the","score":0.00508},{"text":" cities","score":0.00318}]},{"depth":6,"cut":false,"diverges":true,"best_text":" French","best_score":0.00561,"alts":[{"text":" French","score":0.00561},{"text":" is","score":0.00234},{"text":".\n\n","score":0.0022},{"text":".","score":0.00182},{"text":" of","score":0.00171}]},{"depth":7,"cut":false,"diverges":true,"best_text":" French","best_score":0.00486,"alts":[{"text":" French","score":0.00486},{"text":" the","score":0.00334},{"text":" France","score":0.00048},{"text":" Paris","score":0.00031},{"text":" a","score":0.00024}]}]},{"req_idx":9,"prompt_tail":"Generate a list of ten items a person might need for a camping trip","prompt_full":"Generate a list of ten items a person might need for a camping trip","generated_text":", including at least one item that is not typically associated with camping. One of the items should be a book. Here's a list of ten items a person","accept_len":2,"verify_ct":15,"cut_at_depth":1,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" including","best_score":0.08734,"alts":[{"text":" including","score":0.08734},{"text":" and","score":0.08205},{"text":" in","score":0.05639},{"text":" specifically","score":0.05297},{"text":" ","score":0.04531}]},{"depth":1,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":2,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":3,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":10,"prompt_tail":"Discuss the causes of the Great Depression","prompt_full":"Discuss the causes of the Great Depression","generated_text":", the New Deal, and the impact of the New Deal on American society. Additionally, explain the causes of World War II, the major events of the war","accept_len":2,"verify_ct":13,"cut_at_depth":1,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" and","best_score":0.30102,"alts":[{"text":" and","score":0.30102},{"text":" of","score":0.17152},{"text":" which","score":0.10403},{"text":" starting","score":0.04337},{"text":" as","score":0.03377}]},{"depth":1,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":2,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":3,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":11,"prompt_tail":"Explain the use of word embeddings in Natural Language Processing","prompt_full":"Explain the use of word embeddings in Natural Language Processing","generated_text":" (NLP) and provide an example of how they can be applied in a real-world scenario. Word embeddings are a type of word representation that allows words with","accept_len":2,"verify_ct":14,"cut_at_depth":2,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":"N","best_score":0.30937,"alts":[{"text":"N","score":0.30937},{"text":" and","score":0.06092},{"text":" N","score":0.02969},{"text":" like","score":0.02703},{"text":" tasks","score":0.02172}]},{"depth":1,"cut":false,"diverges":true,"best_text":" of","best_score":0.05596,"alts":[{"text":" of","score":0.05596},{"text":" like","score":0.02124},{"text":",","score":0.01137},{"text":" what","score":0.01137},{"text":")","score":0.01137}]},{"depth":2,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":3,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":12,"prompt_tail":"Describe the function of a computer motherboard","prompt_full":"Describe the function of a computer motherboard","generated_text":" and its components. The motherboard is the main circuit board of a computer, serving as the central hub that connects all the components together. It provides the physical platform","accept_len":2,"verify_ct":13,"cut_at_depth":1,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" in","best_score":0.13784,"alts":[{"text":" in","score":0.13784},{"text":" the","score":0.08361},{"text":" its","score":0.05569},{"text":" that","score":0.05398},{"text":" of","score":0.03828}]},{"depth":1,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":2,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":3,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":13,"prompt_tail":"Propose an ethical solution to the problem of data privacy","prompt_full":"Propose an ethical solution to the problem of data privacy","generated_text":" in the context of AI development. Propose an ethical solution to the problem of data privacy in the context of AI development.\n\nOkay, so I need to come","accept_len":2,"verify_ct":9,"cut_at_depth":1,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" the","best_score":0.2384,"alts":[{"text":" the","score":0.2384},{"text":" how","score":0.09049},{"text":" that","score":0.07985},{"text":" data","score":0.0441},{"text":".\n\n","score":0.02149}]},{"depth":1,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":2,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":3,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":14,"prompt_tail":"Generate three verbs that mean the same as \"to apologize\"","prompt_full":"Generate three verbs that mean the same as \"to apologize\"","generated_text":" and are commonly used in English.\n1. Sorry\n2. Apologize\n3. Regret\n4. Sorry\n5. Apologize\n","accept_len":2,"verify_ct":15,"cut_at_depth":1,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" in","best_score":0.25451,"alts":[{"text":" in","score":0.25451},{"text":" are","score":0.08795},{"text":" to","score":0.06045},{"text":" the","score":0.05504},{"text":" a","score":0.04423}]},{"depth":1,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":2,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":3,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":15,"prompt_tail":"What does DNA stand for?","prompt_full":"What does DNA stand for?","generated_text":" What is the function of DNA? What is the structure of DNA? What is the role of DNA in heredity? What is the difference between DNA and","accept_len":2,"verify_ct":11,"cut_at_depth":1,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" is","best_score":0.30518,"alts":[{"text":" is","score":0.30518},{"text":" are","score":0.16335},{"text":" do","score":0.08214},{"text":" does","score":0.07961},{"text":"'s","score":0.066}]},{"depth":1,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":2,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":3,"cut":true,"diverges":true,"best_text":null,"best_score":null,"alts":[]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]}]},"entropy_v3":{"n_requests":16,"num_steps":8,"topk":8,"requests":[{"req_idx":0,"prompt_tail":"Give three tips for staying healthy.","prompt_full":"Give three tips for staying healthy.","generated_text":" 1. Eat a balanced diet with plenty of fruits and vegetables. 2. Exercise regularly and maintain a healthy weight. 3. Get enough sleep and","accept_len":1,"verify_ct":11,"cut_at_depth":4,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" ","best_score":0.47671,"alts":[{"text":" ","score":0.47671},{"text":" three","score":0.07782},{"text":" one","score":0.05025},{"text":" each","score":0.02373},{"text":" be","score":0.01792}]},{"depth":1,"cut":false,"diverges":false,"best_text":" one","best_score":0.04301,"alts":[{"text":" one","score":0.04301},{"text":" them","score":0.03456},{"text":" three","score":0.0305},{"text":" each","score":0.02956},{"text":" ","score":0.02302}]},{"depth":2,"cut":false,"diverges":false,"best_text":" to","best_score":0.00585,"alts":[{"text":" to","score":0.00585},{"text":" for","score":0.00229},{"text":" one","score":0.00202},{"text":" as","score":0.00178},{"text":" them","score":0.00148}]},{"depth":3,"cut":false,"diverges":false,"best_text":" to","best_score":0.00103,"alts":[{"text":" to","score":0.00103},{"text":" them","score":0.00049},{"text":" one","score":0.0004},{"text":" three","score":0.00028},{"text":" as","score":0.00026}]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":1,"prompt_tail":"What are the three primary colors?","prompt_full":"What are the three primary colors?","generated_text":" What are the three secondary colors? What are the three tertiary colors? What is the difference between warm and cool colors? What is the difference between a primary and","accept_len":4,"verify_ct":11,"cut_at_depth":4,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" are","best_score":0.43535,"alts":[{"text":" are","score":0.43535},{"text":" is","score":0.17048},{"text":"'s","score":0.06272},{"text":" three","score":0.03574},{"text":" do","score":0.02307}]},{"depth":1,"cut":false,"diverges":true,"best_text":" the","best_score":0.15231,"alts":[{"text":" the","score":0.15231},{"text":" three","score":0.14308},{"text":" they","score":0.02194},{"text":" them","score":0.01069},{"text":" colors","score":0.00807}]},{"depth":2,"cut":false,"diverges":false,"best_text":" three","best_score":0.04611,"alts":[{"text":" three","score":0.04611},{"text":" the","score":0.0175},{"text":" primary","score":0.00827},{"text":" colors","score":0.00471},{"text":" are","score":0.00403}]},{"depth":3,"cut":false,"diverges":false,"best_text":" colors","best_score":0.03564,"alts":[{"text":" colors","score":0.03564},{"text":",","score":0.00311},{"text":":","score":0.00108},{"text":" the","score":0.00095},{"text":" primary","score":0.00069}]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":2,"prompt_tail":"Describe the structure of an atom.","prompt_full":"Describe the structure of an atom.","generated_text":" The structure of an atom consists of a nucleus at the center, which contains protons and neutrons. Surrounding the nucleus are electrons that move in specific energy","accept_len":4,"verify_ct":12,"cut_at_depth":4,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" structure","best_score":0.08686,"alts":[{"text":" structure","score":0.08686},{"text":" an","score":0.06765},{"text":" process","score":0.0597},{"text":" answer","score":0.0351},{"text":" list","score":0.03002}]},{"depth":1,"cut":false,"diverges":true,"best_text":" of","best_score":0.0769,"alts":[{"text":" of","score":0.0769},{"text":" is","score":4e-05},{"text":",","score":1e-05},{"text":" includes","score":1e-05},{"text":" consists","score":0.0}]},{"depth":2,"cut":false,"diverges":false,"best_text":" a","best_score":0.01809,"alts":[{"text":" a","score":0.01809},{"text":" the","score":0.01597},{"text":" an","score":0.01168},{"text":" its","score":0.00803},{"text":" is","score":0.00295}]},{"depth":3,"cut":false,"diverges":false,"best_text":" of","best_score":0.0038,"alts":[{"text":" of","score":0.0038},{"text":" major","score":0.00164},{"text":" different","score":0.00077},{"text":" matter","score":0.00073},{"text":" is","score":0.0007}]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":3,"prompt_tail":"How can we reduce air pollution?","prompt_full":"How can we reduce air pollution?","generated_text":" What are the main sources of air pollution, and how can we address them? What are the health effects of air pollution, and how can we protect ourselves?","accept_len":3,"verify_ct":10,"cut_at_depth":4,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" we","best_score":0.31436,"alts":[{"text":" we","score":0.31436},{"text":" can","score":0.12311},{"text":" is","score":0.12311},{"text":" are","score":0.07014},{"text":" I","score":0.05463}]},{"depth":1,"cut":false,"diverges":false,"best_text":" do","best_score":0.11078,"alts":[{"text":" do","score":0.11078},{"text":" can","score":0.03596},{"text":" need","score":0.02049},{"text":" are","score":0.01323},{"text":" suggest","score":0.00968}]},{"depth":2,"cut":false,"diverges":false,"best_text":" to","best_score":0.02169,"alts":[{"text":" to","score":0.02169},{"text":" that","score":0.01091},{"text":" reducing","score":0.00962},{"text":" as","score":0.0075},{"text":",","score":0.00484}]},{"depth":3,"cut":false,"diverges":false,"best_text":" use","best_score":0.00148,"alts":[{"text":" use","score":0.00148},{"text":" reduce","score":0.00139},{"text":" be","score":0.00115},{"text":" that","score":0.00102},{"text":" can","score":0.0007}]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":4,"prompt_tail":"Describe a time when you had to make a difficult decision.","prompt_full":"Describe a time when you had to make a difficult decision.","generated_text":" What was the situation, and what factors did you consider? How did you ultimately decide, and what was the outcome? Please provide specific details to illustrate your answer","accept_len":2,"verify_ct":12,"cut_at_depth":4,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" was","best_score":0.37432,"alts":[{"text":" was","score":0.37432},{"text":" I","score":0.22704},{"text":" you","score":0.15604},{"text":" would","score":0.06505},{"text":" had","score":0.0574}]},{"depth":1,"cut":false,"diverges":true,"best_text":" you","best_score":0.14981,"alts":[{"text":" you","score":0.14981},{"text":" a","score":0.1242},{"text":" in","score":0.01789},{"text":" of","score":0.00845},{"text":" when","score":0.00701}]},{"depth":2,"cut":false,"diverges":false,"best_text":" to","best_score":0.02285,"alts":[{"text":" to","score":0.02285},{"text":" had","score":0.02017},{"text":",","score":0.01386},{"text":" was","score":0.01223},{"text":" were","score":0.0079}]},{"depth":3,"cut":false,"diverges":false,"best_text":" you","best_score":0.00569,"alts":[{"text":" you","score":0.00569},{"text":",","score":0.00269},{"text":" to","score":0.00223},{"text":" was","score":0.00153},{"text":" in","score":0.00144}]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":5,"prompt_tail":"Write a short story in third person narration about a protagonist who has to make an impor","prompt_full":"Write a short story in third person narration about a protagonist who has to make an important career decision.","generated_text":" The story should include a pivotal moment where the protagonist is faced with a difficult choice between two options, and the resolution should show the consequences of that decision. The","accept_len":3,"verify_ct":10,"cut_at_depth":4,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" story","best_score":0.2728,"alts":[{"text":" story","score":0.2728},{"text":" short","score":0.11022},{"text":" protagonist","score":0.10036},{"text":" character","score":0.0393},{"text":" main","score":0.03692}]},{"depth":1,"cut":false,"diverges":false,"best_text":" should","best_score":0.1086,"alts":[{"text":" should","score":0.1086},{"text":" is","score":0.07464},{"text":" will","score":0.01565},{"text":" must","score":0.01075},{"text":"'s","score":0.00739}]},{"depth":2,"cut":false,"diverges":false,"best_text":" a","best_score":0.02351,"alts":[{"text":" a","score":0.02351},{"text":" be","score":0.01949},{"text":" of","score":0.01182},{"text":" in","score":0.00653},{"text":" show","score":0.00409}]},{"depth":3,"cut":false,"diverges":true,"best_text":" of","best_score":0.00419,"alts":[{"text":" of","score":0.00419},{"text":" different","score":0.00337},{"text":" where","score":0.00116},{"text":" b","score":0.001},{"text":" that","score":0.00085}]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":6,"prompt_tail":"Render a 3D model of a house","prompt_full":"Render a 3D model of a house","generated_text":" with a garden and a tree using Three.js. The house should have a roof, walls, and a door. The garden should have grass and flowers. The","accept_len":2,"verify_ct":14,"cut_at_depth":4,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" a","best_score":0.3409,"alts":[{"text":" a","score":0.3409},{"text":" that","score":0.2004},{"text":" ","score":0.05228},{"text":" and","score":0.04201},{"text":" the","score":0.02887}]},{"depth":1,"cut":false,"diverges":false,"best_text":" ","best_score":0.04902,"alts":[{"text":" ","score":0.04902},{"text":" house","score":0.02465},{"text":" simple","score":0.01591},{"text":" structure","score":0.01591},{"text":" complex","score":0.01542}]},{"depth":2,"cut":false,"diverges":false,"best_text":" ","best_score":0.00933,"alts":[{"text":" ","score":0.00933},{"text":" structure","score":0.00229},{"text":" design","score":0.00184},{"text":" house","score":0.00173},{"text":" and","score":0.00126}]},{"depth":3,"cut":false,"diverges":false,"best_text":",","best_score":0.00101,"alts":[{"text":",","score":0.00101},{"text":" and","score":0.0007},{"text":"'s","score":0.00068},{"text":" is","score":0.00068},{"text":" of","score":0.00036}]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":7,"prompt_tail":"How did Julius Caesar die?","prompt_full":"How did Julius Caesar die?","generated_text":" What were the circumstances? What was the cause of death? What was the significance of his death? What were the consequences of his death? What was the role","accept_len":1,"verify_ct":15,"cut_at_depth":4,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" was","best_score":0.274,"alts":[{"text":" was","score":0.274},{"text":"'s","score":0.12943},{"text":" I","score":0.12943},{"text":" is","score":0.07609},{"text":" had","score":0.04202}]},{"depth":1,"cut":false,"diverges":false,"best_text":" that","best_score":0.07663,"alts":[{"text":" that","score":0.07663},{"text":" in","score":0.03296},{"text":" when","score":0.02732},{"text":" by","score":0.01606},{"text":" the","score":0.01037}]},{"depth":2,"cut":false,"diverges":false,"best_text":" by","best_score":0.00409,"alts":[{"text":" by","score":0.00409},{"text":" he","score":0.00384},{"text":" do","score":0.00361},{"text":" that","score":0.00339},{"text":" it","score":0.00256}]},{"depth":3,"cut":false,"diverges":false,"best_text":" that","best_score":0.00127,"alts":[{"text":" that","score":0.00127},{"text":" he","score":0.0008},{"text":" do","score":0.0008},{"text":" when","score":0.00077},{"text":" by","score":0.00072}]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":8,"prompt_tail":"What is the capital of France?","prompt_full":"What is the capital of France?","generated_text":" What is the largest country in the world by area? What is the chemical symbol for water? What is the square root of 64? What is the","accept_len":3,"verify_ct":13,"cut_at_depth":null,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" is","best_score":0.6227,"alts":[{"text":" is","score":0.6227},{"text":"'s","score":0.35481},{"text":" would","score":0.00506},{"text":" are","score":0.00254},{"text":" can","score":0.00211}]},{"depth":1,"cut":false,"diverges":true,"best_text":" the","best_score":0.3687,"alts":[{"text":" the","score":0.3687},{"text":" it","score":0.09923},{"text":" a","score":0.04836},{"text":" ","score":0.0143},{"text":" is","score":0.01185}]},{"depth":2,"cut":false,"diverges":true,"best_text":" capital","best_score":0.33084,"alts":[{"text":" capital","score":0.33084},{"text":" the","score":5e-05},{"text":" Capital","score":3e-05},{"text":" principal","score":2e-05},{"text":" is","score":2e-05}]},{"depth":3,"cut":false,"diverges":true,"best_text":" of","best_score":0.29846,"alts":[{"text":" of","score":0.29846},{"text":" is","score":5e-05},{"text":",","score":5e-05},{"text":".","score":4e-05},{"text":".\n\n","score":2e-05}]},{"depth":4,"cut":false,"diverges":true,"best_text":" the","best_score":0.10335,"alts":[{"text":" the","score":0.10335},{"text":" French","score":0.07103},{"text":" France","score":0.06269},{"text":" Paris","score":0.00848},{"text":" a","score":0.00726}]},{"depth":5,"cut":false,"diverges":true,"best_text":" French","best_score":0.03526,"alts":[{"text":" French","score":0.03526},{"text":" France","score":0.00739},{"text":" capital","score":0.00558},{"text":" the","score":0.00541},{"text":" cities","score":0.00328}]},{"depth":6,"cut":false,"diverges":true,"best_text":" French","best_score":0.00579,"alts":[{"text":" French","score":0.00579},{"text":" is","score":0.00241},{"text":".\n\n","score":0.00234},{"text":".","score":0.00188},{"text":" of","score":0.00182}]},{"depth":7,"cut":false,"diverges":true,"best_text":" French","best_score":0.00483,"alts":[{"text":" French","score":0.00483},{"text":" the","score":0.00293},{"text":" France","score":0.00042},{"text":" Paris","score":0.00031},{"text":" a","score":0.00022}]}]},{"req_idx":9,"prompt_tail":"Generate a list of ten items a person might need for a camping trip","prompt_full":"Generate a list of ten items a person might need for a camping trip","generated_text":", including at least one item that is not typically associated with camping. One of the items should be a book. Here's a list of ten items a person","accept_len":2,"verify_ct":13,"cut_at_depth":4,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" including","best_score":0.08734,"alts":[{"text":" including","score":0.08734},{"text":" and","score":0.08205},{"text":" in","score":0.05639},{"text":" specifically","score":0.05297},{"text":" ","score":0.04531}]},{"depth":1,"cut":false,"diverges":true,"best_text":" a","best_score":0.03805,"alts":[{"text":" a","score":0.03805},{"text":" ","score":0.0116},{"text":" essential","score":0.00798},{"text":" the","score":0.00454},{"text":" of","score":0.00178}]},{"depth":2,"cut":false,"diverges":true,"best_text":" list","best_score":0.01688,"alts":[{"text":" list","score":0.01688},{"text":" backpack","score":0.00276},{"text":" essential","score":0.00058},{"text":" of","score":0.00053},{"text":" ","score":0.00048}]},{"depth":3,"cut":false,"diverges":true,"best_text":" of","best_score":0.01428,"alts":[{"text":" of","score":0.01428},{"text":".","score":0.00103},{"text":" essential","score":0.00081},{"text":",","score":0.00073},{"text":" to","score":0.00057}]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":10,"prompt_tail":"Discuss the causes of the Great Depression","prompt_full":"Discuss the causes of the Great Depression","generated_text":", the New Deal, and the impact of the New Deal on the American economy and society. Additionally, explain the role of the United States in World War II","accept_len":2,"verify_ct":15,"cut_at_depth":4,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" and","best_score":0.30102,"alts":[{"text":" and","score":0.30102},{"text":" of","score":0.17152},{"text":" which","score":0.10403},{"text":" starting","score":0.04337},{"text":" as","score":0.03377}]},{"depth":1,"cut":false,"diverges":false,"best_text":" of","best_score":0.07929,"alts":[{"text":" of","score":0.07929},{"text":" that","score":0.04244},{"text":" the","score":0.02134},{"text":" to","score":0.01883},{"text":" from","score":0.01378}]},{"depth":2,"cut":false,"diverges":false,"best_text":" of","best_score":0.04221,"alts":[{"text":" of","score":0.04221},{"text":",","score":0.00711},{"text":" the","score":0.00381},{"text":" in","score":0.00325},{"text":" that","score":0.00253}]},{"depth":3,"cut":false,"diverges":false,"best_text":" of","best_score":0.00646,"alts":[{"text":" of","score":0.00646},{"text":" the","score":0.00458},{"text":" key","score":0.00163},{"text":" major","score":0.00153},{"text":" it","score":0.00131}]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":11,"prompt_tail":"Explain the use of word embeddings in Natural Language Processing","prompt_full":"Explain the use of word embeddings in Natural Language Processing","generated_text":" (NLP) and provide an example of how they can be applied in a real-world scenario. Word embeddings are a type of word representation that allows words with","accept_len":2,"verify_ct":12,"cut_at_depth":4,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":"N","best_score":0.30937,"alts":[{"text":"N","score":0.30937},{"text":" and","score":0.06092},{"text":" N","score":0.02969},{"text":" like","score":0.02703},{"text":" tasks","score":0.02172}]},{"depth":1,"cut":false,"diverges":false,"best_text":" of","best_score":0.05612,"alts":[{"text":" of","score":0.05612},{"text":" like","score":0.0213},{"text":")","score":0.0114},{"text":" what","score":0.0114},{"text":",","score":0.01105}]},{"depth":2,"cut":false,"diverges":false,"best_text":" of","best_score":0.00555,"alts":[{"text":" of","score":0.00555},{"text":" a","score":0.00461},{"text":" text","score":0.0037},{"text":" what","score":0.00288},{"text":" the","score":0.00198}]},{"depth":3,"cut":false,"diverges":true,"best_text":" text","best_score":0.00092,"alts":[{"text":" text","score":0.00092},{"text":" of","score":0.00074},{"text":" this","score":0.00056},{"text":" a","score":0.00046},{"text":" the","score":0.00031}]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":12,"prompt_tail":"Describe the function of a computer motherboard","prompt_full":"Describe the function of a computer motherboard","generated_text":" and its components. The motherboard is the main circuit board of a computer, serving as the central hub that connects all the components together. It provides the necessary pathways","accept_len":3,"verify_ct":13,"cut_at_depth":4,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" in","best_score":0.13784,"alts":[{"text":" in","score":0.13784},{"text":" the","score":0.08361},{"text":" its","score":0.05569},{"text":" that","score":0.05398},{"text":" of","score":0.03828}]},{"depth":1,"cut":false,"diverges":false,"best_text":" the","best_score":0.08233,"alts":[{"text":" the","score":0.08233},{"text":" a","score":0.02359},{"text":" its","score":0.00983},{"text":" that","score":0.00265},{"text":" how","score":0.00241}]},{"depth":2,"cut":false,"diverges":false,"best_text":" of","best_score":0.01959,"alts":[{"text":" of","score":0.01959},{"text":" the","score":0.01116},{"text":" its","score":0.00374},{"text":" that","score":0.0032},{"text":",","score":0.00274}]},{"depth":3,"cut":false,"diverges":false,"best_text":" the","best_score":0.0047,"alts":[{"text":" the","score":0.0047},{"text":" its","score":0.0039},{"text":" a","score":0.00173},{"text":" it","score":0.00119},{"text":" work","score":0.00087}]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":13,"prompt_tail":"Propose an ethical solution to the problem of data privacy","prompt_full":"Propose an ethical solution to the problem of data privacy","generated_text":" in the context of AI development. Propose an ethical solution to the problem of data privacy in the context of AI development.\n\nOkay, so I need to come","accept_len":2,"verify_ct":9,"cut_at_depth":4,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" the","best_score":0.2384,"alts":[{"text":" the","score":0.2384},{"text":" how","score":0.09049},{"text":" that","score":0.07985},{"text":" data","score":0.0441},{"text":".\n\n","score":0.02149}]},{"depth":1,"cut":false,"diverges":false,"best_text":" following","best_score":0.09466,"alts":[{"text":" following","score":0.09466},{"text":" issue","score":0.0476},{"text":" way","score":0.00518},{"text":" data","score":0.00457},{"text":" of","score":0.00391}]},{"depth":2,"cut":false,"diverges":true,"best_text":" of","best_score":0.08179,"alts":[{"text":" of","score":0.08179},{"text":" that","score":2e-05},{"text":" in","score":1e-05},{"text":" where","score":1e-05},{"text":".\n\n","score":1e-05}]},{"depth":3,"cut":false,"diverges":false,"best_text":" under","best_score":0.00541,"alts":[{"text":" under","score":0.00541},{"text":" the","score":0.00524},{"text":" of","score":0.00435},{"text":" is","score":0.00281},{"text":" that","score":0.00199}]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":14,"prompt_tail":"Generate three verbs that mean the same as \"to apologize\"","prompt_full":"Generate three verbs that mean the same as \"to apologize\"","generated_text":" and are commonly used in English.\n1. Sorry\n2. Apologize\n3. Regret\n4. Sorry\n5. Apologize\n","accept_len":2,"verify_ct":15,"cut_at_depth":4,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" in","best_score":0.25451,"alts":[{"text":" in","score":0.25451},{"text":" are","score":0.08795},{"text":" to","score":0.06045},{"text":" the","score":0.05504},{"text":" a","score":0.04423}]},{"depth":1,"cut":false,"diverges":false,"best_text":" the","best_score":0.07176,"alts":[{"text":" the","score":0.07176},{"text":" a","score":0.03841},{"text":" \"","score":0.02724},{"text":" three","score":0.01413},{"text":" that","score":0.00689}]},{"depth":2,"cut":false,"diverges":false,"best_text":" three","best_score":0.00508,"alts":[{"text":" three","score":0.00508},{"text":" they","score":0.00448},{"text":" of","score":0.00434},{"text":" given","score":0.00349},{"text":" is","score":0.0028}]},{"depth":3,"cut":false,"diverges":false,"best_text":" of","best_score":0.00053,"alts":[{"text":" of","score":0.00053},{"text":" they","score":0.0005},{"text":" to","score":0.00039},{"text":" is","score":0.00024},{"text":" that","score":0.00023}]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]},{"req_idx":15,"prompt_tail":"What does DNA stand for?","prompt_full":"What does DNA stand for?","generated_text":" What is the function of DNA? What is the structure of DNA? What is the role of DNA in heredity? What is the difference between DNA and","accept_len":3,"verify_ct":11,"cut_at_depth":4,"depths":[{"depth":0,"cut":false,"diverges":false,"best_text":" is","best_score":0.30518,"alts":[{"text":" is","score":0.30518},{"text":" are","score":0.16335},{"text":" do","score":0.08214},{"text":" does","score":0.07961},{"text":"'s","score":0.066}]},{"depth":1,"cut":false,"diverges":false,"best_text":" a","best_score":0.09532,"alts":[{"text":" a","score":0.09532},{"text":" the","score":0.03618},{"text":" DNA","score":0.03399},{"text":" it","score":0.01556},{"text":" and","score":0.01005}]},{"depth":2,"cut":false,"diverges":false,"best_text":" part","best_score":0.00531,"alts":[{"text":" part","score":0.00531},{"text":" made","score":0.00455},{"text":" do","score":0.00441},{"text":" like","score":0.00377},{"text":" is","score":0.00322}]},{"depth":3,"cut":false,"diverges":false,"best_text":" of","best_score":0.00155,"alts":[{"text":" of","score":0.00155},{"text":" that","score":0.00061},{"text":" like","score":0.00033},{"text":",","score":0.00024},{"text":" called","score":0.00022}]},{"depth":4,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":5,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":6,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]},{"depth":7,"cut":true,"diverges":false,"best_text":null,"best_score":null,"alts":[]}]}]}}</script>
+<script>
+(function () {
+  const DATA = JSON.parse(document.getElementById('tree-data').textContent);
+  const ARMS = ['echo_full', 'entropy_v2', 'entropy_v3'];
+  const ARM_META = {
+    echo_full: { label: 'echo_full', cls: 'echo', text: 'echo-text',
+      desc: 'ECHO-paper baseline. Row-survival rule: keep iff step top-1 prob clears a depth-scheduled tau threshold, else cut from the shared budget pool.' },
+    entropy_v2: { label: 'entropy_v2', cls: 'v2', text: 'v2-text',
+      desc: 'Verifier-side pruning. Adds an entropy penalty to the path score, selects via an ABSOLUTE floor (score_floor=-1.5) instead of tau — cuts far earlier once a row looks locally confident.' },
+    entropy_v3: { label: 'entropy_v3', cls: 'v3', text: 'v3-text',
+      desc: 'Generation-time width narrowing. Deliberately reuses echo_full\'s exact row-SURVIVAL rule (same cut timing, by design — isolates one variable) — but reshapes the FRESH top-k distribution before selection, suppressing non-top1 columns for already-confident rows. Look for the Δ marker: it flags depths where the full candidate array differs from echo_full\'s even though the cut depth matches.' },
+  };
+
+  function cutStats(arm) {
+    const reqs = DATA[arm].requests;
+    const cutDepths = reqs.map(r => r.cut_at_depth);
+    const never = cutDepths.filter(d => d === null).length;
+    const finite = cutDepths.filter(d => d !== null);
+    const avg = finite.length ? (finite.reduce((a,b)=>a+b,0) / finite.length).toFixed(1) : '—';
+    const avgAccept = (reqs.reduce((a,r)=>a+r.accept_len,0) / reqs.length).toFixed(2);
+    const divergedReqs = reqs.filter(r => r.depths.some(d => d.diverges)).length;
+    return { never, avg, avgAccept, total: reqs.length, divergedReqs };
+  }
+
+  function renderMechanism() {
+    const el = document.getElementById('mechanism');
+    el.innerHTML = ARMS.map(arm => {
+      const meta = ARM_META[arm];
+      const s = cutStats(arm);
+      const divergeStat = arm !== 'echo_full'
+        ? `<span>diverges from echo_full <b>${s.divergedReqs}/${s.total}</b> requests</span>`
+        : `<span>reference arm</span>`;
+      return `<div class="arm-card ${meta.cls}">
+        <div class="arm-name"><span class="dot"></span>${meta.label}</div>
+        <p>${meta.desc}</p>
+        <div class="stat-row">
+          <span>avg cut depth <b>${s.avg}</b></span>
+          <span>never cut <b>${s.never}/${s.total}</b></span>
+          <span>avg accept_len <b>${s.avgAccept}</b></span>
+        </div>
+        <div class="stat-row">${divergeStat}</div>
+      </div>`;
+    }).join('');
+  }
+
+  function esc(s) {
+    if (s === null || s === undefined) return '';
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function tokDisplay(t) {
+    if (t === null || t === undefined) return '';
+    return esc(t).replace(/\n/g, '⏎').replace(/ /g, '·');
+  }
+
+  function renderChain(arm, req) {
+    const meta = ARM_META[arm];
+    let html = '';
+    req.depths.forEach((dep, i) => {
+      if (i > 0) html += `<div class="connector"></div>`;
+      if (dep.cut) {
+        html += `<div class="node cut"><span class="depth-tag">${dep.depth}</span><span class="tok">✕ cut</span></div>`;
+      } else {
+        const accepted = i < req.accept_len;
+        const uid = `${arm}-${req.req_idx}-${i}`;
+        html += `<div class="node ${accepted ? 'accepted' : ''}">
+          <span class="depth-tag">${dep.depth}</span>
+          <span class="tok">${tokDisplay(dep.best_text)}</span>
+          ${dep.diverges ? '<span class="diverge-flag" title="Full candidate array differs from echo_full at this depth">Δ</span>' : ''}
+          <span class="score">${dep.best_score !== null ? dep.best_score.toFixed(4) : ''}</span>
+        </div>`;
+        if (dep.alts && dep.alts.length > 1) {
+          html += `<button class="alts-toggle" data-target="${uid}">+ ${dep.alts.length - 1} alternatives</button>
+          <div class="alts-list" id="alts-${uid}">
+            ${dep.alts.slice(1).map(a => `<div class="alt-row"><span class="alt-tok">${tokDisplay(a.text)}</span><span>${a.score.toFixed(4)}</span></div>`).join('')}
+          </div>`;
+        }
+      }
+    });
+    if (req.cut_at_depth !== null) {
+      html += `<div class="cut-note">Budget-exhausted at depth ${req.cut_at_depth} — row dropped from the shared pool before this depth executed.</div>`;
+    }
+    return html;
+  }
+
+  function renderRequest(idx) {
+    const first = DATA.echo_full.requests[idx];
+    const promptTail = esc(first.prompt_tail);
+    let html = `<div class="req-block">
+      <div class="req-header">
+        <span class="req-idx">req ${idx}</span>
+        <span class="req-prompt" title="${esc(first.prompt_full)}">${promptTail}</span>
+      </div>
+      <div class="tree-cols">`;
+    ARMS.forEach(arm => {
+      const req = DATA[arm].requests[idx];
+      const meta = ARM_META[arm];
+      const hi = req.accept_len >= 3;
+      html += `<div class="tree-col">
+        <div class="tree-col-head">
+          <span class="name ${meta.text}"><span class="dot ${meta.cls}"></span>${meta.label}</span>
+          <span class="accept-badge ${hi ? 'hi' : ''}">accept_len=${req.accept_len}</span>
+        </div>
+        <div class="chain">${renderChain(arm, req)}</div>
+      </div>`;
+    });
+    html += `</div></div>`;
+    return html;
+  }
+
+  function currentIndices() {
+    const filter = document.getElementById('filter-cut').value;
+    const sortBy = document.getElementById('sort-by').value;
+    let idxs = DATA.echo_full.requests.map(r => r.req_idx);
+    if (filter === 'early-cut') {
+      idxs = idxs.filter(i => {
+        const d = DATA.entropy_v2.requests[i].cut_at_depth;
+        return d !== null && d <= 2;
+      });
+    } else if (filter === 'no-cut') {
+      idxs = idxs.filter(i => ARMS.every(a => DATA[a].requests[i].cut_at_depth === null));
+    }
+    if (sortBy === 'accept-echo') {
+      idxs = idxs.slice().sort((a,b) => DATA.echo_full.requests[b].accept_len - DATA.echo_full.requests[a].accept_len);
+    }
+    return idxs;
+  }
+
+  function renderAll() {
+    const idxs = currentIndices();
+    document.getElementById('requests').innerHTML = idxs.map(renderRequest).join('');
+    document.getElementById('count-pill').textContent = `${idxs.length} / 16 requests`;
+  }
+
+  document.getElementById('filter-cut').addEventListener('change', renderAll);
+  document.getElementById('sort-by').addEventListener('change', renderAll);
+
+  let showAlts = true;
+  document.getElementById('toggle-alts').addEventListener('click', function () {
+    showAlts = !showAlts;
+    this.classList.toggle('active', showAlts);
+    this.textContent = showAlts ? 'Show alternatives on click' : 'Alternatives hidden';
+  });
+
+  document.getElementById('requests').addEventListener('click', function (e) {
+    const btn = e.target.closest('.alts-toggle');
+    if (!btn) return;
+    const target = document.getElementById('alts-' + btn.dataset.target);
+    const open = target.classList.toggle('open');
+    btn.textContent = (open ? '− ' : '+ ') + (target.children.length) + ' alternatives';
+  });
+
+  renderMechanism();
+  renderAll();
+})();
+</script>

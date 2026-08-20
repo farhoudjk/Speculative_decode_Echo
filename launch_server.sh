@@ -3,6 +3,16 @@
 # budget-gate draft-row scheduler wired in (see mvss_ext/README.md for the
 # patch step this depends on). Same config used for every experiment in
 # results/sweep_report.html and results/diagnostic_report.html.
+#
+# mem-fraction-static lowered from 0.75 (original A6000 48GB tuning): this
+# L40S has 46068 MiB, not 48GB. expandable_segments fixes allocator
+# fragmentation from repeated flush_cache/warmup/run cycles in eager mode
+# (--disable-cuda-graph) -- confirmed via a 0.70 run where n=128 succeeded
+# clean but n=256 still OOM'd with only 171 MiB reserved-but-unallocated,
+# i.e. a genuine capacity ceiling, not fragmentation, at 0.70 + n=256 + mt=256.
+# 0.60 leaves more headroom for that cell's verify-phase logits spike.
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+
 set -e
 
 python -m sglang.launch_server \
@@ -19,5 +29,6 @@ python -m sglang.launch_server \
   --dtype bfloat16 \
   --port 30000 \
   --host 127.0.0.1 \
-  --mem-fraction-static 0.75 \
-  --max-running-requests 320
+  --mem-fraction-static 0.60 \
+  --max-running-requests 320 \
+  --enable-metrics

@@ -14,7 +14,7 @@ kernel itself.
 import json, asyncio, aiohttp
 from transformers import AutoTokenizer
 
-CTRL = "/home/farhoud/sglang_work/budget_control.json"
+CTRL = "/home/ubuntu/sglang_work/budget_control.json"
 URL = "http://127.0.0.1:30000/generate"
 TAU = "0:0.725,2:0.124,4:0.011"
 import os
@@ -34,7 +34,7 @@ def set_arm(label):
 
 async def main():
     tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-8B")
-    prompts = json.load(open("/home/farhoud/sglang_work/prompts_humaneval.json"))[:3]
+    prompts = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "prompts", "prompts_humaneval.json")))[:3]
     async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=120)) as s:
         for label in ["priced_scaled_full", "echo_full"]:
             set_arm(label)

@@ -1,0 +1,769 @@
+<title>entropy_v6 Benchmark Explorer</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg: #f3f4f7;
+    --panel: #ffffff;
+    --panel-2: #eceef3;
+    --border: #d7dae2;
+    --text: #1b1e27;
+    --text-dim: #565c6b;
+    --text-faint: #8b90a0;
+    --accent-echo: #4f6bb0;
+    --accent-echo-bg: #e7ecf9;
+    --accent-v6: #a86a1f;
+    --accent-v6-bg: #f7ecd8;
+    --win: #1f8a5f;
+    --win-bg: #e2f5ec;
+    --lose: #b3453f;
+    --lose-bg: #fbeaea;
+    --flat: #8b90a0;
+    --code-bg: #eceef3;
+    --shadow: 0 1px 2px rgba(20,23,30,0.06), 0 4px 16px rgba(20,23,30,0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #12141a;
+      --panel: #1a1d26;
+      --panel-2: #20242f;
+      --border: #2c3040;
+      --text: #d9dce4;
+      --text-dim: #9aa0b0;
+      --text-faint: #656b7c;
+      --accent-echo: #7f9ce8;
+      --accent-echo-bg: #212b45;
+      --accent-v6: #e0a458;
+      --accent-v6-bg: #3a2c17;
+      --win: #4cc490;
+      --win-bg: #163329;
+      --lose: #e2837e;
+      --lose-bg: #3a1e1e;
+      --flat: #7d8296;
+      --code-bg: #12141a;
+      --shadow: 0 1px 2px rgba(0,0,0,0.35), 0 4px 20px rgba(0,0,0,0.4);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #12141a;
+    --panel: #1a1d26;
+    --panel-2: #20242f;
+    --border: #2c3040;
+    --text: #d9dce4;
+    --text-dim: #9aa0b0;
+    --text-faint: #656b7c;
+    --accent-echo: #7f9ce8;
+    --accent-echo-bg: #212b45;
+    --accent-v6: #e0a458;
+    --accent-v6-bg: #3a2c17;
+    --win: #4cc490;
+    --win-bg: #163329;
+    --lose: #e2837e;
+    --lose-bg: #3a1e1e;
+    --flat: #7d8296;
+    --code-bg: #12141a;
+    --shadow: 0 1px 2px rgba(0,0,0,0.35), 0 4px 20px rgba(0,0,0,0.4);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 36px 24px 80px; }
+
+  header { margin-bottom: 24px; }
+  .eyebrow {
+    font: 600 11px/1 'IBM Plex Mono', monospace;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: clamp(26px, 3.2vw, 36px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 10px;
+    text-wrap: balance;
+  }
+  .subhead {
+    color: var(--text-dim);
+    font-size: 14.5px;
+    max-width: 760px;
+    margin: 0;
+  }
+  .subhead code { font-family: 'IBM Plex Mono', monospace; font-size: 0.92em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+
+  /* ---- method explainer ---- */
+  .method {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+  }
+  .method h2 {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 10px;
+  }
+  .method p { color: var(--text-dim); font-size: 13.5px; margin: 0 0 12px; max-width: 780px; }
+  .method p:last-child { margin-bottom: 0; }
+  .method code { font-family: 'IBM Plex Mono', monospace; font-size: 0.92em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+  .method-diagram {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 14px;
+    margin: 14px 0 16px;
+    padding: 16px;
+    background: var(--panel-2);
+    border-radius: 10px;
+  }
+  .method-diagram .side {
+    text-align: center;
+  }
+  .method-diagram .side .sig {
+    font: 700 13px 'IBM Plex Mono', monospace;
+    margin-bottom: 4px;
+  }
+  .method-diagram .side .sig.low { color: var(--win); }
+  .method-diagram .side .sig.high { color: var(--lose); }
+  .method-diagram .side .desc-sm { font-size: 11.5px; color: var(--text-faint); }
+  .method-diagram .arrow { font: 500 20px 'IBM Plex Mono', monospace; color: var(--text-faint); text-align: center; }
+  .method-diagram .arrow .arrow-label { font: 600 10px 'IBM Plex Sans', sans-serif; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-faint); display: block; margin-top: 2px; }
+
+  /* ---- headline stats ---- */
+  .headline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 22px 0 26px;
+  }
+  .stat-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+  .stat-card .label {
+    font: 600 10.5px 'IBM Plex Mono', monospace;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 6px;
+  }
+  .stat-card .value {
+    font: 700 22px 'IBM Plex Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-card .value.win { color: var(--win); }
+  .stat-card .sub { font-size: 11.5px; color: var(--text-faint); margin-top: 2px; }
+
+  /* ---- controls ---- */
+  .controls {
+    display: flex;
+    align-items: flex-end;
+    gap: 22px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+    padding: 16px 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    position: sticky;
+    top: 12px;
+    z-index: 10;
+    box-shadow: var(--shadow);
+  }
+  .control-group { display: flex; flex-direction: column; gap: 8px; }
+  .control-group .ctl-label {
+    font: 600 10.5px 'IBM Plex Mono', monospace;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .pill-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pill {
+    font: 600 12.5px 'IBM Plex Mono', monospace;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    border-radius: 7px;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: background 0.1s, color 0.1s, border-color 0.1s;
+  }
+  .pill:hover { border-color: var(--accent-v6); }
+  .pill.active {
+    background: var(--accent-v6-bg);
+    color: var(--accent-v6);
+    border-color: var(--accent-v6);
+  }
+  .count-pill {
+    margin-left: auto;
+    font: 600 12px 'IBM Plex Mono', monospace;
+    color: var(--text-faint);
+    align-self: center;
+  }
+
+  /* ---- comparison table ---- */
+  .compare-block {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .compare-head {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .compare-head .cell-name {
+    font: 700 15px 'IBM Plex Mono', monospace;
+  }
+  .compare-head .cell-meta { color: var(--text-faint); font-size: 12.5px; }
+
+  table.metrics {
+    width: 100%;
+    border-collapse: collapse;
+    font: 500 13.5px 'IBM Plex Mono', monospace;
+  }
+  table.metrics thead th {
+    text-align: right;
+    font: 600 10.5px 'IBM Plex Sans', sans-serif;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  table.metrics thead th:first-child { text-align: left; }
+  table.metrics thead th.arm-echo { color: var(--accent-echo); }
+  table.metrics thead th.arm-v6 { color: var(--accent-v6); }
+  table.metrics tbody td {
+    padding: 10px 20px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    border-bottom: 1px solid var(--border);
+  }
+  table.metrics tbody tr:last-child td { border-bottom: none; }
+  table.metrics tbody td:first-child {
+    text-align: left;
+    font: 600 12.5px 'IBM Plex Sans', sans-serif;
+    color: var(--text-dim);
+  }
+  table.metrics tbody td.arm-echo-val { color: var(--accent-echo); }
+  table.metrics tbody td.arm-v6-val { color: var(--accent-v6); font-weight: 700; }
+  .delta-pill {
+    display: inline-block;
+    min-width: 64px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+  .delta-pill.win { background: var(--win-bg); color: var(--win); }
+  .delta-pill.lose { background: var(--lose-bg); color: var(--lose); }
+  .delta-pill.flat { background: var(--panel-2); color: var(--flat); }
+
+  .metric-note {
+    padding: 12px 20px;
+    font-size: 12px;
+    color: var(--text-faint);
+    border-top: 1px solid var(--border);
+    background: var(--panel-2);
+  }
+
+  /* ---- win-rate tables ---- */
+  .winrate-section { margin: 28px 0; }
+  .winrate-section h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 4px;
+  }
+  .winrate-section .desc { color: var(--text-dim); font-size: 13px; margin: 0 0 14px; }
+  .winrate-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 760px) {
+    .winrate-grid { grid-template-columns: 1fr; }
+  }
+  .winrate-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .winrate-card .wr-head {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    font: 700 13px 'IBM Plex Mono', monospace;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .winrate-card .wr-head .wr-total {
+    font: 600 11.5px 'IBM Plex Mono', monospace;
+    color: var(--text-faint);
+  }
+  table.winrate {
+    width: 100%;
+    border-collapse: collapse;
+    font: 500 12.5px 'IBM Plex Mono', monospace;
+  }
+  table.winrate th {
+    text-align: right;
+    font: 600 10px 'IBM Plex Sans', sans-serif;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  table.winrate th:first-child { text-align: left; }
+  table.winrate td {
+    padding: 8px 14px;
+    text-align: right;
+    border-bottom: 1px solid var(--border);
+    font-variant-numeric: tabular-nums;
+  }
+  table.winrate tbody tr:last-child td { border-bottom: none; }
+  table.winrate td:first-child { text-align: left; font: 600 12px 'IBM Plex Sans', sans-serif; color: var(--text-dim); }
+  table.winrate td.wr-pct { font-weight: 700; }
+  table.winrate td.wr-pct.full { color: var(--win); }
+  table.winrate td.wr-pct.partial { color: var(--accent-v6); }
+  table.winrate td.wr-pct.none { color: var(--lose); }
+  table.winrate tfoot td {
+    padding: 9px 14px;
+    font-weight: 700;
+    border-top: 1px solid var(--border);
+    background: var(--panel-2);
+  }
+  table.winrate tfoot td:first-child { color: var(--text); }
+
+  /* ---- grid overview ---- */
+  .grid-overview {
+    margin-top: 28px;
+  }
+  .grid-overview h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 4px;
+  }
+  .grid-overview .desc { color: var(--text-dim); font-size: 13px; margin: 0 0 14px; }
+  .heatmap {
+    display: grid;
+    grid-template-columns: 70px repeat(4, 1fr);
+    gap: 4px;
+    font: 600 11.5px 'IBM Plex Mono', monospace;
+  }
+  .heatmap .hcell {
+    padding: 10px 6px;
+    border-radius: 6px;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+  .heatmap .hcell.header {
+    background: transparent;
+    color: var(--text-faint);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    cursor: default;
+  }
+  .heatmap .hcell.rowlabel {
+    background: transparent;
+    color: var(--text-faint);
+    text-align: right;
+    padding-right: 10px;
+    cursor: default;
+  }
+  .heatmap .hcell.data {
+    background: var(--win-bg);
+    color: var(--win);
+  }
+  .heatmap .hcell.data.negative {
+    background: var(--lose-bg);
+    color: var(--lose);
+  }
+  .heatmap .hcell.data.selected {
+    outline: 2px solid var(--accent-v6);
+    outline-offset: -1px;
+  }
+  .heatmap .hcell.data:hover { filter: brightness(1.08); }
+
+  footer {
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    color: var(--text-faint);
+    font-size: 12px;
+  }
+  footer code { font-family: 'IBM Plex Mono', monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+
+  @media (max-width: 720px) {
+    .headline { grid-template-columns: repeat(2, 1fr); }
+    .heatmap { grid-template-columns: 50px repeat(4, 1fr); font-size: 10px; }
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">EAGLE3 draft-row scheduling · Qwen3-8B + qwen3_8b_eagle3 · L40S</div>
+    <h1>entropy_v6 Benchmark Explorer</h1>
+    <p class="subhead">
+      <code>entropy_v6</code> (batch-composition-adaptive <code>budget_depth</code>) vs <code>echo_full</code>
+      (ECHO-paper baseline), across 3 datasets × 4 batch sizes × 4 arrival rates — 48 cells, 5 passes each.
+      Select a dataset, rate, and batch size below to see both arms' real median values per metric.
+    </p>
+  </header>
+
+  <div class="method">
+    <h2>How entropy_v6 works</h2>
+    <p>
+      EAGLE3 speculative decoding proposes a tree of candidate continuation tokens with a small draft model, then
+      verifies the whole tree in one pass with the full target model. Every gate mode in this repo spends the same
+      shared row-step budget — <code>K_max = batch_size × budget_depth</code> — deciding which candidate rows
+      (branches) get to keep extending versus getting cut. <code>echo_full</code>, the ECHO-paper baseline, holds
+      <code>budget_depth</code> fixed at <code>4</code> for every request in every batch, regardless of how easy or
+      hard that batch actually looks.
+    </p>
+    <div class="method-diagram">
+      <div class="side">
+        <div class="sig low">low batch entropy</div>
+        <div class="desc-sm">most rows agree on the next token — a confident, easy batch</div>
+      </div>
+      <div class="arrow">→<span class="arrow-label">scales budget_depth</span></div>
+      <div class="side">
+        <div class="sig low">deeper</div>
+        <div class="desc-sm">worth spending the shared pool on more depth per row</div>
+      </div>
+    </div>
+    <div class="method-diagram">
+      <div class="side">
+        <div class="sig high">high batch entropy</div>
+        <div class="desc-sm">rows disagree, many plausible next tokens — an uncertain, hard batch</div>
+      </div>
+      <div class="arrow">→<span class="arrow-label">scales budget_depth</span></div>
+      <div class="side">
+        <div class="sig high">shallower</div>
+        <div class="desc-sm">spend the pool on width instead — more rows get a shot at a shallow draft</div>
+      </div>
+    </div>
+    <p>
+      <code>entropy_v6</code> reads the ACTIVE batch's mean depth-0 draft entropy once per draft call, before any
+      row gets cut, and scales <code>budget_depth</code> around that reading: below a reference entropy
+      (<code>h_ref = 1.372</code>, the real measured median from 14,738 logged draft steps) it scales up toward
+      <code>1.5×</code>; above it, down toward <code>0.6×</code>. Row-survival itself still uses the exact same
+      <code>tau</code>-threshold rule as <code>echo_full</code> — only the depth budget those survivors can spend
+      moves with batch difficulty. This is a different signal from an earlier, rejected idea
+      (<code>dynamic_budget</code>, which scaled on KV-cache pressure — a resource-pressure signal that made things
+      worse in testing); entropy_v6 reacts to how hard the *content* looks, not how full the cache is.
+    </p>
+  </div>
+
+  <div class="headline" id="headline"></div>
+
+  <div class="winrate-section">
+    <h2>Win rate by dataset</h2>
+    <p class="desc">Share of the 16 cells (4 batch sizes × 4 rates) per dataset where entropy_v6 beats echo_full — one table per metric.</p>
+    <div class="winrate-grid" id="winrate-grid"></div>
+  </div>
+
+  <div class="controls">
+    <div class="control-group">
+      <span class="ctl-label">Model</span>
+      <div class="pill-row" id="model-pills"></div>
+    </div>
+    <div class="control-group">
+      <span class="ctl-label">Dataset</span>
+      <div class="pill-row" id="dataset-pills"></div>
+    </div>
+    <div class="control-group">
+      <span class="ctl-label">Batch size (n)</span>
+      <div class="pill-row" id="n-pills"></div>
+    </div>
+    <div class="control-group">
+      <span class="ctl-label">Arrival rate</span>
+      <div class="pill-row" id="rate-pills"></div>
+    </div>
+    <span class="count-pill" id="cell-label"></span>
+  </div>
+
+  <div class="compare-block">
+    <div class="compare-head">
+      <span class="cell-name" id="cell-title"></span>
+      <span class="cell-meta" id="cell-sub"></span>
+    </div>
+    <table class="metrics">
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th class="arm-echo">echo_full</th>
+          <th class="arm-v6">entropy_v6</th>
+          <th>Δ vs echo_full</th>
+        </tr>
+      </thead>
+      <tbody id="metrics-body"></tbody>
+    </table>
+    <div class="metric-note">
+      <code>mat</code> mean accepted tokens/verify round (higher better) · <code>throughput</code> tok/s (higher better) ·
+      <code>e2e_p50</code>/<code>e2e_p95</code> end-to-end request latency, ms (lower better) ·
+      <code>itl_mean</code>/<code>itl_p95</code> inter-token latency, ms (lower better). Δ is the percentage
+      difference already computed live during the sweep (mean of per-pass %, paired within each pass — not a
+      diff of independently-taken medians).
+    </div>
+  </div>
+
+  <div class="grid-overview">
+    <h2>Win margin across the full grid</h2>
+    <p class="desc">Every cell of the currently selected dataset, colored by entropy_v6's delta vs echo_full for the metric below. Click a cell to load it above.</p>
+    <div class="pill-row" id="heatmap-metric-pills" style="margin-bottom: 12px;"></div>
+    <div class="heatmap" id="heatmap"></div>
+  </div>
+
+  <footer>
+    Data: <code>results/entropy_v6_{gsm8k,humaneval,alpaca}_results.json</code> (percentage deltas) joined against
+    raw per-pass median values parsed from the sweep logs. Target model Qwen3-8B, draft model
+    <code>Tengyunw/qwen3_8b_eagle3</code>, <code>mt=256</code>, <code>NPASS=5</code>. <code>mem-fraction-static</code>
+    varies by cell (0.52–0.70) to fit each batch size's KV-cache footprint on a 46GB L40S — see each dataset's
+    result JSON for the exact value used per sweep.
+  </footer>
+</div>
+
+<script id="report-data" type="application/json">{"models":{"qwen3":{"label":"Qwen3-8B","datasets":["gsm8k","humaneval","alpaca"],"raw":{"gsm8k":{"n32_rate0":{"entropy_v6":{"mat":3.6763,"throughput":576.32,"e2e_p50":13037.4,"e2e_p95":14051.7,"itl_mean":183.94,"itl_p95":192.86},"echo_full":{"mat":3.5038,"throughput":552.02,"e2e_p50":14118.1,"e2e_p95":14788.9,"itl_mean":186.92,"itl_p95":195.47}},"n32_rate4":{"entropy_v6":{"mat":3.6813,"throughput":469.88,"e2e_p50":9594.1,"e2e_p95":11703.2,"itl_mean":135.12,"itl_p95":208.03},"echo_full":{"mat":3.5743,"throughput":458.25,"e2e_p50":10122.7,"e2e_p95":11997.7,"itl_mean":137.26,"itl_p95":221.86}},"n32_rate8":{"entropy_v6":{"mat":3.6998,"throughput":537.55,"e2e_p50":11941.7,"e2e_p95":13578.1,"itl_mean":169.71,"itl_p95":205.55},"echo_full":{"mat":3.5382,"throughput":520.05,"e2e_p50":12342.3,"e2e_p95":13683.6,"itl_mean":169.76,"itl_p95":204.33}},"n32_rate16":{"entropy_v6":{"mat":3.683,"throughput":553.08,"e2e_p50":12669.5,"e2e_p95":13892.6,"itl_mean":182.44,"itl_p95":195.83},"echo_full":{"mat":3.5601,"throughput":533.13,"e2e_p50":13280.3,"e2e_p95":14427.5,"itl_mean":181.74,"itl_p95":197.02}},"n64_rate0":{"entropy_v6":{"mat":3.6766,"throughput":568.54,"e2e_p50":27169.2,"e2e_p95":28562.6,"itl_mean":385.42,"itl_p95":404.28},"echo_full":{"mat":3.5129,"throughput":548.28,"e2e_p50":28766.1,"e2e_p95":29760.6,"itl_mean":386.43,"itl_p95":403.43}},"n64_rate4":{"entropy_v6":{"mat":3.6768,"throughput":534.38,"e2e_p50":17459.0,"e2e_p95":20524.3,"itl_mean":236.14,"itl_p95":375.85},"echo_full":{"mat":3.527,"throughput":516.87,"e2e_p50":19020.6,"e2e_p95":22074.4,"itl_mean":248.49,"itl_p95":355.57}},"n64_rate8":{"entropy_v6":{"mat":3.6758,"throughput":550.07,"e2e_p50":22355.0,"e2e_p95":25126.9,"itl_mean":317.63,"itl_p95":396.47},"echo_full":{"mat":3.527,"throughput":524.62,"e2e_p50":23949.5,"e2e_p95":26396.2,"itl_mean":323.34,"itl_p95":399.85}},"n64_rate16":{"entropy_v6":{"mat":3.6765,"throughput":551.54,"e2e_p50":25062.6,"e2e_p95":27350.8,"itl_mean":358.48,"itl_p95":402.96},"echo_full":{"mat":3.5355,"throughput":528.2,"e2e_p50":26100.7,"e2e_p95":28135.4,"itl_mean":355.68,"itl_p95":403.31}},"n128_rate0":{"entropy_v6":{"mat":3.6993,"throughput":563.67,"e2e_p50":55103.6,"e2e_p95":57522.7,"itl_mean":775.76,"itl_p95":822.4},"echo_full":{"mat":3.5273,"throughput":541.33,"e2e_p50":57768.2,"e2e_p95":60134.4,"itl_mean":783.3,"itl_p95":823.11}},"n128_rate4":{"entropy_v6":{"mat":3.6847,"throughput":548.67,"e2e_p50":30667.1,"e2e_p95":37168.4,"itl_mean":400.29,"itl_p95":617.05},"echo_full":{"mat":3.5273,"throughput":525.85,"e2e_p50":34003.2,"e2e_p95":40497.2,"itl_mean":420.04,"itl_p95":657.97}},"n128_rate8":{"entropy_v6":{"mat":3.7006,"throughput":560.3,"e2e_p50":43393.6,"e2e_p95":48665.8,"itl_mean":605.82,"itl_p95":804.15},"echo_full":{"mat":3.5334,"throughput":529.17,"e2e_p50":47355.6,"e2e_p95":51562.9,"itl_mean":621.89,"itl_p95":813.36}},"n128_rate16":{"entropy_v6":{"mat":3.6901,"throughput":556.95,"e2e_p50":50712.3,"e2e_p95":54186.6,"itl_mean":715.68,"itl_p95":820.74},"echo_full":{"mat":3.5239,"throughput":546.24,"e2e_p50":51541.8,"e2e_p95":54962.5,"itl_mean":697.74,"itl_p95":796.84}},"n256_rate0":{"entropy_v6":{"mat":3.6749,"throughput":532.58,"e2e_p50":101022.9,"e2e_p95":120594.7,"itl_mean":1046.96,"itl_p95":1337.97},"echo_full":{"mat":3.5113,"throughput":514.8,"e2e_p50":104775.5,"e2e_p95":124899.3,"itl_mean":1046.36,"itl_p95":1346.58}},"n256_rate4":{"entropy_v6":{"mat":3.6709,"throughput":548.8,"e2e_p50":56580.9,"e2e_p95":69020.5,"itl_mean":636.32,"itl_p95":909.94},"echo_full":{"mat":3.5243,"throughput":532.82,"e2e_p50":57903.4,"e2e_p95":71215.8,"itl_mean":633.81,"itl_p95":880.6}},"n256_rate8":{"entropy_v6":{"mat":3.6643,"throughput":553.06,"e2e_p50":62006.9,"e2e_p95":91372.4,"itl_mean":716.67,"itl_p95":882.06},"echo_full":{"mat":3.5119,"throughput":531.92,"e2e_p50":64952.5,"e2e_p95":94765.3,"itl_mean":711.29,"itl_p95":870.9}},"n256_rate16":{"entropy_v6":{"mat":3.6744,"throughput":556.16,"e2e_p50":68799.6,"e2e_p95":103190.1,"itl_mean":759.4,"itl_p95":865.87},"echo_full":{"mat":3.5196,"throughput":548.32,"e2e_p50":69726.7,"e2e_p95":105040.6,"itl_mean":756.65,"itl_p95":857.37}}},"humaneval":{"n32_rate0":{"entropy_v6":{"mat":3.1054,"throughput":388.37,"e2e_p50":14632.3,"e2e_p95":17945.8,"itl_mean":173.35,"itl_p95":191.52},"echo_full":{"mat":3.0051,"throughput":378.24,"e2e_p50":15208.0,"e2e_p95":18511.1,"itl_mean":175.04,"itl_p95":193.81}},"n32_rate4":{"entropy_v6":{"mat":3.0948,"throughput":364.18,"e2e_p50":11975.4,"e2e_p95":17033.4,"itl_mean":142.56,"itl_p95":214.34},"echo_full":{"mat":3.0184,"throughput":364.12,"e2e_p50":12410.6,"e2e_p95":17467.0,"itl_mean":146.2,"itl_p95":222.98}},"n32_rate8":{"entropy_v6":{"mat":3.0983,"throughput":374.62,"e2e_p50":13916.3,"e2e_p95":18323.8,"itl_mean":168.59,"itl_p95":203.9},"echo_full":{"mat":3.0062,"throughput":372.12,"e2e_p50":14257.2,"e2e_p95":18724.7,"itl_mean":168.56,"itl_p95":195.1}},"n32_rate16":{"entropy_v6":{"mat":3.089,"throughput":375.26,"e2e_p50":14642.4,"e2e_p95":18539.7,"itl_mean":175.01,"itl_p95":194.95},"echo_full":{"mat":3.0118,"throughput":368.88,"e2e_p50":14993.8,"e2e_p95":19035.6,"itl_mean":177.47,"itl_p95":195.76}},"n64_rate0":{"entropy_v6":{"mat":3.32,"throughput":452.06,"e2e_p50":28524.0,"e2e_p95":30925.6,"itl_mean":353.04,"itl_p95":396.81},"echo_full":{"mat":3.1611,"throughput":445.26,"e2e_p50":29676.9,"e2e_p95":31511.9,"itl_mean":354.18,"itl_p95":388.98}},"n64_rate4":{"entropy_v6":{"mat":3.3213,"throughput":455.97,"e2e_p50":20992.4,"e2e_p95":24400.8,"itl_mean":262.1,"itl_p95":402.79},"echo_full":{"mat":3.1789,"throughput":449.24,"e2e_p50":21986.1,"e2e_p95":24416.2,"itl_mean":262.18,"itl_p95":397.66}},"n64_rate8":{"entropy_v6":{"mat":3.3153,"throughput":450.37,"e2e_p50":25194.4,"e2e_p95":29012.1,"itl_mean":322.23,"itl_p95":395.18},"echo_full":{"mat":3.1672,"throughput":442.97,"e2e_p50":26643.3,"e2e_p95":29973.8,"itl_mean":320.67,"itl_p95":391.95}},"n64_rate16":{"entropy_v6":{"mat":3.3186,"throughput":445.46,"e2e_p50":27328.1,"e2e_p95":30457.6,"itl_mean":345.46,"itl_p95":402.73},"echo_full":{"mat":3.1727,"throughput":437.0,"e2e_p50":28400.1,"e2e_p95":31140.6,"itl_mean":347.75,"itl_p95":402.71}},"n128_rate0":{"entropy_v6":{"mat":3.5012,"throughput":448.66,"e2e_p50":63773.9,"e2e_p95":67007.2,"itl_mean":837.35,"itl_p95":926.23},"echo_full":{"mat":3.2956,"throughput":443.89,"e2e_p50":65044.3,"e2e_p95":68086.0,"itl_mean":821.64,"itl_p95":893.19}},"n128_rate4":{"entropy_v6":{"mat":3.4934,"throughput":513.45,"e2e_p50":33978.2,"e2e_p95":40994.3,"itl_mean":427.41,"itl_p95":674.0},"echo_full":{"mat":3.327,"throughput":488.21,"e2e_p50":36042.8,"e2e_p95":44170.2,"itl_mean":440.57,"itl_p95":719.3}},"n128_rate8":{"entropy_v6":{"mat":3.5035,"throughput":465.69,"e2e_p50":52295.6,"e2e_p95":58657.5,"itl_mean":703.76,"itl_p95":941.33},"echo_full":{"mat":3.3173,"throughput":444.84,"e2e_p50":56489.3,"e2e_p95":61601.0,"itl_mean":712.05,"itl_p95":926.86}},"n128_rate16":{"entropy_v6":{"mat":3.4767,"throughput":450.92,"e2e_p50":59450.2,"e2e_p95":64679.2,"itl_mean":797.98,"itl_p95":941.25},"echo_full":{"mat":3.3119,"throughput":434.06,"e2e_p50":63091.0,"e2e_p95":67486.3,"itl_mean":798.92,"itl_p95":930.32}},"n256_rate0":{"entropy_v6":{"mat":3.4514,"throughput":515.29,"e2e_p50":102577.1,"e2e_p95":121333.0,"itl_mean":849.99,"itl_p95":917.9},"echo_full":{"mat":3.2981,"throughput":497.07,"e2e_p50":109930.6,"e2e_p95":126680.4,"itl_mean":856.32,"itl_p95":917.51}},"n256_rate4":{"entropy_v6":{"mat":3.4797,"throughput":503.38,"e2e_p50":58473.1,"e2e_p95":77223.7,"itl_mean":593.63,"itl_p95":814.49},"echo_full":{"mat":3.2934,"throughput":489.88,"e2e_p50":60520.6,"e2e_p95":80251.8,"itl_mean":592.78,"itl_p95":800.71}},"n256_rate8":{"entropy_v6":{"mat":3.4681,"throughput":510.96,"e2e_p50":78639.3,"e2e_p95":94332.4,"itl_mean":624.01,"itl_p95":775.69},"echo_full":{"mat":3.3036,"throughput":492.28,"e2e_p50":84031.5,"e2e_p95":99238.3,"itl_mean":616.67,"itl_p95":775.74}},"n256_rate16":{"entropy_v6":{"mat":3.4655,"throughput":517.04,"e2e_p50":88238.7,"e2e_p95":107883.1,"itl_mean":638.65,"itl_p95":764.42},"echo_full":{"mat":3.2845,"throughput":499.16,"e2e_p50":91647.0,"e2e_p95":113456.0,"itl_mean":622.91,"itl_p95":729.59}}},"alpaca":{"n256_rate0":{"entropy_v6":{"mat":3.2734,"throughput":504.78,"e2e_p50":82806.4,"e2e_p95":126851.3,"itl_mean":794.75,"itl_p95":905.5},"echo_full":{"mat":3.1732,"throughput":491.0,"e2e_p50":109209.9,"e2e_p95":131139.8,"itl_mean":804.21,"itl_p95":901.39}},"n256_rate4":{"entropy_v6":{"mat":3.2594,"throughput":497.37,"e2e_p50":65252.7,"e2e_p95":83598.2,"itl_mean":626.73,"itl_p95":825.59},"echo_full":{"mat":3.1963,"throughput":486.53,"e2e_p50":65844.5,"e2e_p95":85355.9,"itl_mean":622.68,"itl_p95":845.07}},"n256_rate8":{"entropy_v6":{"mat":3.2598,"throughput":505.54,"e2e_p50":78773.3,"e2e_p95":99773.4,"itl_mean":664.16,"itl_p95":826.88},"echo_full":{"mat":3.186,"throughput":494.61,"e2e_p50":81166.8,"e2e_p95":102906.8,"itl_mean":680.88,"itl_p95":820.53}},"n256_rate16":{"entropy_v6":{"mat":3.2712,"throughput":499.55,"e2e_p50":93201.7,"e2e_p95":115581.5,"itl_mean":726.51,"itl_p95":825.54},"echo_full":{"mat":3.1781,"throughput":494.36,"e2e_p50":95042.2,"e2e_p95":116922.9,"itl_mean":723.44,"itl_p95":816.99}},"n128_rate0":{"entropy_v6":{"mat":3.2261,"throughput":483.4,"e2e_p50":60660.3,"e2e_p95":63916.5,"itl_mean":736.76,"itl_p95":824.33},"echo_full":{"mat":3.1632,"throughput":504.53,"e2e_p50":61065.6,"e2e_p95":64368.7,"itl_mean":732.64,"itl_p95":788.83}},"n128_rate4":{"entropy_v6":{"mat":3.2453,"throughput":479.6,"e2e_p50":33715.4,"e2e_p95":41310.6,"itl_mean":388.3,"itl_p95":597.74},"echo_full":{"mat":3.1792,"throughput":478.4,"e2e_p50":37220.3,"e2e_p95":44064.4,"itl_mean":411.79,"itl_p95":646.59}},"n128_rate8":{"entropy_v6":{"mat":3.245,"throughput":491.9,"e2e_p50":48997.9,"e2e_p95":54839.6,"itl_mean":580.99,"itl_p95":773.08},"echo_full":{"mat":3.1706,"throughput":486.03,"e2e_p50":49795.0,"e2e_p95":55620.8,"itl_mean":584.9,"itl_p95":769.56}},"n128_rate16":{"entropy_v6":{"mat":3.2395,"throughput":489.24,"e2e_p50":55124.0,"e2e_p95":59832.4,"itl_mean":671.45,"itl_p95":794.43},"echo_full":{"mat":3.1493,"throughput":488.66,"e2e_p50":57359.7,"e2e_p95":61576.4,"itl_mean":673.73,"itl_p95":800.97}},"n64_rate0":{"entropy_v6":{"mat":3.3066,"throughput":528.19,"e2e_p50":28578.4,"e2e_p95":30653.0,"itl_mean":354.73,"itl_p95":390.86},"echo_full":{"mat":3.2113,"throughput":508.74,"e2e_p50":30147.9,"e2e_p95":31637.7,"itl_mean":366.24,"itl_p95":393.17}},"n64_rate4":{"entropy_v6":{"mat":3.3052,"throughput":488.33,"e2e_p50":20196.9,"e2e_p95":24580.8,"itl_mean":251.44,"itl_p95":372.75},"echo_full":{"mat":3.2386,"throughput":483.74,"e2e_p50":21103.8,"e2e_p95":25472.3,"itl_mean":257.58,"itl_p95":380.89}},"n64_rate8":{"entropy_v6":{"mat":3.3213,"throughput":510.4,"e2e_p50":24843.2,"e2e_p95":28459.6,"itl_mean":311.81,"itl_p95":390.42},"echo_full":{"mat":3.2392,"throughput":496.64,"e2e_p50":25722.5,"e2e_p95":28828.4,"itl_mean":314.16,"itl_p95":392.65}},"n64_rate16":{"entropy_v6":{"mat":3.3193,"throughput":513.52,"e2e_p50":26872.7,"e2e_p95":29265.8,"itl_mean":333.75,"itl_p95":387.79},"echo_full":{"mat":3.245,"throughput":503.73,"e2e_p50":27842.1,"e2e_p95":30380.4,"itl_mean":342.45,"itl_p95":388.97}},"n32_rate0":{"entropy_v6":{"mat":3.2742,"throughput":494.63,"e2e_p50":14868.6,"e2e_p95":16150.9,"itl_mean":179.47,"itl_p95":194.11},"echo_full":{"mat":3.1851,"throughput":487.23,"e2e_p50":15122.2,"e2e_p95":16352.3,"itl_mean":179.08,"itl_p95":192.64}},"n32_rate4":{"entropy_v6":{"mat":3.2431,"throughput":422.65,"e2e_p50":11346.0,"e2e_p95":13329.9,"itl_mean":137.16,"itl_p95":227.58},"echo_full":{"mat":3.1975,"throughput":411.83,"e2e_p50":11245.2,"e2e_p95":13681.0,"itl_mean":136.03,"itl_p95":204.51}},"n32_rate8":{"entropy_v6":{"mat":3.269,"throughput":464.03,"e2e_p50":14110.1,"e2e_p95":15693.3,"itl_mean":170.93,"itl_p95":209.63},"echo_full":{"mat":3.1863,"throughput":456.5,"e2e_p50":14092.1,"e2e_p95":15361.7,"itl_mean":170.66,"itl_p95":199.29}},"n32_rate16":{"entropy_v6":{"mat":3.2354,"throughput":471.47,"e2e_p50":14786.2,"e2e_p95":15937.4,"itl_mean":179.11,"itl_p95":198.64},"echo_full":{"mat":3.1913,"throughput":473.34,"e2e_p50":14650.8,"e2e_p95":15825.6,"itl_mean":174.21,"itl_p95":194.99}}}},"diffs":{"gsm8k":{"n32_rate0":{"mat":4.92,"throughput":2.83,"e2e_p50":-6.23,"e2e_p95":-3.54,"itl_mean":-0.08,"itl_p95":0.31},"n32_rate4":{"mat":3.41,"throughput":2.38,"e2e_p50":-4.83,"e2e_p95":-3.24,"itl_mean":-1.48,"itl_p95":-4.39},"n32_rate8":{"mat":4.02,"throughput":3.29,"e2e_p50":-3.32,"e2e_p95":-1.26,"itl_mean":0.46,"itl_p95":-0.54},"n32_rate16":{"mat":3.88,"throughput":4.37,"e2e_p50":-4.92,"e2e_p95":-3.75,"itl_mean":-0.65,"itl_p95":-0.81},"n64_rate0":{"mat":4.66,"throughput":3.81,"e2e_p50":-5.4,"e2e_p95":-4.0,"itl_mean":-0.35,"itl_p95":0.2},"n64_rate4":{"mat":4.21,"throughput":3.82,"e2e_p50":-5.8,"e2e_p95":-4.25,"itl_mean":-1.49,"itl_p95":1.69},"n64_rate8":{"mat":4.05,"throughput":4.63,"e2e_p50":-5.27,"e2e_p95":-4.13,"itl_mean":-1.07,"itl_p95":-0.13},"n64_rate16":{"mat":3.96,"throughput":3.75,"e2e_p50":-4.46,"e2e_p95":-3.35,"itl_mean":-0.77,"itl_p95":0.4},"n128_rate0":{"mat":4.87,"throughput":3.65,"e2e_p50":-3.79,"e2e_p95":-3.85,"itl_mean":0.17,"itl_p95":1.68},"n128_rate4":{"mat":4.35,"throughput":3.81,"e2e_p50":-9.21,"e2e_p95":-6.18,"itl_mean":-3.66,"itl_p95":-2.96},"n128_rate8":{"mat":4.8,"throughput":5.37,"e2e_p50":-7.6,"e2e_p95":-5.4,"itl_mean":-2.77,"itl_p95":-1.22},"n128_rate16":{"mat":4.72,"throughput":2.69,"e2e_p50":-3.14,"e2e_p95":-2.42,"itl_mean":1.06,"itl_p95":2.24},"n256_rate0":{"mat":4.67,"throughput":2.73,"e2e_p50":-3.79,"e2e_p95":-2.68,"itl_mean":-0.38,"itl_p95":-1.67},"n256_rate4":{"mat":4.25,"throughput":2.69,"e2e_p50":-3.44,"e2e_p95":-4.12,"itl_mean":0.89,"itl_p95":3.55},"n256_rate8":{"mat":4.33,"throughput":3.28,"e2e_p50":-2.83,"e2e_p95":-4.13,"itl_mean":0.27,"itl_p95":1.66},"n256_rate16":{"mat":4.41,"throughput":2.18,"e2e_p50":-3.01,"e2e_p95":-2.92,"itl_mean":0.42,"itl_p95":0.83}},"humaneval":{"n32_rate0":{"mat":3.34,"throughput":2.91,"e2e_p50":-4.11,"e2e_p95":-3.33,"itl_mean":-1.47,"itl_p95":-1.35},"n32_rate4":{"mat":2.21,"throughput":1.19,"e2e_p50":-3.48,"e2e_p95":1.97,"itl_mean":-0.95,"itl_p95":-2.58},"n32_rate8":{"mat":2.87,"throughput":1.17,"e2e_p50":-2.67,"e2e_p95":-1.65,"itl_mean":0.23,"itl_p95":3.44},"n32_rate16":{"mat":2.45,"throughput":1.75,"e2e_p50":-2.84,"e2e_p95":-2.12,"itl_mean":-1.09,"itl_p95":-0.62},"n64_rate0":{"mat":5.15,"throughput":3.33,"e2e_p50":-4.5,"e2e_p95":-3.89,"itl_mean":-0.13,"itl_p95":1.44},"n64_rate4":{"mat":4.31,"throughput":1.96,"e2e_p50":-3.61,"e2e_p95":-1.55,"itl_mean":0.21,"itl_p95":0.23},"n64_rate8":{"mat":4.4,"throughput":2.71,"e2e_p50":-4.44,"e2e_p95":-2.77,"itl_mean":-0.41,"itl_p95":2.48},"n64_rate16":{"mat":4.52,"throughput":2.89,"e2e_p50":-4.09,"e2e_p95":-2.88,"itl_mean":-0.4,"itl_p95":0.74},"n128_rate0":{"mat":6.15,"throughput":2.66,"e2e_p50":-3.13,"e2e_p95":-2.69,"itl_mean":2.03,"itl_p95":2.38},"n128_rate4":{"mat":5.43,"throughput":5.11,"e2e_p50":-9.54,"e2e_p95":-6.86,"itl_mean":-5.24,"itl_p95":-8.76},"n128_rate8":{"mat":5.54,"throughput":4.53,"e2e_p50":-5.87,"e2e_p95":-4.3,"itl_mean":-0.85,"itl_p95":1.22},"n128_rate16":{"mat":5.22,"throughput":4.24,"e2e_p50":-5.43,"e2e_p95":-4.42,"itl_mean":-0.87,"itl_p95":0.63},"n256_rate0":{"mat":4.94,"throughput":3.18,"e2e_p50":-5.47,"e2e_p95":-3.5,"itl_mean":1.59,"itl_p95":-0.9},"n256_rate4":{"mat":5.51,"throughput":3.55,"e2e_p50":-5.28,"e2e_p95":-5.19,"itl_mean":0.65,"itl_p95":2.14},"n256_rate8":{"mat":4.95,"throughput":3.38,"e2e_p50":-6.96,"e2e_p95":-4.64,"itl_mean":0.59,"itl_p95":0.91},"n256_rate16":{"mat":5.34,"throughput":3.59,"e2e_p50":-3.37,"e2e_p95":-4.5,"itl_mean":1.92,"itl_p95":4.49}},"alpaca":{"n32_rate0":{"mat":2.8,"throughput":1.65,"e2e_p50":-1.83,"e2e_p95":-1.34,"itl_mean":0.05,"itl_p95":0.6},"n32_rate4":{"mat":2.11,"throughput":1.4,"e2e_p50":-1.68,"e2e_p95":-3.15,"itl_mean":-0.15,"itl_p95":6.98},"n32_rate8":{"mat":2.18,"throughput":1.64,"e2e_p50":-1.03,"e2e_p95":-1.03,"itl_mean":-0.35,"itl_p95":1.12},"n32_rate16":{"mat":1.25,"throughput":-0.62,"e2e_p50":0.06,"e2e_p95":0.32,"itl_mean":0.89,"itl_p95":1.19},"n64_rate0":{"mat":2.53,"throughput":2.18,"e2e_p50":-3.49,"e2e_p95":-1.85,"itl_mean":-1.64,"itl_p95":0.01},"n64_rate4":{"mat":2.33,"throughput":2.43,"e2e_p50":-5.5,"e2e_p95":-2.95,"itl_mean":-2.14,"itl_p95":-0.14},"n64_rate8":{"mat":2.73,"throughput":2.58,"e2e_p50":-3.61,"e2e_p95":-2.63,"itl_mean":-1.59,"itl_p95":-0.81},"n64_rate16":{"mat":2.17,"throughput":2.03,"e2e_p50":-2.42,"e2e_p95":-2.84,"itl_mean":-1.17,"itl_p95":-0.63},"n128_rate0":{"mat":2.19,"throughput":-1.93,"e2e_p50":-1.28,"e2e_p95":-1.12,"itl_mean":0.11,"itl_p95":2.4},"n128_rate4":{"mat":1.97,"throughput":1.18,"e2e_p50":-4.97,"e2e_p95":-4.47,"itl_mean":-3.97,"itl_p95":-3.38},"n128_rate8":{"mat":2.34,"throughput":2.05,"e2e_p50":-3.11,"e2e_p95":-2.81,"itl_mean":-1.21,"itl_p95":-0.42},"n128_rate16":{"mat":2.78,"throughput":0.71,"e2e_p50":-2.76,"e2e_p95":-2.4,"itl_mean":-0.63,"itl_p95":0.04},"n256_rate0":{"mat":3.03,"throughput":2.56,"e2e_p50":-18.54,"e2e_p95":-2.16,"itl_mean":1.83,"itl_p95":-3.44},"n256_rate4":{"mat":2.24,"throughput":2.87,"e2e_p50":-4.07,"e2e_p95":-4.31,"itl_mean":-1.62,"itl_p95":-1.27},"n256_rate8":{"mat":2.35,"throughput":2.81,"e2e_p50":-3.46,"e2e_p95":-3.51,"itl_mean":-1.44,"itl_p95":0.55},"n256_rate16":{"mat":2.98,"throughput":1.51,"e2e_p50":-3.37,"e2e_p95":-1.3,"itl_mean":1.02,"itl_p95":1.82}}}},"deepseek":{"label":"DeepSeek-R1-Distill-Llama-8B","datasets":["gsm8k"],"raw":{"gsm8k":{"n32_rate0":{"entropy_v6":{"mat":2.4301,"throughput":385.24,"e2e_p50":19531.2,"e2e_p95":21184.3,"itl_mean":179.56,"itl_p95":192.08},"echo_full":{"mat":2.3849,"throughput":382.55,"e2e_p50":19818.9,"e2e_p95":21274.7,"itl_mean":179.43,"itl_p95":190.82}},"n32_rate4":{"entropy_v6":{"mat":2.4294,"throughput":335.14,"e2e_p50":15856.0,"e2e_p95":18987.5,"itl_mean":148.0,"itl_p95":207.3},"echo_full":{"mat":2.3732,"throughput":332.82,"e2e_p50":15499.1,"e2e_p95":18860.5,"itl_mean":145.01,"itl_p95":201.13}},"n32_rate8":{"entropy_v6":{"mat":2.4151,"throughput":361.96,"e2e_p50":18382.0,"e2e_p95":20757.4,"itl_mean":172.07,"itl_p95":196.45},"echo_full":{"mat":2.3856,"throughput":353.47,"e2e_p50":18562.5,"e2e_p95":20722.3,"itl_mean":169.27,"itl_p95":195.21}},"n32_rate16":{"entropy_v6":{"mat":2.4273,"throughput":365.39,"e2e_p50":19434.9,"e2e_p95":21244.8,"itl_mean":180.75,"itl_p95":196.29},"echo_full":{"mat":2.3814,"throughput":362.86,"e2e_p50":19638.4,"e2e_p95":21418.2,"itl_mean":179.15,"itl_p95":194.61}},"n64_rate0":{"entropy_v6":{"mat":2.4704,"throughput":388.03,"e2e_p50":38929.2,"e2e_p95":41688.3,"itl_mean":368.37,"itl_p95":400.07},"echo_full":{"mat":2.3976,"throughput":385.53,"e2e_p50":39512.2,"e2e_p95":41900.1,"itl_mean":364.12,"itl_p95":391.63}},"n64_rate4":{"entropy_v6":{"mat":2.4428,"throughput":367.38,"e2e_p50":31209.8,"e2e_p95":36597.1,"itl_mean":287.0,"itl_p95":406.01},"echo_full":{"mat":2.3969,"throughput":369.33,"e2e_p50":30774.8,"e2e_p95":35368.7,"itl_mean":279.94,"itl_p95":378.23}},"n64_rate8":{"entropy_v6":{"mat":2.4374,"throughput":380.31,"e2e_p50":35491.4,"e2e_p95":38884.9,"itl_mean":331.03,"itl_p95":392.01},"echo_full":{"mat":2.3915,"throughput":379.37,"e2e_p50":35669.0,"e2e_p95":39490.6,"itl_mean":327.76,"itl_p95":385.05}},"n64_rate16":{"entropy_v6":{"mat":2.4363,"throughput":389.24,"e2e_p50":36978.9,"e2e_p95":40425.1,"itl_mean":346.63,"itl_p95":392.61},"echo_full":{"mat":2.3866,"throughput":373.56,"e2e_p50":38691.2,"e2e_p95":41897.6,"itl_mean":352.85,"itl_p95":397.41}},"n128_rate0":{"entropy_v6":{"mat":2.4652,"throughput":390.45,"e2e_p50":77609.7,"e2e_p95":82734.5,"itl_mean":735.08,"itl_p95":809.16},"echo_full":{"mat":2.4057,"throughput":377.97,"e2e_p50":80251.5,"e2e_p95":85464.4,"itl_mean":744.87,"itl_p95":806.25}},"n128_rate4":{"entropy_v6":{"mat":2.4556,"throughput":375.05,"e2e_p50":56531.8,"e2e_p95":65547.8,"itl_mean":503.81,"itl_p95":725.38},"echo_full":{"mat":2.3884,"throughput":365.53,"e2e_p50":59267.7,"e2e_p95":67830.9,"itl_mean":519.61,"itl_p95":731.06}},"n128_rate8":{"entropy_v6":{"mat":2.4552,"throughput":376.8,"e2e_p50":69393.7,"e2e_p95":77464.6,"itl_mean":647.16,"itl_p95":800.52},"echo_full":{"mat":2.3939,"throughput":372.65,"e2e_p50":72149.0,"e2e_p95":78067.8,"itl_mean":654.02,"itl_p95":801.4}},"n128_rate16":{"entropy_v6":{"mat":2.4574,"throughput":384.37,"e2e_p50":74154.6,"e2e_p95":79503.0,"itl_mean":696.57,"itl_p95":788.63},"echo_full":{"mat":2.3955,"throughput":376.66,"e2e_p50":76652.7,"e2e_p95":81570.2,"itl_mean":702.88,"itl_p95":798.6}},"n256_rate0":{"entropy_v6":{"mat":2.4506,"throughput":383.22,"e2e_p50":136094.0,"e2e_p95":169131.4,"itl_mean":954.14,"itl_p95":1095.77},"echo_full":{"mat":2.3989,"throughput":371.89,"e2e_p50":146560.9,"e2e_p95":174035.4,"itl_mean":1002.05,"itl_p95":1176.63}},"n256_rate4":{"entropy_v6":{"mat":2.4436,"throughput":377.98,"e2e_p50":93026.2,"e2e_p95":122706.0,"itl_mean":682.37,"itl_p95":865.44},"echo_full":{"mat":2.392,"throughput":374.1,"e2e_p50":89804.0,"e2e_p95":125619.9,"itl_mean":675.21,"itl_p95":842.95}},"n256_rate8":{"entropy_v6":{"mat":2.446,"throughput":381.75,"e2e_p50":100748.0,"e2e_p95":144908.2,"itl_mean":726.7,"itl_p95":860.49},"echo_full":{"mat":2.392,"throughput":371.31,"e2e_p50":103844.3,"e2e_p95":149229.4,"itl_mean":732.21,"itl_p95":849.86}},"n256_rate16":{"entropy_v6":{"mat":2.4425,"throughput":377.86,"e2e_p50":104107.8,"e2e_p95":157788.7,"itl_mean":756.49,"itl_p95":847.02},"echo_full":{"mat":2.39,"throughput":372.21,"e2e_p50":112116.6,"e2e_p95":160077.2,"itl_mean":733.09,"itl_p95":835.68}}}},"diffs":{"gsm8k":{"n32_rate0":{"mat":1.9,"throughput":0.71,"e2e_p50":-1.38,"e2e_p95":-0.42,"itl_mean":0.14,"itl_p95":0.67},"n32_rate4":{"mat":1.99,"throughput":-0.15,"e2e_p50":0.43,"e2e_p95":1.26,"itl_mean":1.92,"itl_p95":2.42},"n32_rate8":{"mat":1.14,"throughput":0.22,"e2e_p50":-1.18,"e2e_p95":0.08,"itl_mean":0.21,"itl_p95":1.13},"n32_rate16":{"mat":1.82,"throughput":0.24,"e2e_p50":-0.49,"e2e_p95":-0.98,"itl_mean":0.83,"itl_p95":1.47},"n64_rate0":{"mat":2.77,"throughput":1.72,"e2e_p50":-2.47,"e2e_p95":-0.96,"itl_mean":0.46,"itl_p95":1.46},"n64_rate4":{"mat":1.83,"throughput":-1.06,"e2e_p50":1.72,"e2e_p95":2.7,"itl_mean":3.66,"itl_p95":3.7},"n64_rate8":{"mat":1.9,"throughput":0.77,"e2e_p50":-1.31,"e2e_p95":-0.97,"itl_mean":0.18,"itl_p95":0.65},"n64_rate16":{"mat":2.46,"throughput":3.26,"e2e_p50":-3.78,"e2e_p95":-3.27,"itl_mean":-1.81,"itl_p95":-1.43},"n128_rate0":{"mat":2.51,"throughput":3.14,"e2e_p50":-3.02,"e2e_p95":-2.86,"itl_mean":-1.54,"itl_p95":-0.57},"n128_rate4":{"mat":2.66,"throughput":2.57,"e2e_p50":-3.71,"e2e_p95":-2.64,"itl_mean":-0.83,"itl_p95":-0.87},"n128_rate8":{"mat":2.2,"throughput":1.55,"e2e_p50":-2.04,"e2e_p95":-1.72,"itl_mean":-0.28,"itl_p95":-0.24},"n128_rate16":{"mat":2.49,"throughput":2.21,"e2e_p50":-2.71,"e2e_p95":-2.17,"itl_mean":-0.47,"itl_p95":0.52},"n256_rate0":{"mat":2.13,"throughput":2.73,"e2e_p50":-5.37,"e2e_p95":-2.88,"itl_mean":-4.72,"itl_p95":-7.17},"n256_rate4":{"mat":2.23,"throughput":0.59,"e2e_p50":1.36,"e2e_p95":-0.94,"itl_mean":1.39,"itl_p95":2.92},"n256_rate8":{"mat":2.34,"throughput":2.56,"e2e_p50":-2.47,"e2e_p95":-2.83,"itl_mean":-0.67,"itl_p95":0.05},"n256_rate16":{"mat":2.21,"throughput":1.83,"e2e_p50":-6.06,"e2e_p95":-1.15,"itl_mean":2.02,"itl_p95":0.79}}}}}}</script>
+<script>
+(function () {
+  const REPORT_DATA = JSON.parse(document.getElementById('report-data').textContent);
+  const MODELS = Object.keys(REPORT_DATA.models);
+  const DATASET_LABEL = { gsm8k: 'GSM8K', humaneval: 'HumanEval', alpaca: 'Alpaca' };
+  const NS = [32, 64, 128, 256];
+  const RATES = [0, 4, 8, 16];
+  const METRICS = [
+    { key: 'mat', label: 'MAT', unit: '', higherBetter: true },
+    { key: 'throughput', label: 'Throughput', unit: ' tok/s', higherBetter: true },
+    { key: 'e2e_p50', label: 'e2e p50', unit: ' ms', higherBetter: false },
+    { key: 'e2e_p95', label: 'e2e p95', unit: ' ms', higherBetter: false },
+    { key: 'itl_mean', label: 'ITL mean', unit: ' ms', higherBetter: false },
+    { key: 'itl_p95', label: 'ITL p95', unit: ' ms', higherBetter: false },
+  ];
+
+  let state = { model: MODELS[0], dataset: 'gsm8k', n: 32, rate: 0, heatmapMetric: 'mat' };
+  let DATA = REPORT_DATA.models[state.model];
+  let DATASETS = DATA.datasets;
+
+  function syncModelData() {
+    DATA = REPORT_DATA.models[state.model];
+    DATASETS = DATA.datasets;
+    if (!DATASETS.includes(state.dataset)) state.dataset = DATASETS[0];
+  }
+  const HEATMAP_METRICS = [
+    { key: 'mat', label: 'MAT', higherBetter: true },
+    { key: 'throughput', label: 'Throughput', higherBetter: true },
+    { key: 'e2e_p50', label: 'e2e p50', higherBetter: false },
+  ];
+
+  function cellKey(n, rate) { return `n${n}_rate${rate}`; }
+
+  function fmt(v, unit) {
+    if (v === undefined || v === null) return '—';
+    if (unit === ' ms' && Math.abs(v) >= 1000) return (v / 1000).toFixed(2) + ' s';
+    return v.toLocaleString(undefined, { maximumFractionDigits: v < 10 ? 3 : 1 }) + unit;
+  }
+
+  function deltaClass(delta, higherBetter) {
+    const good = higherBetter ? delta > 0.3 : delta < -0.3;
+    const bad = higherBetter ? delta < -0.3 : delta > 0.3;
+    if (good) return 'win';
+    if (bad) return 'lose';
+    return 'flat';
+  }
+
+  function renderHeadline() {
+    let matWins = 0, tputWins = 0, e2eWins = 0, total = 0;
+    DATASETS.forEach(ds => {
+      Object.values(DATA.diffs[ds]).forEach(cell => {
+        total++;
+        if (cell.mat > 0) matWins++;
+        if (cell.throughput > 0) tputWins++;
+        if (cell.e2e_p50 < 0) e2eWins++;
+      });
+    });
+    const stats = [
+      { label: 'Cells tested', value: total, sub: '3 datasets × 4 n × 4 rate' },
+      { label: 'MAT wins', value: `${matWins}/${total}`, sub: 'entropy_v6 higher accept', cls: matWins === total ? 'win' : '' },
+      { label: 'Throughput wins', value: `${tputWins}/${total}`, sub: 'entropy_v6 higher tok/s', cls: tputWins === total ? 'win' : '' },
+      { label: 'e2e_p50 wins', value: `${e2eWins}/${total}`, sub: 'entropy_v6 faster', cls: e2eWins === total ? 'win' : '' },
+    ];
+    document.getElementById('headline').innerHTML = stats.map(s => `
+      <div class="stat-card">
+        <div class="label">${s.label}</div>
+        <div class="value ${s.cls || ''}">${s.value}</div>
+        <div class="sub">${s.sub}</div>
+      </div>`).join('');
+  }
+
+  function pctClass(wins, total) {
+    if (wins === total) return 'full';
+    if (wins === 0) return 'none';
+    return 'partial';
+  }
+
+  function renderWinrateTables() {
+    const WR_METRICS = [
+      { key: 'mat', label: 'MAT', wins: c => c.mat > 0 },
+      { key: 'throughput', label: 'Throughput', wins: c => c.throughput > 0 },
+      { key: 'e2e_p50', label: 'e2e p50', wins: c => c.e2e_p50 < 0 },
+    ];
+
+    const html = WR_METRICS.map(metric => {
+      let grandWins = 0, grandTotal = 0;
+      const rows = DATASETS.map(ds => {
+        const cells = Object.values(DATA.diffs[ds]);
+        const wins = cells.filter(metric.wins).length;
+        const total = cells.length;
+        grandWins += wins;
+        grandTotal += total;
+        const pct = total ? Math.round(100 * wins / total) : 0;
+        return `<tr>
+          <td>${DATASET_LABEL[ds]}</td>
+          <td>${wins}/${total}</td>
+          <td class="wr-pct ${pctClass(wins, total)}">${pct}%</td>
+        </tr>`;
+      }).join('');
+      const grandPct = grandTotal ? Math.round(100 * grandWins / grandTotal) : 0;
+
+      return `<div class="winrate-card">
+        <div class="wr-head">
+          <span>${metric.label}</span>
+          <span class="wr-total">entropy_v6 wins</span>
+        </div>
+        <table class="winrate">
+          <thead><tr><th>Dataset</th><th>Cells</th><th>Win %</th></tr></thead>
+          <tbody>${rows}</tbody>
+          <tfoot><tr><td>All datasets</td><td>${grandWins}/${grandTotal}</td><td class="wr-pct ${pctClass(grandWins, grandTotal)}">${grandPct}%</td></tr></tfoot>
+        </table>
+      </div>`;
+    }).join('');
+
+    document.getElementById('winrate-grid').innerHTML = html;
+  }
+
+  function renderPills() {
+    document.getElementById('model-pills').innerHTML = MODELS.map(m =>
+      `<button class="pill ${m === state.model ? 'active' : ''}" data-kind="model" data-val="${m}">${REPORT_DATA.models[m].label}</button>`
+    ).join('');
+    document.getElementById('dataset-pills').innerHTML = DATASETS.map(ds =>
+      `<button class="pill ${ds === state.dataset ? 'active' : ''}" data-kind="dataset" data-val="${ds}">${DATASET_LABEL[ds]}</button>`
+    ).join('');
+    document.getElementById('n-pills').innerHTML = NS.map(n =>
+      `<button class="pill ${n === state.n ? 'active' : ''}" data-kind="n" data-val="${n}">${n}</button>`
+    ).join('');
+    document.getElementById('rate-pills').innerHTML = RATES.map(r =>
+      `<button class="pill ${r === state.rate ? 'active' : ''}" data-kind="rate" data-val="${r}">${r === 0 ? 'burst' : r}</button>`
+    ).join('');
+  }
+
+  function renderTable() {
+    const key = cellKey(state.n, state.rate);
+    const raw = (DATA.raw[state.dataset] || {})[key];
+    const diff = (DATA.diffs[state.dataset] || {})[key];
+    document.getElementById('cell-title').textContent = `${DATASET_LABEL[state.dataset]} · n=${state.n} · rate=${state.rate === 0 ? 'burst (all-at-once)' : state.rate}`;
+    document.getElementById('cell-sub').textContent = 'median over 5 passes';
+    document.getElementById('cell-label').textContent = `${key.replace('_', ' / ')}`;
+
+    if (!raw || !diff) {
+      document.getElementById('metrics-body').innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--text-faint); padding:24px;">No data for this combination.</td></tr>`;
+      return;
+    }
+
+    document.getElementById('metrics-body').innerHTML = METRICS.map(m => {
+      const echoVal = raw.echo_full ? raw.echo_full[m.key] : null;
+      const v6Val = raw.entropy_v6 ? raw.entropy_v6[m.key] : null;
+      const d = diff[m.key];
+      const cls = d !== undefined ? deltaClass(d, m.higherBetter) : 'flat';
+      const sign = d !== undefined && d >= 0 ? '+' : '';
+      return `<tr>
+        <td>${m.label}</td>
+        <td class="arm-echo-val">${fmt(echoVal, m.unit)}</td>
+        <td class="arm-v6-val">${fmt(v6Val, m.unit)}</td>
+        <td><span class="delta-pill ${cls}">${d !== undefined ? sign + d.toFixed(2) + '%' : '—'}</span></td>
+      </tr>`;
+    }).join('');
+  }
+
+  function renderHeatmapMetricPills() {
+    document.getElementById('heatmap-metric-pills').innerHTML = HEATMAP_METRICS.map(m =>
+      `<button class="pill ${m.key === state.heatmapMetric ? 'active' : ''}" data-kind="heatmapMetric" data-val="${m.key}">${m.label}</button>`
+    ).join('');
+  }
+
+  function renderHeatmap() {
+    const metricCfg = HEATMAP_METRICS.find(m => m.key === state.heatmapMetric) || HEATMAP_METRICS[0];
+    let html = `<div class="hcell header"></div>` + RATES.map(r => `<div class="hcell header">rate ${r === 0 ? 'burst' : r}</div>`).join('');
+    NS.forEach(n => {
+      html += `<div class="hcell rowlabel">n=${n}</div>`;
+      RATES.forEach(r => {
+        const key = cellKey(n, r);
+        const cell = (DATA.diffs[state.dataset] || {})[key];
+        const val = cell ? cell[metricCfg.key] : null;
+        const selected = (n === state.n && r === state.rate) ? 'selected' : '';
+        const isBad = val !== null && (metricCfg.higherBetter ? val < 0 : val > 0);
+        const neg = isBad ? 'negative' : '';
+        html += `<div class="hcell data ${neg} ${selected}" data-n="${n}" data-rate="${r}">${val !== null ? (val >= 0 ? '+' : '') + val.toFixed(2) + '%' : '—'}</div>`;
+      });
+    });
+    document.getElementById('heatmap').innerHTML = html;
+  }
+
+  function renderAll() {
+    renderPills();
+    renderTable();
+    renderHeatmapMetricPills();
+    renderHeatmap();
+  }
+
+  document.addEventListener('click', function (e) {
+    const pill = e.target.closest('.pill');
+    if (pill) {
+      const kind = pill.dataset.kind;
+      const val = pill.dataset.val;
+      if (kind === 'model') { state.model = val; syncModelData(); }
+      else if (kind === 'dataset') state.dataset = val;
+      else if (kind === 'n') state.n = parseInt(val, 10);
+      else if (kind === 'rate') state.rate = parseInt(val, 10);
+      else if (kind === 'heatmapMetric') { state.heatmapMetric = val; renderHeatmapMetricPills(); renderHeatmap(); return; }
+      renderAll();
+      renderHeadline();
+      renderWinrateTables();
+      return;
+    }
+    const hcell = e.target.closest('.hcell.data');
+    if (hcell) {
+      state.n = parseInt(hcell.dataset.n, 10);
+      state.rate = parseInt(hcell.dataset.rate, 10);
+      renderAll();
+    }
+  });
+
+  renderHeadline();
+  renderWinrateTables();
+  renderAll();
+})();
+</script>

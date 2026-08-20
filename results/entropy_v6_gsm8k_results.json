@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen3-8B target + Tengyunw/qwen3_8b_eagle3 draft (EAGLE3)",
+    "gpu": "L40S 46068 MiB",
+    "dataset": "GSM8K grade-school math word problems (prompts/prompts_gsm8k.json)",
+    "mem_fraction_static": 0.55,
+    "mt": 256,
+    "npass": 5,
+    "methodology": "mean of per-pass percentage diff (entropy_v6 vs echo_full), paired within each pass",
+    "script": "scripts/diag_entropy_v6_gsm8k.py"
+  },
+  "entropy_v6": {
+    "description": "Cleanest result of the session: 16/16 cells positive on MAT (+3.41% to +4.92%) and throughput (+2.18% to +5.37%), 16/16 cells negative/faster on e2e_p50 (-2.83% to -9.21%). No exceptions in core metrics across the full n=32..256 x rate=0..16 grid.",
+    "results": {
+      "n32_rate0": {
+        "mat": 4.92,
+        "throughput": 2.83,
+        "e2e_p50": -6.23,
+        "e2e_p95": -3.54,
+        "itl_mean": -0.08,
+        "itl_p95": 0.31
+      },
+      "n32_rate4": {
+        "mat": 3.41,
+        "throughput": 2.38,
+        "e2e_p50": -4.83,
+        "e2e_p95": -3.24,
+        "itl_mean": -1.48,
+        "itl_p95": -4.39
+      },
+      "n32_rate8": {
+        "mat": 4.02,
+        "throughput": 3.29,
+        "e2e_p50": -3.32,
+        "e2e_p95": -1.26,
+        "itl_mean": 0.46,
+        "itl_p95": -0.54
+      },
+      "n32_rate16": {
+        "mat": 3.88,
+        "throughput": 4.37,
+        "e2e_p50": -4.92,
+        "e2e_p95": -3.75,
+        "itl_mean": -0.65,
+        "itl_p95": -0.81
+      },
+      "n64_rate0": {
+        "mat": 4.66,
+        "throughput": 3.81,
+        "e2e_p50": -5.4,
+        "e2e_p95": -4.0,
+        "itl_mean": -0.35,
+        "itl_p95": 0.2
+      },
+      "n64_rate4": {
+        "mat": 4.21,
+        "throughput": 3.82,
+        "e2e_p50": -5.8,
+        "e2e_p95": -4.25,
+        "itl_mean": -1.49,
+        "itl_p95": 1.69
+      },
+      "n64_rate8": {
+        "mat": 4.05,
+        "throughput": 4.63,
+        "e2e_p50": -5.27,
+        "e2e_p95": -4.13,
+        "itl_mean": -1.07,
+        "itl_p95": -0.13
+      },
+      "n64_rate16": {
+        "mat": 3.96,
+        "throughput": 3.75,
+        "e2e_p50": -4.46,
+        "e2e_p95": -3.35,
+        "itl_mean": -0.77,
+        "itl_p95": 0.4
+      },
+      "n128_rate0": {
+        "mat": 4.87,
+        "throughput": 3.65,
+        "e2e_p50": -3.79,
+        "e2e_p95": -3.85,
+        "itl_mean": 0.17,
+        "itl_p95": 1.68
+      },
+      "n128_rate4": {
+        "mat": 4.35,
+        "throughput": 3.81,
+        "e2e_p50": -9.21,
+        "e2e_p95": -6.18,
+        "itl_mean": -3.66,
+        "itl_p95": -2.96
+      },
+      "n128_rate8": {
+        "mat": 4.8,
+        "throughput": 5.37,
+        "e2e_p50": -7.6,
+        "e2e_p95": -5.4,
+        "itl_mean": -2.77,
+        "itl_p95": -1.22
+      },
+      "n128_rate16": {
+        "mat": 4.72,
+        "throughput": 2.69,
+        "e2e_p50": -3.14,
+        "e2e_p95": -2.42,
+        "itl_mean": 1.06,
+        "itl_p95": 2.24
+      },
+      "n256_rate0": {
+        "mat": 4.67,
+        "throughput": 2.73,
+        "e2e_p50": -3.79,
+        "e2e_p95": -2.68,
+        "itl_mean": -0.38,
+        "itl_p95": -1.67
+      },
+      "n256_rate4": {
+        "mat": 4.25,
+        "throughput": 2.69,
+        "e2e_p50": -3.44,
+        "e2e_p95": -4.12,
+        "itl_mean": 0.89,
+        "itl_p95": 3.55
+      },
+      "n256_rate8": {
+        "mat": 4.33,
+        "throughput": 3.28,
+        "e2e_p50": -2.83,
+        "e2e_p95": -4.13,
+        "itl_mean": 0.27,
+        "itl_p95": 1.66
+      },
+      "n256_rate16": {
+        "mat": 4.41,
+        "throughput": 2.18,
+        "e2e_p50": -3.01,
+        "e2e_p95": -2.92,
+        "itl_mean": 0.42,
+        "itl_p95": 0.83
+      }
+    }
+  }
+}

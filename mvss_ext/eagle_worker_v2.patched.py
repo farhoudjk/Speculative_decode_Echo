@@ -15,7 +15,7 @@ _budget_gate_singleton = None
 _budget_ctrl_mtime = None
 
 _conf_dump_on = _mvss_os.environ.get('BUDGET_CONF_DUMP', '0') == '1'
-_conf_dump_path = _mvss_os.environ.get('BUDGET_CONF_LOG', '/home/farhoud/sglang_work/conf_dist.log')
+_conf_dump_path = _mvss_os.environ.get('BUDGET_CONF_LOG', '/home/ubuntu/sglang_work/conf_dist.log')
 _conf_dump_fh = None
 _conf_dump_ctr = 0
 
@@ -39,20 +39,83 @@ def _conf_dump(depth, conf):
     except Exception:
         pass
 
+# --- Feature-vs-acceptance benchmark (H, Pmax, margin, depth, path score) --
+# Per-request aggregate features (mean/min entropy, mean/min Pmax, mean
+# margin, final length-normalized path score) joined against that request's
+# accept_lens after verify. Deliberately per-REQUEST, not per-node: exact
+# per-token accept/reject (accept_index) is a local variable inside stock
+# SGLang's run_eagle_verify (eagle_worker_common.py), not currently patched
+# or exposed on GenerationBatchResult -- getting it would mean forking a
+# second stock file. accept_lens IS already a first-class GenerationBatchResult
+# field, so this ships with zero new patching risk. Answers "do lower-
+# confidence / higher-entropy generations get shorter accepted runs", not
+# "did this exact token get accepted".
+_feature_log_on = _mvss_os.environ.get('FEATURE_LOG', '0') == '1'
+_feature_log_path = _mvss_os.environ.get('FEATURE_LOG_PATH', '/home/ubuntu/sglang_work/feature_log.jsonl')
+_feature_log_fh = None
+_feature_pending = {}  # id(batch) -> per-request feature dict, consumed after verify
+
+
+def _feature_log_write(rows):
+    global _feature_log_fh
+    if not rows:
+        return
+    try:
+        import json as _fj
+        if _feature_log_fh is None:
+            _feature_log_fh = open(_feature_log_path, 'a')
+        for row in rows:
+            _feature_log_fh.write(_fj.dumps(row) + '\n')
+        _feature_log_fh.flush()
+    except Exception:
+        pass
+
+# --- Real draft-tree dump (raw token ids, parents, per-node confidence,
+# accepted path) -- one full example per request, not an aggregate stat.
+# Draft-side tree is EXACT (token_list/parents_list/score_list are the real
+# per-depth tree structure already built for organize_draft_results, just
+# captured instead of only consumed). Verify-side is "which nodes are on the
+# accepted path" via accept_lens's LENGTH matched against the tree's own
+# depth-first accepted-prefix structure (topk=1 chain per request after
+# select_top_k_tokens's own re-selection collapses each row to its
+# highest-scoring path) -- NOT true per-node accept/reject for the full
+# untrimmed tree, which needs accept_index (see FEATURE_LOG's docstring
+# above for why that's out of scope: local var inside stock
+# eagle_worker_common.py, not exposed on GenerationBatchResult).
+_tree_dump_on = _mvss_os.environ.get('TREE_DUMP', '0') == '1'
+_tree_dump_path = _mvss_os.environ.get('TREE_DUMP_PATH', '/home/ubuntu/sglang_work/tree_dump.jsonl')
+_tree_dump_fh = None
+_tree_dump_pending = None  # per-call tree structure, consumed after verify
+
+
+def _tree_dump_write(rows):
+    global _tree_dump_fh
+    if not rows:
+        return
+    try:
+        import json as _tj
+        if _tree_dump_fh is None:
+            _tree_dump_fh = open(_tree_dump_path, 'a')
+        for row in rows:
+            _tree_dump_fh.write(_tj.dumps(row) + '\n')
+        _tree_dump_fh.flush()
+    except Exception:
+        pass
+
 def _budget_get_gate():
     """Budget-pool scheduler, hot-reloaded from a control file so policy arms
     can be switched inside one server process (cross-session machine drift is
     larger than the effect being measured)."""
     global _budget_gate_singleton, _budget_ctrl_mtime
     _ctrl = _mvss_os.environ.get('BUDGET_CONTROL_FILE',
-                                 '/home/farhoud/sglang_work/budget_control.json')
+                                 '/home/ubuntu/sglang_work/budget_control.json')
     try:
         _m = _mvss_os.stat(_ctrl).st_mtime
     except OSError:
         _m = None
     if _m is not None and _m != _budget_ctrl_mtime:
         import json as _bj
-        _mvss_sys.path.insert(0, '/home/farhoud/sglang_work/mvss_ext')
+        _mvss_sys.path.insert(0, '/home/ubuntu/projects/Speculative_decode_Echo/mvss_ext')
         from sglang_budget_gate import BudgetGate
         try:
             with open(_ctrl) as _f:
@@ -63,7 +126,7 @@ def _budget_get_gate():
         except Exception as _e:
             print(f'[BUDGET] control read failed, keeping gate: {_e}', flush=True)
     if _budget_gate_singleton is None:
-        _mvss_sys.path.insert(0, '/home/farhoud/sglang_work/mvss_ext')
+        _mvss_sys.path.insert(0, '/home/ubuntu/projects/Speculative_decode_Echo/mvss_ext')
         from sglang_budget_gate import BudgetGate
         _budget_gate_singleton = BudgetGate.from_env()
         print(f'[BUDGET] gate initialized: {_budget_gate_singleton}', flush=True)
@@ -78,7 +141,7 @@ def _mvss_get_gate():
             _m = None
         if _m is not None and _m != _mvss_ctrl_mtime:
             import json as _mvss_json
-            _mvss_sys.path.insert(0, '/home/farhoud/sglang_work/mvss_ext')
+            _mvss_sys.path.insert(0, '/home/ubuntu/projects/Speculative_decode_Echo/mvss_ext')
             from sglang_mvss_gate import Gate
             try:
                 with open(_ctrl) as _f:
@@ -96,7 +159,7 @@ def _mvss_get_gate():
         if _mvss_gate_singleton is not None:
             return _mvss_gate_singleton
     if _mvss_gate_singleton is None:
-        _mvss_sys.path.insert(0, '/home/farhoud/sglang_work/mvss_ext')
+        _mvss_sys.path.insert(0, '/home/ubuntu/projects/Speculative_decode_Echo/mvss_ext')
         from sglang_mvss_gate import Gate
         _mvss_gate_singleton = Gate.from_env()
         print(f'[MVSS] gate initialized: {_mvss_gate_singleton}', flush=True)
@@ -669,6 +732,17 @@ class EagleDraftWorker(EagleDraftWorkerBase):
 
         maybe_detect_nan(topk_p, "draft_forward: NaN in initial topk_p from spec_info")
 
+        # FEATURE_LOG only: clear at the TOP of every call, not just the
+        # scatter block at the bottom -- the topk==1 fast-path early returns
+        # (draft_tokens_topk1 / topk1_chain_fits) skip past that scatter
+        # entirely, and without this a stale prior call's features would get
+        # silently joined against the CURRENT call's accept_lens at the
+        # forward_batch_generation call site.
+        if _feature_log_on:
+            self._feature_log_pending = None
+        if _tree_dump_on:
+            self._tree_dump_pending = None
+
         if self.hot_token_id is not None:
             topk_index = self.hot_token_id[topk_index]
 
@@ -718,8 +792,37 @@ class EagleDraftWorker(EagleDraftWorkerBase):
             draft_tokens_topk1 is None
             and not self.server_args.speculative_use_rejection_sampling
         )
+        # Dynamic budget (opt-in, see sglang_budget_gate.py docstring): read
+        # KV occupancy once per draft call, not per depth-step (it barely
+        # moves within one call and this keeps the per-step gate loop
+        # unchanged). available_size()/size are plain Python ints backed by
+        # host-side free-list bookkeeping -- no GPU->CPU sync, same sync-free
+        # discipline as the rest of this patch (see the nonzero() comment
+        # below for why that matters here).
+        _kv_occupancy = None
+        if _mvss_gate.dynamic_budget and self.token_to_kv_pool_allocator is not None:
+            _kv_pool_size = self.token_to_kv_pool_allocator.size
+            if _kv_pool_size:
+                _kv_occupancy = 1.0 - (
+                    self.token_to_kv_pool_allocator.available_size() / _kv_pool_size
+                )
+        # `entropy_v6` only: mean depth-0 entropy across the ACTIVE BATCH,
+        # read once per draft call from spec_info's topk_p (already row-
+        # aligned, (orig_bs, topk) -- this is the SAME tensor `confidence`
+        # falls back to at line ~938 when scores is None, i.e. the real
+        # depth-0 distribution, not yet touched by any gating). One extra
+        # .item() sync per draft_forward call (not per depth-step) --
+        # consistent with the existing "read once per call" budget this
+        # gate already spends on _kv_occupancy above.
+        _batch_h_mean = None
+        if _mvss_gate.mode == "entropy_v6" and self.topk > 1:
+            _p0 = topk_p.clamp_min(1e-30)
+            _p0 = _p0 / _p0.sum(dim=-1, keepdim=True)
+            _batch_h_mean = float((-(_p0 * _p0.log()).sum(dim=-1)).mean().item())
         # Budget pool, in row-steps. Step 0 has already committed _orig_bs rows.
-        _budget_max = int(round(_orig_bs * _mvss_gate.budget_depth))
+        _budget_max = int(round(
+            _orig_bs * _mvss_gate.effective_budget_depth(_kv_occupancy, _batch_h_mean)
+        ))
         _budget_used = _orig_bs
         _budget_depth_hist = []
         if _mvss_active:
@@ -730,6 +833,47 @@ class EagleDraftWorker(EagleDraftWorkerBase):
             cur_positions = forward_batch.positions.clone()
             orig_req_pool_indices = forward_batch.req_pool_indices
             orig_seq_lens = forward_batch.seq_lens
+            # `entropy_v1` only: running per-row sum of top-k-restricted
+            # entropy (nats), narrowed in lockstep with active_idx exactly
+            # like cur_positions. Zero cost for every other mode (computed
+            # only when _mvss_gate.mode == "entropy_v1", see below).
+            cur_entropy_sum = torch.zeros(_orig_bs, device=topk_p.device)
+            # `entropy_v5` only: per-row tau multiplier from THAT row's own
+            # depth-0 entropy, computed ONCE (at depth 0, before this
+            # request's first gate decision) and held fixed -- narrowed in
+            # lockstep with active_idx like cur_entropy_sum, but never
+            # recomputed at later depths. None until depth 0 actually runs;
+            # gate() below still guards on this being non-None.
+            _row_tau_mult = None
+            # FEATURE_LOG only: per-row running feature accumulators, narrowed
+            # in lockstep with active_idx (same pattern as cur_entropy_sum).
+            # depth_count tracks how many depths actually contributed (rows
+            # narrowed out partway through stop accumulating), for correct
+            # means -- mirrors how MAT divides by real verify rounds, not a
+            # fixed depth count.
+            if _feature_log_on:
+                _feat_h_sum = torch.zeros(_orig_bs, device=topk_p.device)
+                _feat_h_min = torch.full((_orig_bs,), float('inf'), device=topk_p.device)
+                _feat_pmax_sum = torch.zeros(_orig_bs, device=topk_p.device)
+                _feat_pmax_min = torch.full((_orig_bs,), float('inf'), device=topk_p.device)
+                _feat_margin_sum = torch.zeros(_orig_bs, device=topk_p.device)
+                _feat_depth_count = torch.zeros(_orig_bs, device=topk_p.device)
+                # Full-_orig_bs-width "final" snapshot, updated via scatter at
+                # EVERY depth (right before narrowing) for whichever rows are
+                # still active at that depth -- NOT just at end-of-loop.
+                # Without this, a row cut at depth 2 (the overwhelming
+                # majority under any real budget -- see the depth-3+
+                # exhaustion finding from scripts/diag_echo_full_scaling.py)
+                # would never appear in active_idx again and its accumulated
+                # features would be silently lost (scattered as NaN by a
+                # naive end-of-loop-only scatter). Caught via inspecting the
+                # first real dataset: 14516/14685 rows (98.8%) came back NaN.
+                _feat_h_sum_final = torch.zeros(_orig_bs, device=topk_p.device)
+                _feat_h_min_final = torch.full((_orig_bs,), float('inf'), device=topk_p.device)
+                _feat_pmax_sum_final = torch.zeros(_orig_bs, device=topk_p.device)
+                _feat_pmax_min_final = torch.full((_orig_bs,), float('inf'), device=topk_p.device)
+                _feat_margin_sum_final = torch.zeros(_orig_bs, device=topk_p.device)
+                _feat_depth_count_final = torch.zeros(_orig_bs, device=topk_p.device)
 
             def _scatter_full(tensor, fill_value):
                 """Place `tensor` (rows = active_idx) into a full-orig-batch
@@ -814,7 +958,82 @@ class EagleDraftWorker(EagleDraftWorkerBase):
                     confidence = topk_p[:, 0]
                 _max_rows = _budget_max - _budget_used
                 _conf_dump(i, confidence)
-                keep_mask = _mvss_gate.select(i, confidence, _max_rows)
+                # FEATURE_LOG only: H (top-k-restricted entropy, nats), Pmax
+                # (this step's own top-1 prob, non-cumulative), margin
+                # (top1-top2) -- computed from the same row-aligned `scores`/
+                # topk_p.unsqueeze(1) tensor entropy_v1 uses (see its comment
+                # below for why raw topk_p at this point isn't row-aligned).
+                # Accumulated into running sums/mins BEFORE this depth's gate
+                # decision narrows active_idx, then narrowed in lockstep
+                # exactly like cur_entropy_sum, so the accumulators always
+                # match whichever rows are still active.
+                if _feature_log_on:
+                    _fdist = scores if scores is not None else topk_p.unsqueeze(1)
+                    _fp_flat = _fdist.reshape(_fdist.shape[0], -1).clamp_min(1e-30)
+                    _fp = _fp_flat / _fp_flat.sum(dim=-1, keepdim=True)
+                    _fh = -(_fp * _fp.log()).sum(dim=-1)
+                    _fsorted = torch.sort(_fp, dim=-1, descending=True).values
+                    _fpmax = _fsorted[:, 0]
+                    _fmargin = _fpmax - _fsorted[:, 1] if _fsorted.shape[1] > 1 else torch.zeros_like(_fpmax)
+                    _feat_h_sum = _feat_h_sum + _fh
+                    _feat_h_min = torch.minimum(_feat_h_min, _fh)
+                    _feat_pmax_sum = _feat_pmax_sum + _fpmax
+                    _feat_pmax_min = torch.minimum(_feat_pmax_min, _fpmax)
+                    _feat_margin_sum = _feat_margin_sum + _fmargin
+                    _feat_depth_count = _feat_depth_count + 1.0
+                # `entropy_v1` only: top-k-restricted entropy of THIS row's
+                # candidate-continuation distribution, renormalized over the
+                # topk*topk (or topk at i==0) candidates the model actually
+                # materialized -- see select()'s docstring for why full-vocab
+                # entropy isn't available here. Deliberately uses `scores`
+                # (already (active_rows, ...)-shaped, the same tensor
+                # `confidence` is derived from two lines up), NOT raw
+                # `topk_p`: topk_p at this point in the loop is the model's
+                # (active_rows*topk, topk) leaf-slot output from the PREVIOUS
+                # forward (input to select_top_k_tokens, not row-aligned),
+                # so entropy over it would mix unrelated rows/slots -- a real
+                # shape+semantics bug caught via an actual crash
+                # (RuntimeError: tensor a (3) vs b (24)) during smoke testing.
+                # Summed into the running per-row accumulator BEFORE calling
+                # select(), so the score passed in reflects entropy through
+                # this step's pick, matching the formula's i=1..d sum.
+                if _mvss_gate.mode in ("entropy_v1", "entropy_v2", "entropy_v4"):
+                    _dist = scores if scores is not None else topk_p.unsqueeze(1)
+                    _p = _dist.reshape(_dist.shape[0], -1).clamp_min(1e-30)
+                    _p = _p / _p.sum(dim=-1, keepdim=True)
+                    cur_entropy_sum = cur_entropy_sum + (-(_p * _p.log()).sum(dim=-1))
+                    # step_top1: row-aligned best NEXT-step candidate
+                    # probability (non-cumulative, unlike confidence). Used
+                    # by entropy_v1's tau_ratio pruning and entropy_v4's
+                    # per-step floor; entropy_v2 doesn't need it for
+                    # selection (it uses `score` directly) but still passes
+                    # it through -- cheap (already computed for entropy) and
+                    # keeps one shared call signature.
+                    _step_top1 = _p.max(dim=-1).values
+                    keep_mask = _mvss_gate.select(
+                        i, confidence, _max_rows,
+                        entropy_sum=cur_entropy_sum, step_top1=_step_top1,
+                    )
+                elif _mvss_gate.mode == "entropy_v5":
+                    # Depth-0 only: capture THIS row's own entropy and derive
+                    # its fixed-for-the-request tau multiplier (see
+                    # row_tau_mult()'s docstring -- low depth-0 entropy ->
+                    # more permissive tau, high -> stricter). scores is None
+                    # at i==0 (first select_top_k_tokens call hasn't run
+                    # yet), so topk_p here IS the real row-aligned depth-0
+                    # distribution -- same fallback confidence already uses
+                    # two lines up. Later depths reuse the already-narrowed
+                    # _row_tau_mult unchanged (elif skips this block).
+                    if i == 0:
+                        _dist0 = topk_p.clamp_min(1e-30)
+                        _dist0 = _dist0 / _dist0.sum(dim=-1, keepdim=True)
+                        _h0 = -(_dist0 * _dist0.log()).sum(dim=-1)
+                        _row_tau_mult = _mvss_gate.row_tau_mult(_h0)
+                    keep_mask = _mvss_gate.select(
+                        i, confidence, _max_rows, row_tau_mult=_row_tau_mult,
+                    )
+                else:
+                    keep_mask = _mvss_gate.select(i, confidence, _max_rows)
                 # Always compute keep_local via nonzero() rather than gating on
                 # `bool(keep_mask.all())` first: that boolean-reduction forces
                 # its own GPU->CPU sync on every gated step, stacking on top of
@@ -827,6 +1046,17 @@ class EagleDraftWorker(EagleDraftWorkerBase):
                 keep_local = keep_mask.nonzero(as_tuple=True)[0]
                 _budget_used += keep_local.numel()
                 _budget_depth_hist.append(keep_local.numel())
+                if _feature_log_on:
+                    # Snapshot BEFORE narrowing, using the still-valid
+                    # pre-narrowing active_idx -- this depth's accumulated
+                    # state becomes each active row's "final" value unless a
+                    # later depth overwrites it (i.e. the row survives further).
+                    _feat_h_sum_final[active_idx] = _feat_h_sum
+                    _feat_h_min_final[active_idx] = _feat_h_min
+                    _feat_pmax_sum_final[active_idx] = _feat_pmax_sum
+                    _feat_pmax_min_final[active_idx] = _feat_pmax_min
+                    _feat_margin_sum_final[active_idx] = _feat_margin_sum
+                    _feat_depth_count_final[active_idx] = _feat_depth_count
                 if keep_local.numel() < keep_mask.shape[0]:
                     active_idx = active_idx[keep_local].contiguous()
                     cur_positions = (
@@ -835,6 +1065,22 @@ class EagleDraftWorker(EagleDraftWorkerBase):
                         .reshape(-1)
                         .contiguous()
                     )
+                    if _mvss_gate.mode in ("entropy_v1", "entropy_v2", "entropy_v4"):
+                        # (active_rows,) -- same b-axis indexing as active_idx
+                        # itself, not cur_positions' (b*topk,) row-major layout.
+                        cur_entropy_sum = cur_entropy_sum[keep_local].contiguous()
+                    if _mvss_gate.mode == "entropy_v5" and _row_tau_mult is not None:
+                        # Same narrowing pattern, but this tensor is never
+                        # recomputed after depth 0 -- just kept in sync with
+                        # whichever rows survive.
+                        _row_tau_mult = _row_tau_mult[keep_local].contiguous()
+                    if _feature_log_on:
+                        _feat_h_sum = _feat_h_sum[keep_local].contiguous()
+                        _feat_h_min = _feat_h_min[keep_local].contiguous()
+                        _feat_pmax_sum = _feat_pmax_sum[keep_local].contiguous()
+                        _feat_pmax_min = _feat_pmax_min[keep_local].contiguous()
+                        _feat_margin_sum = _feat_margin_sum[keep_local].contiguous()
+                        _feat_depth_count = _feat_depth_count[keep_local].contiguous()
                     topk_p = topk_p[keep_local].contiguous()
                     topk_index = topk_index[keep_local].contiguous()
                     # hidden_states and input_ids are (b*topk, ...) in row-major
@@ -980,6 +1226,21 @@ class EagleDraftWorker(EagleDraftWorkerBase):
                 forward_batch.positions.add_(1)
             if _mvss_active:
                 cur_positions = forward_batch.positions
+                # `entropy_v3` only: acts at GENERATION time, before this
+                # freshly-sampled topk_p feeds the NEXT iteration's
+                # select_top_k_tokens call. Confident rows (low entropy on
+                # their own distribution) get non-top1 columns suppressed,
+                # so select_top_k_tokens' own global top-k re-selection
+                # naturally starves their redundant branches and gives the
+                # freed width to rows that were actually uncertain -- see
+                # BudgetGate.narrow_width's docstring for the full mechanism
+                # and why this is scoped down from true per-row dynamic topk
+                # (which would need ragged tensors throughout the pipeline).
+                # topk==1 configs skip this: there's only one column, nothing
+                # to suppress (topk_p there is already a single-column
+                # ones_like from the fast path above).
+                if _mvss_gate.mode == "entropy_v3" and self.topk > 1:
+                    topk_p = _mvss_gate.narrow_width(topk_p)
             maybe_detect_oob(
                 topk_index,
                 0,
@@ -1017,6 +1278,72 @@ class EagleDraftWorker(EagleDraftWorkerBase):
         parent_list, top_scores_index, draft_tokens = organize_draft_results(
             score_list, token_list, parents_list, self.speculative_num_draft_tokens
         )
+
+        # TREE_DUMP only: capture the RAW per-depth tree (before
+        # organize_draft_results' own top-k compaction) -- token_list[d] is
+        # (orig_bs, topk^2 or topk) token ids at depth d, parents_list[d] the
+        # matching parent index within depth d-1's flattened row, score_list[d]
+        # the matching cumulative path score. Cut/padded rows show as -1e9
+        # score / token 0 (the _scatter_full fill values from the gate-active
+        # branch above) -- that IS the real tree shape difference between
+        # arms, kept as-is rather than filtered out. One row per request in
+        # _orig_bs order; stashed on self for the worker call site to join
+        # with accept_lens/generated text after verify.
+        if _tree_dump_on and _mvss_active:
+            self._tree_dump_pending = {
+                "mode": _mvss_gate.mode,
+                "orig_bs": _orig_bs,
+                "num_steps": self.speculative_num_steps,
+                "topk": self.topk,
+                "depths": [
+                    {
+                        "tokens": token_list[_d].tolist(),
+                        "parents": parents_list[_d].tolist() if _d < len(parents_list) else None,
+                        "scores": score_list[_d].tolist(),
+                    }
+                    for _d in range(len(token_list))
+                ],
+            }
+        elif _tree_dump_on:
+            self._tree_dump_pending = None
+
+        # FEATURE_LOG only: final snapshot for rows that survived every gate
+        # call and are still in active_idx when the loop exits (the in-loop
+        # snapshot above only fires inside the gate-decision block, which the
+        # last iteration -- i == speculative_num_steps-1 -- never reaches,
+        # it `break`s first). Uses the CURRENT (possibly-narrowed) accumulators
+        # and CURRENT active_idx, both still correctly paired at this point.
+        if _feature_log_on and _mvss_active:
+            _feat_h_sum_final[active_idx] = _feat_h_sum
+            _feat_h_min_final[active_idx] = _feat_h_min
+            _feat_pmax_sum_final[active_idx] = _feat_pmax_sum
+            _feat_pmax_min_final[active_idx] = _feat_pmax_min
+            _feat_margin_sum_final[active_idx] = _feat_margin_sum
+            _feat_depth_count_final[active_idx] = _feat_depth_count
+
+        # Scatter the _final accumulators (already full-_orig_bs width, one
+        # write per row from whichever depth it was last active at -- NOT a
+        # scatter of the live end-of-loop accumulators, which would silently
+        # lose every row cut before the last depth; see the in-loop snapshot
+        # comment above for how that NaN bug was caught). Stashed on self
+        # rather than returned: draft()'s return signature is load-bearing
+        # stock-code contract (build_eagle_verify_input's positional args),
+        # not something to perturb for a debug feature.
+        # EAGLEWorkerV2.forward_batch_generation reads
+        # self.draft_worker._feature_log_pending after this call.
+        if _feature_log_on and _mvss_active:
+            _dc = _feat_depth_count_final.clamp_min(1.0)
+            self._feature_log_pending = {
+                "mode": _mvss_gate.mode,
+                "h_mean": (_feat_h_sum_final / _dc).tolist(),
+                "h_min": _feat_h_min_final.tolist(),
+                "pmax_mean": (_feat_pmax_sum_final / _dc).tolist(),
+                "pmax_min": _feat_pmax_min_final.tolist(),
+                "margin_mean": (_feat_margin_sum_final / _dc).tolist(),
+                "depth_reached": _feat_depth_count_final.tolist(),
+            }
+        elif _feature_log_on:
+            self._feature_log_pending = None
 
         return parent_list, top_scores_index, draft_tokens, draft_probs
 
@@ -1477,6 +1804,54 @@ class EAGLEWorkerV2(BaseSpecWorker):
             assert verify_input.is_verify_input()
             batch.spec_info = verify_input
             batch_output = self.verify(batch)
+            # FEATURE_LOG only: join this call's per-row draft-time features
+            # (stashed by draft_forward on self.draft_worker) against
+            # batch_output.accept_lens -- already a first-class
+            # GenerationBatchResult field, no new patching of stock SGLang
+            # code needed (accept_index, exact per-node accept/reject, is
+            # NOT exposed the same way -- it's local inside run_eagle_verify
+            # in eagle_worker_common.py; per-request accept_lens is the
+            # ground truth actually available here). Row order is stable:
+            # same batch, no reordering between draft() and verify().
+            if _feature_log_on:
+                _pending = getattr(self.draft_worker, '_feature_log_pending', None)
+                if _pending is not None and batch_output.accept_lens is not None:
+                    _accept_lens = batch_output.accept_lens.tolist()
+                    _rows = []
+                    for _ri, _al in enumerate(_accept_lens):
+                        _rows.append({
+                            "mode": _pending["mode"],
+                            "accept_len": _al,
+                            "h_mean": _pending["h_mean"][_ri],
+                            "h_min": _pending["h_min"][_ri],
+                            "pmax_mean": _pending["pmax_mean"][_ri],
+                            "pmax_min": _pending["pmax_min"][_ri],
+                            "margin_mean": _pending["margin_mean"][_ri],
+                            "depth_reached": _pending["depth_reached"][_ri],
+                        })
+                    _feature_log_write(_rows)
+                self.draft_worker._feature_log_pending = None
+            # TREE_DUMP only: same join pattern as FEATURE_LOG above, but
+            # carries the full per-depth tree structure instead of scalar
+            # aggregates. accept_lens gives each request's accepted-token
+            # COUNT (real, from verify) -- the actual accepted TOKEN TEXT is
+            # deliberately left to the analysis script via the HTTP response
+            # text (matched by request order in the same batch), not
+            # reconstructed here from predict/accept_index (accept_index
+            # itself isn't exposed -- see the FEATURE_LOG comment above).
+            if _tree_dump_on:
+                _tpending = getattr(self.draft_worker, '_tree_dump_pending', None)
+                if _tpending is not None and batch_output.accept_lens is not None:
+                    _accept_lens2 = batch_output.accept_lens.tolist()
+                    _tree_dump_write([{
+                        "mode": _tpending["mode"],
+                        "orig_bs": _tpending["orig_bs"],
+                        "num_steps": _tpending["num_steps"],
+                        "topk": _tpending["topk"],
+                        "depths": _tpending["depths"],
+                        "accept_lens": _accept_lens2,
+                    }])
+                self.draft_worker._tree_dump_pending = None
             # Publish before draft_extend so the fence is at verify-end.
             if on_publish is not None:
                 on_publish(batch_output.new_seq_lens)
