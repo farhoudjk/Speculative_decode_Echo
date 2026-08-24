@@ -1,0 +1,155 @@
+{
+  "meta": {
+    "model": "meta-llama/Llama-3.1-8B-Instruct target + lmsys/SGLang-EAGLE3-Llama-3.1-8B-Instruct-SpecForge draft",
+    "gpu": "L40S 46GB",
+    "dataset": "humaneval",
+    "entropy_v6_h_ref": 1.5914,
+    "mem_fraction_static_by_n": {
+      "32": 0.8,
+      "64": 0.8,
+      "128": 0.7,
+      "256": 0.52
+    },
+    "mt": 256,
+    "npass": 5,
+    "methodology": "paired per-pass mean percentage diff (not diff of independently-taken medians)",
+    "note": "n256_rate8 and n256_rate16 are both PARTIAL (2 passes instead of 5, see _partial/_npass flags on those cells) -- stopped early at explicit user request rather than waiting for the full 5-pass n=256 cells to finish (each pass ~2-3min at this batch size due to KV-throttled admission, same pattern as GSM8K n=256). All other 14 cells are full 5-pass results.",
+    "script": "scripts/diag_entropy_v6_llama31_humaneval.py"
+  },
+  "entropy_v6": {
+    "results": {
+      "n32_rate0": {
+        "mat": 12.06,
+        "throughput": 7.99,
+        "e2e_p50": -14.92,
+        "e2e_p95": -8.79,
+        "itl_mean": -2.61,
+        "itl_p95": 0.33
+      },
+      "n32_rate4": {
+        "mat": 11.93,
+        "throughput": 7.87,
+        "e2e_p50": -15.07,
+        "e2e_p95": -9.72,
+        "itl_mean": -4.38,
+        "itl_p95": -3.56
+      },
+      "n32_rate8": {
+        "mat": 12.98,
+        "throughput": 7.92,
+        "e2e_p50": -12.63,
+        "e2e_p95": -9.12,
+        "itl_mean": -1.39,
+        "itl_p95": 7.11
+      },
+      "n32_rate16": {
+        "mat": 11.18,
+        "throughput": 7.41,
+        "e2e_p50": -13.36,
+        "e2e_p95": -7.56,
+        "itl_mean": -2.57,
+        "itl_p95": 2.42
+      },
+      "n64_rate0": {
+        "mat": 14.44,
+        "throughput": 13.34,
+        "e2e_p50": -15.79,
+        "e2e_p95": -12.35,
+        "itl_mean": -3.45,
+        "itl_p95": -1.09
+      },
+      "n64_rate4": {
+        "mat": 14.26,
+        "throughput": 11.22,
+        "e2e_p50": -21.38,
+        "e2e_p95": -14.34,
+        "itl_mean": -8.6,
+        "itl_p95": -5.53
+      },
+      "n64_rate8": {
+        "mat": 14.44,
+        "throughput": 10.85,
+        "e2e_p50": -15.67,
+        "e2e_p95": -12.17,
+        "itl_mean": -2.2,
+        "itl_p95": 2.32
+      },
+      "n64_rate16": {
+        "mat": 13.76,
+        "throughput": 8.41,
+        "e2e_p50": -13.07,
+        "e2e_p95": -9.42,
+        "itl_mean": -0.8,
+        "itl_p95": 2.96
+      },
+      "n128_rate0": {
+        "mat": 13.41,
+        "throughput": 7.44,
+        "e2e_p50": -8.48,
+        "e2e_p95": -7.42,
+        "itl_mean": 3.09,
+        "itl_p95": -16.77
+      },
+      "n128_rate4": {
+        "mat": 12.57,
+        "throughput": 9.7,
+        "e2e_p50": -25.28,
+        "e2e_p95": -20.77,
+        "itl_mean": -14.99,
+        "itl_p95": -12.19
+      },
+      "n128_rate8": {
+        "mat": 13.13,
+        "throughput": 8.48,
+        "e2e_p50": -12.87,
+        "e2e_p95": -10.46,
+        "itl_mean": -1.85,
+        "itl_p95": 5.38
+      },
+      "n128_rate16": {
+        "mat": 13.45,
+        "throughput": 8.78,
+        "e2e_p50": -10.21,
+        "e2e_p95": -9.31,
+        "itl_mean": 0.97,
+        "itl_p95": 4.41
+      },
+      "n256_rate0": {
+        "mat": 14.02,
+        "throughput": 11.84,
+        "e2e_p50": -12.95,
+        "e2e_p95": -10.89,
+        "itl_mean": -0.39,
+        "itl_p95": -0.92
+      },
+      "n256_rate4": {
+        "mat": 13.95,
+        "throughput": 11.85,
+        "e2e_p50": -18.51,
+        "e2e_p95": -18.99,
+        "itl_mean": -3.98,
+        "itl_p95": 2.58
+      },
+      "n256_rate8": {
+        "mat": 13.66,
+        "throughput": 12.14,
+        "e2e_p50": -17.16,
+        "e2e_p95": -14.91,
+        "itl_mean": -0.15,
+        "itl_p95": 1.41,
+        "_partial": true,
+        "_npass": 2
+      },
+      "n256_rate16": {
+        "mat": 14.05,
+        "throughput": 14.48,
+        "e2e_p50": -17.01,
+        "e2e_p95": -14.71,
+        "itl_mean": -1.91,
+        "itl_p95": 4.64,
+        "_partial": true,
+        "_npass": 2
+      }
+    }
+  }
+}

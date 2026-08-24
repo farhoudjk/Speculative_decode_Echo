@@ -1,0 +1,3 @@
+[n= 32 rate 0 pass0] entropy_v6   MAT=5.1072 tput= 799.90 e2e_p50= 9419.9ms e2e_p95=10164.0ms itl_mean=180.02ms itl_p95=190.44ms fail=0
+[n= 32 rate 0 pass0] echo_full    MAT=4.3551 tput= 681.95 e2e_p50=11094.8ms e2e_p95=11633.5ms itl_mean=181.77ms itl_p95=190.66ms fail=0
+[n= 32 rate 0 pass1] echo_full    MAT=4.3551 tput= 695.56 e2e_p50=11158.6ms e2e_p95=11696.6ms itl_mean=182.79ms itl_p95=191.10ms fail=0

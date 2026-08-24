@@ -1,0 +1,28 @@
+[easy   bd= 2 pass0] MAT=3.0408 tput= 401.03 e2e_p50= 9553.3ms sm%= 86.8 fail=0
+[easy   bd= 2 pass1] MAT=3.1508 tput= 410.01 e2e_p50= 9453.2ms sm%= 87.3 fail=0
+[easy   bd= 2 pass2] MAT=3.1339 tput= 417.92 e2e_p50= 9223.9ms sm%= 87.1 fail=0
+[easy   bd= 2 pass3] MAT=3.0983 tput= 418.02 e2e_p50= 9408.4ms sm%= 87.1 fail=0
+[easy   bd= 2 pass4] MAT=3.1752 tput= 431.88 e2e_p50= 8924.1ms sm%= 86.6 fail=0
+  === easy bd=2 MEDIAN: MAT=3.1339 tput=417.92 e2e_p50=9408.4ms sm%=87.1 ===
+
+[easy   bd= 3 pass0] MAT=3.8605 tput= 523.61 e2e_p50= 7402.8ms sm%= 86.3 fail=0
+[easy   bd= 3 pass1] MAT=3.8138 tput= 514.32 e2e_p50= 7568.7ms sm%= 86.5 fail=0
+[easy   bd= 3 pass2] MAT=3.8496 tput= 521.01 e2e_p50= 7394.1ms sm%= 86.3 fail=0
+[easy   bd= 3 pass3] MAT=3.8245 tput= 517.25 e2e_p50= 7478.0ms sm%= 86.5 fail=0
+[easy   bd= 3 pass4] MAT=3.7612 tput= 500.39 e2e_p50= 7529.4ms sm%= 85.5 fail=0
+  === easy bd=3 MEDIAN: MAT=3.8245 tput=517.25 e2e_p50=7478.0ms sm%=86.3 ===
+
+[easy   bd= 4 pass0] MAT=4.4522 tput= 596.44 e2e_p50= 6473.7ms sm%= 84.9 fail=0
+[easy   bd= 4 pass1] MAT=4.5310 tput= 615.33 e2e_p50= 6335.8ms sm%= 85.8 fail=0
+[easy   bd= 4 pass2] MAT=4.3901 tput= 573.79 e2e_p50= 6448.6ms sm%= 84.8 fail=0
+[easy   bd= 4 pass3] MAT=4.5663 tput= 605.29 e2e_p50= 6202.9ms sm%= 84.8 fail=0
+[easy   bd= 4 pass4] MAT=4.4090 tput= 595.95 e2e_p50= 6512.6ms sm%= 85.7 fail=0
+  === easy bd=4 MEDIAN: MAT=4.4522 tput=596.44 e2e_p50=6448.6ms sm%=84.9 ===
+
+[easy   bd= 5 pass0] MAT=4.7517 tput= 631.35 e2e_p50= 5955.4ms sm%= 84.9 fail=0
+[easy   bd= 5 pass1] MAT=4.8995 tput= 648.76 e2e_p50= 5834.0ms sm%= 85.2 fail=0
+[easy   bd= 5 pass2] MAT=4.8937 tput= 648.92 e2e_p50= 5918.5ms sm%= 85.0 fail=0
+[easy   bd= 5 pass3] MAT=4.9409 tput= 646.27 e2e_p50= 5836.4ms sm%= 85.0 fail=0
+[easy   bd= 5 pass4] MAT=4.7795 tput= 634.75 e2e_p50= 5898.2ms sm%= 84.6 fail=0
+  === easy bd=5 MEDIAN: MAT=4.8937 tput=646.27 e2e_p50=5898.2ms sm%=85.0 ===
+

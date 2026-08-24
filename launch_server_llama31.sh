@@ -7,6 +7,12 @@
 set -e
 
 export SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1
+# Missing on the first several boots of this script -- Qwen3/DeepSeek launch
+# scripts both set this already. Without it, n=128 OOM'd at mem-fraction
+# 0.80, 0.75, AND 0.70 in a row, each time on the very first prefill batch
+# with "N GiB reserved by PyTorch but unallocated" in the error -- classic
+# fragmentation, not a real capacity ceiling.
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 
 python -m sglang.launch_server \
   --model-path meta-llama/Llama-3.1-8B-Instruct \

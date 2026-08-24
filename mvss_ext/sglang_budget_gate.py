@@ -410,6 +410,57 @@ class BudgetGate:
     entropy_v6_depth_min_scale: float = 0.6
     entropy_v6_depth_max_scale: float = 1.5
     entropy_v6_sensitivity: float = 0.5
+    # See effective_budget_depth()'s docstring: flips the sign of the
+    # h_mean-vs-h_ref delta. Default False reproduces the original
+    # (empirically backwards, per the 15-bin Llama-3.1 measurement)
+    # direction unchanged for every existing script/result.
+    entropy_v6_reversed: bool = False
+    # entropy_v8: DISCRETE threshold-based depth selection, not a continuous
+    # scale -- explicit user request after the linear entropy_v6 formula
+    # (both directions tried, see entropy_v6_reversed) showed no clean fit
+    # to the real 15-bin winner data on either MAT or throughput (best fit
+    # 10/15 bins within 1 step; correlation(h_mean, bd9-bd7 advantage) was
+    # weak in BOTH metrics, r=-0.197 MAT / r=-0.253 throughput -- neither
+    # supports a monotonic relationship). This mode instead directly picks
+    # one of three USER-SPECIFIED static depths by which tercile of the
+    # measured h_mean range the active batch falls into: batch_h_mean <
+    # entropy_v8_low_cut -> entropy_v8_bd_low; entropy_v8_low_cut <= h <
+    # entropy_v8_high_cut -> entropy_v8_bd_mid; h >= entropy_v8_high_cut ->
+    # entropy_v8_bd_high. Defaults (cuts at the real 15-bin tercile
+    # boundaries 1.428/1.607, low=9/mid=8/high=7) encode the DIRECTION the
+    # user asked to test -- low entropy gets the DEEPEST budget, high
+    # entropy the SHALLOWEST -- opposite to entropy_v6's original
+    # low-entropy-deeper assumption; the 15-bin data didn't clearly support
+    # either direction, so this is a hypothesis to test, not a fit.
+    entropy_v8_low_cut: float = 1.428
+    entropy_v8_high_cut: float = 1.607
+    entropy_v8_bd_low: float = 9.0
+    entropy_v8_bd_mid: float = 8.0
+    entropy_v8_bd_high: float = 7.0
+
+    # entropy_v10: a real "lightweight classifier" instead of entropy_v8's
+    # hand-picked tercile cuts -- a single-split (depth-1) decision tree,
+    # FIT (not guessed) by exhaustive threshold search over the 45-entropy-
+    # bin measurement (results/entropy_v8_v9_vs_static_by_bin45_util.json,
+    # n=16, rate=0, Llama-3.1-8B), maximizing mean MAT of the resulting two
+    # leaves. A depth-2 tree (3 leaves, thresholds 1.586/1.707) was also fit
+    # and scored only marginally better in-sample (avg MAT 4.2473 vs
+    # 4.2456) while its 3rd leaf covers just 7 of 45 bins -- too little
+    # support to trust over the 1-split tree's cleaner generalization, so
+    # 1-split was kept. Cross-validated leave-one-bin-out: avg MAT on the
+    # held-out bin = 4.2402, close to the in-sample 4.2456, confirming this
+    # is a real fit and not overfitting to per-bin noise (unlike entropy_v6's
+    # continuous formula, which fit theory but lost live). For comparison:
+    # const bd7=4.1483, bd8=4.2208, bd9=4.2318 (best static), entropy_v10
+    # (this mode)=4.2456, oracle (perfect per-bin choice, unreachable)=4.2897.
+    # The single learned split (1.586) is notably close to entropy_v8's
+    # high_cut (1.607) but collapses the low/mid terciles into one bd9
+    # region -- the data doesn't support a separate bd8 middle band once fit
+    # honestly rather than assumed. entropy_v10 uses echo_full's plain
+    # row-survival rule, same relationship entropy_v8 has to echo_full.
+    entropy_v10_split: float = 1.5862
+    entropy_v10_bd_low: float = 9.0   # batch_h_mean < entropy_v10_split
+    entropy_v10_bd_high: float = 7.0  # batch_h_mean >= entropy_v10_split
 
     @classmethod
     def from_env(cls) -> "BudgetGate":
@@ -450,6 +501,15 @@ class BudgetGate:
             entropy_v6_depth_min_scale=float(d.get("entropy_v6_depth_min_scale", 0.6)),
             entropy_v6_depth_max_scale=float(d.get("entropy_v6_depth_max_scale", 1.5)),
             entropy_v6_sensitivity=float(d.get("entropy_v6_sensitivity", 0.5)),
+            entropy_v6_reversed=bool(d.get("entropy_v6_reversed", False)),
+            entropy_v8_low_cut=float(d.get("entropy_v8_low_cut", 1.428)),
+            entropy_v8_high_cut=float(d.get("entropy_v8_high_cut", 1.607)),
+            entropy_v8_bd_low=float(d.get("entropy_v8_bd_low", 9.0)),
+            entropy_v8_bd_mid=float(d.get("entropy_v8_bd_mid", 8.0)),
+            entropy_v8_bd_high=float(d.get("entropy_v8_bd_high", 7.0)),
+            entropy_v10_split=float(d.get("entropy_v10_split", 1.5862)),
+            entropy_v10_bd_low=float(d.get("entropy_v10_bd_low", 9.0)),
+            entropy_v10_bd_high=float(d.get("entropy_v10_bd_high", 7.0)),
         )
 
     def effective_budget_depth(self, kv_occupancy: float | None, batch_h_mean: float | None = None) -> float:
@@ -473,13 +533,27 @@ class BudgetGate:
 
         entropy_v6: batch_h_mean is the ACTIVE batch's mean depth-0 entropy
         (a request-DIFFICULTY signal, not a resource-pressure one -- the
-        thing dynamic_budget was missing, see its rejection note). Low mean
-        H (mostly-confident batch) scales budget_depth UP toward
-        entropy_v6_depth_max_scale (affordable to go deeper); high mean H
-        scales it DOWN toward entropy_v6_depth_min_scale (spend the pool on
-        width instead). Linear in (batch_h_mean - entropy_v6_h_ref), clamped
-        to the scale bounds -- same shape as the kv_occupancy interpolation
-        above, different signal and different direction of effect.
+        thing dynamic_budget was missing, see its rejection note). Default
+        direction (entropy_v6_reversed=False): low mean H (mostly-confident
+        batch) scales budget_depth UP toward entropy_v6_depth_max_scale
+        (affordable to go deeper); high mean H scales it DOWN toward
+        entropy_v6_depth_min_scale (spend the pool on width instead).
+
+        entropy_v6_reversed=True flips this. Added after a real 15-entropy-
+        bin measurement (results/entropy_v6_vs_static_by_bin.json, n=16,
+        rate=0, Llama-3.1-8B) found the ORIGINAL direction empirically
+        backwards on this model/task: correlation(h_mean, echo_full_bd9_MAT
+        - echo_full_bd7_MAT) = -0.197 (weak, but the WRONG sign for "high
+        entropy favors shallower depth" -- if anything bd9, the deepest
+        static option tested, won more often at HIGH entropy bins, not low
+        ones: 5/15 bins overall, concentrated at h>1.6). Fitting the
+        original (non-reversed) formula's effective-depth-per-bin against
+        each bin's real best static bd matched only 7/15 bins within 1 step;
+        the reversed direction (same h_ref, same |sensitivity|, just
+        negated) matched 10/15 -- a real, if imperfect, improvement grounded
+        in measurement, not re-derived from theory. Still linear in
+        batch_h_mean vs entropy_v6_h_ref, clamped to the scale bounds --
+        only the sign of the delta differs.
         """
         if self.dynamic_budget and kv_occupancy is not None:
             if kv_occupancy <= self.kv_low:
@@ -490,11 +564,39 @@ class BudgetGate:
                 frac = (kv_occupancy - self.kv_low) / (self.kv_high - self.kv_low)
                 scale = 1.0 - frac * (1.0 - self.depth_min_scale)
             return self.budget_depth * scale
-        if self.mode == "entropy_v6" and batch_h_mean is not None:
-            delta = (self.entropy_v6_h_ref - batch_h_mean) * self.entropy_v6_sensitivity
-            scale = 1.0 + delta  # H below ref -> scale > 1 (deeper); H above ref -> scale < 1 (shallower)
+        if self.mode in ("entropy_v6", "entropy_v7") and batch_h_mean is not None:
+            # entropy_v7 uses the IDENTICAL dynamic-budget formula as
+            # entropy_v6 -- only its row-selection rule in select() differs
+            # (entropy_v2's score/floor instead of echo_full's plain tau
+            # threshold). Same h_ref/sensitivity/scale-bounds/reversed fields
+            # are reused for both modes; there's no separate entropy_v7_h_ref.
+            sign = -1.0 if self.entropy_v6_reversed else 1.0
+            delta = sign * (self.entropy_v6_h_ref - batch_h_mean) * self.entropy_v6_sensitivity
+            scale = 1.0 + delta  # non-reversed: H below ref -> deeper. reversed: H above ref -> deeper.
             scale = max(self.entropy_v6_depth_min_scale, min(self.entropy_v6_depth_max_scale, scale))
             return self.budget_depth * scale
+        if self.mode in ("entropy_v8", "entropy_v9") and batch_h_mean is not None:
+            # Discrete tercile threshold selection -- see entropy_v8_low_cut
+            # etc.'s field comment for why this replaced the continuous
+            # linear formula. self.budget_depth is IGNORED here (the three
+            # entropy_v8_bd_* fields are the whole policy). entropy_v9
+            # shares this IDENTICAL threshold depth choice with entropy_v8
+            # -- only its row-selection rule in select() differs (entropy_v2's
+            # score/floor, same relationship entropy_v7 has to entropy_v6).
+            if batch_h_mean < self.entropy_v8_low_cut:
+                return self.entropy_v8_bd_low
+            elif batch_h_mean < self.entropy_v8_high_cut:
+                return self.entropy_v8_bd_mid
+            else:
+                return self.entropy_v8_bd_high
+        if self.mode == "entropy_v10" and batch_h_mean is not None:
+            # Single learned split (see entropy_v10_split's field comment for
+            # how it was fit). self.budget_depth is IGNORED here, same
+            # pattern as entropy_v8/v9.
+            if batch_h_mean < self.entropy_v10_split:
+                return self.entropy_v10_bd_low
+            else:
+                return self.entropy_v10_bd_high
         return self.budget_depth
 
     def row_tau_mult(self, h0: torch.Tensor) -> torch.Tensor:
@@ -654,17 +756,18 @@ class BudgetGate:
             # collapse onto echo_full's behaviour the way priced_scaled_full
             # does.
             mask = confidence > (self.floor_scale * _tau_at(self.tau, depth))
-        elif self.mode in ("echo_full", "entropy_v3", "entropy_v6"):
-            # entropy_v3 and entropy_v6 both deliberately reuse echo_full's
-            # row-survival rule UNCHANGED -- their own contribution happens
-            # elsewhere (entropy_v3: generation-time width narrowing, see
-            # narrow_width; entropy_v6: budget_depth itself is scaled by
+        elif self.mode in ("echo_full", "entropy_v3", "entropy_v6", "entropy_v8", "entropy_v10"):
+            # entropy_v3, entropy_v6, entropy_v8, and entropy_v10 all
+            # deliberately reuse echo_full's row-survival rule UNCHANGED --
+            # their own contribution happens elsewhere (entropy_v3:
+            # generation-time width narrowing, see narrow_width;
+            # entropy_v6/v8/v10: budget_depth itself is chosen/scaled by
             # active-batch difficulty BEFORE this call, see
             # effective_budget_depth -- by the time select() runs, max_rows
-            # already reflects that scaling, so the row-survival RULE here
-            # is identical to echo_full's). Isolating each mode's new
-            # mechanism to one variable: any measured difference vs
-            # echo_full is attributable to that mechanism alone.
+            # already reflects that choice, so the row-survival RULE here is
+            # identical to echo_full's). Isolating each mode's new mechanism
+            # to one variable: any measured difference vs echo_full is
+            # attributable to that mechanism alone.
             if depth in self.tau:
                 mask = confidence > self.tau[depth]
             else:
@@ -735,6 +838,42 @@ class BudgetGate:
                 score = (log_conf - self.entropy_lambda * entropy_sum) / d
                 mask = score > self.entropy_score_floor
                 confidence = score  # rank contested rows by score under the cap, same pattern as entropy_v1
+        elif self.mode == "entropy_v7":
+            # entropy_v2's row-selection rule (entropy-penalized score vs an
+            # ABSOLUTE floor -- see entropy_v2's comment above for why this
+            # beats tau_ratio's batch-relative pruning) COMBINED with
+            # entropy_v6's dynamic budget_depth (effective_budget_depth()
+            # already reads self.mode in ("entropy_v6","entropy_v7") and
+            # applies the identical h_ref-centered scaling to max_rows
+            # before select() is ever called here). These two mechanisms are
+            # orthogonal: v2 changes WHICH rows survive at each depth: v6
+            # changes HOW MUCH depth budget the whole batch gets. Sharing
+            # v2's exact selection code (not a re-derivation) so any future
+            # v2 tuning stays in sync automatically.
+            if entropy_sum is None or step_top1 is None:
+                mask = confidence > 0  # degrade path, same as entropy_v1/v2
+            else:
+                d = depth + 1
+                log_conf = torch.log(confidence.clamp_min(1e-30))
+                score = (log_conf - self.entropy_lambda * entropy_sum) / d
+                mask = score > self.entropy_score_floor
+                confidence = score  # rank contested rows by score under the cap, same as entropy_v2
+        elif self.mode == "entropy_v9":
+            # entropy_v2's row-selection rule (identical to entropy_v7's
+            # branch above) COMBINED with entropy_v8's DISCRETE threshold
+            # depth choice instead of entropy_v6's continuous formula --
+            # effective_budget_depth() already reads self.mode in
+            # ("entropy_v8","entropy_v9") and applies the tercile threshold
+            # to max_rows before select() runs here. Same relationship as
+            # entropy_v7-to-entropy_v6, just against v8 instead.
+            if entropy_sum is None or step_top1 is None:
+                mask = confidence > 0  # degrade path, same as entropy_v1/v2/v7
+            else:
+                d = depth + 1
+                log_conf = torch.log(confidence.clamp_min(1e-30))
+                score = (log_conf - self.entropy_lambda * entropy_sum) / d
+                mask = score > self.entropy_score_floor
+                confidence = score  # rank contested rows by score under the cap, same as entropy_v2/v7
         elif self.mode == "entropy_v4":
             # Per-step floor: cut the instant THIS depth's step_top1 (the
             # draft model's own top-1 probability for its freshest pick,
@@ -798,7 +937,7 @@ class BudgetGate:
         # Equivalent selection: kept rows can never win the topk (they're
         # -inf), so the result is exactly the top-`slack` rows among the ones
         # tau_d cut, same as the index-gather version, at lower dispatch cost.
-        if self.mode in ("echo_full", "echo_dense", "priced_scaled_full", "entropy_v3", "entropy_v6") and kept < max_rows:
+        if self.mode in ("echo_full", "echo_dense", "priced_scaled_full", "entropy_v3", "entropy_v6", "entropy_v8", "entropy_v10") and kept < max_rows:
             slack = max_rows - kept
             revival_scores = confidence.masked_fill(mask, float("-inf"))
             revive_idx = torch.topk(revival_scores, min(slack, n)).indices

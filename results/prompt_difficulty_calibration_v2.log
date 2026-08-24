@@ -1,0 +1,15 @@
+[gsm8k] 0/64 done
+[gsm8k] 16/64 done
+[gsm8k] 32/64 done
+[gsm8k] 48/64 done
+=== gsm8k: n=64, h_mean range [1.046, 1.626], median=1.413 ===
+[humaneval] 0/64 done
+[humaneval] 16/64 done
+[humaneval] 32/64 done
+[humaneval] 48/64 done
+=== humaneval: n=64, h_mean range [1.068, 1.736], median=1.422 ===
+[alpaca] 0/64 done
+[alpaca] 16/64 done
+[alpaca] 32/64 done
+[alpaca] 48/64 done
+=== alpaca: n=64, h_mean range [1.332, 1.845], median=1.695 ===

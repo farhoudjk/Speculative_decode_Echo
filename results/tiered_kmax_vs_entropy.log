@@ -1,0 +1,55 @@
+[easy   pass0] echo_full_bd7    MAT=5.7287 tput= 732.27 e2e_p50= 4854.1ms fail=0
+[easy   pass0] echo_full_bd8    MAT=5.6110 tput= 701.60 e2e_p50= 4885.5ms fail=0
+[easy   pass0] echo_full_bd9    MAT=5.6110 tput= 717.97 e2e_p50= 4707.5ms fail=0
+[easy   pass0] echo_full_bd10   MAT=5.4324 tput= 698.73 e2e_p50= 4912.9ms fail=0
+[easy   pass0] entropy_v6       MAT=5.8099 tput= 709.23 e2e_p50= 4750.6ms fail=0
+[easy   pass1] echo_full_bd8    MAT=5.5577 tput= 681.27 e2e_p50= 5169.1ms fail=0
+[easy   pass1] echo_full_bd9    MAT=5.7287 tput= 727.96 e2e_p50= 4993.0ms fail=0
+[easy   pass1] echo_full_bd10   MAT=5.9883 tput= 782.77 e2e_p50= 4671.5ms fail=0
+[easy   pass1] entropy_v6       MAT=5.5277 tput= 695.09 e2e_p50= 5073.8ms fail=0
+[easy   pass1] echo_full_bd7    MAT=5.4613 tput= 707.63 e2e_p50= 5141.3ms fail=0
+[easy   pass2] echo_full_bd9    MAT=6.0324 tput= 756.06 e2e_p50= 4626.8ms fail=0
+[easy   pass2] echo_full_bd10   MAT=5.9020 tput= 723.08 e2e_p50= 4529.2ms fail=0
+[easy   pass2] entropy_v6       MAT=6.1317 tput= 751.41 e2e_p50= 4626.0ms fail=0
+[easy   pass2] echo_full_bd7    MAT=5.4324 tput= 701.07 e2e_p50= 5225.1ms fail=0
+[easy   pass2] echo_full_bd8    MAT=5.9708 tput= 744.13 e2e_p50= 4665.3ms fail=0
+[easy   pass3] echo_full_bd10   MAT=5.5728 tput= 693.28 e2e_p50= 4913.2ms fail=0
+[easy   pass3] entropy_v6       MAT=5.7047 tput= 734.59 e2e_p50= 4970.4ms fail=0
+[easy   pass3] echo_full_bd7    MAT=5.5956 tput= 724.13 e2e_p50= 4943.7ms fail=0
+[easy   pass3] echo_full_bd8    MAT=5.8431 tput= 736.75 e2e_p50= 4775.2ms fail=0
+[easy   pass3] echo_full_bd9    MAT=5.7772 tput= 714.29 e2e_p50= 5050.7ms fail=0
+[easy   pass4] entropy_v6       MAT=5.5501 tput= 708.62 e2e_p50= 5188.8ms fail=0
+[easy   pass4] echo_full_bd7    MAT=5.3613 tput= 664.69 e2e_p50= 5320.3ms fail=0
+[easy   pass4] echo_full_bd8    MAT=5.7447 tput= 700.21 e2e_p50= 4844.5ms fail=0
+[easy   pass4] echo_full_bd9    MAT=5.7690 tput= 720.02 e2e_p50= 4857.6ms fail=0
+[easy   pass4] echo_full_bd10   MAT=5.9105 tput= 731.15 e2e_p50= 4726.6ms fail=0
+
+=== easy tier: per-arm MEDIAN over 5 passes (n=16, rate=0) ===
+  echo_full_bd7    MAT=5.4613 tput= 707.63 e2e_p50= 5141.3ms
+  echo_full_bd8    MAT=5.7447 tput= 701.60 e2e_p50= 4844.5ms
+  echo_full_bd9    MAT=5.7690 tput= 720.02 e2e_p50= 4857.6ms
+  echo_full_bd10   MAT=5.9020 tput= 723.08 e2e_p50= 4726.6ms
+  entropy_v6       MAT=5.7047 tput= 709.23 e2e_p50= 4970.4ms
+
+[normal pass0] echo_full_bd7    MAT=4.1881 tput= 528.74 e2e_p50= 6777.9ms fail=0
+[normal pass0] echo_full_bd8    MAT=4.7906 tput= 640.74 e2e_p50= 6003.2ms fail=0
+[normal pass0] echo_full_bd9    MAT=4.6885 tput= 567.68 e2e_p50= 5534.4ms fail=0
+[normal pass0] echo_full_bd10   MAT=4.3482 tput= 548.00 e2e_p50= 6315.4ms fail=0
+[normal pass0] entropy_v6       MAT=4.1626 tput= 529.79 e2e_p50= 6715.6ms fail=0
+[normal pass1] echo_full_bd8    MAT=4.4912 tput= 553.87 e2e_p50= 5804.9ms fail=0
+[normal pass1] echo_full_bd9    MAT=4.5612 tput= 559.01 e2e_p50= 5846.5ms fail=0
+[normal pass1] echo_full_bd10   MAT=4.3344 tput= 526.88 e2e_p50= 6685.3ms fail=0
+[normal pass1] entropy_v6       MAT=4.0275 tput= 461.70 e2e_p50= 6289.2ms fail=0
+[normal pass1] echo_full_bd7    MAT=4.3528 tput= 540.69 e2e_p50= 6401.2ms fail=0
+[normal pass2] echo_full_bd9    MAT=3.7068 tput= 494.25 e2e_p50= 7593.8ms fail=0
+[normal pass2] echo_full_bd10   MAT=4.6405 tput= 562.58 e2e_p50= 5824.2ms fail=0
+[normal pass2] entropy_v6       MAT=4.3901 tput= 571.75 e2e_p50= 6776.0ms fail=0
+[normal pass2] echo_full_bd7    MAT=4.2402 tput= 532.93 e2e_p50= 6626.3ms fail=0
+[normal pass2] echo_full_bd8    MAT=4.1750 tput= 470.84 e2e_p50= 6315.1ms fail=0
+[normal pass3] echo_full_bd10   MAT=4.6230 tput= 563.37 e2e_p50= 5721.9ms fail=0
+[normal pass3] entropy_v6       MAT=4.2183 tput= 518.62 e2e_p50= 6834.8ms fail=0
+[normal pass3] echo_full_bd7    MAT=4.5110 tput= 556.82 e2e_p50= 6194.9ms fail=0
+[normal pass3] echo_full_bd8    MAT=4.6617 tput= 556.76 e2e_p50= 5970.2ms fail=0
+[normal pass3] echo_full_bd9    MAT=5.0693 tput= 608.84 e2e_p50= 5303.5ms fail=0
+[normal pass4] entropy_v6       MAT=4.9648 tput= 577.57 e2e_p50= 5608.1ms fail=0
+[normal pass4] echo_full_bd7    MAT=4.4473 tput= 533.62 e2e_p50= 6489.6ms fail=0

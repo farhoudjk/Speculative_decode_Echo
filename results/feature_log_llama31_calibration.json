@@ -1,0 +1,20 @@
+{
+  "model": "meta-llama/Llama-3.1-8B-Instruct target + lmsys/SGLang-EAGLE3-Llama-3.1-8B-Instruct-SpecForge draft",
+  "method": "scripts/calibrate_h_ref.py, 200 uniform-mode requests, mt=128, across Alpaca+HumanEval+GSM8K prompt pools",
+  "n_rows": 8518,
+  "median_h_mean": 1.5914271473884583,
+  "mean_h_mean": 1.4333144557988349,
+  "percentiles": {
+    "p5": 0.3788221672177315,
+    "p25": 1.15577033162117,
+    "p50": 1.5914271473884583,
+    "p75": 1.8192390501499176,
+    "p95": 1.955167543888092
+  },
+  "comparison": {
+    "qwen3_8b_h_ref": 1.372,
+    "deepseek_r1_distill_llama_8b_h_ref": 1.7368,
+    "llama31_8b_h_ref": 1.5914,
+    "note": "Third model calibrated this session. Llama-3.1 sits between Qwen3 (lowest, most confident drafts) and DeepSeek-R1-Distill (highest, most uncertain drafts)."
+  }
+}

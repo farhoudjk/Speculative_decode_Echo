@@ -1,0 +1,1853 @@
+[bin 0 h=1.097 pass0] echo_full_bd7    MAT=5.6484 tput= 724.14 e2e_p50= 4855.5ms util=0.8198 (nrows=727) fail=0
+[bin 0 h=1.097 pass0] echo_full_bd8    MAT=6.3701 tput= 812.60 e2e_p50= 4533.4ms util=0.9237 (nrows=659) fail=0
+[bin 0 h=1.097 pass0] echo_full_bd9    MAT=5.9673 tput= 769.21 e2e_p50= 4587.3ms util=0.8638 (nrows=689) fail=0
+[bin 0 h=1.097 pass0] entropy_v8       MAT=6.1404 tput= 797.22 e2e_p50= 4450.0ms util=0.8828 (nrows=657) fail=0
+[bin 0 h=1.097 pass0] entropy_v9       MAT=5.8935 tput= 758.63 e2e_p50= 4664.2ms util=0.8598 (nrows=711) fail=0
+[bin 0 h=1.097 pass0] entropy_v10      MAT=6.0059 tput= 804.39 e2e_p50= 4672.0ms util=0.8686 (nrows=698) fail=0
+[bin 0 h=1.097 pass1] echo_full_bd8    MAT=6.2360 tput= 799.25 e2e_p50= 4516.8ms util=0.9002 (nrows=660) fail=0
+[bin 0 h=1.097 pass1] echo_full_bd9    MAT=5.6404 tput= 739.75 e2e_p50= 5170.7ms util=0.8195 (nrows=728) fail=0
+[bin 0 h=1.097 pass1] entropy_v8       MAT=6.1880 tput= 807.96 e2e_p50= 4618.5ms util=0.8902 (nrows=665) fail=0
+[bin 0 h=1.097 pass1] entropy_v9       MAT=6.4403 tput= 863.28 e2e_p50= 4476.3ms util=0.9327 (nrows=652) fail=0
+[bin 0 h=1.097 pass1] entropy_v10      MAT=5.8598 tput= 768.48 e2e_p50= 4585.9ms util=0.8503 (nrows=715) fail=0
+[bin 0 h=1.097 pass1] echo_full_bd7    MAT=5.7536 tput= 756.10 e2e_p50= 4773.4ms util=0.8379 (nrows=714) fail=0
+[bin 0 h=1.097 pass2] echo_full_bd9    MAT=6.0862 tput= 802.56 e2e_p50= 4605.1ms util=0.8810 (nrows=689) fail=0
+[bin 0 h=1.097 pass2] entropy_v8       MAT=5.9535 tput= 775.19 e2e_p50= 4549.3ms util=0.8671 (nrows=704) fail=0
+[bin 0 h=1.097 pass2] entropy_v9       MAT=6.2775 tput= 830.00 e2e_p50= 4335.1ms util=0.9029 (nrows=643) fail=0
+[bin 0 h=1.097 pass2] entropy_v10      MAT=6.3406 tput= 817.29 e2e_p50= 4469.1ms util=0.9156 (nrows=662) fail=0
+[bin 0 h=1.097 pass2] echo_full_bd7    MAT=5.6803 tput= 744.78 e2e_p50= 4837.2ms util=0.8222 (nrows=723) fail=0
+[bin 0 h=1.097 pass2] echo_full_bd8    MAT=5.9708 tput= 800.34 e2e_p50= 4612.5ms util=0.8582 (nrows=702) fail=0
+[bin 0 h=1.097 pass3] entropy_v8       MAT=5.9136 tput= 748.95 e2e_p50= 4260.0ms util=0.8527 (nrows=641) fail=0
+[bin 0 h=1.097 pass3] entropy_v9       MAT=6.0741 tput= 790.84 e2e_p50= 4308.6ms util=0.8733 (nrows=664) fail=0
+[bin 0 h=1.097 pass3] entropy_v10      MAT=6.1213 tput= 773.82 e2e_p50= 4421.6ms util=0.8810 (nrows=659) fail=0
+[bin 0 h=1.097 pass3] echo_full_bd7    MAT=5.6325 tput= 747.78 e2e_p50= 4847.4ms util=0.8146 (nrows=729) fail=0
+[bin 0 h=1.097 pass3] echo_full_bd8    MAT=6.0772 tput= 800.19 e2e_p50= 4585.7ms util=0.8841 (nrows=690) fail=0
+[bin 0 h=1.097 pass3] echo_full_bd9    MAT=6.0665 tput= 794.30 e2e_p50= 4470.6ms util=0.8759 (nrows=678) fail=0
+[bin 0 h=1.097 pass4] entropy_v9       MAT=6.0772 tput= 812.41 e2e_p50= 4546.6ms util=0.8752 (nrows=690) fail=0
+[bin 0 h=1.097 pass4] entropy_v10      MAT=6.2576 tput= 793.03 e2e_p50= 4461.3ms util=0.8983 (nrows=645) fail=0
+[bin 0 h=1.097 pass4] echo_full_bd7    MAT=5.5700 tput= 726.96 e2e_p50= 4867.6ms util=0.8100 (nrows=737) fail=0
+[bin 0 h=1.097 pass4] echo_full_bd8    MAT=6.1023 tput= 809.93 e2e_p50= 4447.3ms util=0.8727 (nrows=661) fail=0
+[bin 0 h=1.097 pass4] echo_full_bd9    MAT=6.0772 tput= 785.63 e2e_p50= 4536.5ms util=0.8847 (nrows=690) fail=0
+[bin 0 h=1.097 pass4] entropy_v8       MAT=6.1407 tput= 773.84 e2e_p50= 4536.8ms util=0.8883 (nrows=670) fail=0
+
+=== bin 0 (h_mean~1.097) MEDIAN over 5 passes, best MAT arm: entropy_v8 ===
+  echo_full_bd7    MAT=5.6484 tput= 744.78 e2e_p50= 4847.4ms util=0.8198
+  echo_full_bd8    MAT=6.1023 tput= 800.34 e2e_p50= 4533.4ms util=0.8841
+  echo_full_bd9    MAT=6.0665 tput= 785.63 e2e_p50= 4587.3ms util=0.8759
+  entropy_v8       MAT=6.1404 tput= 775.19 e2e_p50= 4536.8ms util=0.8828
+  entropy_v9       MAT=6.0772 tput= 812.41 e2e_p50= 4476.3ms util=0.8752
+  entropy_v10      MAT=6.1213 tput= 793.03 e2e_p50= 4469.1ms util=0.8810
+
+[bin 1 h=1.172 pass0] echo_full_bd7    MAT=5.9708 tput= 817.77 e2e_p50= 4831.3ms util=0.8665 (nrows=702) fail=0
+[bin 1 h=1.172 pass0] echo_full_bd8    MAT=5.8598 tput= 791.12 e2e_p50= 4863.2ms util=0.8490 (nrows=715) fail=0
+[bin 1 h=1.172 pass0] echo_full_bd9    MAT=5.8017 tput= 769.85 e2e_p50= 4960.3ms util=0.8435 (nrows=722) fail=0
+[bin 1 h=1.172 pass0] entropy_v8       MAT=5.8851 tput= 778.67 e2e_p50= 4929.6ms util=0.8559 (nrows=712) fail=0
+[bin 1 h=1.172 pass0] entropy_v9       MAT=6.1134 tput= 800.11 e2e_p50= 4649.0ms util=0.8871 (nrows=686) fail=0
+[bin 1 h=1.172 pass0] entropy_v10      MAT=6.0592 tput= 804.53 e2e_p50= 4793.9ms util=0.8712 (nrows=692) fail=0
+[bin 1 h=1.172 pass1] echo_full_bd8    MAT=6.0952 tput= 818.87 e2e_p50= 4700.9ms util=0.8808 (nrows=688) fail=0
+[bin 1 h=1.172 pass1] echo_full_bd9    MAT=6.2919 tput= 836.61 e2e_p50= 4528.7ms util=0.9068 (nrows=667) fail=0
+[bin 1 h=1.172 pass1] entropy_v8       MAT=5.9020 tput= 799.69 e2e_p50= 4744.2ms util=0.8563 (nrows=710) fail=0
+[bin 1 h=1.172 pass1] entropy_v9       MAT=6.1409 tput= 831.17 e2e_p50= 4606.5ms util=0.8860 (nrows=683) fail=0
+[bin 1 h=1.172 pass1] entropy_v10      MAT=5.9971 tput= 806.06 e2e_p50= 4812.8ms util=0.8661 (nrows=699) fail=0
+[bin 1 h=1.172 pass1] echo_full_bd7    MAT=5.8766 tput= 787.84 e2e_p50= 4764.4ms util=0.8535 (nrows=713) fail=0
+[bin 1 h=1.172 pass2] echo_full_bd9    MAT=5.9191 tput= 808.64 e2e_p50= 4683.4ms util=0.8640 (nrows=708) fail=0
+[bin 1 h=1.172 pass2] entropy_v8       MAT=5.9020 tput= 805.30 e2e_p50= 4808.4ms util=0.8565 (nrows=710) fail=0
+[bin 1 h=1.172 pass2] entropy_v9       MAT=5.9020 tput= 725.59 e2e_p50= 4505.0ms util=0.8519 (nrows=710) fail=0
+[bin 1 h=1.172 pass2] entropy_v10      MAT=6.0235 tput= 806.42 e2e_p50= 4712.7ms util=0.8711 (nrows=696) fail=0
+[bin 1 h=1.172 pass2] echo_full_bd7    MAT=5.7047 tput= 768.78 e2e_p50= 4809.0ms util=0.8303 (nrows=734) fail=0
+[bin 1 h=1.172 pass2] echo_full_bd8    MAT=6.0059 tput= 816.35 e2e_p50= 4719.3ms util=0.8653 (nrows=698) fail=0
+[bin 1 h=1.172 pass3] entropy_v8       MAT=6.0862 tput= 823.91 e2e_p50= 4658.9ms util=0.8814 (nrows=689) fail=0
+[bin 1 h=1.172 pass3] entropy_v9       MAT=6.1317 tput= 818.98 e2e_p50= 4637.5ms util=0.8887 (nrows=684) fail=0
+[bin 1 h=1.172 pass3] entropy_v10      MAT=6.1226 tput= 831.31 e2e_p50= 4708.6ms util=0.8895 (nrows=685) fail=0
+[bin 1 h=1.172 pass3] echo_full_bd7    MAT=5.9883 tput= 823.50 e2e_p50= 4790.9ms util=0.8655 (nrows=700) fail=0
+[bin 1 h=1.172 pass3] echo_full_bd8    MAT=5.9105 tput= 792.21 e2e_p50= 4833.4ms util=0.8575 (nrows=709) fail=0
+[bin 1 h=1.172 pass3] echo_full_bd9    MAT=5.9622 tput= 794.58 e2e_p50= 4783.2ms util=0.8596 (nrows=703) fail=0
+[bin 1 h=1.172 pass4] entropy_v9       MAT=5.9622 tput= 805.76 e2e_p50= 4757.4ms util=0.8626 (nrows=703) fail=0
+[bin 1 h=1.172 pass4] entropy_v10      MAT=6.0324 tput= 797.04 e2e_p50= 4746.2ms util=0.8707 (nrows=695) fail=0
+[bin 1 h=1.172 pass4] echo_full_bd7    MAT=5.7609 tput= 765.90 e2e_p50= 4961.1ms util=0.8385 (nrows=727) fail=0
+[bin 1 h=1.172 pass4] echo_full_bd8    MAT=6.0862 tput= 818.38 e2e_p50= 4691.4ms util=0.8791 (nrows=689) fail=0
+[bin 1 h=1.172 pass4] echo_full_bd9    MAT=6.1780 tput= 820.37 e2e_p50= 4591.9ms util=0.8893 (nrows=679) fail=0
+[bin 1 h=1.172 pass4] entropy_v8       MAT=5.9105 tput= 796.69 e2e_p50= 4797.8ms util=0.8533 (nrows=709) fail=0
+
+=== bin 1 (h_mean~1.172) MEDIAN over 5 passes, best MAT arm: entropy_v9 ===
+  echo_full_bd7    MAT=5.8766 tput= 787.84 e2e_p50= 4809.0ms util=0.8535
+  echo_full_bd8    MAT=6.0059 tput= 816.35 e2e_p50= 4719.3ms util=0.8653
+  echo_full_bd9    MAT=5.9622 tput= 808.64 e2e_p50= 4683.4ms util=0.8640
+  entropy_v8       MAT=5.9020 tput= 799.69 e2e_p50= 4797.8ms util=0.8563
+  entropy_v9       MAT=6.1134 tput= 805.76 e2e_p50= 4637.5ms util=0.8860
+  entropy_v10      MAT=6.0324 tput= 806.06 e2e_p50= 4746.2ms util=0.8711
+
+[bin 2 h=1.227 pass0] echo_full_bd7    MAT=5.1652 tput= 681.60 e2e_p50= 5351.0ms util=0.7480 (nrows=809) fail=0
+[bin 2 h=1.227 pass0] echo_full_bd8    MAT=5.4396 tput= 705.19 e2e_p50= 4959.4ms util=0.7880 (nrows=769) fail=0
+[bin 2 h=1.227 pass0] echo_full_bd9    MAT=5.8099 tput= 743.95 e2e_p50= 4724.3ms util=0.8470 (nrows=721) fail=0
+[bin 2 h=1.227 pass0] entropy_v8       MAT=5.3895 tput= 707.12 e2e_p50= 4931.1ms util=0.7846 (nrows=776) fail=0
+[bin 2 h=1.227 pass0] entropy_v9       MAT=5.0319 tput= 539.41 e2e_p50= 4998.6ms util=0.7296 (nrows=830) fail=0
+[bin 2 h=1.227 pass0] entropy_v10      MAT=5.2852 tput= 697.31 e2e_p50= 5185.1ms util=0.7645 (nrows=791) fail=0
+[bin 2 h=1.227 pass1] echo_full_bd8    MAT=5.8099 tput= 752.27 e2e_p50= 4636.0ms util=0.8409 (nrows=721) fail=0
+[bin 2 h=1.227 pass1] echo_full_bd9    MAT=4.5562 tput= 541.07 e2e_p50= 5287.9ms util=0.6635 (nrows=915) fail=0
+[bin 2 h=1.227 pass1] entropy_v8       MAT=5.7609 tput= 721.68 e2e_p50= 4722.8ms util=0.8351 (nrows=727) fail=0
+[bin 2 h=1.227 pass1] entropy_v9       MAT=5.6653 tput= 734.91 e2e_p50= 4768.0ms util=0.8194 (nrows=739) fail=0
+[bin 2 h=1.227 pass1] entropy_v10      MAT=5.3473 tput= 699.95 e2e_p50= 5218.2ms util=0.7744 (nrows=782) fail=0
+[bin 2 h=1.227 pass1] echo_full_bd7    MAT=5.1914 tput= 682.06 e2e_p50= 5434.5ms util=0.7563 (nrows=805) fail=0
+[bin 2 h=1.227 pass2] echo_full_bd9    MAT=5.7127 tput= 751.41 e2e_p50= 4833.5ms util=0.8256 (nrows=733) fail=0
+[bin 2 h=1.227 pass2] entropy_v8       MAT=5.7287 tput= 726.71 e2e_p50= 4667.6ms util=0.8263 (nrows=731) fail=0
+[bin 2 h=1.227 pass2] entropy_v9       MAT=5.1783 tput= 694.01 e2e_p50= 5223.1ms util=0.7516 (nrows=807) fail=0
+[bin 2 h=1.227 pass2] entropy_v10      MAT=5.2379 tput= 698.08 e2e_p50= 5035.1ms util=0.7590 (nrows=798) fail=0
+[bin 2 h=1.227 pass2] echo_full_bd7    MAT=5.2178 tput= 690.61 e2e_p50= 5172.5ms util=0.7583 (nrows=801) fail=0
+[bin 2 h=1.227 pass2] echo_full_bd8    MAT=5.6810 tput= 748.68 e2e_p50= 4839.5ms util=0.8221 (nrows=737) fail=0
+[bin 2 h=1.227 pass3] entropy_v8       MAT=5.5128 tput= 715.54 e2e_p50= 4852.4ms util=0.8005 (nrows=759) fail=0
+[bin 2 h=1.227 pass3] entropy_v9       MAT=5.7528 tput= 732.45 e2e_p50= 4645.9ms util=0.8324 (nrows=728) fail=0
+[bin 2 h=1.227 pass3] entropy_v10      MAT=5.3264 tput= 701.84 e2e_p50= 4981.0ms util=0.7683 (nrows=785) fail=0
+[bin 2 h=1.227 pass3] echo_full_bd7    MAT=5.6033 tput= 739.24 e2e_p50= 4894.0ms util=0.8122 (nrows=747) fail=0
+[bin 2 h=1.227 pass3] echo_full_bd8    MAT=5.8682 tput= 711.84 e2e_p50= 4722.6ms util=0.8491 (nrows=714) fail=0
+[bin 2 h=1.227 pass3] echo_full_bd9    MAT=5.4037 tput= 699.47 e2e_p50= 5066.1ms util=0.7829 (nrows=774) fail=0
+[bin 2 h=1.227 pass4] entropy_v9       MAT=5.3683 tput= 698.89 e2e_p50= 5098.2ms util=0.7788 (nrows=779) fail=0
+[bin 2 h=1.227 pass4] entropy_v10      MAT=5.2852 tput= 695.03 e2e_p50= 5311.7ms util=0.7705 (nrows=791) fail=0
+[bin 2 h=1.227 pass4] echo_full_bd7    MAT=5.1200 tput= 676.13 e2e_p50= 5408.4ms util=0.7411 (nrows=816) fail=0
+[bin 2 h=1.227 pass4] echo_full_bd8    MAT=4.6758 tput= 545.59 e2e_p50= 5269.5ms util=0.6744 (nrows=892) fail=0
+[bin 2 h=1.227 pass4] echo_full_bd9    MAT=5.7287 tput= 743.22 e2e_p50= 4856.8ms util=0.8298 (nrows=731) fail=0
+[bin 2 h=1.227 pass4] entropy_v8       MAT=5.4980 tput= 713.00 e2e_p50= 4967.0ms util=0.7946 (nrows=761) fail=0
+
+=== bin 2 (h_mean~1.227) MEDIAN over 5 passes, best MAT arm: echo_full_bd9 ===
+  echo_full_bd7    MAT=5.1914 tput= 682.06 e2e_p50= 5351.0ms util=0.7563
+  echo_full_bd8    MAT=5.6810 tput= 711.84 e2e_p50= 4839.5ms util=0.8221
+  echo_full_bd9    MAT=5.7127 tput= 743.22 e2e_p50= 4856.8ms util=0.8256
+  entropy_v8       MAT=5.5128 tput= 715.54 e2e_p50= 4852.4ms util=0.8005
+  entropy_v9       MAT=5.3683 tput= 698.89 e2e_p50= 4998.6ms util=0.7788
+  entropy_v10      MAT=5.2852 tput= 698.08 e2e_p50= 5185.1ms util=0.7683
+
+[bin 3 h=1.258 pass0] echo_full_bd7    MAT=5.8017 tput= 788.91 e2e_p50= 4907.5ms util=0.8380 (nrows=722) fail=0
+[bin 3 h=1.258 pass0] echo_full_bd8    MAT=5.4980 tput= 727.69 e2e_p50= 5164.0ms util=0.7944 (nrows=761) fail=0
+[bin 3 h=1.258 pass0] echo_full_bd9    MAT=5.8182 tput= 788.39 e2e_p50= 4691.5ms util=0.8458 (nrows=720) fail=0
+[bin 3 h=1.258 pass0] entropy_v8       MAT=5.7367 tput= 732.29 e2e_p50= 4678.0ms util=0.8339 (nrows=730) fail=0
+[bin 3 h=1.258 pass0] entropy_v9       MAT=5.6575 tput= 743.36 e2e_p50= 4835.1ms util=0.8237 (nrows=740) fail=0
+[bin 3 h=1.258 pass0] entropy_v10      MAT=5.5652 tput= 722.79 e2e_p50= 5090.9ms util=0.8032 (nrows=752) fail=0
+[bin 3 h=1.258 pass1] echo_full_bd8    MAT=5.6968 tput= 768.75 e2e_p50= 4924.3ms util=0.8301 (nrows=735) fail=0
+[bin 3 h=1.258 pass1] echo_full_bd9    MAT=5.4108 tput= 748.64 e2e_p50= 5277.9ms util=0.7853 (nrows=773) fail=0
+[bin 3 h=1.258 pass1] entropy_v8       MAT=5.8431 tput= 752.14 e2e_p50= 4678.2ms util=0.8472 (nrows=717) fail=0
+[bin 3 h=1.258 pass1] entropy_v9       MAT=5.5501 tput= 729.05 e2e_p50= 4996.0ms util=0.8079 (nrows=754) fail=0
+[bin 3 h=1.258 pass1] entropy_v10      MAT=5.6497 tput= 735.54 e2e_p50= 4643.2ms util=0.8215 (nrows=741) fail=0
+[bin 3 h=1.258 pass1] echo_full_bd7    MAT=5.4980 tput= 735.03 e2e_p50= 4942.8ms util=0.7929 (nrows=761) fail=0
+[bin 3 h=1.258 pass2] echo_full_bd9    MAT=5.5577 tput= 731.48 e2e_p50= 4854.9ms util=0.8067 (nrows=753) fail=0
+[bin 3 h=1.258 pass2] entropy_v8       MAT=5.4396 tput= 723.28 e2e_p50= 5119.1ms util=0.7871 (nrows=769) fail=0
+[bin 3 h=1.258 pass2] entropy_v9       MAT=5.4833 tput= 736.18 e2e_p50= 5103.9ms util=0.7924 (nrows=763) fail=0
+[bin 3 h=1.258 pass2] entropy_v10      MAT=5.6968 tput= 749.81 e2e_p50= 4838.3ms util=0.8216 (nrows=735) fail=0
+[bin 3 h=1.258 pass2] echo_full_bd7    MAT=5.2988 tput= 702.69 e2e_p50= 5338.0ms util=0.7661 (nrows=789) fail=0
+[bin 3 h=1.258 pass2] echo_full_bd8    MAT=5.5880 tput= 736.31 e2e_p50= 4870.0ms util=0.8077 (nrows=749) fail=0
+[bin 3 h=1.258 pass3] entropy_v8       MAT=5.6810 tput= 744.25 e2e_p50= 4887.2ms util=0.8234 (nrows=737) fail=0
+[bin 3 h=1.258 pass3] entropy_v9       MAT=5.4686 tput= 729.35 e2e_p50= 5173.8ms util=0.7937 (nrows=765) fail=0
+[bin 3 h=1.258 pass3] entropy_v10      MAT=5.5277 tput= 722.44 e2e_p50= 5079.2ms util=0.8002 (nrows=757) fail=0
+[bin 3 h=1.258 pass3] echo_full_bd7    MAT=5.4980 tput= 713.81 e2e_p50= 5117.0ms util=0.7928 (nrows=761) fail=0
+[bin 3 h=1.258 pass3] echo_full_bd8    MAT=5.8431 tput= 781.94 e2e_p50= 4884.4ms util=0.8466 (nrows=717) fail=0
+[bin 3 h=1.258 pass3] echo_full_bd9    MAT=5.3824 tput= 702.16 e2e_p50= 5295.5ms util=0.7807 (nrows=777) fail=0
+[bin 3 h=1.258 pass4] entropy_v9       MAT=5.7047 tput= 719.80 e2e_p50= 4938.8ms util=0.8256 (nrows=734) fail=0
+[bin 3 h=1.258 pass4] entropy_v10      MAT=5.8348 tput= 716.00 e2e_p50= 4923.0ms util=0.8468 (nrows=718) fail=0
+[bin 3 h=1.258 pass4] echo_full_bd7    MAT=5.5804 tput= 741.62 e2e_p50= 5206.9ms util=0.8030 (nrows=750) fail=0
+[bin 3 h=1.258 pass4] echo_full_bd8    MAT=5.6731 tput= 733.61 e2e_p50= 4852.3ms util=0.8186 (nrows=738) fail=0
+[bin 3 h=1.258 pass4] echo_full_bd9    MAT=5.5501 tput= 735.70 e2e_p50= 4884.3ms util=0.8058 (nrows=754) fail=0
+[bin 3 h=1.258 pass4] entropy_v8       MAT=5.7127 tput= 745.98 e2e_p50= 4974.6ms util=0.8267 (nrows=733) fail=0
+
+=== bin 3 (h_mean~1.258) MEDIAN over 5 passes, best MAT arm: entropy_v8 ===
+  echo_full_bd7    MAT=5.4980 tput= 735.03 e2e_p50= 5117.0ms util=0.7929
+  echo_full_bd8    MAT=5.6731 tput= 736.31 e2e_p50= 4884.4ms util=0.8186
+  echo_full_bd9    MAT=5.5501 tput= 735.70 e2e_p50= 4884.3ms util=0.8058
+  entropy_v8       MAT=5.7127 tput= 744.25 e2e_p50= 4887.2ms util=0.8267
+  entropy_v9       MAT=5.5501 tput= 729.35 e2e_p50= 4996.0ms util=0.8079
+  entropy_v10      MAT=5.6497 tput= 722.79 e2e_p50= 4923.0ms util=0.8215
+
+[bin 4 h=1.294 pass0] echo_full_bd7    MAT=4.9136 tput= 654.36 e2e_p50= 5562.6ms util=0.7136 (nrows=838) fail=0
+[bin 4 h=1.294 pass0] echo_full_bd8    MAT=4.3996 tput= 592.98 e2e_p50= 6231.7ms util=0.6313 (nrows=947) fail=0
+[bin 4 h=1.294 pass0] echo_full_bd9    MAT=4.2155 tput= 572.59 e2e_p50= 6393.1ms util=0.6089 (nrows=972) fail=0
+[bin 4 h=1.294 pass0] entropy_v8       MAT=4.5690 tput= 632.57 e2e_p50= 6093.8ms util=0.6571 (nrows=900) fail=0
+[bin 4 h=1.294 pass0] entropy_v9       MAT=5.1717 tput= 653.50 e2e_p50= 4923.9ms util=0.7447 (nrows=808) fail=0
+[bin 4 h=1.294 pass0] entropy_v10      MAT=4.8375 tput= 655.30 e2e_p50= 5066.8ms util=0.6926 (nrows=810) fail=0
+[bin 4 h=1.294 pass1] echo_full_bd8    MAT=5.1591 tput= 646.30 e2e_p50= 4719.0ms util=0.7388 (nrows=764) fail=0
+[bin 4 h=1.294 pass1] echo_full_bd9    MAT=5.1587 tput= 674.19 e2e_p50= 5264.6ms util=0.7443 (nrows=810) fail=0
+[bin 4 h=1.294 pass1] entropy_v8       MAT=4.9059 tput= 662.10 e2e_p50= 5496.8ms util=0.7067 (nrows=824) fail=0
+[bin 4 h=1.294 pass1] entropy_v9       MAT=4.7348 tput= 622.89 e2e_p50= 5588.8ms util=0.6794 (nrows=857) fail=0
+[bin 4 h=1.294 pass1] entropy_v10      MAT=5.1299 tput= 676.96 e2e_p50= 4562.9ms util=0.7343 (nrows=763) fail=0
+[bin 4 h=1.294 pass1] echo_full_bd7    MAT=4.8188 tput= 668.52 e2e_p50= 5737.8ms util=0.6994 (nrows=866) fail=0
+[bin 4 h=1.294 pass2] echo_full_bd9    MAT=4.8586 tput= 627.18 e2e_p50= 5320.3ms util=0.6927 (nrows=822) fail=0
+[bin 4 h=1.294 pass2] entropy_v8       MAT=5.0450 tput= 669.77 e2e_p50= 4964.4ms util=0.7222 (nrows=794) fail=0
+[bin 4 h=1.294 pass2] entropy_v9       MAT=5.1272 tput= 682.33 e2e_p50= 5394.7ms util=0.7357 (nrows=802) fail=0
+[bin 4 h=1.294 pass2] entropy_v10      MAT=4.8107 tput= 610.45 e2e_p50= 5253.0ms util=0.6903 (nrows=840) fail=0
+[bin 4 h=1.294 pass2] echo_full_bd7    MAT=4.7630 tput= 631.20 e2e_p50= 5720.4ms util=0.6868 (nrows=864) fail=0
+[bin 4 h=1.294 pass2] echo_full_bd8    MAT=4.6230 tput= 643.24 e2e_p50= 6145.8ms util=0.6668 (nrows=902) fail=0
+[bin 4 h=1.294 pass3] entropy_v8       MAT=4.7411 tput= 642.19 e2e_p50= 5680.5ms util=0.6845 (nrows=854) fail=0
+[bin 4 h=1.294 pass3] entropy_v9       MAT=5.2067 tput= 700.17 e2e_p50= 5279.9ms util=0.7463 (nrows=790) fail=0
+[bin 4 h=1.294 pass3] entropy_v10      MAT=4.6074 tput= 603.25 e2e_p50= 5874.0ms util=0.6628 (nrows=905) fail=0
+[bin 4 h=1.294 pass3] echo_full_bd7    MAT=4.6050 tput= 621.92 e2e_p50= 5421.7ms util=0.6695 (nrows=854) fail=0
+[bin 4 h=1.294 pass3] echo_full_bd8    MAT=4.5897 tput= 573.35 e2e_p50= 4758.3ms util=0.6546 (nrows=830) fail=0
+[bin 4 h=1.294 pass3] echo_full_bd9    MAT=4.6425 tput= 629.44 e2e_p50= 6091.0ms util=0.6701 (nrows=886) fail=0
+[bin 4 h=1.294 pass4] entropy_v9       MAT=4.9769 tput= 655.94 e2e_p50= 5709.2ms util=0.7175 (nrows=839) fail=0
+[bin 4 h=1.294 pass4] entropy_v10      MAT=5.1561 tput= 653.55 e2e_p50= 5207.5ms util=0.7402 (nrows=772) fail=0
+[bin 4 h=1.294 pass4] echo_full_bd7    MAT=5.1547 tput= 647.38 e2e_p50= 5002.9ms util=0.7412 (nrows=785) fail=0
+[bin 4 h=1.294 pass4] echo_full_bd8    MAT=5.1136 tput= 622.81 e2e_p50= 5077.3ms util=0.7379 (nrows=817) fail=0
+[bin 4 h=1.294 pass4] echo_full_bd9    MAT=5.0051 tput= 615.03 e2e_p50= 5100.3ms util=0.7203 (nrows=808) fail=0
+[bin 4 h=1.294 pass4] entropy_v8       MAT=4.4560 tput= 601.89 e2e_p50= 5881.9ms util=0.6344 (nrows=880) fail=0
+
+=== bin 4 (h_mean~1.294) MEDIAN over 5 passes, best MAT arm: entropy_v9 ===
+  echo_full_bd7    MAT=4.8188 tput= 647.38 e2e_p50= 5562.6ms util=0.6994
+  echo_full_bd8    MAT=4.6230 tput= 622.81 e2e_p50= 5077.3ms util=0.6668
+  echo_full_bd9    MAT=4.8586 tput= 627.18 e2e_p50= 5320.3ms util=0.6927
+  entropy_v8       MAT=4.7411 tput= 642.19 e2e_p50= 5680.5ms util=0.6845
+  entropy_v9       MAT=5.1272 tput= 655.94 e2e_p50= 5394.7ms util=0.7357
+  entropy_v10      MAT=4.8375 tput= 653.55 e2e_p50= 5207.5ms util=0.6926
+
+[bin 5 h=1.315 pass0] echo_full_bd7    MAT=5.0506 tput= 676.57 e2e_p50= 5468.7ms util=0.7293 (nrows=827) fail=0
+[bin 5 h=1.315 pass0] echo_full_bd8    MAT=5.6033 tput= 723.77 e2e_p50= 4940.4ms util=0.8223 (nrows=747) fail=0
+[bin 5 h=1.315 pass0] echo_full_bd9    MAT=5.1980 tput= 681.22 e2e_p50= 5223.1ms util=0.7612 (nrows=804) fail=0
+[bin 5 h=1.315 pass0] entropy_v8       MAT=5.1200 tput= 676.08 e2e_p50= 5296.3ms util=0.7509 (nrows=816) fail=0
+[bin 5 h=1.315 pass0] entropy_v9       MAT=5.1717 tput= 684.35 e2e_p50= 5220.1ms util=0.7560 (nrows=808) fail=0
+[bin 5 h=1.315 pass0] entropy_v10      MAT=5.1848 tput= 677.93 e2e_p50= 5335.2ms util=0.7552 (nrows=806) fail=0
+[bin 5 h=1.315 pass1] echo_full_bd8    MAT=5.1587 tput= 682.20 e2e_p50= 5241.6ms util=0.7508 (nrows=810) fail=0
+[bin 5 h=1.315 pass1] echo_full_bd9    MAT=5.3403 tput= 690.74 e2e_p50= 5210.5ms util=0.7801 (nrows=783) fail=0
+[bin 5 h=1.315 pass1] entropy_v8       MAT=5.0135 tput= 650.12 e2e_p50= 5447.5ms util=0.7314 (nrows=833) fail=0
+[bin 5 h=1.315 pass1] entropy_v9       MAT=5.0443 tput= 666.03 e2e_p50= 5348.4ms util=0.7348 (nrows=828) fail=0
+[bin 5 h=1.315 pass1] entropy_v10      MAT=5.3403 tput= 707.43 e2e_p50= 5209.9ms util=0.7796 (nrows=783) fail=0
+[bin 5 h=1.315 pass1] echo_full_bd7    MAT=5.0258 tput= 677.51 e2e_p50= 5458.0ms util=0.7258 (nrows=831) fail=0
+[bin 5 h=1.315 pass2] echo_full_bd9    MAT=4.9349 tput= 671.93 e2e_p50= 5792.9ms util=0.7138 (nrows=846) fail=0
+[bin 5 h=1.315 pass2] entropy_v8       MAT=4.8704 tput= 658.85 e2e_p50= 5500.0ms util=0.7096 (nrows=857) fail=0
+[bin 5 h=1.315 pass2] entropy_v9       MAT=5.5054 tput= 713.38 e2e_p50= 4961.6ms util=0.8041 (nrows=760) fail=0
+[bin 5 h=1.315 pass2] entropy_v10      MAT=4.8995 tput= 661.99 e2e_p50= 5488.3ms util=0.7118 (nrows=852) fail=0
+[bin 5 h=1.315 pass2] echo_full_bd7    MAT=4.9409 tput= 664.61 e2e_p50= 5552.1ms util=0.7148 (nrows=845) fail=0
+[bin 5 h=1.315 pass2] echo_full_bd8    MAT=5.0196 tput= 677.78 e2e_p50= 5434.3ms util=0.7308 (nrows=832) fail=0
+[bin 5 h=1.315 pass3] entropy_v8       MAT=4.7298 tput= 648.95 e2e_p50= 5884.7ms util=0.6900 (nrows=882) fail=0
+[bin 5 h=1.315 pass3] entropy_v9       MAT=5.1072 tput= 676.54 e2e_p50= 5130.1ms util=0.7487 (nrows=818) fail=0
+[bin 5 h=1.315 pass3] entropy_v10      MAT=5.2112 tput= 690.00 e2e_p50= 5088.9ms util=0.7652 (nrows=802) fail=0
+[bin 5 h=1.315 pass3] echo_full_bd7    MAT=4.9290 tput= 664.41 e2e_p50= 5537.7ms util=0.7102 (nrows=847) fail=0
+[bin 5 h=1.315 pass3] echo_full_bd8    MAT=5.1522 tput= 673.97 e2e_p50= 5273.1ms util=0.7516 (nrows=811) fail=0
+[bin 5 h=1.315 pass3] echo_full_bd9    MAT=4.9231 tput= 656.52 e2e_p50= 5548.9ms util=0.7153 (nrows=848) fail=0
+[bin 5 h=1.315 pass4] entropy_v9       MAT=5.3683 tput= 700.37 e2e_p50= 5213.4ms util=0.7838 (nrows=779) fail=0
+[bin 5 h=1.315 pass4] entropy_v10      MAT=5.3057 tput= 693.97 e2e_p50= 5233.5ms util=0.7689 (nrows=788) fail=0
+[bin 5 h=1.315 pass4] echo_full_bd7    MAT=4.9409 tput= 660.68 e2e_p50= 5507.8ms util=0.7187 (nrows=845) fail=0
+[bin 5 h=1.315 pass4] echo_full_bd8    MAT=4.8132 tput= 653.35 e2e_p50= 5653.9ms util=0.7034 (nrows=867) fail=0
+[bin 5 h=1.315 pass4] echo_full_bd9    MAT=4.9830 tput= 666.67 e2e_p50= 5360.1ms util=0.7274 (nrows=838) fail=0
+[bin 5 h=1.315 pass4] entropy_v8       MAT=4.9409 tput= 651.79 e2e_p50= 5489.1ms util=0.7232 (nrows=845) fail=0
+
+=== bin 5 (h_mean~1.315) MEDIAN over 5 passes, best MAT arm: entropy_v10 ===
+  echo_full_bd7    MAT=4.9409 tput= 664.61 e2e_p50= 5507.8ms util=0.7187
+  echo_full_bd8    MAT=5.1522 tput= 677.78 e2e_p50= 5273.1ms util=0.7508
+  echo_full_bd9    MAT=4.9830 tput= 671.93 e2e_p50= 5360.1ms util=0.7274
+  entropy_v8       MAT=4.9409 tput= 651.79 e2e_p50= 5489.1ms util=0.7232
+  entropy_v9       MAT=5.1717 tput= 684.35 e2e_p50= 5213.4ms util=0.7560
+  entropy_v10      MAT=5.2112 tput= 690.00 e2e_p50= 5233.5ms util=0.7652
+
+[bin 6 h=1.329 pass0] echo_full_bd7    MAT=5.4037 tput= 699.25 e2e_p50= 5333.5ms util=0.7839 (nrows=774) fail=0
+[bin 6 h=1.329 pass0] echo_full_bd8    MAT=5.5426 tput= 707.65 e2e_p50= 5120.8ms util=0.8042 (nrows=755) fail=0
+[bin 6 h=1.329 pass0] echo_full_bd9    MAT=5.5804 tput= 716.53 e2e_p50= 5245.0ms util=0.8069 (nrows=750) fail=0
+[bin 6 h=1.329 pass0] entropy_v8       MAT=5.4108 tput= 714.42 e2e_p50= 5045.7ms util=0.7862 (nrows=773) fail=0
+[bin 6 h=1.329 pass0] entropy_v9       MAT=5.9622 tput= 781.77 e2e_p50= 4423.7ms util=0.8661 (nrows=703) fail=0
+[bin 6 h=1.329 pass0] entropy_v10      MAT=5.5202 tput= 736.96 e2e_p50= 4675.3ms util=0.8006 (nrows=758) fail=0
+[bin 6 h=1.329 pass1] echo_full_bd8    MAT=5.6810 tput= 746.66 e2e_p50= 4752.6ms util=0.8265 (nrows=737) fail=0
+[bin 6 h=1.329 pass1] echo_full_bd9    MAT=5.4324 tput= 736.21 e2e_p50= 5040.0ms util=0.7946 (nrows=770) fail=0
+[bin 6 h=1.329 pass1] entropy_v8       MAT=5.4906 tput= 744.73 e2e_p50= 4933.4ms util=0.8000 (nrows=762) fail=0
+[bin 6 h=1.329 pass1] entropy_v9       MAT=5.5804 tput= 750.78 e2e_p50= 4718.4ms util=0.8177 (nrows=750) fail=0
+[bin 6 h=1.329 pass1] entropy_v10      MAT=5.8514 tput= 765.63 e2e_p50= 4616.2ms util=0.8542 (nrows=716) fail=0
+[bin 6 h=1.329 pass1] echo_full_bd7    MAT=5.3473 tput= 731.71 e2e_p50= 5065.2ms util=0.7780 (nrows=782) fail=0
+[bin 6 h=1.329 pass2] echo_full_bd9    MAT=6.1687 tput= 832.19 e2e_p50= 4467.8ms util=0.8987 (nrows=680) fail=0
+[bin 6 h=1.329 pass2] entropy_v8       MAT=5.6110 tput= 757.18 e2e_p50= 4687.4ms util=0.8137 (nrows=746) fail=0
+[bin 6 h=1.329 pass2] entropy_v9       MAT=5.6419 tput= 757.14 e2e_p50= 4645.7ms util=0.8194 (nrows=742) fail=0
+[bin 6 h=1.329 pass2] entropy_v10      MAT=5.6187 tput= 746.77 e2e_p50= 4742.5ms util=0.8201 (nrows=745) fail=0
+[bin 6 h=1.329 pass2] echo_full_bd7    MAT=5.7935 tput= 760.75 e2e_p50= 4688.9ms util=0.8427 (nrows=723) fail=0
+[bin 6 h=1.329 pass2] echo_full_bd8    MAT=5.9276 tput= 770.67 e2e_p50= 4473.3ms util=0.8624 (nrows=707) fail=0
+[bin 6 h=1.329 pass3] entropy_v8       MAT=5.6810 tput= 748.98 e2e_p50= 4673.6ms util=0.8271 (nrows=737) fail=0
+[bin 6 h=1.329 pass3] entropy_v9       MAT=5.6497 tput= 681.67 e2e_p50= 4317.6ms util=0.8184 (nrows=741) fail=0
+[bin 6 h=1.329 pass3] entropy_v10      MAT=5.6810 tput= 787.77 e2e_p50= 4892.6ms util=0.8257 (nrows=737) fail=0
+[bin 6 h=1.329 pass3] echo_full_bd7    MAT=5.3824 tput= 724.53 e2e_p50= 5074.1ms util=0.7797 (nrows=777) fail=0
+[bin 6 h=1.329 pass3] echo_full_bd8    MAT=5.3264 tput= 719.10 e2e_p50= 5035.6ms util=0.7747 (nrows=785) fail=0
+[bin 6 h=1.329 pass3] echo_full_bd9    MAT=5.9105 tput= 804.50 e2e_p50= 4565.3ms util=0.8588 (nrows=709) fail=0
+[bin 6 h=1.329 pass4] entropy_v9       MAT=5.9883 tput= 777.96 e2e_p50= 4425.7ms util=0.8667 (nrows=700) fail=0
+[bin 6 h=1.329 pass4] entropy_v10      MAT=5.5577 tput= 727.75 e2e_p50= 4996.6ms util=0.8088 (nrows=753) fail=0
+[bin 6 h=1.329 pass4] echo_full_bd7    MAT=5.7207 tput= 745.67 e2e_p50= 4663.8ms util=0.8269 (nrows=732) fail=0
+[bin 6 h=1.329 pass4] echo_full_bd8    MAT=5.3824 tput= 733.22 e2e_p50= 5236.1ms util=0.7816 (nrows=777) fail=0
+[bin 6 h=1.329 pass4] echo_full_bd9    MAT=5.6264 tput= 745.77 e2e_p50= 4642.9ms util=0.8180 (nrows=744) fail=0
+[bin 6 h=1.329 pass4] entropy_v8       MAT=5.7447 tput= 756.86 e2e_p50= 4692.0ms util=0.8330 (nrows=729) fail=0
+
+=== bin 6 (h_mean~1.329) MEDIAN over 5 passes, best MAT arm: entropy_v9 ===
+  echo_full_bd7    MAT=5.4037 tput= 731.71 e2e_p50= 5065.2ms util=0.7839
+  echo_full_bd8    MAT=5.5426 tput= 733.22 e2e_p50= 5035.6ms util=0.8042
+  echo_full_bd9    MAT=5.6264 tput= 745.77 e2e_p50= 4642.9ms util=0.8180
+  entropy_v8       MAT=5.6110 tput= 748.98 e2e_p50= 4692.0ms util=0.8137
+  entropy_v9       MAT=5.6497 tput= 757.14 e2e_p50= 4425.7ms util=0.8194
+  entropy_v10      MAT=5.6187 tput= 746.77 e2e_p50= 4742.5ms util=0.8201
+
+[bin 7 h=1.344 pass0] echo_full_bd7    MAT=5.3264 tput= 691.72 e2e_p50= 5176.4ms util=0.7678 (nrows=785) fail=0
+[bin 7 h=1.344 pass0] echo_full_bd8    MAT=5.2580 tput= 699.51 e2e_p50= 5308.5ms util=0.7605 (nrows=795) fail=0
+[bin 7 h=1.344 pass0] echo_full_bd9    MAT=5.6187 tput= 769.93 e2e_p50= 5049.8ms util=0.8176 (nrows=745) fail=0
+[bin 7 h=1.344 pass0] entropy_v8       MAT=5.2446 tput= 697.08 e2e_p50= 5342.5ms util=0.7654 (nrows=797) fail=0
+[bin 7 h=1.344 pass0] entropy_v9       MAT=5.4759 tput= 755.30 e2e_p50= 5304.8ms util=0.7997 (nrows=764) fail=0
+[bin 7 h=1.344 pass0] entropy_v10      MAT=5.1328 tput= 691.79 e2e_p50= 5371.6ms util=0.7431 (nrows=814) fail=0
+[bin 7 h=1.344 pass1] echo_full_bd8    MAT=5.5880 tput= 722.25 e2e_p50= 5013.1ms util=0.8097 (nrows=749) fail=0
+[bin 7 h=1.344 pass1] echo_full_bd9    MAT=5.0135 tput= 681.77 e2e_p50= 5618.3ms util=0.7222 (nrows=833) fail=0
+[bin 7 h=1.344 pass1] entropy_v8       MAT=5.1980 tput= 686.86 e2e_p50= 5436.9ms util=0.7550 (nrows=804) fail=0
+[bin 7 h=1.344 pass1] entropy_v9       MAT=5.3473 tput= 709.11 e2e_p50= 5343.9ms util=0.7782 (nrows=782) fail=0
+[bin 7 h=1.344 pass1] entropy_v10      MAT=5.3683 tput= 707.33 e2e_p50= 5219.9ms util=0.7765 (nrows=779) fail=0
+[bin 7 h=1.344 pass1] echo_full_bd7    MAT=5.1914 tput= 676.55 e2e_p50= 5084.9ms util=0.7500 (nrows=805) fail=0
+[bin 7 h=1.344 pass2] echo_full_bd9    MAT=5.0819 tput= 689.28 e2e_p50= 5474.7ms util=0.7310 (nrows=822) fail=0
+[bin 7 h=1.344 pass2] entropy_v8       MAT=5.5577 tput= 723.22 e2e_p50= 4982.1ms util=0.8076 (nrows=753) fail=0
+[bin 7 h=1.344 pass2] entropy_v9       MAT=5.5202 tput= 713.57 e2e_p50= 5051.0ms util=0.8059 (nrows=758) fail=0
+[bin 7 h=1.344 pass2] entropy_v10      MAT=5.0756 tput= 677.43 e2e_p50= 5554.2ms util=0.7315 (nrows=823) fail=0
+[bin 7 h=1.344 pass2] echo_full_bd7    MAT=5.3683 tput= 685.24 e2e_p50= 5291.5ms util=0.7757 (nrows=779) fail=0
+[bin 7 h=1.344 pass2] echo_full_bd8    MAT=5.2112 tput= 704.79 e2e_p50= 5320.8ms util=0.7553 (nrows=802) fail=0
+[bin 7 h=1.344 pass3] entropy_v8       MAT=5.2920 tput= 704.61 e2e_p50= 5295.3ms util=0.7729 (nrows=790) fail=0
+[bin 7 h=1.344 pass3] entropy_v9       MAT=5.5202 tput= 723.83 e2e_p50= 4977.4ms util=0.8008 (nrows=758) fail=0
+[bin 7 h=1.344 pass3] entropy_v10      MAT=5.5652 tput= 745.01 e2e_p50= 5042.5ms util=0.8047 (nrows=752) fail=0
+[bin 7 h=1.344 pass3] echo_full_bd7    MAT=5.0135 tput= 664.62 e2e_p50= 5561.3ms util=0.7241 (nrows=833) fail=0
+[bin 7 h=1.344 pass3] echo_full_bd8    MAT=5.1522 tput= 679.66 e2e_p50= 5541.0ms util=0.7486 (nrows=811) fail=0
+[bin 7 h=1.344 pass3] echo_full_bd9    MAT=5.7207 tput= 775.85 e2e_p50= 5005.8ms util=0.8318 (nrows=732) fail=0
+[bin 7 h=1.344 pass4] entropy_v9       MAT=5.1914 tput= 688.57 e2e_p50= 5442.9ms util=0.7556 (nrows=805) fail=0
+[bin 7 h=1.344 pass4] entropy_v10      MAT=5.5351 tput= 719.43 e2e_p50= 4971.4ms util=0.8073 (nrows=756) fail=0
+[bin 7 h=1.344 pass4] echo_full_bd7    MAT=5.4108 tput= 707.67 e2e_p50= 5105.2ms util=0.7828 (nrows=773) fail=0
+[bin 7 h=1.344 pass4] echo_full_bd8    MAT=5.5804 tput= 724.43 e2e_p50= 4981.0ms util=0.8150 (nrows=750) fail=0
+[bin 7 h=1.344 pass4] echo_full_bd9    MAT=5.2178 tput= 697.19 e2e_p50= 5491.2ms util=0.7653 (nrows=801) fail=0
+[bin 7 h=1.344 pass4] entropy_v8       MAT=5.1136 tput= 678.43 e2e_p50= 5545.7ms util=0.7449 (nrows=817) fail=0
+
+=== bin 7 (h_mean~1.344) MEDIAN over 5 passes, best MAT arm: entropy_v9 ===
+  echo_full_bd7    MAT=5.3264 tput= 685.24 e2e_p50= 5176.4ms util=0.7678
+  echo_full_bd8    MAT=5.2580 tput= 704.79 e2e_p50= 5308.5ms util=0.7605
+  echo_full_bd9    MAT=5.2178 tput= 697.19 e2e_p50= 5474.7ms util=0.7653
+  entropy_v8       MAT=5.2446 tput= 697.08 e2e_p50= 5342.5ms util=0.7654
+  entropy_v9       MAT=5.4759 tput= 713.57 e2e_p50= 5304.8ms util=0.7997
+  entropy_v10      MAT=5.3683 tput= 707.33 e2e_p50= 5219.9ms util=0.7765
+
+[bin 8 h=1.353 pass0] echo_full_bd7    MAT=5.1717 tput= 685.67 e2e_p50= 5331.6ms util=0.7505 (nrows=808) fail=0
+[bin 8 h=1.353 pass0] echo_full_bd8    MAT=4.5511 tput= 611.30 e2e_p50= 5876.8ms util=0.6581 (nrows=916) fail=0
+[bin 8 h=1.353 pass0] echo_full_bd9    MAT=5.1393 tput= 689.03 e2e_p50= 5384.6ms util=0.7334 (nrows=813) fail=0
+[bin 8 h=1.353 pass0] entropy_v8       MAT=4.5511 tput= 620.32 e2e_p50= 5865.7ms util=0.6603 (nrows=916) fail=0
+[bin 8 h=1.353 pass0] entropy_v9       MAT=4.7407 tput= 537.18 e2e_p50= 5443.6ms util=0.6825 (nrows=880) fail=0
+[bin 8 h=1.353 pass0] entropy_v10      MAT=4.8473 tput= 630.08 e2e_p50= 5847.8ms util=0.6960 (nrows=861) fail=0
+[bin 8 h=1.353 pass1] echo_full_bd8    MAT=5.0319 tput= 654.01 e2e_p50= 5321.9ms util=0.7329 (nrows=830) fail=0
+[bin 8 h=1.353 pass1] echo_full_bd9    MAT=4.9588 tput= 654.70 e2e_p50= 5337.0ms util=0.7184 (nrows=842) fail=0
+[bin 8 h=1.353 pass1] entropy_v8       MAT=4.8132 tput= 559.70 e2e_p50= 5401.4ms util=0.6953 (nrows=867) fail=0
+[bin 8 h=1.353 pass1] entropy_v9       MAT=4.7462 tput= 557.89 e2e_p50= 5521.5ms util=0.6862 (nrows=879) fail=0
+[bin 8 h=1.353 pass1] entropy_v10      MAT=4.8019 tput= 642.38 e2e_p50= 5465.8ms util=0.6939 (nrows=869) fail=0
+[bin 8 h=1.353 pass1] echo_full_bd7    MAT=5.0756 tput= 645.87 e2e_p50= 5255.0ms util=0.7250 (nrows=823) fail=0
+[bin 8 h=1.353 pass2] echo_full_bd9    MAT=4.7243 tput= 631.27 e2e_p50= 5761.7ms util=0.6831 (nrows=883) fail=0
+[bin 8 h=1.353 pass2] entropy_v8       MAT=4.4716 tput= 545.22 e2e_p50= 5862.3ms util=0.6421 (nrows=932) fail=0
+[bin 8 h=1.353 pass2] entropy_v9       MAT=4.7739 tput= 550.91 e2e_p50= 5508.7ms util=0.6860 (nrows=874) fail=0
+[bin 8 h=1.353 pass2] entropy_v10      MAT=4.8820 tput= 669.84 e2e_p50= 5700.5ms util=0.7041 (nrows=855) fail=0
+[bin 8 h=1.353 pass2] echo_full_bd7    MAT=4.6598 tput= 608.67 e2e_p50= 5761.3ms util=0.6706 (nrows=895) fail=0
+[bin 8 h=1.353 pass2] echo_full_bd8    MAT=5.0443 tput= 653.32 e2e_p50= 5335.2ms util=0.7271 (nrows=828) fail=0
+[bin 8 h=1.353 pass3] entropy_v8       MAT=4.8878 tput= 564.73 e2e_p50= 5232.2ms util=0.7081 (nrows=854) fail=0
+[bin 8 h=1.353 pass3] entropy_v9       MAT=4.8245 tput= 624.05 e2e_p50= 5750.6ms util=0.6933 (nrows=865) fail=0
+[bin 8 h=1.353 pass3] entropy_v10      MAT=4.8416 tput= 636.79 e2e_p50= 5519.9ms util=0.7012 (nrows=862) fail=0
+[bin 8 h=1.353 pass3] echo_full_bd7    MAT=4.7189 tput= 543.02 e2e_p50= 5847.3ms util=0.6803 (nrows=884) fail=0
+[bin 8 h=1.353 pass3] echo_full_bd8    MAT=4.6074 tput= 542.36 e2e_p50= 5644.8ms util=0.6671 (nrows=905) fail=0
+[bin 8 h=1.353 pass3] echo_full_bd9    MAT=5.0135 tput= 561.95 e2e_p50= 5216.6ms util=0.7309 (nrows=833) fail=0
+[bin 8 h=1.353 pass4] entropy_v9       MAT=4.4329 tput= 536.12 e2e_p50= 5952.6ms util=0.6406 (nrows=940) fail=0
+[bin 8 h=1.353 pass4] entropy_v10      MAT=5.0756 tput= 656.02 e2e_p50= 5248.5ms util=0.7332 (nrows=823) fail=0
+[bin 8 h=1.353 pass4] echo_full_bd7    MAT=4.5310 tput= 526.16 e2e_p50= 5647.4ms util=0.6568 (nrows=920) fail=0
+[bin 8 h=1.353 pass4] echo_full_bd8    MAT=4.8416 tput= 553.73 e2e_p50= 5449.9ms util=0.6946 (nrows=862) fail=0
+[bin 8 h=1.353 pass4] echo_full_bd9    MAT=4.6865 tput= 521.98 e2e_p50= 5814.6ms util=0.6726 (nrows=890) fail=0
+[bin 8 h=1.353 pass4] entropy_v8       MAT=4.6282 tput= 616.57 e2e_p50= 5910.4ms util=0.6661 (nrows=901) fail=0
+
+=== bin 8 (h_mean~1.353) MEDIAN over 5 passes, best MAT arm: echo_full_bd9 ===
+  echo_full_bd7    MAT=4.7189 tput= 608.67 e2e_p50= 5647.4ms util=0.6803
+  echo_full_bd8    MAT=4.8416 tput= 611.30 e2e_p50= 5449.9ms util=0.6946
+  echo_full_bd9    MAT=4.9588 tput= 631.27 e2e_p50= 5384.6ms util=0.7184
+  entropy_v8       MAT=4.6282 tput= 564.73 e2e_p50= 5862.3ms util=0.6661
+  entropy_v9       MAT=4.7462 tput= 550.91 e2e_p50= 5521.5ms util=0.6860
+  entropy_v10      MAT=4.8473 tput= 642.38 e2e_p50= 5519.9ms util=0.7012
+
+[bin 9 h=1.366 pass0] echo_full_bd7    MAT=5.0135 tput= 613.50 e2e_p50= 5010.9ms util=0.7210 (nrows=833) fail=0
+[bin 9 h=1.366 pass0] echo_full_bd8    MAT=5.6889 tput= 716.17 e2e_p50= 4778.6ms util=0.8199 (nrows=736) fail=0
+[bin 9 h=1.366 pass0] echo_full_bd9    MAT=5.5652 tput= 701.22 e2e_p50= 4859.9ms util=0.7986 (nrows=752) fail=0
+[bin 9 h=1.366 pass0] entropy_v8       MAT=5.6033 tput= 700.37 e2e_p50= 4905.9ms util=0.8130 (nrows=747) fail=0
+[bin 9 h=1.366 pass0] entropy_v9       MAT=5.5880 tput= 718.44 e2e_p50= 4768.0ms util=0.8070 (nrows=749) fail=0
+[bin 9 h=1.366 pass0] entropy_v10      MAT=5.5426 tput= 707.65 e2e_p50= 5020.6ms util=0.8049 (nrows=755) fail=0
+[bin 9 h=1.366 pass1] echo_full_bd8    MAT=5.5956 tput= 734.32 e2e_p50= 4719.6ms util=0.8098 (nrows=748) fail=0
+[bin 9 h=1.366 pass1] echo_full_bd9    MAT=5.7207 tput= 703.34 e2e_p50= 4657.5ms util=0.8253 (nrows=732) fail=0
+[bin 9 h=1.366 pass1] entropy_v8       MAT=5.7447 tput= 698.42 e2e_p50= 4749.2ms util=0.8295 (nrows=729) fail=0
+[bin 9 h=1.366 pass1] entropy_v9       MAT=5.5956 tput= 641.69 e2e_p50= 4736.8ms util=0.8086 (nrows=748) fail=0
+[bin 9 h=1.366 pass1] entropy_v10      MAT=5.5728 tput= 713.82 e2e_p50= 4686.8ms util=0.8008 (nrows=751) fail=0
+[bin 9 h=1.366 pass1] echo_full_bd7    MAT=5.5202 tput= 682.52 e2e_p50= 4894.3ms util=0.7942 (nrows=758) fail=0
+[bin 9 h=1.366 pass2] echo_full_bd9    MAT=5.0012 tput= 606.18 e2e_p50= 5465.6ms util=0.7204 (nrows=835) fail=0
+[bin 9 h=1.366 pass2] entropy_v8       MAT=5.1522 tput= 654.46 e2e_p50= 5459.5ms util=0.7439 (nrows=811) fail=0
+[bin 9 h=1.366 pass2] entropy_v9       MAT=5.7047 tput= 724.12 e2e_p50= 4830.4ms util=0.8250 (nrows=734) fail=0
+[bin 9 h=1.366 pass2] entropy_v10      MAT=5.6810 tput= 748.04 e2e_p50= 4982.2ms util=0.8261 (nrows=737) fail=0
+[bin 9 h=1.366 pass2] echo_full_bd7    MAT=5.3264 tput= 691.26 e2e_p50= 5224.3ms util=0.7685 (nrows=785) fail=0
+[bin 9 h=1.366 pass2] echo_full_bd8    MAT=5.3824 tput= 669.40 e2e_p50= 5058.1ms util=0.7744 (nrows=777) fail=0
+[bin 9 h=1.366 pass3] entropy_v8       MAT=5.9191 tput= 722.73 e2e_p50= 4585.7ms util=0.8575 (nrows=708) fail=0
+[bin 9 h=1.366 pass3] entropy_v9       MAT=5.0819 tput= 663.19 e2e_p50= 5346.1ms util=0.7299 (nrows=822) fail=0
+[bin 9 h=1.366 pass3] entropy_v10      MAT=5.4759 tput= 712.91 e2e_p50= 5084.6ms util=0.7917 (nrows=764) fail=0
+[bin 9 h=1.366 pass3] echo_full_bd7    MAT=5.3542 tput= 683.32 e2e_p50= 5240.1ms util=0.7752 (nrows=781) fail=0
+[bin 9 h=1.366 pass3] echo_full_bd8    MAT=5.3473 tput= 651.70 e2e_p50= 5159.1ms util=0.7751 (nrows=782) fail=0
+[bin 9 h=1.366 pass3] echo_full_bd9    MAT=5.6419 tput= 697.89 e2e_p50= 4680.0ms util=0.8131 (nrows=742) fail=0
+[bin 9 h=1.366 pass4] entropy_v9       MAT=5.4468 tput= 715.41 e2e_p50= 4886.2ms util=0.7844 (nrows=768) fail=0
+[bin 9 h=1.366 pass4] entropy_v10      MAT=5.5277 tput= 702.84 e2e_p50= 4920.1ms util=0.7962 (nrows=757) fail=0
+[bin 9 h=1.366 pass4] echo_full_bd7    MAT=5.3753 tput= 680.04 e2e_p50= 4966.0ms util=0.7745 (nrows=778) fail=0
+[bin 9 h=1.366 pass4] echo_full_bd8    MAT=5.4108 tput= 691.85 e2e_p50= 5079.5ms util=0.7841 (nrows=773) fail=0
+[bin 9 h=1.366 pass4] echo_full_bd9    MAT=5.7047 tput= 710.19 e2e_p50= 4979.9ms util=0.8307 (nrows=734) fail=0
+[bin 9 h=1.366 pass4] entropy_v8       MAT=5.4686 tput= 700.06 e2e_p50= 5016.4ms util=0.7875 (nrows=765) fail=0
+
+=== bin 9 (h_mean~1.366) MEDIAN over 5 passes, best MAT arm: echo_full_bd9 ===
+  echo_full_bd7    MAT=5.3542 tput= 682.52 e2e_p50= 5010.9ms util=0.7745
+  echo_full_bd8    MAT=5.4108 tput= 691.85 e2e_p50= 5058.1ms util=0.7841
+  echo_full_bd9    MAT=5.6419 tput= 701.22 e2e_p50= 4859.9ms util=0.8131
+  entropy_v8       MAT=5.6033 tput= 700.06 e2e_p50= 4905.9ms util=0.8130
+  entropy_v9       MAT=5.5880 tput= 715.41 e2e_p50= 4830.4ms util=0.8070
+  entropy_v10      MAT=5.5426 tput= 712.91 e2e_p50= 4982.2ms util=0.8008
+
+[bin10 h=1.380 pass0] echo_full_bd7    MAT=4.8937 tput= 617.31 e2e_p50= 5752.6ms util=0.7051 (nrows=853) fail=0
+[bin10 h=1.380 pass0] echo_full_bd8    MAT=4.7573 tput= 593.12 e2e_p50= 5702.8ms util=0.6845 (nrows=877) fail=0
+[bin10 h=1.380 pass0] echo_full_bd9    MAT=4.6178 tput= 608.44 e2e_p50= 6109.2ms util=0.6681 (nrows=903) fail=0
+[bin10 h=1.380 pass0] entropy_v8       MAT=4.5971 tput= 602.00 e2e_p50= 6167.1ms util=0.6626 (nrows=907) fail=0
+[bin10 h=1.380 pass0] entropy_v9       MAT=4.8704 tput= 624.15 e2e_p50= 5695.6ms util=0.7045 (nrows=857) fail=0
+[bin10 h=1.380 pass0] entropy_v10      MAT=4.6651 tput= 609.88 e2e_p50= 5897.3ms util=0.6756 (nrows=894) fail=0
+[bin10 h=1.380 pass1] echo_full_bd8    MAT=4.6758 tput= 603.22 e2e_p50= 5899.5ms util=0.6706 (nrows=892) fail=0
+[bin10 h=1.380 pass1] echo_full_bd9    MAT=4.7906 tput= 603.33 e2e_p50= 5984.6ms util=0.6869 (nrows=871) fail=0
+[bin10 h=1.380 pass1] entropy_v8       MAT=4.3252 tput= 544.11 e2e_p50= 6614.1ms util=0.6220 (nrows=963) fail=0
+[bin10 h=1.380 pass1] entropy_v9       MAT=5.0073 tput= 651.97 e2e_p50= 5491.2ms util=0.7198 (nrows=834) fail=0
+[bin10 h=1.380 pass1] entropy_v10      MAT=4.7517 tput= 616.65 e2e_p50= 5692.9ms util=0.6930 (nrows=878) fail=0
+[bin10 h=1.380 pass1] echo_full_bd7    MAT=4.6919 tput= 621.92 e2e_p50= 5611.6ms util=0.6796 (nrows=889) fail=0
+[bin10 h=1.380 pass2] echo_full_bd9    MAT=5.2178 tput= 701.00 e2e_p50= 5380.8ms util=0.7505 (nrows=801) fail=0
+[bin10 h=1.380 pass2] entropy_v8       MAT=5.1072 tput= 645.77 e2e_p50= 5294.7ms util=0.7447 (nrows=818) fail=0
+[bin10 h=1.380 pass2] entropy_v9       MAT=5.0012 tput= 639.97 e2e_p50= 5595.8ms util=0.7269 (nrows=835) fail=0
+[bin10 h=1.380 pass2] entropy_v10      MAT=5.0630 tput= 677.86 e2e_p50= 5202.6ms util=0.7269 (nrows=825) fail=0
+[bin10 h=1.380 pass2] echo_full_bd7    MAT=4.9113 tput= 633.54 e2e_p50= 5543.5ms util=0.7097 (nrows=850) fail=0
+[bin10 h=1.380 pass2] echo_full_bd8    MAT=4.9054 tput= 628.09 e2e_p50= 5675.1ms util=0.7042 (nrows=851) fail=0
+[bin10 h=1.380 pass3] entropy_v8       MAT=4.9890 tput= 640.74 e2e_p50= 5398.7ms util=0.7228 (nrows=837) fail=0
+[bin10 h=1.380 pass3] entropy_v9       MAT=4.8937 tput= 634.54 e2e_p50= 5385.2ms util=0.7016 (nrows=853) fail=0
+[bin10 h=1.380 pass3] entropy_v10      MAT=4.8937 tput= 656.76 e2e_p50= 5808.1ms util=0.7046 (nrows=853) fail=0
+[bin10 h=1.380 pass3] echo_full_bd7    MAT=4.6387 tput= 588.60 e2e_p50= 5904.2ms util=0.6663 (nrows=899) fail=0
+[bin10 h=1.380 pass3] echo_full_bd8    MAT=5.0381 tput= 642.45 e2e_p50= 5513.3ms util=0.7315 (nrows=829) fail=0
+[bin10 h=1.380 pass3] echo_full_bd9    MAT=4.7243 tput= 625.39 e2e_p50= 5963.2ms util=0.6814 (nrows=883) fail=0
+[bin10 h=1.380 pass4] entropy_v9       MAT=4.5562 tput= 607.86 e2e_p50= 6173.4ms util=0.6571 (nrows=915) fail=0
+[bin10 h=1.380 pass4] entropy_v10      MAT=4.4570 tput= 597.81 e2e_p50= 6118.1ms util=0.6445 (nrows=935) fail=0
+[bin10 h=1.380 pass4] echo_full_bd7    MAT=4.7135 tput= 617.64 e2e_p50= 5916.5ms util=0.6799 (nrows=885) fail=0
+[bin10 h=1.380 pass4] echo_full_bd8    MAT=5.2716 tput= 707.95 e2e_p50= 5090.3ms util=0.7546 (nrows=793) fail=0
+[bin10 h=1.380 pass4] echo_full_bd9    MAT=5.0568 tput= 648.97 e2e_p50= 5383.9ms util=0.7293 (nrows=826) fail=0
+[bin10 h=1.380 pass4] entropy_v8       MAT=4.9709 tput= 633.15 e2e_p50= 5442.1ms util=0.7131 (nrows=840) fail=0
+
+=== bin 10 (h_mean~1.380) MEDIAN over 5 passes, best MAT arm: entropy_v8 ===
+  echo_full_bd7    MAT=4.7135 tput= 617.64 e2e_p50= 5752.6ms util=0.6799
+  echo_full_bd8    MAT=4.9054 tput= 628.09 e2e_p50= 5675.1ms util=0.7042
+  echo_full_bd9    MAT=4.7906 tput= 625.39 e2e_p50= 5963.2ms util=0.6869
+  entropy_v8       MAT=4.9709 tput= 633.15 e2e_p50= 5442.1ms util=0.7131
+  entropy_v9       MAT=4.8937 tput= 634.54 e2e_p50= 5595.8ms util=0.7045
+  entropy_v10      MAT=4.7517 tput= 616.65 e2e_p50= 5808.1ms util=0.6930
+
+[bin11 h=1.389 pass0] echo_full_bd7    MAT=4.7573 tput= 611.13 e2e_p50= 5912.0ms util=0.6894 (nrows=877) fail=0
+[bin11 h=1.389 pass0] echo_full_bd8    MAT=4.8302 tput= 623.76 e2e_p50= 5415.8ms util=0.6982 (nrows=864) fail=0
+[bin11 h=1.389 pass0] echo_full_bd9    MAT=4.6758 tput= 609.91 e2e_p50= 5805.9ms util=0.6694 (nrows=892) fail=0
+[bin11 h=1.389 pass0] entropy_v8       MAT=4.6598 tput= 614.74 e2e_p50= 5759.5ms util=0.6683 (nrows=895) fail=0
+[bin11 h=1.389 pass0] entropy_v9       MAT=4.7353 tput= 640.58 e2e_p50= 5906.7ms util=0.6833 (nrows=881) fail=0
+[bin11 h=1.389 pass0] entropy_v10      MAT=4.8820 tput= 628.29 e2e_p50= 5405.8ms util=0.7078 (nrows=855) fail=0
+[bin11 h=1.389 pass1] echo_full_bd8    MAT=4.3667 tput= 594.80 e2e_p50= 6081.2ms util=0.6283 (nrows=954) fail=0
+[bin11 h=1.389 pass1] echo_full_bd9    MAT=4.5765 tput= 601.98 e2e_p50= 6052.9ms util=0.6627 (nrows=911) fail=0
+[bin11 h=1.389 pass1] entropy_v8       MAT=4.8359 tput= 620.41 e2e_p50= 5749.3ms util=0.6933 (nrows=863) fail=0
+[bin11 h=1.389 pass1] entropy_v9       MAT=4.5765 tput= 611.03 e2e_p50= 5848.6ms util=0.6588 (nrows=911) fail=0
+[bin11 h=1.389 pass1] entropy_v10      MAT=4.7628 tput= 618.77 e2e_p50= 5630.9ms util=0.6846 (nrows=876) fail=0
+[bin11 h=1.389 pass1] echo_full_bd7    MAT=4.5868 tput= 607.39 e2e_p50= 6021.2ms util=0.6624 (nrows=909) fail=0
+[bin11 h=1.389 pass2] echo_full_bd9    MAT=4.8359 tput= 636.25 e2e_p50= 5967.5ms util=0.6949 (nrows=863) fail=0
+[bin11 h=1.389 pass2] entropy_v8       MAT=4.6545 tput= 595.75 e2e_p50= 5881.0ms util=0.6719 (nrows=896) fail=0
+[bin11 h=1.389 pass2] entropy_v9       MAT=4.8188 tput= 612.94 e2e_p50= 5621.3ms util=0.6984 (nrows=866) fail=0
+[bin11 h=1.389 pass2] entropy_v10      MAT=4.6282 tput= 581.95 e2e_p50= 6254.0ms util=0.6631 (nrows=901) fail=0
+[bin11 h=1.389 pass2] echo_full_bd7    MAT=4.3854 tput= 581.44 e2e_p50= 6216.3ms util=0.6268 (nrows=950) fail=0
+[bin11 h=1.389 pass2] echo_full_bd8    MAT=4.7683 tput= 613.46 e2e_p50= 5817.0ms util=0.6865 (nrows=875) fail=0
+[bin11 h=1.389 pass3] entropy_v8       MAT=4.1881 tput= 586.47 e2e_p50= 6673.4ms util=0.6041 (nrows=994) fail=0
+[bin11 h=1.389 pass3] entropy_v9       MAT=4.7407 tput= 651.79 e2e_p50= 5612.4ms util=0.6800 (nrows=880) fail=0
+[bin11 h=1.389 pass3] entropy_v10      MAT=4.6865 tput= 614.26 e2e_p50= 5854.4ms util=0.6758 (nrows=890) fail=0
+[bin11 h=1.389 pass3] echo_full_bd7    MAT=4.5765 tput= 622.67 e2e_p50= 5762.5ms util=0.6610 (nrows=911) fail=0
+[bin11 h=1.389 pass3] echo_full_bd8    MAT=4.5360 tput= 606.20 e2e_p50= 6091.3ms util=0.6557 (nrows=919) fail=0
+[bin11 h=1.389 pass3] echo_full_bd9    MAT=4.6919 tput= 624.05 e2e_p50= 5577.9ms util=0.6772 (nrows=889) fail=0
+[bin11 h=1.389 pass4] entropy_v9       MAT=4.3161 tput= 602.04 e2e_p50= 6224.3ms util=0.6250 (nrows=965) fail=0
+[bin11 h=1.389 pass4] entropy_v10      MAT=4.4233 tput= 602.69 e2e_p50= 5888.8ms util=0.6375 (nrows=942) fail=0
+[bin11 h=1.389 pass4] echo_full_bd7    MAT=4.4090 tput= 606.87 e2e_p50= 5930.7ms util=0.6327 (nrows=945) fail=0
+[bin11 h=1.389 pass4] echo_full_bd8    MAT=4.5061 tput= 611.01 e2e_p50= 5843.8ms util=0.6510 (nrows=925) fail=0
+[bin11 h=1.389 pass4] echo_full_bd9    MAT=4.7628 tput= 643.58 e2e_p50= 5842.9ms util=0.6805 (nrows=876) fail=0
+[bin11 h=1.389 pass4] entropy_v8       MAT=4.4716 tput= 607.56 e2e_p50= 5757.4ms util=0.6442 (nrows=932) fail=0
+
+=== bin 11 (h_mean~1.389) MEDIAN over 5 passes, best MAT arm: entropy_v9 ===
+  echo_full_bd7    MAT=4.5765 tput= 607.39 e2e_p50= 5930.7ms util=0.6610
+  echo_full_bd8    MAT=4.5360 tput= 611.01 e2e_p50= 5843.8ms util=0.6557
+  echo_full_bd9    MAT=4.6919 tput= 624.05 e2e_p50= 5842.9ms util=0.6772
+  entropy_v8       MAT=4.6545 tput= 607.56 e2e_p50= 5759.5ms util=0.6683
+  entropy_v9       MAT=4.7353 tput= 612.94 e2e_p50= 5848.6ms util=0.6800
+  entropy_v10      MAT=4.6865 tput= 614.26 e2e_p50= 5854.4ms util=0.6758
+
+[bin12 h=1.402 pass0] echo_full_bd7    MAT=5.0945 tput= 648.67 e2e_p50= 5373.9ms util=0.7289 (nrows=820) fail=0
+[bin12 h=1.402 pass0] echo_full_bd8    MAT=4.9172 tput= 664.49 e2e_p50= 5753.4ms util=0.7047 (nrows=849) fail=0
+[bin12 h=1.402 pass0] echo_full_bd9    MAT=4.8995 tput= 635.01 e2e_p50= 5597.4ms util=0.7079 (nrows=852) fail=0
+[bin12 h=1.402 pass0] entropy_v8       MAT=4.8531 tput= 637.10 e2e_p50= 5748.2ms util=0.7005 (nrows=860) fail=0
+[bin12 h=1.402 pass0] entropy_v9       MAT=5.1200 tput= 656.10 e2e_p50= 5437.1ms util=0.7407 (nrows=816) fail=0
+[bin12 h=1.402 pass0] entropy_v10      MAT=5.0443 tput= 697.08 e2e_p50= 5659.0ms util=0.7260 (nrows=828) fail=0
+[bin12 h=1.402 pass1] echo_full_bd8    MAT=4.9528 tput= 629.61 e2e_p50= 5705.6ms util=0.7214 (nrows=843) fail=0
+[bin12 h=1.402 pass1] echo_full_bd9    MAT=4.9588 tput= 636.57 e2e_p50= 5742.4ms util=0.7170 (nrows=842) fail=0
+[bin12 h=1.402 pass1] entropy_v8       MAT=4.8416 tput= 628.25 e2e_p50= 5791.7ms util=0.6994 (nrows=862) fail=0
+[bin12 h=1.402 pass1] entropy_v9       MAT=4.8995 tput= 637.32 e2e_p50= 5655.0ms util=0.7084 (nrows=852) fail=0
+[bin12 h=1.402 pass1] entropy_v10      MAT=5.0258 tput= 649.82 e2e_p50= 5463.0ms util=0.7286 (nrows=831) fail=0
+[bin12 h=1.402 pass1] echo_full_bd7    MAT=4.9469 tput= 649.64 e2e_p50= 5723.5ms util=0.7116 (nrows=844) fail=0
+[bin12 h=1.402 pass2] echo_full_bd9    MAT=5.0756 tput= 664.43 e2e_p50= 5669.2ms util=0.7355 (nrows=823) fail=0
+[bin12 h=1.402 pass2] entropy_v8       MAT=4.9231 tput= 636.97 e2e_p50= 5699.7ms util=0.7082 (nrows=848) fail=0
+[bin12 h=1.402 pass2] entropy_v9       MAT=4.8188 tput= 631.93 e2e_p50= 5754.7ms util=0.6960 (nrows=866) fail=0
+[bin12 h=1.402 pass2] entropy_v10      MAT=5.1652 tput= 693.30 e2e_p50= 5693.0ms util=0.7418 (nrows=809) fail=0
+[bin12 h=1.402 pass2] echo_full_bd7    MAT=4.8416 tput= 621.45 e2e_p50= 5776.2ms util=0.6982 (nrows=862) fail=0
+[bin12 h=1.402 pass2] echo_full_bd8    MAT=5.1587 tput= 697.23 e2e_p50= 5616.8ms util=0.7485 (nrows=810) fail=0
+[bin12 h=1.402 pass3] entropy_v8       MAT=5.0568 tput= 651.52 e2e_p50= 5470.7ms util=0.7316 (nrows=826) fail=0
+[bin12 h=1.402 pass3] entropy_v9       MAT=4.9054 tput= 649.92 e2e_p50= 5498.8ms util=0.7069 (nrows=851) fail=0
+[bin12 h=1.402 pass3] entropy_v10      MAT=5.0319 tput= 649.25 e2e_p50= 5464.0ms util=0.7225 (nrows=830) fail=0
+[bin12 h=1.402 pass3] echo_full_bd7    MAT=5.0945 tput= 655.77 e2e_p50= 5520.6ms util=0.7307 (nrows=820) fail=0
+[bin12 h=1.402 pass3] echo_full_bd8    MAT=4.7462 tput= 621.89 e2e_p50= 5713.4ms util=0.6819 (nrows=879) fail=0
+[bin12 h=1.402 pass3] echo_full_bd9    MAT=4.9769 tput= 636.35 e2e_p50= 5753.8ms util=0.7206 (nrows=839) fail=0
+[bin12 h=1.402 pass4] entropy_v9       MAT=5.1200 tput= 646.51 e2e_p50= 5541.8ms util=0.7369 (nrows=816) fail=0
+[bin12 h=1.402 pass4] entropy_v10      MAT=5.0945 tput= 644.94 e2e_p50= 5373.2ms util=0.7324 (nrows=820) fail=0
+[bin12 h=1.402 pass4] echo_full_bd7    MAT=5.0756 tput= 689.88 e2e_p50= 5838.7ms util=0.7323 (nrows=823) fail=0
+[bin12 h=1.402 pass4] echo_full_bd8    MAT=5.0196 tput= 652.00 e2e_p50= 5445.6ms util=0.7253 (nrows=832) fail=0
+[bin12 h=1.402 pass4] echo_full_bd9    MAT=5.0135 tput= 642.34 e2e_p50= 5693.9ms util=0.7234 (nrows=833) fail=0
+[bin12 h=1.402 pass4] entropy_v8       MAT=4.9290 tput= 640.59 e2e_p50= 5583.4ms util=0.7116 (nrows=847) fail=0
+
+=== bin 12 (h_mean~1.402) MEDIAN over 5 passes, best MAT arm: echo_full_bd7 ===
+  echo_full_bd7    MAT=5.0756 tput= 649.64 e2e_p50= 5723.5ms util=0.7289
+  echo_full_bd8    MAT=4.9528 tput= 652.00 e2e_p50= 5705.6ms util=0.7214
+  echo_full_bd9    MAT=4.9769 tput= 636.57 e2e_p50= 5693.9ms util=0.7206
+  entropy_v8       MAT=4.9231 tput= 637.10 e2e_p50= 5699.7ms util=0.7082
+  entropy_v9       MAT=4.9054 tput= 646.51 e2e_p50= 5541.8ms util=0.7084
+  entropy_v10      MAT=5.0443 tput= 649.82 e2e_p50= 5464.0ms util=0.7286
+
+[bin13 h=1.416 pass0] echo_full_bd7    MAT=5.1264 tput= 671.31 e2e_p50= 5272.0ms util=0.7469 (nrows=815) fail=0
+[bin13 h=1.416 pass0] echo_full_bd8    MAT=5.1652 tput= 669.31 e2e_p50= 5387.1ms util=0.7575 (nrows=809) fail=0
+[bin13 h=1.416 pass0] echo_full_bd9    MAT=5.3126 tput= 681.80 e2e_p50= 5322.5ms util=0.7765 (nrows=787) fail=0
+[bin13 h=1.416 pass0] entropy_v8       MAT=5.6033 tput= 756.92 e2e_p50= 5022.2ms util=0.8231 (nrows=747) fail=0
+[bin13 h=1.416 pass0] entropy_v9       MAT=5.3542 tput= 691.20 e2e_p50= 5270.5ms util=0.7838 (nrows=781) fail=0
+[bin13 h=1.416 pass0] entropy_v10      MAT=5.3403 tput= 692.76 e2e_p50= 5163.4ms util=0.7794 (nrows=783) fail=0
+[bin13 h=1.416 pass1] echo_full_bd8    MAT=5.1264 tput= 674.00 e2e_p50= 5321.9ms util=0.7479 (nrows=815) fail=0
+[bin13 h=1.416 pass1] echo_full_bd9    MAT=5.4906 tput= 700.75 e2e_p50= 5149.5ms util=0.8080 (nrows=762) fail=0
+[bin13 h=1.416 pass1] entropy_v8       MAT=5.2920 tput= 696.54 e2e_p50= 5385.9ms util=0.7783 (nrows=790) fail=0
+[bin13 h=1.416 pass1] entropy_v9       MAT=5.1264 tput= 675.10 e2e_p50= 5475.9ms util=0.7481 (nrows=815) fail=0
+[bin13 h=1.416 pass1] entropy_v10      MAT=5.2784 tput= 709.32 e2e_p50= 5281.5ms util=0.7691 (nrows=792) fail=0
+[bin13 h=1.416 pass1] echo_full_bd7    MAT=5.0196 tput= 667.45 e2e_p50= 5616.6ms util=0.7275 (nrows=832) fail=0
+[bin13 h=1.416 pass2] echo_full_bd9    MAT=5.3195 tput= 696.93 e2e_p50= 5152.7ms util=0.7772 (nrows=786) fail=0
+[bin13 h=1.416 pass2] entropy_v8       MAT=5.2312 tput= 714.13 e2e_p50= 5317.3ms util=0.7677 (nrows=799) fail=0
+[bin13 h=1.416 pass2] entropy_v9       MAT=5.1136 tput= 681.98 e2e_p50= 5362.9ms util=0.7526 (nrows=817) fail=0
+[bin13 h=1.416 pass2] entropy_v10      MAT=5.0756 tput= 675.34 e2e_p50= 5499.4ms util=0.7466 (nrows=823) fail=0
+[bin13 h=1.416 pass2] echo_full_bd7    MAT=5.3824 tput= 700.39 e2e_p50= 5052.4ms util=0.7812 (nrows=777) fail=0
+[bin13 h=1.416 pass2] echo_full_bd8    MAT=5.3683 tput= 695.04 e2e_p50= 5185.9ms util=0.7847 (nrows=779) fail=0
+[bin13 h=1.416 pass3] entropy_v8       MAT=5.2988 tput= 691.53 e2e_p50= 5179.9ms util=0.7701 (nrows=789) fail=0
+[bin13 h=1.416 pass3] entropy_v9       MAT=5.1136 tput= 682.69 e2e_p50= 5374.3ms util=0.7512 (nrows=817) fail=0
+[bin13 h=1.416 pass3] entropy_v10      MAT=5.2513 tput= 706.36 e2e_p50= 5393.2ms util=0.7726 (nrows=796) fail=0
+[bin13 h=1.416 pass3] echo_full_bd7    MAT=5.1072 tput= 695.89 e2e_p50= 5485.2ms util=0.7426 (nrows=818) fail=0
+[bin13 h=1.416 pass3] echo_full_bd8    MAT=5.1914 tput= 679.94 e2e_p50= 5283.1ms util=0.7610 (nrows=805) fail=0
+[bin13 h=1.416 pass3] echo_full_bd9    MAT=5.4396 tput= 695.23 e2e_p50= 5112.8ms util=0.7929 (nrows=769) fail=0
+[bin13 h=1.416 pass4] entropy_v9       MAT=5.3542 tput= 692.09 e2e_p50= 5097.8ms util=0.7778 (nrows=781) fail=0
+[bin13 h=1.416 pass4] entropy_v10      MAT=5.2920 tput= 672.60 e2e_p50= 5323.3ms util=0.7723 (nrows=790) fail=0
+[bin13 h=1.416 pass4] echo_full_bd7    MAT=5.2112 tput= 661.82 e2e_p50= 5551.0ms util=0.7588 (nrows=802) fail=0
+[bin13 h=1.416 pass4] echo_full_bd8    MAT=5.7853 tput= 760.53 e2e_p50= 4922.1ms util=0.8441 (nrows=724) fail=0
+[bin13 h=1.416 pass4] echo_full_bd9    MAT=5.2920 tput= 702.16 e2e_p50= 5297.0ms util=0.7752 (nrows=790) fail=0
+[bin13 h=1.416 pass4] entropy_v8       MAT=4.9890 tput= 667.69 e2e_p50= 5389.9ms util=0.7300 (nrows=837) fail=0
+
+=== bin 13 (h_mean~1.416) MEDIAN over 5 passes, best MAT arm: echo_full_bd9 ===
+  echo_full_bd7    MAT=5.1264 tput= 671.31 e2e_p50= 5485.2ms util=0.7469
+  echo_full_bd8    MAT=5.1914 tput= 679.94 e2e_p50= 5283.1ms util=0.7610
+  echo_full_bd9    MAT=5.3195 tput= 696.93 e2e_p50= 5152.7ms util=0.7772
+  entropy_v8       MAT=5.2920 tput= 696.54 e2e_p50= 5317.3ms util=0.7701
+  entropy_v9       MAT=5.1264 tput= 682.69 e2e_p50= 5362.9ms util=0.7526
+  entropy_v10      MAT=5.2784 tput= 692.76 e2e_p50= 5323.3ms util=0.7723
+
+[bin14 h=1.427 pass0] echo_full_bd7    MAT=5.2716 tput= 701.72 e2e_p50= 5114.3ms util=0.7620 (nrows=793) fail=0
+[bin14 h=1.427 pass0] echo_full_bd8    MAT=5.8431 tput= 773.97 e2e_p50= 4567.8ms util=0.8396 (nrows=717) fail=0
+[bin14 h=1.427 pass0] echo_full_bd9    MAT=5.5054 tput= 732.20 e2e_p50= 4911.2ms util=0.7972 (nrows=760) fail=0
+[bin14 h=1.427 pass0] entropy_v8       MAT=5.8598 tput= 804.65 e2e_p50= 4633.8ms util=0.8456 (nrows=715) fail=0
+[bin14 h=1.427 pass0] entropy_v9       MAT=5.5804 tput= 717.98 e2e_p50= 4800.6ms util=0.8126 (nrows=750) fail=0
+[bin14 h=1.427 pass0] entropy_v10      MAT=5.5728 tput= 738.77 e2e_p50= 4945.3ms util=0.7999 (nrows=751) fail=0
+[bin14 h=1.427 pass1] echo_full_bd8    MAT=5.5477 tput= 729.03 e2e_p50= 4870.5ms util=0.7986 (nrows=739) fail=0
+[bin14 h=1.427 pass1] echo_full_bd9    MAT=5.7287 tput= 743.24 e2e_p50= 4568.9ms util=0.8272 (nrows=731) fail=0
+[bin14 h=1.427 pass1] entropy_v8       MAT=5.9708 tput= 754.50 e2e_p50= 4375.4ms util=0.8612 (nrows=702) fail=0
+[bin14 h=1.427 pass1] entropy_v9       MAT=5.7287 tput= 735.53 e2e_p50= 4713.3ms util=0.8319 (nrows=731) fail=0
+[bin14 h=1.427 pass1] entropy_v10      MAT=5.4686 tput= 713.65 e2e_p50= 5057.0ms util=0.7942 (nrows=765) fail=0
+[bin14 h=1.427 pass1] echo_full_bd7    MAT=5.7853 tput= 783.78 e2e_p50= 4668.9ms util=0.8378 (nrows=724) fail=0
+[bin14 h=1.427 pass2] echo_full_bd9    MAT=5.8348 tput= 739.16 e2e_p50= 4628.9ms util=0.8454 (nrows=718) fail=0
+[bin14 h=1.427 pass2] entropy_v8       MAT=5.3895 tput= 670.11 e2e_p50= 5324.9ms util=0.7809 (nrows=776) fail=0
+[bin14 h=1.427 pass2] entropy_v9       MAT=5.5277 tput= 726.41 e2e_p50= 4746.1ms util=0.8035 (nrows=757) fail=0
+[bin14 h=1.427 pass2] entropy_v10      MAT=5.6110 tput= 723.10 e2e_p50= 4844.0ms util=0.8119 (nrows=746) fail=0
+[bin14 h=1.427 pass2] echo_full_bd7    MAT=5.7447 tput= 788.61 e2e_p50= 4902.9ms util=0.8375 (nrows=729) fail=0
+[bin14 h=1.427 pass2] echo_full_bd8    MAT=5.5501 tput= 747.30 e2e_p50= 5111.6ms util=0.8049 (nrows=754) fail=0
+[bin14 h=1.427 pass3] entropy_v8       MAT=5.8766 tput= 776.80 e2e_p50= 4616.4ms util=0.8499 (nrows=713) fail=0
+[bin14 h=1.427 pass3] entropy_v9       MAT=5.4759 tput= 753.64 e2e_p50= 5041.8ms util=0.7928 (nrows=764) fail=0
+[bin14 h=1.427 pass3] entropy_v10      MAT=5.9276 tput= 818.19 e2e_p50= 4670.6ms util=0.8555 (nrows=707) fail=0
+[bin14 h=1.427 pass3] echo_full_bd7    MAT=5.4613 tput= 719.19 e2e_p50= 4916.0ms util=0.7932 (nrows=766) fail=0
+[bin14 h=1.427 pass3] echo_full_bd8    MAT=6.2061 tput= 837.57 e2e_p50= 4367.2ms util=0.8967 (nrows=676) fail=0
+[bin14 h=1.427 pass3] echo_full_bd9    MAT=5.9776 tput= 804.30 e2e_p50= 4422.6ms util=0.8578 (nrows=687) fail=0
+[bin14 h=1.427 pass4] entropy_v9       MAT=5.9971 tput= 784.80 e2e_p50= 4318.7ms util=0.8663 (nrows=699) fail=0
+[bin14 h=1.427 pass4] entropy_v10      MAT=5.1590 tput= 691.89 e2e_p50= 5256.1ms util=0.7398 (nrows=777) fail=0
+[bin14 h=1.427 pass4] echo_full_bd7    MAT=5.4324 tput= 730.68 e2e_p50= 5039.8ms util=0.7848 (nrows=770) fail=0
+[bin14 h=1.427 pass4] echo_full_bd8    MAT=5.3966 tput= 720.86 e2e_p50= 4800.7ms util=0.7812 (nrows=775) fail=0
+[bin14 h=1.427 pass4] echo_full_bd9    MAT=5.8099 tput= 748.07 e2e_p50= 4568.7ms util=0.8389 (nrows=721) fail=0
+[bin14 h=1.427 pass4] entropy_v8       MAT=5.8431 tput= 785.45 e2e_p50= 4747.4ms util=0.8452 (nrows=717) fail=0
+
+=== bin 14 (h_mean~1.427) MEDIAN over 5 passes, best MAT arm: entropy_v8 ===
+  echo_full_bd7    MAT=5.4613 tput= 730.68 e2e_p50= 4916.0ms util=0.7932
+  echo_full_bd8    MAT=5.5501 tput= 747.30 e2e_p50= 4800.7ms util=0.8049
+  echo_full_bd9    MAT=5.8099 tput= 743.24 e2e_p50= 4568.9ms util=0.8389
+  entropy_v8       MAT=5.8598 tput= 776.80 e2e_p50= 4633.8ms util=0.8456
+  entropy_v9       MAT=5.5804 tput= 735.53 e2e_p50= 4746.1ms util=0.8126
+  entropy_v10      MAT=5.5728 tput= 723.10 e2e_p50= 4945.3ms util=0.7999
+
+[bin15 h=1.436 pass0] echo_full_bd7    MAT=3.7996 tput= 432.99 e2e_p50= 6394.8ms util=0.5471 (nrows=1094) fail=0
+[bin15 h=1.436 pass0] echo_full_bd8    MAT=4.5210 tput= 461.57 e2e_p50= 6114.6ms util=0.6554 (nrows=922) fail=0
+[bin15 h=1.436 pass0] echo_full_bd9    MAT=5.0819 tput= 653.18 e2e_p50= 5847.0ms util=0.7372 (nrows=822) fail=0
+[bin15 h=1.436 pass0] entropy_v8       MAT=4.6074 tput= 492.86 e2e_p50= 5890.3ms util=0.6706 (nrows=905) fail=0
+[bin15 h=1.436 pass0] entropy_v9       MAT=4.3714 tput= 462.63 e2e_p50= 6064.0ms util=0.6308 (nrows=953) fail=0
+[bin15 h=1.436 pass0] entropy_v10      MAT=4.1374 tput= 450.72 e2e_p50= 6032.2ms util=0.5986 (nrows=1006) fail=0
+[bin15 h=1.436 pass1] echo_full_bd8    MAT=4.7739 tput= 486.54 e2e_p50= 5182.8ms util=0.6973 (nrows=874) fail=0
+[bin15 h=1.436 pass1] echo_full_bd9    MAT=4.4281 tput= 483.39 e2e_p50= 5815.2ms util=0.6432 (nrows=941) fail=0
+[bin15 h=1.436 pass1] entropy_v8       MAT=4.3761 tput= 497.60 e2e_p50= 5710.1ms util=0.6334 (nrows=952) fail=0
+[bin15 h=1.436 pass1] entropy_v9       MAT=4.1416 tput= 471.40 e2e_p50= 5520.0ms util=0.6021 (nrows=1005) fail=0
+[bin15 h=1.436 pass1] entropy_v10      MAT=4.0099 tput= 452.25 e2e_p50= 6153.1ms util=0.5792 (nrows=1025) fail=0
+[bin15 h=1.436 pass1] echo_full_bd7    MAT=4.0355 tput= 467.50 e2e_p50= 5535.4ms util=0.5824 (nrows=1031) fail=0
+[bin15 h=1.436 pass2] echo_full_bd9    MAT=5.1457 tput= 659.93 e2e_p50= 5250.4ms util=0.7495 (nrows=812) fail=0
+[bin15 h=1.436 pass2] entropy_v8       MAT=4.2270 tput= 469.78 e2e_p50= 5931.7ms util=0.6129 (nrows=985) fail=0
+[bin15 h=1.436 pass2] entropy_v9       MAT=4.6126 tput= 627.38 e2e_p50= 5864.4ms util=0.6666 (nrows=904) fail=0
+[bin15 h=1.436 pass2] entropy_v10      MAT=3.9961 tput= 458.25 e2e_p50= 5914.8ms util=0.5750 (nrows=1041) fail=0
+[bin15 h=1.436 pass2] echo_full_bd7    MAT=4.4912 tput= 482.50 e2e_p50= 5410.1ms util=0.6518 (nrows=928) fail=0
+[bin15 h=1.436 pass2] echo_full_bd8    MAT=4.4619 tput= 474.15 e2e_p50= 5677.6ms util=0.6452 (nrows=934) fail=0
+[bin15 h=1.436 pass3] entropy_v8       MAT=4.2845 tput= 458.56 e2e_p50= 6171.9ms util=0.6167 (nrows=972) fail=0
+[bin15 h=1.436 pass3] entropy_v9       MAT=4.8245 tput= 636.79 e2e_p50= 5720.7ms util=0.7002 (nrows=865) fail=0
+[bin15 h=1.436 pass3] entropy_v10      MAT=3.6344 tput= 441.88 e2e_p50= 6288.3ms util=0.5261 (nrows=1143) fail=0
+[bin15 h=1.436 pass3] echo_full_bd7    MAT=3.8861 tput= 448.84 e2e_p50= 6246.3ms util=0.5617 (nrows=1070) fail=0
+[bin15 h=1.436 pass3] echo_full_bd8    MAT=4.6598 tput= 477.80 e2e_p50= 5657.3ms util=0.6782 (nrows=895) fail=0
+[bin15 h=1.436 pass3] echo_full_bd9    MAT=4.5011 tput= 599.29 e2e_p50= 6320.6ms util=0.6520 (nrows=926) fail=0
+[bin15 h=1.436 pass4] entropy_v9       MAT=4.1542 tput= 467.92 e2e_p50= 6029.9ms util=0.6002 (nrows=1002) fail=0
+[bin15 h=1.436 pass4] entropy_v10      MAT=4.5061 tput= 472.22 e2e_p50= 6305.2ms util=0.6573 (nrows=925) fail=0
+[bin15 h=1.436 pass4] echo_full_bd7    MAT=4.0756 tput= 442.12 e2e_p50= 6541.9ms util=0.5839 (nrows=1021) fail=0
+[bin15 h=1.436 pass4] echo_full_bd8    MAT=4.1668 tput= 452.35 e2e_p50= 6108.8ms util=0.6042 (nrows=999) fail=0
+[bin15 h=1.436 pass4] echo_full_bd9    MAT=4.0118 tput= 443.91 e2e_p50= 6691.1ms util=0.5813 (nrows=1037) fail=0
+[bin15 h=1.436 pass4] entropy_v8       MAT=4.1839 tput= 462.50 e2e_p50= 6045.2ms util=0.6056 (nrows=995) fail=0
+
+=== bin 15 (h_mean~1.436) MEDIAN over 5 passes, best MAT arm: echo_full_bd8 ===
+  echo_full_bd7    MAT=4.0355 tput= 448.84 e2e_p50= 6246.3ms util=0.5824
+  echo_full_bd8    MAT=4.5210 tput= 474.15 e2e_p50= 5677.6ms util=0.6554
+  echo_full_bd9    MAT=4.5011 tput= 599.29 e2e_p50= 5847.0ms util=0.6520
+  entropy_v8       MAT=4.2845 tput= 469.78 e2e_p50= 5931.7ms util=0.6167
+  entropy_v9       MAT=4.3714 tput= 471.40 e2e_p50= 5864.4ms util=0.6308
+  entropy_v10      MAT=4.0099 tput= 452.25 e2e_p50= 6153.1ms util=0.5792
+
+[bin16 h=1.449 pass0] echo_full_bd7    MAT=5.0443 tput= 673.15 e2e_p50= 5681.2ms util=0.7277 (nrows=828) fail=0
+[bin16 h=1.449 pass0] echo_full_bd8    MAT=4.8531 tput= 600.07 e2e_p50= 5756.8ms util=0.7023 (nrows=860) fail=0
+[bin16 h=1.449 pass0] echo_full_bd9    MAT=5.2178 tput= 632.18 e2e_p50= 5200.2ms util=0.7544 (nrows=801) fail=0
+[bin16 h=1.449 pass0] entropy_v8       MAT=4.7913 tput= 642.27 e2e_p50= 5932.7ms util=0.6870 (nrows=864) fail=0
+[bin16 h=1.449 pass0] entropy_v9       MAT=5.1136 tput= 683.45 e2e_p50= 5504.3ms util=0.7398 (nrows=817) fail=0
+[bin16 h=1.449 pass0] entropy_v10      MAT=4.5914 tput= 588.13 e2e_p50= 5489.6ms util=0.6589 (nrows=880) fail=0
+[bin16 h=1.449 pass1] echo_full_bd8    MAT=4.6940 tput= 595.24 e2e_p50= 5614.3ms util=0.6746 (nrows=882) fail=0
+[bin16 h=1.449 pass1] echo_full_bd9    MAT=4.7121 tput= 585.58 e2e_p50= 5674.9ms util=0.6777 (nrows=867) fail=0
+[bin16 h=1.449 pass1] entropy_v8       MAT=4.8005 tput= 654.23 e2e_p50= 5724.0ms util=0.6882 (nrows=853) fail=0
+[bin16 h=1.449 pass1] entropy_v9       MAT=5.0299 tput= 658.67 e2e_p50= 5220.7ms util=0.7221 (nrows=818) fail=0
+[bin16 h=1.449 pass1] entropy_v10      MAT=4.7617 tput= 650.41 e2e_p50= 5832.1ms util=0.6817 (nrows=868) fail=0
+[bin16 h=1.449 pass1] echo_full_bd7    MAT=5.0335 tput= 672.08 e2e_p50= 5428.4ms util=0.7216 (nrows=822) fail=0
+[bin16 h=1.449 pass2] echo_full_bd9    MAT=4.7571 tput= 603.02 e2e_p50= 5598.0ms util=0.6827 (nrows=864) fail=0
+[bin16 h=1.449 pass2] entropy_v8       MAT=5.3602 tput= 710.87 e2e_p50= 4841.8ms util=0.7745 (nrows=774) fail=0
+[bin16 h=1.449 pass2] entropy_v9       MAT=5.1457 tput= 689.86 e2e_p50= 5475.9ms util=0.7456 (nrows=812) fail=0
+[bin16 h=1.449 pass2] entropy_v10      MAT=4.5910 tput= 583.92 e2e_p50= 6155.9ms util=0.6577 (nrows=901) fail=0
+[bin16 h=1.449 pass2] echo_full_bd7    MAT=4.6074 tput= 589.62 e2e_p50= 6193.9ms util=0.6595 (nrows=905) fail=0
+[bin16 h=1.449 pass2] echo_full_bd8    MAT=5.0678 tput= 661.53 e2e_p50= 5463.2ms util=0.7306 (nrows=812) fail=0
+[bin16 h=1.449 pass3] entropy_v8       MAT=4.6466 tput= 624.72 e2e_p50= 6148.5ms util=0.6711 (nrows=879) fail=0
+[bin16 h=1.449 pass3] entropy_v9       MAT=4.8588 tput= 659.18 e2e_p50= 5820.2ms util=0.6978 (nrows=859) fail=0
+[bin16 h=1.449 pass3] entropy_v10      MAT=4.8521 tput= 592.34 e2e_p50= 5611.1ms util=0.6975 (nrows=841) fail=0
+[bin16 h=1.449 pass3] echo_full_bd7    MAT=4.5893 tput= 614.65 e2e_p50= 6282.0ms util=0.6592 (nrows=895) fail=0
+[bin16 h=1.449 pass3] echo_full_bd8    MAT=4.5765 tput= 569.14 e2e_p50= 6390.4ms util=0.6536 (nrows=911) fail=0
+[bin16 h=1.449 pass3] echo_full_bd9    MAT=4.9361 tput= 635.66 e2e_p50= 5744.9ms util=0.7103 (nrows=830) fail=0
+[bin16 h=1.449 pass4] entropy_v9       MAT=4.5461 tput= 586.08 e2e_p50= 6224.8ms util=0.6510 (nrows=917) fail=0
+[bin16 h=1.449 pass4] entropy_v10      MAT=5.2523 tput= 687.54 e2e_p50= 5185.2ms util=0.7553 (nrows=781) fail=0
+[bin16 h=1.449 pass4] echo_full_bd7    MAT=4.9427 tput= 613.10 e2e_p50= 5259.8ms util=0.7095 (nrows=836) fail=0
+[bin16 h=1.449 pass4] echo_full_bd8    MAT=4.5437 tput= 593.51 e2e_p50= 5769.7ms util=0.6539 (nrows=908) fail=0
+[bin16 h=1.449 pass4] echo_full_bd9    MAT=4.6832 tput= 602.86 e2e_p50= 5605.7ms util=0.6770 (nrows=884) fail=0
+[bin16 h=1.449 pass4] entropy_v8       MAT=4.8602 tput= 605.75 e2e_p50= 5644.7ms util=0.6972 (nrows=846) fail=0
+
+=== bin 16 (h_mean~1.449) MEDIAN over 5 passes, best MAT arm: entropy_v9 ===
+  echo_full_bd7    MAT=4.9427 tput= 614.65 e2e_p50= 5681.2ms util=0.7095
+  echo_full_bd8    MAT=4.6940 tput= 595.24 e2e_p50= 5756.8ms util=0.6746
+  echo_full_bd9    MAT=4.7571 tput= 603.02 e2e_p50= 5605.7ms util=0.6827
+  entropy_v8       MAT=4.8005 tput= 642.27 e2e_p50= 5724.0ms util=0.6882
+  entropy_v9       MAT=5.0299 tput= 659.18 e2e_p50= 5504.3ms util=0.7221
+  entropy_v10      MAT=4.7617 tput= 592.34 e2e_p50= 5611.1ms util=0.6817
+
+[bin17 h=1.462 pass0] echo_full_bd7    MAT=4.6493 tput= 610.99 e2e_p50= 6147.7ms util=0.6732 (nrows=897) fail=0
+[bin17 h=1.462 pass0] echo_full_bd8    MAT=4.7850 tput= 659.94 e2e_p50= 5823.7ms util=0.6909 (nrows=872) fail=0
+[bin17 h=1.462 pass0] echo_full_bd9    MAT=4.4377 tput= 591.08 e2e_p50= 6446.7ms util=0.6400 (nrows=939) fail=0
+[bin17 h=1.462 pass0] entropy_v8       MAT=4.8820 tput= 629.46 e2e_p50= 5681.5ms util=0.7033 (nrows=855) fail=0
+[bin17 h=1.462 pass0] entropy_v9       MAT=4.6230 tput= 608.47 e2e_p50= 6019.4ms util=0.6701 (nrows=902) fail=0
+[bin17 h=1.462 pass0] entropy_v10      MAT=4.5410 tput= 607.99 e2e_p50= 6058.5ms util=0.6548 (nrows=918) fail=0
+[bin17 h=1.462 pass1] echo_full_bd8    MAT=4.7963 tput= 616.47 e2e_p50= 5889.5ms util=0.6938 (nrows=870) fail=0
+[bin17 h=1.462 pass1] echo_full_bd9    MAT=4.5310 tput= 592.01 e2e_p50= 6207.5ms util=0.6570 (nrows=920) fail=0
+[bin17 h=1.462 pass1] entropy_v8       MAT=4.7135 tput= 614.15 e2e_p50= 5838.0ms util=0.6830 (nrows=885) fail=0
+[bin17 h=1.462 pass1] entropy_v9       MAT=4.7850 tput= 662.63 e2e_p50= 6014.6ms util=0.6964 (nrows=872) fail=0
+[bin17 h=1.462 pass1] entropy_v10      MAT=4.8646 tput= 660.09 e2e_p50= 5865.4ms util=0.7005 (nrows=858) fail=0
+[bin17 h=1.462 pass1] echo_full_bd7    MAT=4.8473 tput= 614.65 e2e_p50= 5691.1ms util=0.7060 (nrows=861) fail=0
+[bin17 h=1.462 pass2] echo_full_bd9    MAT=4.7795 tput= 614.19 e2e_p50= 5859.6ms util=0.6889 (nrows=873) fail=0
+[bin17 h=1.462 pass2] entropy_v8       MAT=4.8878 tput= 625.79 e2e_p50= 5698.3ms util=0.7071 (nrows=854) fail=0
+[bin17 h=1.462 pass2] entropy_v9       MAT=4.8416 tput= 669.52 e2e_p50= 5812.3ms util=0.6967 (nrows=862) fail=0
+[bin17 h=1.462 pass2] entropy_v10      MAT=4.6440 tput= 615.81 e2e_p50= 5968.7ms util=0.6685 (nrows=898) fail=0
+[bin17 h=1.462 pass2] echo_full_bd7    MAT=4.8188 tput= 658.66 e2e_p50= 5861.8ms util=0.6980 (nrows=866) fail=0
+[bin17 h=1.462 pass2] echo_full_bd8    MAT=4.7573 tput= 655.86 e2e_p50= 6081.7ms util=0.6885 (nrows=877) fail=0
+[bin17 h=1.462 pass3] entropy_v8       MAT=5.0443 tput= 679.05 e2e_p50= 5500.9ms util=0.7305 (nrows=828) fail=0
+[bin17 h=1.462 pass3] entropy_v9       MAT=4.7026 tput= 620.19 e2e_p50= 5877.0ms util=0.6790 (nrows=887) fail=0
+[bin17 h=1.462 pass3] entropy_v10      MAT=4.8302 tput= 665.62 e2e_p50= 5737.2ms util=0.7012 (nrows=864) fail=0
+[bin17 h=1.462 pass3] echo_full_bd7    MAT=4.7135 tput= 609.27 e2e_p50= 5958.6ms util=0.6826 (nrows=885) fail=0
+[bin17 h=1.462 pass3] echo_full_bd8    MAT=4.8359 tput= 618.70 e2e_p50= 5879.0ms util=0.7029 (nrows=863) fail=0
+[bin17 h=1.462 pass3] echo_full_bd9    MAT=4.8019 tput= 613.82 e2e_p50= 5932.0ms util=0.6893 (nrows=869) fail=0
+[bin17 h=1.462 pass4] entropy_v9       MAT=5.0319 tput= 670.81 e2e_p50= 5660.0ms util=0.7255 (nrows=830) fail=0
+[bin17 h=1.462 pass4] entropy_v10      MAT=4.7135 tput= 596.30 e2e_p50= 6151.6ms util=0.6817 (nrows=885) fail=0
+[bin17 h=1.462 pass4] echo_full_bd7    MAT=4.7026 tput= 624.24 e2e_p50= 6395.2ms util=0.6808 (nrows=887) fail=0
+[bin17 h=1.462 pass4] echo_full_bd8    MAT=4.7963 tput= 609.42 e2e_p50= 5925.0ms util=0.6900 (nrows=870) fail=0
+[bin17 h=1.462 pass4] echo_full_bd9    MAT=4.6972 tput= 606.16 e2e_p50= 6025.8ms util=0.6755 (nrows=888) fail=0
+[bin17 h=1.462 pass4] entropy_v8       MAT=4.9113 tput= 661.80 e2e_p50= 5733.0ms util=0.7079 (nrows=850) fail=0
+
+=== bin 17 (h_mean~1.462) MEDIAN over 5 passes, best MAT arm: entropy_v8 ===
+  echo_full_bd7    MAT=4.7135 tput= 614.65 e2e_p50= 5958.6ms util=0.6826
+  echo_full_bd8    MAT=4.7963 tput= 618.70 e2e_p50= 5889.5ms util=0.6909
+  echo_full_bd9    MAT=4.6972 tput= 606.16 e2e_p50= 6025.8ms util=0.6755
+  entropy_v8       MAT=4.8878 tput= 629.46 e2e_p50= 5698.3ms util=0.7071
+  entropy_v9       MAT=4.7850 tput= 662.63 e2e_p50= 5877.0ms util=0.6964
+  entropy_v10      MAT=4.7135 tput= 615.81 e2e_p50= 5968.7ms util=0.6817
+
+[bin18 h=1.471 pass0] echo_full_bd7    MAT=5.3613 tput= 707.27 e2e_p50= 5063.7ms util=0.7767 (nrows=780) fail=0
+[bin18 h=1.471 pass0] echo_full_bd8    MAT=5.5054 tput= 655.59 e2e_p50= 4936.0ms util=0.8002 (nrows=760) fail=0
+[bin18 h=1.471 pass0] echo_full_bd9    MAT=5.5202 tput= 713.70 e2e_p50= 4913.4ms util=0.8055 (nrows=758) fail=0
+[bin18 h=1.471 pass0] entropy_v8       MAT=5.5128 tput= 744.40 e2e_p50= 4981.2ms util=0.8039 (nrows=759) fail=0
+[bin18 h=1.471 pass0] entropy_v9       MAT=5.1783 tput= 645.10 e2e_p50= 5001.6ms util=0.7534 (nrows=807) fail=0
+[bin18 h=1.471 pass0] entropy_v10      MAT=4.8359 tput= 612.06 e2e_p50= 5381.6ms util=0.7025 (nrows=863) fail=0
+[bin18 h=1.471 pass1] echo_full_bd8    MAT=5.3403 tput= 644.17 e2e_p50= 4903.7ms util=0.7816 (nrows=783) fail=0
+[bin18 h=1.471 pass1] echo_full_bd9    MAT=5.9020 tput= 744.67 e2e_p50= 4652.0ms util=0.8563 (nrows=710) fail=0
+[bin18 h=1.471 pass1] entropy_v8       MAT=5.1914 tput= 660.36 e2e_p50= 5165.3ms util=0.7519 (nrows=805) fail=0
+[bin18 h=1.471 pass1] entropy_v9       MAT=5.7447 tput= 696.52 e2e_p50= 4824.8ms util=0.8387 (nrows=729) fail=0
+[bin18 h=1.471 pass1] entropy_v10      MAT=5.6889 tput= 721.16 e2e_p50= 4910.0ms util=0.8358 (nrows=736) fail=0
+[bin18 h=1.471 pass1] echo_full_bd7    MAT=5.0630 tput= 615.20 e2e_p50= 5392.3ms util=0.7354 (nrows=825) fail=0
+[bin18 h=1.471 pass2] echo_full_bd9    MAT=5.1457 tput= 662.09 e2e_p50= 5597.2ms util=0.7486 (nrows=812) fail=0
+[bin18 h=1.471 pass2] entropy_v8       MAT=5.3613 tput= 665.36 e2e_p50= 5370.3ms util=0.7855 (nrows=780) fail=0
+[bin18 h=1.471 pass2] entropy_v9       MAT=5.3333 tput= 692.27 e2e_p50= 5102.0ms util=0.7746 (nrows=784) fail=0
+[bin18 h=1.471 pass2] entropy_v10      MAT=5.4324 tput= 651.72 e2e_p50= 4883.7ms util=0.7894 (nrows=770) fail=0
+[bin18 h=1.471 pass2] echo_full_bd7    MAT=4.8075 tput= 593.36 e2e_p50= 5039.3ms util=0.6924 (nrows=868) fail=0
+[bin18 h=1.471 pass2] echo_full_bd8    MAT=5.5202 tput= 656.75 e2e_p50= 4897.4ms util=0.8010 (nrows=758) fail=0
+[bin18 h=1.471 pass3] entropy_v8       MAT=5.2988 tput= 701.49 e2e_p50= 4964.8ms util=0.7623 (nrows=789) fail=0
+[bin18 h=1.471 pass3] entropy_v9       MAT=5.0756 tput= 660.40 e2e_p50= 5257.0ms util=0.7339 (nrows=823) fail=0
+[bin18 h=1.471 pass3] entropy_v10      MAT=5.1783 tput= 668.13 e2e_p50= 5212.4ms util=0.7573 (nrows=807) fail=0
+[bin18 h=1.471 pass3] echo_full_bd7    MAT=5.3895 tput= 651.22 e2e_p50= 4992.7ms util=0.7802 (nrows=776) fail=0
+[bin18 h=1.471 pass3] echo_full_bd8    MAT=5.8348 tput= 754.92 e2e_p50= 4662.2ms util=0.8518 (nrows=718) fail=0
+[bin18 h=1.471 pass3] echo_full_bd9    MAT=5.6731 tput= 669.87 e2e_p50= 4815.3ms util=0.8326 (nrows=738) fail=0
+[bin18 h=1.471 pass4] entropy_v9       MAT=5.1717 tput= 653.03 e2e_p50= 5051.9ms util=0.7519 (nrows=808) fail=0
+[bin18 h=1.471 pass4] entropy_v10      MAT=5.3683 tput= 657.85 e2e_p50= 4935.7ms util=0.7834 (nrows=779) fail=0
+[bin18 h=1.471 pass4] echo_full_bd7    MAT=5.4759 tput= 712.51 e2e_p50= 4795.6ms util=0.7898 (nrows=764) fail=0
+[bin18 h=1.471 pass4] echo_full_bd8    MAT=5.4541 tput= 661.35 e2e_p50= 4969.5ms util=0.7938 (nrows=767) fail=0
+[bin18 h=1.471 pass4] echo_full_bd9    MAT=5.2513 tput= 647.69 e2e_p50= 5013.5ms util=0.7665 (nrows=796) fail=0
+[bin18 h=1.471 pass4] entropy_v8       MAT=5.1522 tput= 639.14 e2e_p50= 5023.4ms util=0.7467 (nrows=811) fail=0
+
+=== bin 18 (h_mean~1.471) MEDIAN over 5 passes, best MAT arm: echo_full_bd9 ===
+  echo_full_bd7    MAT=5.3613 tput= 651.22 e2e_p50= 5039.3ms util=0.7767
+  echo_full_bd8    MAT=5.5054 tput= 656.75 e2e_p50= 4903.7ms util=0.8002
+  echo_full_bd9    MAT=5.5202 tput= 669.87 e2e_p50= 4913.4ms util=0.8055
+  entropy_v8       MAT=5.2988 tput= 665.36 e2e_p50= 5023.4ms util=0.7623
+  entropy_v9       MAT=5.1783 tput= 660.40 e2e_p50= 5051.9ms util=0.7534
+  entropy_v10      MAT=5.3683 tput= 657.85 e2e_p50= 4935.7ms util=0.7834
+
+[bin19 h=1.477 pass0] echo_full_bd7    MAT=5.0196 tput= 667.18 e2e_p50= 5573.4ms util=0.7272 (nrows=832) fail=0
+[bin19 h=1.477 pass0] echo_full_bd8    MAT=4.7462 tput= 537.75 e2e_p50= 5782.9ms util=0.6884 (nrows=879) fail=0
+[bin19 h=1.477 pass0] echo_full_bd9    MAT=4.9528 tput= 661.44 e2e_p50= 5686.5ms util=0.7168 (nrows=843) fail=0
+[bin19 h=1.477 pass0] entropy_v8       MAT=4.8132 tput= 614.98 e2e_p50= 5601.6ms util=0.6929 (nrows=867) fail=0
+[bin19 h=1.477 pass0] entropy_v9       MAT=4.9290 tput= 665.88 e2e_p50= 5649.5ms util=0.7116 (nrows=847) fail=0
+[bin19 h=1.477 pass0] entropy_v10      MAT=4.7628 tput= 611.96 e2e_p50= 5724.0ms util=0.6882 (nrows=876) fail=0
+[bin19 h=1.477 pass1] echo_full_bd8    MAT=4.6074 tput= 545.42 e2e_p50= 5588.5ms util=0.6657 (nrows=905) fail=0
+[bin19 h=1.477 pass1] echo_full_bd9    MAT=4.8704 tput= 621.19 e2e_p50= 5630.8ms util=0.7060 (nrows=857) fail=0
+[bin19 h=1.477 pass1] entropy_v8       MAT=5.0630 tput= 674.44 e2e_p50= 5361.2ms util=0.7392 (nrows=825) fail=0
+[bin19 h=1.477 pass1] entropy_v9       MAT=4.9890 tput= 677.46 e2e_p50= 5640.0ms util=0.7228 (nrows=837) fail=0
+[bin19 h=1.477 pass1] entropy_v10      MAT=5.1072 tput= 681.33 e2e_p50= 5415.6ms util=0.7441 (nrows=818) fail=0
+[bin19 h=1.477 pass1] echo_full_bd7    MAT=5.1200 tput= 682.34 e2e_p50= 5493.7ms util=0.7446 (nrows=816) fail=0
+[bin19 h=1.477 pass2] echo_full_bd9    MAT=5.3126 tput= 698.69 e2e_p50= 5194.2ms util=0.7713 (nrows=787) fail=0
+[bin19 h=1.477 pass2] entropy_v8       MAT=4.9231 tput= 658.84 e2e_p50= 5667.4ms util=0.7091 (nrows=848) fail=0
+[bin19 h=1.477 pass2] entropy_v9       MAT=4.6919 tput= 542.84 e2e_p50= 5728.9ms util=0.6780 (nrows=889) fail=0
+[bin19 h=1.477 pass2] entropy_v10      MAT=4.8762 tput= 611.33 e2e_p50= 5790.6ms util=0.7054 (nrows=856) fail=0
+[bin19 h=1.477 pass2] echo_full_bd7    MAT=4.9951 tput= 664.57 e2e_p50= 5686.0ms util=0.7247 (nrows=836) fail=0
+[bin19 h=1.477 pass2] echo_full_bd8    MAT=4.7850 tput= 544.53 e2e_p50= 5723.7ms util=0.6904 (nrows=872) fail=0
+[bin19 h=1.477 pass3] entropy_v8       MAT=5.1009 tput= 670.00 e2e_p50= 5458.8ms util=0.7361 (nrows=819) fail=0
+[bin19 h=1.477 pass3] entropy_v9       MAT=5.0443 tput= 675.98 e2e_p50= 5467.9ms util=0.7340 (nrows=828) fail=0
+[bin19 h=1.477 pass3] entropy_v10      MAT=5.0381 tput= 664.20 e2e_p50= 5698.7ms util=0.7317 (nrows=829) fail=0
+[bin19 h=1.477 pass3] echo_full_bd7    MAT=4.8878 tput= 658.02 e2e_p50= 5742.1ms util=0.7068 (nrows=854) fail=0
+[bin19 h=1.477 pass3] echo_full_bd8    MAT=4.9951 tput= 674.50 e2e_p50= 5571.3ms util=0.7216 (nrows=836) fail=0
+[bin19 h=1.477 pass3] echo_full_bd9    MAT=5.1200 tput= 685.79 e2e_p50= 5270.7ms util=0.7461 (nrows=816) fail=0
+[bin19 h=1.477 pass4] entropy_v9       MAT=5.0630 tput= 686.29 e2e_p50= 5311.8ms util=0.7339 (nrows=825) fail=0
+[bin19 h=1.477 pass4] entropy_v10      MAT=4.7683 tput= 619.09 e2e_p50= 5697.9ms util=0.6888 (nrows=875) fail=0
+[bin19 h=1.477 pass4] echo_full_bd7    MAT=4.8995 tput= 662.36 e2e_p50= 5555.2ms util=0.7106 (nrows=852) fail=0
+[bin19 h=1.477 pass4] echo_full_bd8    MAT=4.9951 tput= 673.74 e2e_p50= 5704.3ms util=0.7208 (nrows=836) fail=0
+[bin19 h=1.477 pass4] echo_full_bd9    MAT=5.0756 tput= 675.89 e2e_p50= 5454.2ms util=0.7372 (nrows=823) fail=0
+[bin19 h=1.477 pass4] entropy_v8       MAT=5.0443 tput= 675.66 e2e_p50= 5696.4ms util=0.7312 (nrows=828) fail=0
+
+=== bin 19 (h_mean~1.477) MEDIAN over 5 passes, best MAT arm: echo_full_bd9 ===
+  echo_full_bd7    MAT=4.9951 tput= 664.57 e2e_p50= 5573.4ms util=0.7247
+  echo_full_bd8    MAT=4.7850 tput= 545.42 e2e_p50= 5704.3ms util=0.6904
+  echo_full_bd9    MAT=5.0756 tput= 675.89 e2e_p50= 5454.2ms util=0.7372
+  entropy_v8       MAT=5.0443 tput= 670.00 e2e_p50= 5601.6ms util=0.7312
+  entropy_v9       MAT=4.9890 tput= 675.98 e2e_p50= 5640.0ms util=0.7228
+  entropy_v10      MAT=4.8762 tput= 619.09 e2e_p50= 5698.7ms util=0.7054
+
+[bin20 h=1.486 pass0] echo_full_bd7    MAT=4.7892 tput= 633.75 e2e_p50= 5675.4ms util=0.6915 (nrows=846) fail=0
+[bin20 h=1.486 pass0] echo_full_bd8    MAT=4.5360 tput= 610.33 e2e_p50= 6157.4ms util=0.6561 (nrows=919) fail=0
+[bin20 h=1.486 pass0] echo_full_bd9    MAT=4.6282 tput= 626.02 e2e_p50= 6013.1ms util=0.6705 (nrows=901) fail=0
+[bin20 h=1.486 pass0] entropy_v8       MAT=5.2379 tput= 662.89 e2e_p50= 5169.5ms util=0.7619 (nrows=798) fail=0
+[bin20 h=1.486 pass0] entropy_v9       MAT=4.8878 tput= 649.81 e2e_p50= 5774.9ms util=0.7114 (nrows=854) fail=0
+[bin20 h=1.486 pass0] entropy_v10      MAT=4.5612 tput= 617.52 e2e_p50= 6165.5ms util=0.6613 (nrows=914) fail=0
+[bin20 h=1.486 pass1] echo_full_bd8    MAT=5.1848 tput= 715.46 e2e_p50= 5497.4ms util=0.7563 (nrows=806) fail=0
+[bin20 h=1.486 pass1] echo_full_bd9    MAT=4.6705 tput= 633.75 e2e_p50= 5748.8ms util=0.6788 (nrows=893) fail=0
+[bin20 h=1.486 pass1] entropy_v8       MAT=4.6655 tput= 621.70 e2e_p50= 5962.7ms util=0.6700 (nrows=868) fail=0
+[bin20 h=1.486 pass1] entropy_v9       MAT=4.8473 tput= 652.60 e2e_p50= 5719.4ms util=0.7052 (nrows=861) fail=0
+[bin20 h=1.486 pass1] entropy_v10      MAT=5.0711 tput= 652.38 e2e_p50= 5287.5ms util=0.7329 (nrows=776) fail=0
+[bin20 h=1.486 pass1] echo_full_bd7    MAT=4.8240 tput= 621.50 e2e_p50= 5642.2ms util=0.6983 (nrows=840) fail=0
+[bin20 h=1.486 pass2] echo_full_bd9    MAT=4.6598 tput= 618.49 e2e_p50= 5987.6ms util=0.6803 (nrows=895) fail=0
+[bin20 h=1.486 pass2] entropy_v8       MAT=5.0319 tput= 654.36 e2e_p50= 5621.1ms util=0.7353 (nrows=830) fail=0
+[bin20 h=1.486 pass2] entropy_v9       MAT=5.0568 tput= 667.62 e2e_p50= 5750.8ms util=0.7274 (nrows=826) fail=0
+[bin20 h=1.486 pass2] entropy_v10      MAT=4.5110 tput= 612.21 e2e_p50= 6355.0ms util=0.6555 (nrows=924) fail=0
+[bin20 h=1.486 pass2] echo_full_bd7    MAT=4.7407 tput= 635.56 e2e_p50= 5908.3ms util=0.6864 (nrows=880) fail=0
+[bin20 h=1.486 pass2] echo_full_bd8    MAT=4.7906 tput= 643.67 e2e_p50= 5814.7ms util=0.6958 (nrows=871) fail=0
+[bin20 h=1.486 pass3] entropy_v8       MAT=4.6335 tput= 633.48 e2e_p50= 6021.9ms util=0.6732 (nrows=900) fail=0
+[bin20 h=1.486 pass3] entropy_v9       MAT=4.7298 tput= 638.11 e2e_p50= 5926.4ms util=0.6958 (nrows=882) fail=0
+[bin20 h=1.486 pass3] entropy_v10      MAT=4.8893 tput= 642.85 e2e_p50= 5707.7ms util=0.7079 (nrows=829) fail=0
+[bin20 h=1.486 pass3] echo_full_bd7    MAT=4.4863 tput= 613.50 e2e_p50= 6251.2ms util=0.6509 (nrows=929) fail=0
+[bin20 h=1.486 pass3] echo_full_bd8    MAT=4.5210 tput= 609.97 e2e_p50= 5998.1ms util=0.6554 (nrows=922) fail=0
+[bin20 h=1.486 pass3] echo_full_bd9    MAT=4.5011 tput= 613.64 e2e_p50= 6504.6ms util=0.6496 (nrows=926) fail=0
+[bin20 h=1.486 pass4] entropy_v9       MAT=4.8588 tput= 640.61 e2e_p50= 5738.2ms util=0.7001 (nrows=859) fail=0
+[bin20 h=1.486 pass4] entropy_v10      MAT=4.7189 tput= 634.16 e2e_p50= 6037.2ms util=0.6816 (nrows=884) fail=0
+[bin20 h=1.486 pass4] echo_full_bd7    MAT=4.8245 tput= 636.15 e2e_p50= 5953.7ms util=0.7026 (nrows=865) fail=0
+[bin20 h=1.486 pass4] echo_full_bd8    MAT=4.6221 tput= 607.04 e2e_p50= 6000.4ms util=0.6696 (nrows=876) fail=0
+[bin20 h=1.486 pass4] echo_full_bd9    MAT=4.6022 tput= 617.04 e2e_p50= 6129.1ms util=0.6648 (nrows=906) fail=0
+[bin20 h=1.486 pass4] entropy_v8       MAT=4.6335 tput= 614.23 e2e_p50= 6071.5ms util=0.6721 (nrows=900) fail=0
+
+=== bin 20 (h_mean~1.486) MEDIAN over 5 passes, best MAT arm: entropy_v9 ===
+  echo_full_bd7    MAT=4.7892 tput= 633.75 e2e_p50= 5908.3ms util=0.6915
+  echo_full_bd8    MAT=4.6221 tput= 610.33 e2e_p50= 5998.1ms util=0.6696
+  echo_full_bd9    MAT=4.6282 tput= 618.49 e2e_p50= 6013.1ms util=0.6705
+  entropy_v8       MAT=4.6655 tput= 633.48 e2e_p50= 5962.7ms util=0.6732
+  entropy_v9       MAT=4.8588 tput= 649.81 e2e_p50= 5750.8ms util=0.7052
+  entropy_v10      MAT=4.7189 tput= 634.16 e2e_p50= 6037.2ms util=0.6816
+
+[bin21 h=1.495 pass0] echo_full_bd7    MAT=4.2980 tput= 570.40 e2e_p50= 6858.6ms util=0.6229 (nrows=969) fail=0
+[bin21 h=1.495 pass0] echo_full_bd8    MAT=4.4090 tput= 587.79 e2e_p50= 6678.7ms util=0.6385 (nrows=945) fail=0
+[bin21 h=1.495 pass0] echo_full_bd9    MAT=4.5160 tput= 589.91 e2e_p50= 6705.5ms util=0.6558 (nrows=923) fail=0
+[bin21 h=1.495 pass0] entropy_v8       MAT=4.5160 tput= 586.29 e2e_p50= 6353.0ms util=0.6535 (nrows=923) fail=0
+[bin21 h=1.495 pass0] entropy_v9       MAT=4.3996 tput= 520.31 e2e_p50= 6409.1ms util=0.6447 (nrows=947) fail=0
+[bin21 h=1.495 pass0] entropy_v10      MAT=4.5061 tput= 600.59 e2e_p50= 6232.4ms util=0.6496 (nrows=925) fail=0
+[bin21 h=1.495 pass1] echo_full_bd8    MAT=4.5360 tput= 616.00 e2e_p50= 6105.7ms util=0.6619 (nrows=919) fail=0
+[bin21 h=1.495 pass1] echo_full_bd9    MAT=4.3807 tput= 599.77 e2e_p50= 6486.7ms util=0.6365 (nrows=951) fail=0
+[bin21 h=1.495 pass1] entropy_v8       MAT=4.5410 tput= 624.97 e2e_p50= 6091.9ms util=0.6628 (nrows=918) fail=0
+[bin21 h=1.495 pass1] entropy_v9       MAT=4.4425 tput= 614.79 e2e_p50= 6236.8ms util=0.6413 (nrows=938) fail=0
+[bin21 h=1.495 pass1] entropy_v10      MAT=4.4329 tput= 613.78 e2e_p50= 6158.0ms util=0.6427 (nrows=940) fail=0
+[bin21 h=1.495 pass1] echo_full_bd7    MAT=4.0275 tput= 519.31 e2e_p50= 5885.1ms util=0.5872 (nrows=1033) fail=0
+[bin21 h=1.495 pass2] echo_full_bd9    MAT=4.4570 tput= 605.54 e2e_p50= 6237.1ms util=0.6414 (nrows=935) fail=0
+[bin21 h=1.495 pass2] entropy_v8       MAT=4.4281 tput= 616.68 e2e_p50= 6205.2ms util=0.6355 (nrows=941) fail=0
+[bin21 h=1.495 pass2] entropy_v9       MAT=4.4863 tput= 614.85 e2e_p50= 6261.8ms util=0.6502 (nrows=929) fail=0
+[bin21 h=1.495 pass2] entropy_v10      MAT=4.5260 tput= 614.63 e2e_p50= 6235.4ms util=0.6544 (nrows=921) fail=0
+[bin21 h=1.495 pass2] echo_full_bd7    MAT=4.1839 tput= 523.82 e2e_p50= 6684.7ms util=0.6062 (nrows=995) fail=0
+[bin21 h=1.495 pass2] echo_full_bd8    MAT=4.7080 tput= 626.42 e2e_p50= 5845.5ms util=0.6819 (nrows=886) fail=0
+[bin21 h=1.495 pass3] entropy_v8       MAT=4.5562 tput= 617.43 e2e_p50= 5993.0ms util=0.6640 (nrows=915) fail=0
+[bin21 h=1.495 pass3] entropy_v9       MAT=4.5663 tput= 613.97 e2e_p50= 6155.0ms util=0.6644 (nrows=913) fail=0
+[bin21 h=1.495 pass3] entropy_v10      MAT=4.6651 tput= 625.91 e2e_p50= 5913.6ms util=0.6751 (nrows=894) fail=0
+[bin21 h=1.495 pass3] echo_full_bd7    MAT=4.4962 tput= 612.03 e2e_p50= 6068.7ms util=0.6514 (nrows=927) fail=0
+[bin21 h=1.495 pass3] echo_full_bd8    MAT=4.4233 tput= 602.96 e2e_p50= 6317.8ms util=0.6444 (nrows=942) fail=0
+[bin21 h=1.495 pass3] echo_full_bd9    MAT=4.2140 tput= 528.29 e2e_p50= 6305.5ms util=0.6073 (nrows=988) fail=0
+[bin21 h=1.495 pass4] entropy_v9       MAT=4.4186 tput= 607.50 e2e_p50= 6520.4ms util=0.6388 (nrows=943) fail=0
+[bin21 h=1.495 pass4] entropy_v10      MAT=4.4090 tput= 537.94 e2e_p50= 6337.1ms util=0.6361 (nrows=945) fail=0
+[bin21 h=1.495 pass4] echo_full_bd7    MAT=3.9883 tput= 502.21 e2e_p50= 6670.0ms util=0.5796 (nrows=1043) fail=0
+[bin21 h=1.495 pass4] echo_full_bd8    MAT=4.2890 tput= 528.30 e2e_p50= 6393.3ms util=0.6219 (nrows=971) fail=0
+[bin21 h=1.495 pass4] echo_full_bd9    MAT=4.4522 tput= 610.59 e2e_p50= 6580.7ms util=0.6429 (nrows=936) fail=0
+[bin21 h=1.495 pass4] entropy_v8       MAT=4.3667 tput= 588.06 e2e_p50= 6625.5ms util=0.6315 (nrows=954) fail=0
+
+=== bin 21 (h_mean~1.495) MEDIAN over 5 passes, best MAT arm: entropy_v8 ===
+  echo_full_bd7    MAT=4.1839 tput= 523.82 e2e_p50= 6670.0ms util=0.6062
+  echo_full_bd8    MAT=4.4233 tput= 602.96 e2e_p50= 6317.8ms util=0.6444
+  echo_full_bd9    MAT=4.4522 tput= 599.77 e2e_p50= 6486.7ms util=0.6414
+  entropy_v8       MAT=4.5160 tput= 616.68 e2e_p50= 6205.2ms util=0.6535
+  entropy_v9       MAT=4.4425 tput= 613.97 e2e_p50= 6261.8ms util=0.6447
+  entropy_v10      MAT=4.5061 tput= 613.78 e2e_p50= 6232.4ms util=0.6496
+
+[bin22 h=1.503 pass0] echo_full_bd7    MAT=4.4046 tput= 530.43 e2e_p50= 5874.9ms util=0.6359 (nrows=933) fail=0
+[bin22 h=1.503 pass0] echo_full_bd8    MAT=4.9648 tput= 660.87 e2e_p50= 5595.9ms util=0.7160 (nrows=841) fail=0
+[bin22 h=1.503 pass0] echo_full_bd9    MAT=5.1200 tput= 670.18 e2e_p50= 5542.8ms util=0.7405 (nrows=816) fail=0
+[bin22 h=1.503 pass0] entropy_v8       MAT=4.4462 tput= 545.68 e2e_p50= 5403.7ms util=0.6449 (nrows=908) fail=0
+[bin22 h=1.503 pass0] entropy_v9       MAT=4.6927 tput= 525.41 e2e_p50= 5510.8ms util=0.6811 (nrows=875) fail=0
+[bin22 h=1.503 pass0] entropy_v10      MAT=4.1660 tput= 493.05 e2e_p50= 5608.6ms util=0.6006 (nrows=968) fail=0
+[bin22 h=1.503 pass1] echo_full_bd8    MAT=4.7517 tput= 537.23 e2e_p50= 5635.8ms util=0.6871 (nrows=878) fail=0
+[bin22 h=1.503 pass1] echo_full_bd9    MAT=4.6440 tput= 521.60 e2e_p50= 5494.2ms util=0.6686 (nrows=884) fail=0
+[bin22 h=1.503 pass1] entropy_v8       MAT=4.8019 tput= 637.41 e2e_p50= 5767.0ms util=0.6992 (nrows=869) fail=0
+[bin22 h=1.503 pass1] entropy_v9       MAT=5.0443 tput= 651.96 e2e_p50= 5545.1ms util=0.7334 (nrows=828) fail=0
+[bin22 h=1.503 pass1] entropy_v10      MAT=4.4685 tput= 518.39 e2e_p50= 5766.8ms util=0.6521 (nrows=889) fail=0
+[bin22 h=1.503 pass1] echo_full_bd7    MAT=4.7201 tput= 573.04 e2e_p50= 5691.5ms util=0.6793 (nrows=870) fail=0
+[bin22 h=1.503 pass2] echo_full_bd9    MAT=4.6111 tput= 506.25 e2e_p50= 5204.4ms util=0.6646 (nrows=862) fail=0
+[bin22 h=1.503 pass2] entropy_v8       MAT=4.5017 tput= 533.91 e2e_p50= 5570.7ms util=0.6495 (nrows=897) fail=0
+[bin22 h=1.503 pass2] entropy_v9       MAT=4.3578 tput= 508.27 e2e_p50= 5461.3ms util=0.6253 (nrows=941) fail=0
+[bin22 h=1.503 pass2] entropy_v10      MAT=4.6927 tput= 574.41 e2e_p50= 5683.6ms util=0.6761 (nrows=875) fail=0
+[bin22 h=1.503 pass2] echo_full_bd7    MAT=4.6818 tput= 522.83 e2e_p50= 5458.5ms util=0.6732 (nrows=877) fail=0
+[bin22 h=1.503 pass2] echo_full_bd8    MAT=4.2681 tput= 491.60 e2e_p50= 5712.4ms util=0.6132 (nrows=930) fail=0
+[bin22 h=1.503 pass3] entropy_v8       MAT=4.0355 tput= 486.55 e2e_p50= 6487.1ms util=0.5835 (nrows=1031) fail=0
+[bin22 h=1.503 pass3] entropy_v9       MAT=4.6335 tput= 597.92 e2e_p50= 5750.2ms util=0.6740 (nrows=900) fail=0
+[bin22 h=1.503 pass3] entropy_v10      MAT=5.0577 tput= 574.13 e2e_p50= 5042.4ms util=0.7406 (nrows=813) fail=0
+[bin22 h=1.503 pass3] echo_full_bd7    MAT=4.2358 tput= 543.35 e2e_p50= 6659.2ms util=0.6102 (nrows=983) fail=0
+[bin22 h=1.503 pass3] echo_full_bd8    MAT=4.7683 tput= 626.85 e2e_p50= 5834.3ms util=0.6846 (nrows=875) fail=0
+[bin22 h=1.503 pass3] echo_full_bd9    MAT=5.2080 tput= 672.08 e2e_p50= 5374.9ms util=0.7537 (nrows=790) fail=0
+[bin22 h=1.503 pass4] entropy_v9       MAT=4.8015 tput= 638.26 e2e_p50= 5490.3ms util=0.6916 (nrows=842) fail=0
+[bin22 h=1.503 pass4] entropy_v10      MAT=5.0945 tput= 610.44 e2e_p50= 5108.8ms util=0.7449 (nrows=820) fail=0
+[bin22 h=1.503 pass4] echo_full_bd7    MAT=4.8103 tput= 585.11 e2e_p50= 5480.9ms util=0.6947 (nrows=854) fail=0
+[bin22 h=1.503 pass4] echo_full_bd8    MAT=4.4640 tput= 495.44 e2e_p50= 5446.2ms util=0.6423 (nrows=919) fail=0
+[bin22 h=1.503 pass4] echo_full_bd9    MAT=4.7201 tput= 584.48 e2e_p50= 5583.0ms util=0.6849 (nrows=870) fail=0
+[bin22 h=1.503 pass4] entropy_v8       MAT=4.7257 tput= 521.87 e2e_p50= 5467.8ms util=0.6817 (nrows=869) fail=0
+
+=== bin 22 (h_mean~1.503) MEDIAN over 5 passes, best MAT arm: echo_full_bd8 ===
+  echo_full_bd7    MAT=4.6818 tput= 543.35 e2e_p50= 5691.5ms util=0.6732
+  echo_full_bd8    MAT=4.7517 tput= 537.23 e2e_p50= 5635.8ms util=0.6846
+  echo_full_bd9    MAT=4.7201 tput= 584.48 e2e_p50= 5494.2ms util=0.6849
+  entropy_v8       MAT=4.5017 tput= 533.91 e2e_p50= 5570.7ms util=0.6495
+  entropy_v9       MAT=4.6927 tput= 597.92 e2e_p50= 5510.8ms util=0.6811
+  entropy_v10      MAT=4.6927 tput= 574.13 e2e_p50= 5608.6ms util=0.6761
+
+[bin23 h=1.511 pass0] echo_full_bd7    MAT=4.4570 tput= 608.17 e2e_p50= 6427.9ms util=0.6434 (nrows=935) fail=0
+[bin23 h=1.511 pass0] echo_full_bd8    MAT=4.6493 tput= 592.92 e2e_p50= 5683.8ms util=0.6769 (nrows=897) fail=0
+[bin23 h=1.511 pass0] echo_full_bd9    MAT=5.0443 tput= 650.70 e2e_p50= 5489.3ms util=0.7336 (nrows=828) fail=0
+[bin23 h=1.511 pass0] entropy_v8       MAT=4.8473 tput= 636.24 e2e_p50= 5527.6ms util=0.7067 (nrows=861) fail=0
+[bin23 h=1.511 pass0] entropy_v9       MAT=5.0381 tput= 654.18 e2e_p50= 5540.1ms util=0.7339 (nrows=829) fail=0
+[bin23 h=1.511 pass0] entropy_v10      MAT=4.5410 tput= 588.13 e2e_p50= 5760.5ms util=0.6653 (nrows=918) fail=0
+[bin23 h=1.511 pass1] echo_full_bd8    MAT=5.0319 tput= 605.38 e2e_p50= 5258.8ms util=0.7291 (nrows=830) fail=0
+[bin23 h=1.511 pass1] echo_full_bd9    MAT=4.4619 tput= 606.79 e2e_p50= 6331.0ms util=0.6508 (nrows=934) fail=0
+[bin23 h=1.511 pass1] entropy_v8       MAT=4.6230 tput= 595.14 e2e_p50= 5864.6ms util=0.6680 (nrows=902) fail=0
+[bin23 h=1.511 pass1] entropy_v9       MAT=4.5765 tput= 621.80 e2e_p50= 6148.5ms util=0.6643 (nrows=911) fail=0
+[bin23 h=1.511 pass1] entropy_v10      MAT=4.4716 tput= 569.74 e2e_p50= 5928.8ms util=0.6505 (nrows=932) fail=0
+[bin23 h=1.511 pass1] echo_full_bd7    MAT=4.7189 tput= 548.92 e2e_p50= 5775.8ms util=0.6858 (nrows=884) fail=0
+[bin23 h=1.511 pass2] echo_full_bd9    MAT=4.7573 tput= 619.58 e2e_p50= 5802.4ms util=0.6947 (nrows=877) fail=0
+[bin23 h=1.511 pass2] entropy_v8       MAT=4.8762 tput= 588.02 e2e_p50= 5613.7ms util=0.7094 (nrows=856) fail=0
+[bin23 h=1.511 pass2] entropy_v9       MAT=4.5971 tput= 593.53 e2e_p50= 5919.3ms util=0.6680 (nrows=907) fail=0
+[bin23 h=1.511 pass2] entropy_v10      MAT=4.4281 tput= 572.08 e2e_p50= 6158.7ms util=0.6502 (nrows=941) fail=0
+[bin23 h=1.511 pass2] echo_full_bd7    MAT=4.8359 tput= 636.47 e2e_p50= 5897.7ms util=0.7024 (nrows=863) fail=0
+[bin23 h=1.511 pass2] echo_full_bd8    MAT=4.6074 tput= 540.22 e2e_p50= 5843.2ms util=0.6761 (nrows=905) fail=0
+[bin23 h=1.511 pass3] entropy_v8       MAT=4.3996 tput= 579.43 e2e_p50= 6406.3ms util=0.6383 (nrows=947) fail=0
+[bin23 h=1.511 pass3] entropy_v9       MAT=4.7739 tput= 632.94 e2e_p50= 5684.7ms util=0.6896 (nrows=874) fail=0
+[bin23 h=1.511 pass3] entropy_v10      MAT=4.6972 tput= 616.01 e2e_p50= 5551.4ms util=0.6829 (nrows=888) fail=0
+[bin23 h=1.511 pass3] echo_full_bd7    MAT=4.8646 tput= 629.43 e2e_p50= 5440.6ms util=0.7116 (nrows=858) fail=0
+[bin23 h=1.511 pass3] echo_full_bd8    MAT=4.4522 tput= 592.89 e2e_p50= 5662.3ms util=0.6496 (nrows=936) fail=0
+[bin23 h=1.511 pass3] echo_full_bd9    MAT=4.8019 tput= 594.08 e2e_p50= 5559.8ms util=0.6972 (nrows=869) fail=0
+[bin23 h=1.511 pass4] entropy_v9       MAT=4.6919 tput= 599.08 e2e_p50= 5624.9ms util=0.6870 (nrows=889) fail=0
+[bin23 h=1.511 pass4] entropy_v10      MAT=4.7517 tput= 622.82 e2e_p50= 5787.2ms util=0.6843 (nrows=878) fail=0
+[bin23 h=1.511 pass4] echo_full_bd7    MAT=4.8416 tput= 617.79 e2e_p50= 5803.3ms util=0.7038 (nrows=862) fail=0
+[bin23 h=1.511 pass4] echo_full_bd8    MAT=4.7135 tput= 621.81 e2e_p50= 5758.2ms util=0.6867 (nrows=885) fail=0
+[bin23 h=1.511 pass4] echo_full_bd9    MAT=4.4667 tput= 577.77 e2e_p50= 5897.8ms util=0.6537 (nrows=933) fail=0
+[bin23 h=1.511 pass4] entropy_v8       MAT=4.7850 tput= 627.83 e2e_p50= 5821.1ms util=0.6992 (nrows=872) fail=0
+
+=== bin 23 (h_mean~1.511) MEDIAN over 5 passes, best MAT arm: echo_full_bd7 ===
+  echo_full_bd7    MAT=4.8359 tput= 617.79 e2e_p50= 5803.3ms util=0.7024
+  echo_full_bd8    MAT=4.6493 tput= 592.92 e2e_p50= 5683.8ms util=0.6769
+  echo_full_bd9    MAT=4.7573 tput= 606.79 e2e_p50= 5802.4ms util=0.6947
+  entropy_v8       MAT=4.7850 tput= 595.14 e2e_p50= 5821.1ms util=0.6992
+  entropy_v9       MAT=4.6919 tput= 621.80 e2e_p50= 5684.7ms util=0.6870
+  entropy_v10      MAT=4.5410 tput= 588.13 e2e_p50= 5787.2ms util=0.6653
+
+[bin24 h=1.523 pass0] echo_full_bd7    MAT=4.6335 tput= 632.63 e2e_p50= 6023.7ms util=0.6721 (nrows=900) fail=0
+[bin24 h=1.523 pass0] echo_full_bd8    MAT=4.5210 tput= 622.56 e2e_p50= 6247.8ms util=0.6605 (nrows=922) fail=0
+[bin24 h=1.523 pass0] echo_full_bd9    MAT=4.7739 tput= 640.92 e2e_p50= 5817.1ms util=0.6907 (nrows=874) fail=0
+[bin24 h=1.523 pass0] entropy_v8       MAT=4.8302 tput= 637.69 e2e_p50= 5797.3ms util=0.6989 (nrows=864) fail=0
+[bin24 h=1.523 pass0] entropy_v9       MAT=4.8075 tput= 643.46 e2e_p50= 5896.1ms util=0.7005 (nrows=868) fail=0
+[bin24 h=1.523 pass0] entropy_v10      MAT=5.3542 tput= 689.20 e2e_p50= 5083.4ms util=0.7768 (nrows=781) fail=0
+[bin24 h=1.523 pass1] echo_full_bd8    MAT=4.9349 tput= 651.97 e2e_p50= 5552.4ms util=0.7190 (nrows=846) fail=0
+[bin24 h=1.523 pass1] echo_full_bd9    MAT=4.9113 tput= 652.42 e2e_p50= 5719.0ms util=0.7150 (nrows=850) fail=0
+[bin24 h=1.523 pass1] entropy_v8       MAT=4.6972 tput= 629.94 e2e_p50= 5928.4ms util=0.6847 (nrows=888) fail=0
+[bin24 h=1.523 pass1] entropy_v9       MAT=4.8937 tput= 661.34 e2e_p50= 5763.9ms util=0.7111 (nrows=853) fail=0
+[bin24 h=1.523 pass1] entropy_v10      MAT=4.7906 tput= 643.39 e2e_p50= 5685.1ms util=0.6966 (nrows=871) fail=0
+[bin24 h=1.523 pass1] echo_full_bd7    MAT=4.8531 tput= 640.40 e2e_p50= 5825.2ms util=0.7075 (nrows=860) fail=0
+[bin24 h=1.523 pass2] echo_full_bd9    MAT=4.8019 tput= 641.50 e2e_p50= 5760.8ms util=0.6985 (nrows=869) fail=0
+[bin24 h=1.523 pass2] entropy_v8       MAT=4.7963 tput= 654.36 e2e_p50= 5706.9ms util=0.6943 (nrows=870) fail=0
+[bin24 h=1.523 pass2] entropy_v9       MAT=4.6651 tput= 638.55 e2e_p50= 5815.6ms util=0.6777 (nrows=894) fail=0
+[bin24 h=1.523 pass2] entropy_v10      MAT=4.8762 tput= 666.72 e2e_p50= 5669.7ms util=0.7054 (nrows=856) fail=0
+[bin24 h=1.523 pass2] echo_full_bd7    MAT=4.7189 tput= 631.77 e2e_p50= 5950.0ms util=0.6846 (nrows=884) fail=0
+[bin24 h=1.523 pass2] echo_full_bd8    MAT=5.0196 tput= 659.12 e2e_p50= 5473.1ms util=0.7344 (nrows=832) fail=0
+[bin24 h=1.523 pass3] entropy_v8       MAT=4.6074 tput= 623.79 e2e_p50= 6168.5ms util=0.6729 (nrows=905) fail=0
+[bin24 h=1.523 pass3] entropy_v9       MAT=5.1072 tput= 689.85 e2e_p50= 5348.3ms util=0.7407 (nrows=818) fail=0
+[bin24 h=1.523 pass3] entropy_v10      MAT=5.2379 tput= 681.02 e2e_p50= 5066.5ms util=0.7666 (nrows=798) fail=0
+[bin24 h=1.523 pass3] echo_full_bd7    MAT=4.5663 tput= 624.92 e2e_p50= 6290.1ms util=0.6641 (nrows=913) fail=0
+[bin24 h=1.523 pass3] echo_full_bd8    MAT=5.0196 tput= 655.45 e2e_p50= 5591.7ms util=0.7313 (nrows=832) fail=0
+[bin24 h=1.523 pass3] echo_full_bd9    MAT=4.7850 tput= 638.07 e2e_p50= 5789.5ms util=0.7004 (nrows=872) fail=0
+[bin24 h=1.523 pass4] entropy_v9       MAT=4.6758 tput= 637.78 e2e_p50= 5948.1ms util=0.6786 (nrows=892) fail=0
+[bin24 h=1.523 pass4] entropy_v10      MAT=4.8416 tput= 646.83 e2e_p50= 5856.7ms util=0.7058 (nrows=862) fail=0
+[bin24 h=1.523 pass4] echo_full_bd7    MAT=5.1009 tput= 662.75 e2e_p50= 5527.0ms util=0.7368 (nrows=819) fail=0
+[bin24 h=1.523 pass4] echo_full_bd8    MAT=4.7573 tput= 639.04 e2e_p50= 5887.8ms util=0.6938 (nrows=877) fail=0
+[bin24 h=1.523 pass4] echo_full_bd9    MAT=4.8188 tput= 640.45 e2e_p50= 5677.8ms util=0.7044 (nrows=866) fail=0
+[bin24 h=1.523 pass4] entropy_v8       MAT=4.9172 tput= 662.90 e2e_p50= 5505.9ms util=0.7171 (nrows=849) fail=0
+
+=== bin 24 (h_mean~1.523) MEDIAN over 5 passes, best MAT arm: echo_full_bd8 ===
+  echo_full_bd7    MAT=4.7189 tput= 632.63 e2e_p50= 5950.0ms util=0.6846
+  echo_full_bd8    MAT=4.9349 tput= 651.97 e2e_p50= 5591.7ms util=0.7190
+  echo_full_bd9    MAT=4.8019 tput= 640.92 e2e_p50= 5760.8ms util=0.7004
+  entropy_v8       MAT=4.7963 tput= 637.69 e2e_p50= 5797.3ms util=0.6943
+  entropy_v9       MAT=4.8075 tput= 643.46 e2e_p50= 5815.6ms util=0.7005
+  entropy_v10      MAT=4.8762 tput= 666.72 e2e_p50= 5669.7ms util=0.7058
+
+[bin25 h=1.534 pass0] echo_full_bd7    MAT=4.5160 tput= 545.00 e2e_p50= 5794.0ms util=0.6581 (nrows=923) fail=0
+[bin25 h=1.534 pass0] echo_full_bd8    MAT=4.1967 tput= 529.49 e2e_p50= 5688.7ms util=0.6112 (nrows=992) fail=0
+[bin25 h=1.534 pass0] echo_full_bd9    MAT=4.2890 tput= 530.92 e2e_p50= 5538.0ms util=0.6253 (nrows=971) fail=0
+[bin25 h=1.534 pass0] entropy_v8       MAT=3.9767 tput= 522.37 e2e_p50= 6085.1ms util=0.5769 (nrows=1046) fail=0
+[bin25 h=1.534 pass0] entropy_v9       MAT=4.0756 tput= 520.63 e2e_p50= 5571.8ms util=0.5898 (nrows=1021) fail=0
+[bin25 h=1.534 pass0] entropy_v10      MAT=3.7406 tput= 487.74 e2e_p50= 6640.4ms util=0.5430 (nrows=1111) fail=0
+[bin25 h=1.534 pass1] echo_full_bd8    MAT=4.7628 tput= 573.34 e2e_p50= 5628.7ms util=0.6952 (nrows=876) fail=0
+[bin25 h=1.534 pass1] echo_full_bd9    MAT=4.5817 tput= 543.23 e2e_p50= 5601.5ms util=0.6695 (nrows=910) fail=0
+[bin25 h=1.534 pass1] entropy_v8       MAT=4.7963 tput= 549.90 e2e_p50= 5457.7ms util=0.6943 (nrows=870) fail=0
+[bin25 h=1.534 pass1] entropy_v9       MAT=4.4473 tput= 536.91 e2e_p50= 5487.8ms util=0.6474 (nrows=937) fail=0
+[bin25 h=1.534 pass1] entropy_v10      MAT=4.5612 tput= 519.84 e2e_p50= 5675.1ms util=0.6658 (nrows=914) fail=0
+[bin25 h=1.534 pass1] echo_full_bd7    MAT=4.8188 tput= 527.47 e2e_p50= 5625.7ms util=0.7013 (nrows=866) fail=0
+[bin25 h=1.534 pass2] echo_full_bd9    MAT=4.9588 tput= 587.92 e2e_p50= 5470.2ms util=0.7206 (nrows=842) fail=0
+[bin25 h=1.534 pass2] entropy_v8       MAT=4.6811 tput= 543.48 e2e_p50= 5527.6ms util=0.6797 (nrows=891) fail=0
+[bin25 h=1.534 pass2] entropy_v9       MAT=4.3621 tput= 528.43 e2e_p50= 5874.7ms util=0.6349 (nrows=955) fail=0
+[bin25 h=1.534 pass2] entropy_v10      MAT=4.9290 tput= 586.27 e2e_p50= 5361.3ms util=0.7161 (nrows=847) fail=0
+[bin25 h=1.534 pass2] echo_full_bd7    MAT=5.0381 tput= 662.31 e2e_p50= 5743.8ms util=0.7307 (nrows=829) fail=0
+[bin25 h=1.534 pass2] echo_full_bd8    MAT=4.0394 tput= 493.00 e2e_p50= 5610.1ms util=0.5881 (nrows=1030) fail=0
+[bin25 h=1.534 pass3] entropy_v8       MAT=4.0960 tput= 503.87 e2e_p50= 5644.2ms util=0.5962 (nrows=1016) fail=0
+[bin25 h=1.534 pass3] entropy_v9       MAT=4.4281 tput= 523.69 e2e_p50= 5424.3ms util=0.6432 (nrows=941) fail=0
+[bin25 h=1.534 pass3] entropy_v10      MAT=4.8878 tput= 600.49 e2e_p50= 5501.0ms util=0.7148 (nrows=854) fail=0
+[bin25 h=1.534 pass3] echo_full_bd7    MAT=3.9271 tput= 503.33 e2e_p50= 6127.5ms util=0.5701 (nrows=1059) fail=0
+[bin25 h=1.534 pass3] echo_full_bd8    MAT=4.1332 tput= 500.26 e2e_p50= 5720.0ms util=0.5982 (nrows=1007) fail=0
+[bin25 h=1.534 pass3] echo_full_bd9    MAT=4.8019 tput= 563.07 e2e_p50= 5573.8ms util=0.6982 (nrows=869) fail=0
+[bin25 h=1.534 pass4] entropy_v9       MAT=4.6335 tput= 560.92 e2e_p50= 5459.2ms util=0.6759 (nrows=900) fail=0
+[bin25 h=1.534 pass4] entropy_v10      MAT=5.0073 tput= 665.06 e2e_p50= 5677.8ms util=0.7276 (nrows=834) fail=0
+[bin25 h=1.534 pass4] echo_full_bd7    MAT=4.2314 tput= 513.61 e2e_p50= 5879.1ms util=0.6166 (nrows=984) fail=0
+[bin25 h=1.534 pass4] echo_full_bd8    MAT=4.8188 tput= 564.04 e2e_p50= 5334.7ms util=0.6999 (nrows=866) fail=0
+[bin25 h=1.534 pass4] echo_full_bd9    MAT=4.3482 tput= 495.97 e2e_p50= 5586.2ms util=0.6315 (nrows=958) fail=0
+[bin25 h=1.534 pass4] entropy_v8       MAT=4.7573 tput= 549.70 e2e_p50= 5555.4ms util=0.6915 (nrows=877) fail=0
+
+=== bin 25 (h_mean~1.534) MEDIAN over 5 passes, best MAT arm: entropy_v10 ===
+  echo_full_bd7    MAT=4.5160 tput= 527.47 e2e_p50= 5794.0ms util=0.6581
+  echo_full_bd8    MAT=4.1967 tput= 529.49 e2e_p50= 5628.7ms util=0.6112
+  echo_full_bd9    MAT=4.5817 tput= 543.23 e2e_p50= 5573.8ms util=0.6695
+  entropy_v8       MAT=4.6811 tput= 543.48 e2e_p50= 5555.4ms util=0.6797
+  entropy_v9       MAT=4.4281 tput= 528.43 e2e_p50= 5487.8ms util=0.6432
+  entropy_v10      MAT=4.8878 tput= 586.27 e2e_p50= 5675.1ms util=0.7148
+
+[bin26 h=1.548 pass0] echo_full_bd7    MAT=4.4962 tput= 574.56 e2e_p50= 5583.7ms util=0.6571 (nrows=927) fail=0
+[bin26 h=1.548 pass0] echo_full_bd8    MAT=4.3807 tput= 567.84 e2e_p50= 5792.5ms util=0.6404 (nrows=951) fail=0
+[bin26 h=1.548 pass0] echo_full_bd9    MAT=4.2756 tput= 554.14 e2e_p50= 6676.1ms util=0.6195 (nrows=974) fail=0
+[bin26 h=1.548 pass0] entropy_v8       MAT=4.6651 tput= 580.39 e2e_p50= 5441.7ms util=0.6850 (nrows=894) fail=0
+[bin26 h=1.548 pass0] entropy_v9       MAT=3.9159 tput= 521.69 e2e_p50= 7241.4ms util=0.5728 (nrows=1062) fail=0
+[bin26 h=1.548 pass0] entropy_v10      MAT=4.5417 tput= 602.80 e2e_p50= 5794.2ms util=0.6569 (nrows=891) fail=0
+[bin26 h=1.548 pass1] echo_full_bd8    MAT=4.0157 tput= 534.32 e2e_p50= 6917.1ms util=0.5834 (nrows=1036) fail=0
+[bin26 h=1.548 pass1] echo_full_bd9    MAT=4.8968 tput= 635.28 e2e_p50= 5250.4ms util=0.7136 (nrows=840) fail=0
+[bin26 h=1.548 pass1] entropy_v8       MAT=4.5461 tput= 610.07 e2e_p50= 5912.8ms util=0.6607 (nrows=917) fail=0
+[bin26 h=1.548 pass1] entropy_v9       MAT=4.2270 tput= 559.67 e2e_p50= 5955.0ms util=0.6167 (nrows=985) fail=0
+[bin26 h=1.548 pass1] entropy_v10      MAT=4.3574 tput= 559.02 e2e_p50= 6272.1ms util=0.6331 (nrows=956) fail=0
+[bin26 h=1.548 pass1] echo_full_bd7    MAT=4.4425 tput= 596.35 e2e_p50= 6190.7ms util=0.6483 (nrows=938) fail=0
+[bin26 h=1.548 pass2] echo_full_bd9    MAT=4.5817 tput= 618.58 e2e_p50= 5960.4ms util=0.6681 (nrows=910) fail=0
+[bin26 h=1.548 pass2] entropy_v8       MAT=4.3390 tput= 560.64 e2e_p50= 6567.7ms util=0.6342 (nrows=960) fail=0
+[bin26 h=1.548 pass2] entropy_v9       MAT=4.8909 tput= 603.97 e2e_p50= 5005.3ms util=0.7117 (nrows=841) fail=0
+[bin26 h=1.548 pass2] entropy_v10      MAT=4.1839 tput= 546.12 e2e_p50= 6830.8ms util=0.6096 (nrows=995) fail=0
+[bin26 h=1.548 pass2] echo_full_bd7    MAT=4.3996 tput= 568.40 e2e_p50= 6629.7ms util=0.6387 (nrows=947) fail=0
+[bin26 h=1.548 pass2] echo_full_bd8    MAT=4.6651 tput= 621.70 e2e_p50= 5378.6ms util=0.6830 (nrows=894) fail=0
+[bin26 h=1.548 pass3] entropy_v8       MAT=4.4389 tput= 562.96 e2e_p50= 6503.0ms util=0.6469 (nrows=925) fail=0
+[bin26 h=1.548 pass3] entropy_v9       MAT=4.6811 tput= 632.18 e2e_p50= 5299.8ms util=0.6813 (nrows=891) fail=0
+[bin26 h=1.548 pass3] entropy_v10      MAT=4.9409 tput= 639.01 e2e_p50= 5233.7ms util=0.7177 (nrows=845) fail=0
+[bin26 h=1.548 pass3] echo_full_bd7    MAT=4.8531 tput= 599.37 e2e_p50= 5296.4ms util=0.7050 (nrows=860) fail=0
+[bin26 h=1.548 pass3] echo_full_bd8    MAT=5.3057 tput= 622.68 e2e_p50= 5114.6ms util=0.7736 (nrows=788) fail=0
+[bin26 h=1.548 pass3] echo_full_bd9    MAT=4.6811 tput= 584.20 e2e_p50= 5364.5ms util=0.6851 (nrows=891) fail=0
+[bin26 h=1.548 pass4] entropy_v9       MAT=4.2097 tput= 537.46 e2e_p50= 6580.8ms util=0.6119 (nrows=989) fail=0
+[bin26 h=1.548 pass4] entropy_v10      MAT=4.3996 tput= 569.73 e2e_p50= 6235.6ms util=0.6431 (nrows=947) fail=0
+[bin26 h=1.548 pass4] echo_full_bd7    MAT=4.6335 tput= 577.56 e2e_p50= 5692.4ms util=0.6741 (nrows=900) fail=0
+[bin26 h=1.548 pass4] echo_full_bd8    MAT=4.5971 tput= 581.17 e2e_p50= 5518.0ms util=0.6719 (nrows=907) fail=0
+[bin26 h=1.548 pass4] echo_full_bd9    MAT=4.9231 tput= 596.21 e2e_p50= 5214.9ms util=0.7151 (nrows=848) fail=0
+[bin26 h=1.548 pass4] entropy_v8       MAT=4.2402 tput= 545.64 e2e_p50= 6758.6ms util=0.6173 (nrows=982) fail=0
+
+=== bin 26 (h_mean~1.548) MEDIAN over 5 passes, best MAT arm: echo_full_bd9 ===
+  echo_full_bd7    MAT=4.4962 tput= 577.56 e2e_p50= 5692.4ms util=0.6571
+  echo_full_bd8    MAT=4.5971 tput= 581.17 e2e_p50= 5518.0ms util=0.6719
+  echo_full_bd9    MAT=4.6811 tput= 596.21 e2e_p50= 5364.5ms util=0.6851
+  entropy_v8       MAT=4.4389 tput= 562.96 e2e_p50= 6503.0ms util=0.6469
+  entropy_v9       MAT=4.2270 tput= 559.67 e2e_p50= 5955.0ms util=0.6167
+  entropy_v10      MAT=4.3996 tput= 569.73 e2e_p50= 6235.6ms util=0.6431
+
+[bin27 h=1.563 pass0] echo_full_bd7    MAT=4.5929 tput= 571.43 e2e_p50= 5476.1ms util=0.6610 (nrows=834) fail=0
+[bin27 h=1.563 pass0] echo_full_bd8    MAT=4.6493 tput= 590.46 e2e_p50= 5942.1ms util=0.6675 (nrows=897) fail=0
+[bin27 h=1.563 pass0] echo_full_bd9    MAT=4.5745 tput= 589.69 e2e_p50= 5474.0ms util=0.6553 (nrows=862) fail=0
+[bin27 h=1.563 pass0] entropy_v8       MAT=4.8646 tput= 610.33 e2e_p50= 5422.3ms util=0.7045 (nrows=858) fail=0
+[bin27 h=1.563 pass0] entropy_v9       MAT=4.2715 tput= 561.91 e2e_p50= 5769.0ms util=0.6139 (nrows=922) fail=0
+[bin27 h=1.563 pass0] entropy_v10      MAT=4.5595 tput= 568.32 e2e_p50= 5450.1ms util=0.6532 (nrows=840) fail=0
+[bin27 h=1.563 pass1] echo_full_bd8    MAT=4.5799 tput= 584.84 e2e_p50= 5520.5ms util=0.6570 (nrows=861) fail=0
+[bin27 h=1.563 pass1] echo_full_bd9    MAT=3.9950 tput= 521.18 e2e_p50= 6303.9ms util=0.5733 (nrows=1013) fail=0
+[bin27 h=1.563 pass1] entropy_v8       MAT=4.6859 tput= 590.14 e2e_p50= 5646.5ms util=0.6722 (nrows=866) fail=0
+[bin27 h=1.563 pass1] entropy_v9       MAT=4.3788 tput= 565.77 e2e_p50= 5724.7ms util=0.6277 (nrows=874) fail=0
+[bin27 h=1.563 pass1] entropy_v10      MAT=4.8729 tput= 655.28 e2e_p50= 5506.0ms util=0.6994 (nrows=787) fail=0
+[bin27 h=1.563 pass1] echo_full_bd7    MAT=4.3530 tput= 573.16 e2e_p50= 5843.7ms util=0.6271 (nrows=931) fail=0
+[bin27 h=1.563 pass2] echo_full_bd9    MAT=4.7136 tput= 596.02 e2e_p50= 5501.8ms util=0.6872 (nrows=861) fail=0
+[bin27 h=1.563 pass2] entropy_v8       MAT=4.1275 tput= 549.23 e2e_p50= 6421.8ms util=0.5930 (nrows=981) fail=0
+[bin27 h=1.563 pass2] entropy_v9       MAT=4.6282 tput= 596.02 e2e_p50= 5901.7ms util=0.6658 (nrows=901) fail=0
+[bin27 h=1.563 pass2] entropy_v10      MAT=4.2282 tput= 561.81 e2e_p50= 5873.4ms util=0.6096 (nrows=958) fail=0
+[bin27 h=1.563 pass2] echo_full_bd7    MAT=4.2967 tput= 566.26 e2e_p50= 6123.1ms util=0.6181 (nrows=943) fail=0
+[bin27 h=1.563 pass2] echo_full_bd8    MAT=4.1446 tput= 551.03 e2e_p50= 6570.8ms util=0.5975 (nrows=977) fail=0
+[bin27 h=1.563 pass3] entropy_v8       MAT=4.5110 tput= 598.03 e2e_p50= 5781.5ms util=0.6546 (nrows=924) fail=0
+[bin27 h=1.563 pass3] entropy_v9       MAT=4.4425 tput= 587.93 e2e_p50= 6013.6ms util=0.6412 (nrows=938) fail=0
+[bin27 h=1.563 pass3] entropy_v10      MAT=4.4109 tput= 575.95 e2e_p50= 5853.7ms util=0.6310 (nrows=919) fail=0
+[bin27 h=1.563 pass3] echo_full_bd7    MAT=4.5405 tput= 574.92 e2e_p50= 5720.4ms util=0.6523 (nrows=880) fail=0
+[bin27 h=1.563 pass3] echo_full_bd8    MAT=4.2270 tput= 568.38 e2e_p50= 6831.7ms util=0.6102 (nrows=985) fail=0
+[bin27 h=1.563 pass3] echo_full_bd9    MAT=4.5313 tput= 585.38 e2e_p50= 5927.5ms util=0.6477 (nrows=895) fail=0
+[bin27 h=1.563 pass4] entropy_v9       MAT=4.2183 tput= 569.74 e2e_p50= 6407.1ms util=0.6107 (nrows=987) fail=0
+[bin27 h=1.563 pass4] entropy_v10      MAT=4.2111 tput= 556.06 e2e_p50= 6024.1ms util=0.6034 (nrows=935) fail=0
+[bin27 h=1.563 pass4] echo_full_bd7    MAT=4.2874 tput= 561.85 e2e_p50= 5873.6ms util=0.6183 (nrows=945) fail=0
+[bin27 h=1.563 pass4] echo_full_bd8    MAT=4.6185 tput= 552.80 e2e_p50= 5237.8ms util=0.6657 (nrows=805) fail=0
+[bin27 h=1.563 pass4] echo_full_bd9    MAT=4.3828 tput= 565.22 e2e_p50= 5865.4ms util=0.6283 (nrows=899) fail=0
+[bin27 h=1.563 pass4] entropy_v8       MAT=4.7417 tput= 592.05 e2e_p50= 5888.5ms util=0.6797 (nrows=856) fail=0
+
+=== bin 27 (h_mean~1.563) MEDIAN over 5 passes, best MAT arm: entropy_v8 ===
+  echo_full_bd7    MAT=4.3530 tput= 571.43 e2e_p50= 5843.7ms util=0.6271
+  echo_full_bd8    MAT=4.5799 tput= 568.38 e2e_p50= 5942.1ms util=0.6570
+  echo_full_bd9    MAT=4.5313 tput= 585.38 e2e_p50= 5865.4ms util=0.6477
+  entropy_v8       MAT=4.6859 tput= 592.05 e2e_p50= 5781.5ms util=0.6722
+  entropy_v9       MAT=4.3788 tput= 569.74 e2e_p50= 5901.7ms util=0.6277
+  entropy_v10      MAT=4.4109 tput= 568.32 e2e_p50= 5853.7ms util=0.6310
+
+[bin28 h=1.574 pass0] echo_full_bd7    MAT=4.1290 tput= 551.96 e2e_p50= 6556.0ms util=0.5969 (nrows=1008) fail=0
+[bin28 h=1.574 pass0] echo_full_bd8    MAT=4.1542 tput= 524.11 e2e_p50= 6083.8ms util=0.6034 (nrows=1002) fail=0
+[bin28 h=1.574 pass0] echo_full_bd9    MAT=4.5612 tput= 571.57 e2e_p50= 5549.0ms util=0.6586 (nrows=914) fail=0
+[bin28 h=1.574 pass0] entropy_v8       MAT=4.1796 tput= 549.12 e2e_p50= 6328.3ms util=0.6044 (nrows=996) fail=0
+[bin28 h=1.574 pass0] entropy_v9       MAT=4.6865 tput= 606.69 e2e_p50= 5537.4ms util=0.6770 (nrows=890) fail=0
+[bin28 h=1.574 pass0] entropy_v10      MAT=4.5612 tput= 581.36 e2e_p50= 6041.0ms util=0.6610 (nrows=914) fail=0
+[bin28 h=1.574 pass1] echo_full_bd8    MAT=4.6022 tput= 571.84 e2e_p50= 5767.1ms util=0.6651 (nrows=906) fail=0
+[bin28 h=1.574 pass1] echo_full_bd9    MAT=4.3854 tput= 580.03 e2e_p50= 6120.8ms util=0.6365 (nrows=950) fail=0
+[bin28 h=1.574 pass1] entropy_v8       MAT=3.8460 tput= 464.31 e2e_p50= 6575.9ms util=0.5581 (nrows=1081) fail=0
+[bin28 h=1.574 pass1] entropy_v9       MAT=4.5160 tput= 587.09 e2e_p50= 5936.6ms util=0.6579 (nrows=923) fail=0
+[bin28 h=1.574 pass1] entropy_v10      MAT=4.1166 tput= 540.64 e2e_p50= 6668.1ms util=0.5984 (nrows=1011) fail=0
+[bin28 h=1.574 pass1] echo_full_bd7    MAT=4.1374 tput= 546.49 e2e_p50= 6343.5ms util=0.5983 (nrows=1006) fail=0
+[bin28 h=1.574 pass2] echo_full_bd9    MAT=4.2358 tput= 539.95 e2e_p50= 6144.4ms util=0.6152 (nrows=983) fail=0
+[bin28 h=1.574 pass2] entropy_v8       MAT=3.9537 tput= 526.71 e2e_p50= 6922.5ms util=0.5736 (nrows=1052) fail=0
+[bin28 h=1.574 pass2] entropy_v9       MAT=4.2578 tput= 574.46 e2e_p50= 6323.5ms util=0.6204 (nrows=978) fail=0
+[bin28 h=1.574 pass2] entropy_v10      MAT=4.2667 tput= 555.39 e2e_p50= 6004.7ms util=0.6194 (nrows=976) fail=0
+[bin28 h=1.574 pass2] echo_full_bd7    MAT=4.3252 tput= 556.98 e2e_p50= 6334.9ms util=0.6275 (nrows=963) fail=0
+[bin28 h=1.574 pass2] echo_full_bd8    MAT=4.2183 tput= 564.85 e2e_p50= 6466.9ms util=0.6146 (nrows=987) fail=0
+[bin28 h=1.574 pass3] entropy_v8       MAT=4.5360 tput= 572.12 e2e_p50= 5870.7ms util=0.6622 (nrows=919) fail=0
+[bin28 h=1.574 pass3] entropy_v9       MAT=4.1753 tput= 522.73 e2e_p50= 6308.6ms util=0.6054 (nrows=997) fail=0
+[bin28 h=1.574 pass3] entropy_v10      MAT=4.0837 tput= 504.29 e2e_p50= 6503.4ms util=0.5958 (nrows=1019) fail=0
+[bin28 h=1.574 pass3] echo_full_bd7    MAT=4.1967 tput= 537.34 e2e_p50= 6420.2ms util=0.6084 (nrows=992) fail=0
+[bin28 h=1.574 pass3] echo_full_bd8    MAT=4.6074 tput= 595.85 e2e_p50= 5890.4ms util=0.6676 (nrows=905) fail=0
+[bin28 h=1.574 pass3] echo_full_bd9    MAT=3.9423 tput= 499.93 e2e_p50= 6886.5ms util=0.5741 (nrows=1055) fail=0
+[bin28 h=1.574 pass4] entropy_v9       MAT=4.1668 tput= 551.66 e2e_p50= 6723.1ms util=0.6052 (nrows=999) fail=0
+[bin28 h=1.574 pass4] entropy_v10      MAT=4.6282 tput= 604.37 e2e_p50= 5897.4ms util=0.6773 (nrows=901) fail=0
+[bin28 h=1.574 pass4] echo_full_bd7    MAT=4.0196 tput= 506.97 e2e_p50= 7009.4ms util=0.5803 (nrows=1035) fail=0
+[bin28 h=1.574 pass4] echo_full_bd8    MAT=4.1967 tput= 544.29 e2e_p50= 6499.0ms util=0.6123 (nrows=992) fail=0
+[bin28 h=1.574 pass4] echo_full_bd9    MAT=4.2578 tput= 545.75 e2e_p50= 6336.1ms util=0.6212 (nrows=978) fail=0
+[bin28 h=1.574 pass4] entropy_v8       MAT=4.3070 tput= 556.52 e2e_p50= 6088.4ms util=0.6262 (nrows=967) fail=0
+
+=== bin 28 (h_mean~1.574) MEDIAN over 5 passes, best MAT arm: entropy_v10 ===
+  echo_full_bd7    MAT=4.1374 tput= 546.49 e2e_p50= 6420.2ms util=0.5983
+  echo_full_bd8    MAT=4.2183 tput= 564.85 e2e_p50= 6083.8ms util=0.6146
+  echo_full_bd9    MAT=4.2578 tput= 545.75 e2e_p50= 6144.4ms util=0.6212
+  entropy_v8       MAT=4.1796 tput= 549.12 e2e_p50= 6328.3ms util=0.6044
+  entropy_v9       MAT=4.2578 tput= 574.46 e2e_p50= 6308.6ms util=0.6204
+  entropy_v10      MAT=4.2667 tput= 555.39 e2e_p50= 6041.0ms util=0.6194
+
+[bin29 h=1.590 pass0] echo_full_bd7    MAT=3.0007 tput= 394.19 e2e_p50= 9250.5ms util=0.4303 (nrows=1381) fail=0
+[bin29 h=1.590 pass0] echo_full_bd8    MAT=3.4860 tput= 463.49 e2e_p50= 7256.3ms util=0.5003 (nrows=1191) fail=0
+[bin29 h=1.590 pass0] echo_full_bd9    MAT=3.5038 tput= 432.94 e2e_p50= 7147.6ms util=0.5034 (nrows=1185) fail=0
+[bin29 h=1.590 pass0] entropy_v8       MAT=4.0514 tput= 498.51 e2e_p50= 6254.9ms util=0.5852 (nrows=1027) fail=0
+[bin29 h=1.590 pass0] entropy_v9       MAT=3.8532 tput= 455.28 e2e_p50= 5958.8ms util=0.5579 (nrows=1079) fail=0
+[bin29 h=1.590 pass0] entropy_v10      MAT=3.5742 tput= 461.35 e2e_p50= 7089.4ms util=0.5146 (nrows=1162) fail=0
+[bin29 h=1.590 pass1] echo_full_bd8    MAT=3.2379 tput= 427.32 e2e_p50= 8305.2ms util=0.4669 (nrows=1281) fail=0
+[bin29 h=1.590 pass1] echo_full_bd9    MAT=3.4624 tput= 452.11 e2e_p50= 7135.0ms util=0.5024 (nrows=1199) fail=0
+[bin29 h=1.590 pass1] entropy_v8       MAT=3.9461 tput= 452.57 e2e_p50= 6820.0ms util=0.5699 (nrows=1054) fail=0
+[bin29 h=1.590 pass1] entropy_v9       MAT=3.4449 tput= 455.12 e2e_p50= 6846.4ms util=0.4983 (nrows=1205) fail=0
+[bin29 h=1.590 pass1] entropy_v10      MAT=3.6280 tput= 443.85 e2e_p50= 6851.2ms util=0.5246 (nrows=1145) fail=0
+[bin29 h=1.590 pass1] echo_full_bd7    MAT=3.5836 tput= 439.98 e2e_p50= 6871.6ms util=0.5151 (nrows=1159) fail=0
+[bin29 h=1.590 pass2] echo_full_bd9    MAT=3.2873 tput= 419.24 e2e_p50= 7893.3ms util=0.4736 (nrows=1262) fail=0
+[bin29 h=1.590 pass2] entropy_v8       MAT=3.1950 tput= 411.90 e2e_p50= 7639.5ms util=0.4615 (nrows=1298) fail=0
+[bin29 h=1.590 pass2] entropy_v9       MAT=3.2125 tput= 417.21 e2e_p50= 7866.8ms util=0.4620 (nrows=1291) fail=0
+[bin29 h=1.590 pass2] entropy_v10      MAT=3.1826 tput= 426.02 e2e_p50= 8846.0ms util=0.4593 (nrows=1303) fail=0
+[bin29 h=1.590 pass2] echo_full_bd7    MAT=3.6312 tput= 477.26 e2e_p50= 7249.0ms util=0.5240 (nrows=1144) fail=0
+[bin29 h=1.590 pass2] echo_full_bd8    MAT=3.2953 tput= 419.59 e2e_p50= 7306.8ms util=0.4770 (nrows=1259) fail=0
+[bin29 h=1.590 pass3] entropy_v8       MAT=3.4020 tput= 426.06 e2e_p50= 7185.5ms util=0.4903 (nrows=1220) fail=0
+[bin29 h=1.590 pass3] entropy_v9       MAT=3.8032 tput= 475.37 e2e_p50= 6162.1ms util=0.5488 (nrows=1093) fail=0
+[bin29 h=1.590 pass3] entropy_v10      MAT=3.6571 tput= 481.15 e2e_p50= 6836.3ms util=0.5277 (nrows=1136) fail=0
+[bin29 h=1.590 pass3] echo_full_bd7    MAT=3.6670 tput= 472.98 e2e_p50= 6973.0ms util=0.5298 (nrows=1133) fail=0
+[bin29 h=1.590 pass3] echo_full_bd8    MAT=3.1925 tput= 433.25 e2e_p50= 8291.4ms util=0.4607 (nrows=1299) fail=0
+[bin29 h=1.590 pass3] echo_full_bd9    MAT=3.4741 tput= 449.13 e2e_p50= 7544.6ms util=0.5053 (nrows=1195) fail=0
+[bin29 h=1.590 pass4] entropy_v9       MAT=3.4682 tput= 463.65 e2e_p50= 7409.0ms util=0.4983 (nrows=1197) fail=0
+[bin29 h=1.590 pass4] entropy_v10      MAT=3.7682 tput= 479.23 e2e_p50= 6131.1ms util=0.5400 (nrows=1103) fail=0
+[bin29 h=1.590 pass4] echo_full_bd7    MAT=3.3464 tput= 447.39 e2e_p50= 7944.4ms util=0.4821 (nrows=1240) fail=0
+[bin29 h=1.590 pass4] echo_full_bd8    MAT=3.2794 tput= 435.34 e2e_p50= 8155.2ms util=0.4741 (nrows=1265) fail=0
+[bin29 h=1.590 pass4] echo_full_bd9    MAT=3.3851 tput= 426.57 e2e_p50= 7759.2ms util=0.4845 (nrows=1226) fail=0
+[bin29 h=1.590 pass4] entropy_v8       MAT=3.9690 tput= 492.59 e2e_p50= 6752.0ms util=0.5755 (nrows=1048) fail=0
+
+=== bin 29 (h_mean~1.590) MEDIAN over 5 passes, best MAT arm: entropy_v8 ===
+  echo_full_bd7    MAT=3.5836 tput= 447.39 e2e_p50= 7249.0ms util=0.5151
+  echo_full_bd8    MAT=3.2794 tput= 433.25 e2e_p50= 8155.2ms util=0.4741
+  echo_full_bd9    MAT=3.4624 tput= 432.94 e2e_p50= 7544.6ms util=0.5024
+  entropy_v8       MAT=3.9461 tput= 452.57 e2e_p50= 6820.0ms util=0.5699
+  entropy_v9       MAT=3.4682 tput= 455.28 e2e_p50= 6846.4ms util=0.4983
+  entropy_v10      MAT=3.6280 tput= 461.35 e2e_p50= 6851.2ms util=0.5246
+
+[bin30 h=1.600 pass0] echo_full_bd7    MAT=3.7372 tput= 478.40 e2e_p50= 6698.8ms util=0.5382 (nrows=1112) fail=0
+[bin30 h=1.600 pass0] echo_full_bd8    MAT=2.9767 tput= 394.60 e2e_p50= 8602.7ms util=0.4271 (nrows=1392) fail=0
+[bin30 h=1.600 pass0] echo_full_bd9    MAT=3.2482 tput= 425.48 e2e_p50= 7924.2ms util=0.4672 (nrows=1277) fail=0
+[bin30 h=1.600 pass0] entropy_v8       MAT=3.6637 tput= 458.26 e2e_p50= 6857.5ms util=0.5247 (nrows=1134) fail=0
+[bin30 h=1.600 pass0] entropy_v9       MAT=3.8245 tput= 460.00 e2e_p50= 6515.3ms util=0.5520 (nrows=1087) fail=0
+[bin30 h=1.600 pass0] entropy_v10      MAT=3.1459 tput= 397.10 e2e_p50= 8557.7ms util=0.4519 (nrows=1318) fail=0
+[bin30 h=1.600 pass1] echo_full_bd8    MAT=3.2075 tput= 405.49 e2e_p50= 8006.8ms util=0.4612 (nrows=1293) fail=0
+[bin30 h=1.600 pass1] echo_full_bd9    MAT=3.3382 tput= 409.81 e2e_p50= 7842.3ms util=0.4798 (nrows=1243) fail=0
+[bin30 h=1.600 pass1] entropy_v8       MAT=3.5219 tput= 419.98 e2e_p50= 7512.5ms util=0.5061 (nrows=1179) fail=0
+[bin30 h=1.600 pass1] entropy_v9       MAT=3.5402 tput= 453.44 e2e_p50= 7223.4ms util=0.5086 (nrows=1173) fail=0
+[bin30 h=1.600 pass1] entropy_v10      MAT=2.9876 tput= 391.99 e2e_p50= 9052.6ms util=0.4307 (nrows=1387) fail=0
+[bin30 h=1.600 pass1] echo_full_bd7    MAT=3.8138 tput= 499.02 e2e_p50= 6576.5ms util=0.5493 (nrows=1090) fail=0
+[bin30 h=1.600 pass2] echo_full_bd9    MAT=3.3992 tput= 441.81 e2e_p50= 7210.3ms util=0.4880 (nrows=1221) fail=0
+[bin30 h=1.600 pass2] entropy_v8       MAT=3.5773 tput= 448.50 e2e_p50= 6785.2ms util=0.5156 (nrows=1161) fail=0
+[bin30 h=1.600 pass2] entropy_v9       MAT=3.1826 tput= 405.72 e2e_p50= 8308.2ms util=0.4560 (nrows=1303) fail=0
+[bin30 h=1.600 pass2] entropy_v10      MAT=3.4565 tput= 439.86 e2e_p50= 7132.7ms util=0.4985 (nrows=1201) fail=0
+[bin30 h=1.600 pass2] echo_full_bd7    MAT=3.4276 tput= 432.75 e2e_p50= 7536.7ms util=0.4904 (nrows=1211) fail=0
+[bin30 h=1.600 pass2] echo_full_bd8    MAT=3.3112 tput= 421.26 e2e_p50= 7174.7ms util=0.4763 (nrows=1253) fail=0
+[bin30 h=1.600 pass3] entropy_v8       MAT=3.3740 tput= 431.46 e2e_p50= 7844.7ms util=0.4833 (nrows=1230) fail=0
+[bin30 h=1.600 pass3] entropy_v9       MAT=3.1851 tput= 401.62 e2e_p50= 7977.8ms util=0.4589 (nrows=1302) fail=0
+[bin30 h=1.600 pass3] entropy_v10      MAT=3.2690 tput= 442.29 e2e_p50= 8326.3ms util=0.4681 (nrows=1269) fail=0
+[bin30 h=1.600 pass3] echo_full_bd7    MAT=2.9595 tput= 379.25 e2e_p50= 9203.6ms util=0.4248 (nrows=1400) fail=0
+[bin30 h=1.600 pass3] echo_full_bd8    MAT=3.6539 tput= 462.92 e2e_p50= 6584.9ms util=0.5264 (nrows=1137) fail=0
+[bin30 h=1.600 pass3] echo_full_bd9    MAT=3.5402 tput= 447.89 e2e_p50= 7078.1ms util=0.5083 (nrows=1173) fail=0
+[bin30 h=1.600 pass4] entropy_v9       MAT=2.9468 tput= 389.33 e2e_p50= 9507.1ms util=0.4253 (nrows=1406) fail=0
+[bin30 h=1.600 pass4] entropy_v10      MAT=3.1532 tput= 407.45 e2e_p50= 7989.7ms util=0.4514 (nrows=1315) fail=0
+[bin30 h=1.600 pass4] echo_full_bd7    MAT=3.3006 tput= 407.99 e2e_p50= 7533.7ms util=0.4752 (nrows=1257) fail=0
+[bin30 h=1.600 pass4] echo_full_bd8    MAT=3.4162 tput= 418.49 e2e_p50= 6917.3ms util=0.4936 (nrows=1215) fail=0
+[bin30 h=1.600 pass4] echo_full_bd9    MAT=2.8744 tput= 379.99 e2e_p50= 9326.7ms util=0.4125 (nrows=1441) fail=0
+[bin30 h=1.600 pass4] entropy_v8       MAT=3.5009 tput= 442.74 e2e_p50= 7311.3ms util=0.5058 (nrows=1186) fail=0
+
+=== bin 30 (h_mean~1.600) MEDIAN over 5 passes, best MAT arm: entropy_v8 ===
+  echo_full_bd7    MAT=3.4276 tput= 432.75 e2e_p50= 7533.7ms util=0.4904
+  echo_full_bd8    MAT=3.3112 tput= 418.49 e2e_p50= 7174.7ms util=0.4763
+  echo_full_bd9    MAT=3.3382 tput= 425.48 e2e_p50= 7842.3ms util=0.4798
+  entropy_v8       MAT=3.5219 tput= 442.74 e2e_p50= 7311.3ms util=0.5061
+  entropy_v9       MAT=3.1851 tput= 405.72 e2e_p50= 7977.8ms util=0.4589
+  entropy_v10      MAT=3.1532 tput= 407.45 e2e_p50= 8326.3ms util=0.4519
+
+[bin31 h=1.619 pass0] echo_full_bd7    MAT=2.8906 tput= 378.41 e2e_p50= 8707.0ms util=0.4139 (nrows=1433) fail=0
+[bin31 h=1.619 pass0] echo_full_bd8    MAT=2.9299 tput= 380.20 e2e_p50= 8390.5ms util=0.4206 (nrows=1414) fail=0
+[bin31 h=1.619 pass0] echo_full_bd9    MAT=2.6189 tput= 357.33 e2e_p50= 9891.0ms util=0.3771 (nrows=1580) fail=0
+[bin31 h=1.619 pass0] entropy_v8       MAT=3.3740 tput= 408.57 e2e_p50= 7921.6ms util=0.4847 (nrows=1230) fail=0
+[bin31 h=1.619 pass0] entropy_v9       MAT=3.5038 tput= 476.06 e2e_p50= 7896.0ms util=0.5007 (nrows=1185) fail=0
+[bin31 h=1.619 pass0] entropy_v10      MAT=2.8988 tput= 377.20 e2e_p50= 8766.7ms util=0.4156 (nrows=1429) fail=0
+[bin31 h=1.619 pass1] echo_full_bd8    MAT=3.6025 tput= 422.13 e2e_p50= 6922.2ms util=0.5229 (nrows=1153) fail=0
+[bin31 h=1.619 pass1] echo_full_bd9    MAT=3.7509 tput= 500.84 e2e_p50= 7052.1ms util=0.5413 (nrows=1108) fail=0
+[bin31 h=1.619 pass1] entropy_v8       MAT=3.3382 tput= 405.25 e2e_p50= 7156.1ms util=0.4814 (nrows=1243) fail=0
+[bin31 h=1.619 pass1] entropy_v9       MAT=3.6637 tput= 404.06 e2e_p50= 7297.1ms util=0.5268 (nrows=1134) fail=0
+[bin31 h=1.619 pass1] entropy_v10      MAT=3.3684 tput= 406.47 e2e_p50= 7577.4ms util=0.4826 (nrows=1232) fail=0
+[bin31 h=1.619 pass1] echo_full_bd7    MAT=2.9876 tput= 384.52 e2e_p50= 8048.8ms util=0.4300 (nrows=1387) fail=0
+[bin31 h=1.619 pass2] echo_full_bd9    MAT=3.2900 tput= 385.23 e2e_p50= 7634.0ms util=0.4725 (nrows=1261) fail=0
+[bin31 h=1.619 pass2] entropy_v8       MAT=3.2379 tput= 399.51 e2e_p50= 7641.0ms util=0.4694 (nrows=1281) fail=0
+[bin31 h=1.619 pass2] entropy_v9       MAT=3.3740 tput= 389.08 e2e_p50= 7427.5ms util=0.4852 (nrows=1230) fail=0
+[bin31 h=1.619 pass2] entropy_v10      MAT=2.9153 tput= 373.73 e2e_p50= 8727.6ms util=0.4187 (nrows=1421) fail=0
+[bin31 h=1.619 pass2] echo_full_bd7    MAT=3.0007 tput= 384.13 e2e_p50= 8083.0ms util=0.4325 (nrows=1381) fail=0
+[bin31 h=1.619 pass2] echo_full_bd8    MAT=3.3657 tput= 409.22 e2e_p50= 7753.7ms util=0.4827 (nrows=1233) fail=0
+[bin31 h=1.619 pass3] entropy_v8       MAT=3.4334 tput= 421.75 e2e_p50= 6899.7ms util=0.4966 (nrows=1209) fail=0
+[bin31 h=1.619 pass3] entropy_v9       MAT=3.6604 tput= 490.13 e2e_p50= 7426.5ms util=0.5271 (nrows=1135) fail=0
+[bin31 h=1.619 pass3] entropy_v10      MAT=3.2431 tput= 398.22 e2e_p50= 8214.9ms util=0.4644 (nrows=1279) fail=0
+[bin31 h=1.619 pass3] echo_full_bd7    MAT=3.2277 tput= 396.20 e2e_p50= 8098.7ms util=0.4628 (nrows=1285) fail=0
+[bin31 h=1.619 pass3] echo_full_bd8    MAT=2.9942 tput= 385.18 e2e_p50= 8228.1ms util=0.4296 (nrows=1384) fail=0
+[bin31 h=1.619 pass3] echo_full_bd9    MAT=3.2482 tput= 406.18 e2e_p50= 7793.8ms util=0.4707 (nrows=1277) fail=0
+[bin31 h=1.619 pass4] entropy_v9       MAT=3.3437 tput= 405.25 e2e_p50= 7464.2ms util=0.4824 (nrows=1241) fail=0
+[bin31 h=1.619 pass4] entropy_v10      MAT=3.4565 tput= 413.09 e2e_p50= 7674.2ms util=0.4961 (nrows=1201) fail=0
+[bin31 h=1.619 pass4] echo_full_bd7    MAT=3.3491 tput= 413.10 e2e_p50= 7328.2ms util=0.4839 (nrows=1239) fail=0
+[bin31 h=1.619 pass4] echo_full_bd8    MAT=3.5371 tput= 412.96 e2e_p50= 7505.6ms util=0.5119 (nrows=1174) fail=0
+[bin31 h=1.619 pass4] echo_full_bd9    MAT=3.3519 tput= 387.37 e2e_p50= 7412.5ms util=0.4813 (nrows=1238) fail=0
+[bin31 h=1.619 pass4] entropy_v8       MAT=3.7716 tput= 497.05 e2e_p50= 7072.8ms util=0.5461 (nrows=1102) fail=0
+
+=== bin 31 (h_mean~1.619) MEDIAN over 5 passes, best MAT arm: entropy_v9 ===
+  echo_full_bd7    MAT=3.0007 tput= 384.52 e2e_p50= 8083.0ms util=0.4325
+  echo_full_bd8    MAT=3.3657 tput= 409.22 e2e_p50= 7753.7ms util=0.4827
+  echo_full_bd9    MAT=3.2900 tput= 387.37 e2e_p50= 7634.0ms util=0.4725
+  entropy_v8       MAT=3.3740 tput= 408.57 e2e_p50= 7156.1ms util=0.4847
+  entropy_v9       MAT=3.5038 tput= 405.25 e2e_p50= 7427.5ms util=0.5007
+  entropy_v10      MAT=3.2431 tput= 398.22 e2e_p50= 8214.9ms util=0.4644
+
+[bin32 h=1.639 pass0] echo_full_bd7    MAT=3.0499 tput= 420.26 e2e_p50= 9110.1ms util=0.4415 (nrows=1359) fail=0
+[bin32 h=1.639 pass0] echo_full_bd8    MAT=3.5556 tput= 472.42 e2e_p50= 7227.1ms util=0.5160 (nrows=1168) fail=0
+[bin32 h=1.639 pass0] echo_full_bd9    MAT=3.2821 tput= 431.45 e2e_p50= 8473.1ms util=0.4724 (nrows=1264) fail=0
+[bin32 h=1.639 pass0] entropy_v8       MAT=3.1339 tput= 423.21 e2e_p50= 8820.9ms util=0.4523 (nrows=1323) fail=0
+[bin32 h=1.639 pass0] entropy_v9       MAT=3.6801 tput= 495.95 e2e_p50= 7120.2ms util=0.5288 (nrows=1129) fail=0
+[bin32 h=1.639 pass0] entropy_v10      MAT=3.2768 tput= 423.15 e2e_p50= 8511.3ms util=0.4698 (nrows=1266) fail=0
+[bin32 h=1.639 pass1] echo_full_bd8    MAT=3.1054 tput= 414.11 e2e_p50= 8632.5ms util=0.4470 (nrows=1335) fail=0
+[bin32 h=1.639 pass1] echo_full_bd9    MAT=3.0341 tput= 411.80 e2e_p50= 9130.0ms util=0.4381 (nrows=1366) fail=0
+[bin32 h=1.639 pass1] entropy_v8       MAT=3.4800 tput= 478.17 e2e_p50= 8115.0ms util=0.5011 (nrows=1193) fail=0
+[bin32 h=1.639 pass1] entropy_v9       MAT=3.2611 tput= 426.41 e2e_p50= 8391.2ms util=0.4690 (nrows=1272) fail=0
+[bin32 h=1.639 pass1] entropy_v10      MAT=3.2176 tput= 433.56 e2e_p50= 8577.1ms util=0.4643 (nrows=1289) fail=0
+[bin32 h=1.639 pass1] echo_full_bd7    MAT=3.0797 tput= 410.24 e2e_p50= 8935.7ms util=0.4462 (nrows=1346) fail=0
+[bin32 h=1.639 pass2] echo_full_bd9    MAT=3.1654 tput= 416.62 e2e_p50= 8759.9ms util=0.4578 (nrows=1310) fail=0
+[bin32 h=1.639 pass2] entropy_v8       MAT=3.3740 tput= 455.02 e2e_p50= 8374.2ms util=0.4872 (nrows=1230) fail=0
+[bin32 h=1.639 pass2] entropy_v9       MAT=3.1459 tput= 419.02 e2e_p50= 8598.9ms util=0.4521 (nrows=1318) fail=0
+[bin32 h=1.639 pass2] entropy_v10      MAT=3.3274 tput= 430.68 e2e_p50= 8191.3ms util=0.4804 (nrows=1247) fail=0
+[bin32 h=1.639 pass2] echo_full_bd7    MAT=3.4507 tput= 466.91 e2e_p50= 8098.4ms util=0.5003 (nrows=1203) fail=0
+[bin32 h=1.639 pass2] echo_full_bd8    MAT=3.2100 tput= 421.24 e2e_p50= 8541.1ms util=0.4627 (nrows=1292) fail=0
+[bin32 h=1.639 pass3] entropy_v8       MAT=3.2663 tput= 443.43 e2e_p50= 8658.3ms util=0.4712 (nrows=1270) fail=0
+[bin32 h=1.639 pass3] entropy_v9       MAT=3.2586 tput= 447.55 e2e_p50= 8407.2ms util=0.4672 (nrows=1273) fail=0
+[bin32 h=1.639 pass3] entropy_v10      MAT=3.3684 tput= 442.99 e2e_p50= 8465.7ms util=0.4856 (nrows=1232) fail=0
+[bin32 h=1.639 pass3] echo_full_bd7    MAT=3.3006 tput= 445.60 e2e_p50= 8542.4ms util=0.4732 (nrows=1257) fail=0
+[bin32 h=1.639 pass3] echo_full_bd8    MAT=3.2690 tput= 432.00 e2e_p50= 8403.9ms util=0.4747 (nrows=1269) fail=0
+[bin32 h=1.639 pass3] echo_full_bd9    MAT=3.0937 tput= 414.48 e2e_p50= 8736.4ms util=0.4445 (nrows=1340) fail=0
+[bin32 h=1.639 pass4] entropy_v9       MAT=3.0613 tput= 415.80 e2e_p50= 8974.0ms util=0.4476 (nrows=1354) fail=0
+[bin32 h=1.639 pass4] entropy_v10      MAT=3.3768 tput= 453.32 e2e_p50= 8176.6ms util=0.4909 (nrows=1229) fail=0
+[bin32 h=1.639 pass4] echo_full_bd7    MAT=3.2100 tput= 429.78 e2e_p50= 8460.0ms util=0.4602 (nrows=1292) fail=0
+[bin32 h=1.639 pass4] echo_full_bd8    MAT=3.3112 tput= 441.75 e2e_p50= 8321.7ms util=0.4769 (nrows=1253) fail=0
+[bin32 h=1.639 pass4] echo_full_bd9    MAT=3.0843 tput= 418.10 e2e_p50= 8961.8ms util=0.4421 (nrows=1344) fail=0
+[bin32 h=1.639 pass4] entropy_v8       MAT=3.1030 tput= 407.57 e2e_p50= 8983.9ms util=0.4492 (nrows=1336) fail=0
+
+=== bin 32 (h_mean~1.639) MEDIAN over 5 passes, best MAT arm: entropy_v10 ===
+  echo_full_bd7    MAT=3.2100 tput= 429.78 e2e_p50= 8542.4ms util=0.4602
+  echo_full_bd8    MAT=3.2690 tput= 432.00 e2e_p50= 8403.9ms util=0.4747
+  echo_full_bd9    MAT=3.0937 tput= 416.62 e2e_p50= 8759.9ms util=0.4445
+  entropy_v8       MAT=3.2663 tput= 443.43 e2e_p50= 8658.3ms util=0.4712
+  entropy_v9       MAT=3.2586 tput= 426.41 e2e_p50= 8407.2ms util=0.4672
+  entropy_v10      MAT=3.3274 tput= 433.56 e2e_p50= 8465.7ms util=0.4804
+
+[bin33 h=1.655 pass0] echo_full_bd7    MAT=2.7845 tput= 374.93 e2e_p50= 9119.4ms util=0.4000 (nrows=1487) fail=0
+[bin33 h=1.655 pass0] echo_full_bd8    MAT=2.8679 tput= 381.50 e2e_p50= 8700.8ms util=0.4135 (nrows=1401) fail=0
+[bin33 h=1.655 pass0] echo_full_bd9    MAT=2.7252 tput= 359.81 e2e_p50=10247.1ms util=0.3944 (nrows=1519) fail=0
+[bin33 h=1.655 pass0] entropy_v8       MAT=2.8577 tput= 380.98 e2e_p50= 8709.7ms util=0.4140 (nrows=1429) fail=0
+[bin33 h=1.655 pass0] entropy_v9       MAT=2.8132 tput= 390.17 e2e_p50= 9634.9ms util=0.4026 (nrows=1472) fail=0
+[bin33 h=1.655 pass0] entropy_v10      MAT=2.7940 tput= 365.22 e2e_p50=10153.5ms util=0.4068 (nrows=1482) fail=0
+[bin33 h=1.655 pass1] echo_full_bd8    MAT=2.9195 tput= 391.23 e2e_p50= 8890.7ms util=0.4187 (nrows=1419) fail=0
+[bin33 h=1.655 pass1] echo_full_bd9    MAT=2.7845 tput= 354.07 e2e_p50=10075.3ms util=0.4004 (nrows=1487) fail=0
+[bin33 h=1.655 pass1] entropy_v8       MAT=2.9832 tput= 394.49 e2e_p50= 8693.4ms util=0.4295 (nrows=1389) fail=0
+[bin33 h=1.655 pass1] entropy_v9       MAT=2.5859 tput= 335.39 e2e_p50=10009.2ms util=0.3732 (nrows=1600) fail=0
+[bin33 h=1.655 pass1] entropy_v10      MAT=2.6877 tput= 347.20 e2e_p50=10332.9ms util=0.3860 (nrows=1540) fail=0
+[bin33 h=1.655 pass1] echo_full_bd7    MAT=2.9985 tput= 360.35 e2e_p50= 8671.8ms util=0.4300 (nrows=1382) fail=0
+[bin33 h=1.655 pass2] echo_full_bd9    MAT=2.6649 tput= 343.32 e2e_p50=10381.2ms util=0.3816 (nrows=1553) fail=0
+[bin33 h=1.655 pass2] entropy_v8       MAT=2.8204 tput= 383.91 e2e_p50= 9145.6ms util=0.4067 (nrows=1425) fail=0
+[bin33 h=1.655 pass2] entropy_v9       MAT=2.6771 tput= 364.27 e2e_p50= 8905.9ms util=0.3843 (nrows=1481) fail=0
+[bin33 h=1.655 pass2] entropy_v10      MAT=2.9132 tput= 395.13 e2e_p50= 9384.0ms util=0.4164 (nrows=1422) fail=0
+[bin33 h=1.655 pass2] echo_full_bd7    MAT=2.7361 tput= 350.09 e2e_p50= 9620.4ms util=0.3936 (nrows=1513) fail=0
+[bin33 h=1.655 pass2] echo_full_bd8    MAT=2.6511 tput= 349.89 e2e_p50=10565.4ms util=0.3827 (nrows=1561) fail=0
+[bin33 h=1.655 pass3] entropy_v8       MAT=2.8346 tput= 349.24 e2e_p50= 9269.5ms util=0.4086 (nrows=1461) fail=0
+[bin33 h=1.655 pass3] entropy_v9       MAT=2.8623 tput= 367.98 e2e_p50= 9329.9ms util=0.4132 (nrows=1447) fail=0
+[bin33 h=1.655 pass3] entropy_v10      MAT=2.5552 tput= 336.33 e2e_p50=10799.5ms util=0.3672 (nrows=1619) fail=0
+[bin33 h=1.655 pass3] echo_full_bd7    MAT=2.6771 tput= 344.76 e2e_p50= 9972.9ms util=0.3859 (nrows=1546) fail=0
+[bin33 h=1.655 pass3] echo_full_bd8    MAT=2.7921 tput= 388.37 e2e_p50=10129.8ms util=0.4011 (nrows=1483) fail=0
+[bin33 h=1.655 pass3] echo_full_bd9    MAT=2.6324 tput= 336.90 e2e_p50=10096.1ms util=0.3788 (nrows=1572) fail=0
+[bin33 h=1.655 pass4] entropy_v9       MAT=2.7527 tput= 346.62 e2e_p50= 9835.4ms util=0.3966 (nrows=1504) fail=0
+[bin33 h=1.655 pass4] entropy_v10      MAT=2.5875 tput= 342.13 e2e_p50=10766.5ms util=0.3732 (nrows=1599) fail=0
+[bin33 h=1.655 pass4] echo_full_bd7    MAT=2.4751 tput= 337.80 e2e_p50=11219.2ms util=0.3573 (nrows=1624) fail=0
+[bin33 h=1.655 pass4] echo_full_bd8    MAT=2.7040 tput= 344.66 e2e_p50=10135.5ms util=0.3896 (nrows=1506) fail=0
+[bin33 h=1.655 pass4] echo_full_bd9    MAT=2.7093 tput= 363.71 e2e_p50= 9612.2ms util=0.3891 (nrows=1485) fail=0
+[bin33 h=1.655 pass4] entropy_v8       MAT=2.6771 tput= 348.03 e2e_p50=10589.5ms util=0.3867 (nrows=1546) fail=0
+
+=== bin 33 (h_mean~1.655) MEDIAN over 5 passes, best MAT arm: entropy_v8 ===
+  echo_full_bd7    MAT=2.7361 tput= 350.09 e2e_p50= 9620.4ms util=0.3936
+  echo_full_bd8    MAT=2.7921 tput= 381.50 e2e_p50=10129.8ms util=0.4011
+  echo_full_bd9    MAT=2.7093 tput= 354.07 e2e_p50=10096.1ms util=0.3891
+  entropy_v8       MAT=2.8346 tput= 380.98 e2e_p50= 9145.6ms util=0.4086
+  entropy_v9       MAT=2.7527 tput= 364.27 e2e_p50= 9634.9ms util=0.3966
+  entropy_v10      MAT=2.6877 tput= 347.20 e2e_p50=10332.9ms util=0.3860
+
+[bin34 h=1.671 pass0] echo_full_bd7    MAT=2.8405 tput= 345.85 e2e_p50= 9070.2ms util=0.4090 (nrows=1458) fail=0
+[bin34 h=1.671 pass0] echo_full_bd8    MAT=2.5488 tput= 321.20 e2e_p50=10217.9ms util=0.3665 (nrows=1623) fail=0
+[bin34 h=1.671 pass0] echo_full_bd9    MAT=2.9876 tput= 396.79 e2e_p50= 9315.9ms util=0.4298 (nrows=1387) fail=0
+[bin34 h=1.671 pass0] entropy_v8       MAT=3.0913 tput= 361.33 e2e_p50= 8849.8ms util=0.4458 (nrows=1341) fail=0
+[bin34 h=1.671 pass0] entropy_v9       MAT=3.1851 tput= 380.94 e2e_p50= 8550.8ms util=0.4595 (nrows=1302) fail=0
+[bin34 h=1.671 pass0] entropy_v10      MAT=2.6189 tput= 325.05 e2e_p50= 9878.7ms util=0.3767 (nrows=1580) fail=0
+[bin34 h=1.671 pass1] echo_full_bd8    MAT=2.5875 tput= 331.80 e2e_p50= 9699.2ms util=0.3718 (nrows=1599) fail=0
+[bin34 h=1.671 pass1] echo_full_bd9    MAT=2.6307 tput= 334.75 e2e_p50= 9974.4ms util=0.3772 (nrows=1573) fail=0
+[bin34 h=1.671 pass1] entropy_v8       MAT=3.6670 tput= 486.27 e2e_p50= 7080.7ms util=0.5332 (nrows=1133) fail=0
+[bin34 h=1.671 pass1] entropy_v9       MAT=2.6290 tput= 327.66 e2e_p50= 9757.4ms util=0.3766 (nrows=1574) fail=0
+[bin34 h=1.671 pass1] entropy_v10      MAT=2.7769 tput= 347.78 e2e_p50= 9568.8ms util=0.3997 (nrows=1491) fail=0
+[bin34 h=1.671 pass1] echo_full_bd7    MAT=3.1291 tput= 426.74 e2e_p50= 9126.3ms util=0.4480 (nrows=1325) fail=0
+[bin34 h=1.671 pass2] echo_full_bd9    MAT=2.9489 tput= 361.23 e2e_p50= 8964.8ms util=0.4214 (nrows=1405) fail=0
+[bin34 h=1.671 pass2] entropy_v8       MAT=2.8623 tput= 363.71 e2e_p50= 8722.7ms util=0.4110 (nrows=1447) fail=0
+[bin34 h=1.671 pass2] entropy_v9       MAT=3.1727 tput= 428.07 e2e_p50= 9006.8ms util=0.4544 (nrows=1307) fail=0
+[bin34 h=1.671 pass2] entropy_v10      MAT=3.0590 tput= 356.90 e2e_p50= 8650.2ms util=0.4430 (nrows=1355) fail=0
+[bin34 h=1.671 pass2] echo_full_bd7    MAT=2.7902 tput= 350.15 e2e_p50= 8977.0ms util=0.4028 (nrows=1484) fail=0
+[bin34 h=1.671 pass2] echo_full_bd8    MAT=3.2586 tput= 383.11 e2e_p50= 8478.5ms util=0.4726 (nrows=1273) fail=0
+[bin34 h=1.671 pass3] entropy_v8       MAT=2.4454 tput= 324.66 e2e_p50=10136.0ms util=0.3506 (nrows=1691) fail=0
+[bin34 h=1.671 pass3] entropy_v9       MAT=3.3220 tput= 377.31 e2e_p50= 7477.5ms util=0.4819 (nrows=1249) fail=0
+[bin34 h=1.671 pass3] entropy_v10      MAT=3.1054 tput= 363.00 e2e_p50= 8832.1ms util=0.4480 (nrows=1335) fail=0
+[bin34 h=1.671 pass3] echo_full_bd7    MAT=2.6307 tput= 328.64 e2e_p50= 9875.6ms util=0.3779 (nrows=1573) fail=0
+[bin34 h=1.671 pass3] echo_full_bd8    MAT=2.7657 tput= 351.15 e2e_p50= 9040.9ms util=0.3975 (nrows=1497) fail=0
+[bin34 h=1.671 pass3] echo_full_bd9    MAT=2.6528 tput= 349.25 e2e_p50= 9447.8ms util=0.3830 (nrows=1560) fail=0
+[bin34 h=1.671 pass4] entropy_v9       MAT=2.9070 tput= 342.73 e2e_p50= 9289.1ms util=0.4196 (nrows=1425) fail=0
+[bin34 h=1.671 pass4] entropy_v10      MAT=2.9854 tput= 351.82 e2e_p50= 8979.9ms util=0.4274 (nrows=1388) fail=0
+[bin34 h=1.671 pass4] echo_full_bd7    MAT=2.5793 tput= 332.13 e2e_p50= 9729.9ms util=0.3672 (nrows=1604) fail=0
+[bin34 h=1.671 pass4] echo_full_bd8    MAT=2.7508 tput= 322.79 e2e_p50= 9793.0ms util=0.3947 (nrows=1505) fail=0
+[bin34 h=1.671 pass4] echo_full_bd9    MAT=2.7657 tput= 344.66 e2e_p50= 9371.5ms util=0.3953 (nrows=1497) fail=0
+[bin34 h=1.671 pass4] entropy_v8       MAT=2.9070 tput= 356.27 e2e_p50= 9435.4ms util=0.4180 (nrows=1425) fail=0
+
+=== bin 34 (h_mean~1.671) MEDIAN over 5 passes, best MAT arm: entropy_v9 ===
+  echo_full_bd7    MAT=2.7902 tput= 345.85 e2e_p50= 9126.3ms util=0.4028
+  echo_full_bd8    MAT=2.7508 tput= 331.80 e2e_p50= 9699.2ms util=0.3947
+  echo_full_bd9    MAT=2.7657 tput= 349.25 e2e_p50= 9371.5ms util=0.3953
+  entropy_v8       MAT=2.9070 tput= 361.33 e2e_p50= 8849.8ms util=0.4180
+  entropy_v9       MAT=3.1727 tput= 377.31 e2e_p50= 9006.8ms util=0.4544
+  entropy_v10      MAT=2.9854 tput= 351.82 e2e_p50= 8979.9ms util=0.4274
+
+[bin35 h=1.683 pass0] echo_full_bd7    MAT=2.7380 tput= 348.78 e2e_p50=10129.2ms util=0.3931 (nrows=1512) fail=0
+[bin35 h=1.683 pass0] echo_full_bd8    MAT=2.9985 tput= 380.90 e2e_p50= 8870.2ms util=0.4358 (nrows=1382) fail=0
+[bin35 h=1.683 pass0] echo_full_bd9    MAT=2.7126 tput= 374.11 e2e_p50= 9738.0ms util=0.3890 (nrows=1526) fail=0
+[bin35 h=1.683 pass0] entropy_v8       MAT=2.8287 tput= 378.58 e2e_p50= 8286.4ms util=0.4089 (nrows=1464) fail=0
+[bin35 h=1.683 pass0] entropy_v9       MAT=2.9574 tput= 393.79 e2e_p50= 9051.9ms util=0.4277 (nrows=1401) fail=0
+[bin35 h=1.683 pass0] entropy_v10      MAT=2.5488 tput= 352.61 e2e_p50=10322.8ms util=0.3659 (nrows=1623) fail=0
+[bin35 h=1.683 pass1] echo_full_bd8    MAT=2.7921 tput= 391.36 e2e_p50= 9608.7ms util=0.4035 (nrows=1483) fail=0
+[bin35 h=1.683 pass1] echo_full_bd9    MAT=2.7234 tput= 373.38 e2e_p50= 9617.2ms util=0.3900 (nrows=1520) fail=0
+[bin35 h=1.683 pass1] entropy_v8       MAT=2.7398 tput= 375.94 e2e_p50= 9782.9ms util=0.3945 (nrows=1511) fail=0
+[bin35 h=1.683 pass1] entropy_v9       MAT=2.9215 tput= 395.22 e2e_p50= 9149.0ms util=0.4195 (nrows=1418) fail=0
+[bin35 h=1.683 pass1] entropy_v10      MAT=2.7198 tput= 373.17 e2e_p50=10068.3ms util=0.3941 (nrows=1522) fail=0
+[bin35 h=1.683 pass1] echo_full_bd7    MAT=2.5842 tput= 358.96 e2e_p50=10522.1ms util=0.3726 (nrows=1601) fail=0
+[bin35 h=1.683 pass2] echo_full_bd9    MAT=2.8967 tput= 380.65 e2e_p50= 9275.8ms util=0.4197 (nrows=1430) fail=0
+[bin35 h=1.683 pass2] entropy_v8       MAT=2.5129 tput= 355.87 e2e_p50=10652.8ms util=0.3600 (nrows=1646) fail=0
+[bin35 h=1.683 pass2] entropy_v9       MAT=2.8190 tput= 380.25 e2e_p50= 9153.6ms util=0.4072 (nrows=1469) fail=0
+[bin35 h=1.683 pass2] entropy_v10      MAT=2.8113 tput= 377.76 e2e_p50= 9722.7ms util=0.4063 (nrows=1473) fail=0
+[bin35 h=1.683 pass2] echo_full_bd7    MAT=2.7826 tput= 368.20 e2e_p50= 9716.0ms util=0.3997 (nrows=1488) fail=0
+[bin35 h=1.683 pass2] echo_full_bd8    MAT=2.7997 tput= 367.31 e2e_p50= 9656.6ms util=0.4008 (nrows=1479) fail=0
+[bin35 h=1.683 pass3] entropy_v8       MAT=2.6273 tput= 357.25 e2e_p50=10167.7ms util=0.3804 (nrows=1575) fail=0
+[bin35 h=1.683 pass3] entropy_v9       MAT=2.5875 tput= 353.71 e2e_p50=10468.6ms util=0.3700 (nrows=1599) fail=0
+[bin35 h=1.683 pass3] entropy_v10      MAT=2.8229 tput= 376.85 e2e_p50= 9435.8ms util=0.4081 (nrows=1467) fail=0
+[bin35 h=1.683 pass3] echo_full_bd7    MAT=2.6965 tput= 355.46 e2e_p50= 9883.9ms util=0.3873 (nrows=1535) fail=0
+[bin35 h=1.683 pass3] echo_full_bd8    MAT=2.5973 tput= 352.13 e2e_p50=10412.1ms util=0.3721 (nrows=1593) fail=0
+[bin35 h=1.683 pass3] echo_full_bd9    MAT=2.5362 tput= 347.46 e2e_p50=10813.7ms util=0.3610 (nrows=1631) fail=0
+[bin35 h=1.683 pass4] entropy_v9       MAT=2.9963 tput= 391.69 e2e_p50= 9131.7ms util=0.4327 (nrows=1383) fail=0
+[bin35 h=1.683 pass4] entropy_v10      MAT=2.8643 tput= 390.19 e2e_p50= 9670.2ms util=0.4160 (nrows=1446) fail=0
+[bin35 h=1.683 pass4] echo_full_bd7    MAT=2.6912 tput= 359.08 e2e_p50=10128.3ms util=0.3856 (nrows=1538) fail=0
+[bin35 h=1.683 pass4] echo_full_bd8    MAT=2.8865 tput= 381.37 e2e_p50= 9166.4ms util=0.4171 (nrows=1435) fail=0
+[bin35 h=1.683 pass4] echo_full_bd9    MAT=2.7471 tput= 372.43 e2e_p50= 9613.1ms util=0.3968 (nrows=1507) fail=0
+[bin35 h=1.683 pass4] entropy_v8       MAT=2.8623 tput= 384.22 e2e_p50= 9601.8ms util=0.4131 (nrows=1447) fail=0
+
+=== bin 35 (h_mean~1.683) MEDIAN over 5 passes, best MAT arm: entropy_v9 ===
+  echo_full_bd7    MAT=2.6965 tput= 358.96 e2e_p50=10128.3ms util=0.3873
+  echo_full_bd8    MAT=2.7997 tput= 380.90 e2e_p50= 9608.7ms util=0.4035
+  echo_full_bd9    MAT=2.7234 tput= 373.38 e2e_p50= 9617.2ms util=0.3900
+  entropy_v8       MAT=2.7398 tput= 375.94 e2e_p50= 9782.9ms util=0.3945
+  entropy_v9       MAT=2.9215 tput= 391.69 e2e_p50= 9149.0ms util=0.4195
+  entropy_v10      MAT=2.8113 tput= 376.85 e2e_p50= 9722.7ms util=0.4063
+
+[bin36 h=1.695 pass0] echo_full_bd7    MAT=2.6789 tput= 349.19 e2e_p50= 8631.4ms util=0.3848 (nrows=1349) fail=0
+[bin36 h=1.695 pass0] echo_full_bd8    MAT=2.7997 tput= 363.61 e2e_p50= 8480.9ms util=0.4040 (nrows=1354) fail=0
+[bin36 h=1.695 pass0] echo_full_bd9    MAT=2.5967 tput= 354.87 e2e_p50=10061.0ms util=0.3721 (nrows=1526) fail=0
+[bin36 h=1.695 pass0] entropy_v8       MAT=2.6432 tput= 340.37 e2e_p50= 9006.2ms util=0.3792 (nrows=1367) fail=0
+[bin36 h=1.695 pass0] entropy_v9       MAT=2.7687 tput= 358.48 e2e_p50= 8516.2ms util=0.3972 (nrows=1369) fail=0
+[bin36 h=1.695 pass0] entropy_v10      MAT=2.6701 tput= 367.75 e2e_p50= 9941.5ms util=0.3860 (nrows=1550) fail=0
+[bin36 h=1.695 pass1] echo_full_bd8    MAT=2.3551 tput= 320.67 e2e_p50= 9950.3ms util=0.3358 (nrows=1458) fail=0
+[bin36 h=1.695 pass1] echo_full_bd9    MAT=2.7564 tput= 374.29 e2e_p50= 9705.5ms util=0.3943 (nrows=1502) fail=0
+[bin36 h=1.695 pass1] entropy_v8       MAT=2.5810 tput= 360.48 e2e_p50=10874.3ms util=0.3701 (nrows=1603) fail=0
+[bin36 h=1.695 pass1] entropy_v9       MAT=2.7210 tput= 372.19 e2e_p50= 9692.5ms util=0.3920 (nrows=1457) fail=0
+[bin36 h=1.695 pass1] entropy_v10      MAT=2.6692 tput= 355.48 e2e_p50= 9913.2ms util=0.3815 (nrows=1485) fail=0
+[bin36 h=1.695 pass1] echo_full_bd7    MAT=2.9283 tput= 383.19 e2e_p50= 9117.8ms util=0.4211 (nrows=1355) fail=0
+[bin36 h=1.695 pass2] echo_full_bd9    MAT=2.6413 tput= 342.42 e2e_p50= 8770.8ms util=0.3794 (nrows=1368) fail=0
+[bin36 h=1.695 pass2] entropy_v8       MAT=2.7481 tput= 378.47 e2e_p50= 9438.4ms util=0.3961 (nrows=1501) fail=0
+[bin36 h=1.695 pass2] entropy_v9       MAT=2.8118 tput= 371.94 e2e_p50= 8225.8ms util=0.4035 (nrows=1286) fail=0
+[bin36 h=1.695 pass2] entropy_v10      MAT=2.7218 tput= 355.20 e2e_p50= 8577.6ms util=0.3912 (nrows=1328) fail=0
+[bin36 h=1.695 pass2] echo_full_bd7    MAT=2.6417 tput= 361.73 e2e_p50= 9215.1ms util=0.3816 (nrows=1434) fail=0
+[bin36 h=1.695 pass2] echo_full_bd8    MAT=2.7305 tput= 378.37 e2e_p50= 9866.0ms util=0.3904 (nrows=1452) fail=0
+[bin36 h=1.695 pass3] entropy_v8       MAT=2.6140 tput= 349.43 e2e_p50=10399.3ms util=0.3769 (nrows=1516) fail=0
+[bin36 h=1.695 pass3] entropy_v9       MAT=2.6624 tput= 359.03 e2e_p50= 9340.7ms util=0.3808 (nrows=1423) fail=0
+[bin36 h=1.695 pass3] entropy_v10      MAT=2.7768 tput= 360.07 e2e_p50= 8667.1ms util=0.4009 (nrows=1302) fail=0
+[bin36 h=1.695 pass3] echo_full_bd7    MAT=2.5552 tput= 357.22 e2e_p50=10874.1ms util=0.3657 (nrows=1619) fail=0
+[bin36 h=1.695 pass3] echo_full_bd8    MAT=2.7086 tput= 368.45 e2e_p50= 8983.1ms util=0.3897 (nrows=1399) fail=0
+[bin36 h=1.695 pass3] echo_full_bd9    MAT=2.7305 tput= 360.99 e2e_p50= 9130.9ms util=0.3920 (nrows=1452) fail=0
+[bin36 h=1.695 pass4] entropy_v9       MAT=2.7625 tput= 363.80 e2e_p50= 8492.6ms util=0.3965 (nrows=1372) fail=0
+[bin36 h=1.695 pass4] entropy_v10      MAT=2.6834 tput= 353.26 e2e_p50= 8817.7ms util=0.3842 (nrows=1412) fail=0
+[bin36 h=1.695 pass4] echo_full_bd7    MAT=2.6906 tput= 351.09 e2e_p50= 9444.8ms util=0.3865 (nrows=1467) fail=0
+[bin36 h=1.695 pass4] echo_full_bd8    MAT=2.6583 tput= 351.40 e2e_p50= 9938.2ms util=0.3803 (nrows=1491) fail=0
+[bin36 h=1.695 pass4] echo_full_bd9    MAT=2.8351 tput= 374.92 e2e_p50= 9019.7ms util=0.4070 (nrows=1399) fail=0
+[bin36 h=1.695 pass4] entropy_v8       MAT=2.6409 tput= 361.77 e2e_p50=10267.4ms util=0.3793 (nrows=1567) fail=0
+
+=== bin 36 (h_mean~1.695) MEDIAN over 5 passes, best MAT arm: entropy_v9 ===
+  echo_full_bd7    MAT=2.6789 tput= 357.22 e2e_p50= 9215.1ms util=0.3848
+  echo_full_bd8    MAT=2.7086 tput= 363.61 e2e_p50= 9866.0ms util=0.3897
+  echo_full_bd9    MAT=2.7305 tput= 360.99 e2e_p50= 9130.9ms util=0.3920
+  entropy_v8       MAT=2.6409 tput= 360.48 e2e_p50=10267.4ms util=0.3792
+  entropy_v9       MAT=2.7625 tput= 363.80 e2e_p50= 8516.2ms util=0.3965
+  entropy_v10      MAT=2.6834 tput= 355.48 e2e_p50= 8817.7ms util=0.3860
+
+[bin37 h=1.706 pass0] echo_full_bd7    MAT=2.2934 tput= 306.52 e2e_p50=11913.1ms util=0.3322 (nrows=1802) fail=0
+[bin37 h=1.706 pass0] echo_full_bd8    MAT=2.3967 tput= 322.15 e2e_p50=11379.1ms util=0.3435 (nrows=1725) fail=0
+[bin37 h=1.706 pass0] echo_full_bd9    MAT=2.4108 tput= 336.97 e2e_p50=11579.4ms util=0.3462 (nrows=1715) fail=0
+[bin37 h=1.706 pass0] entropy_v8       MAT=2.3635 tput= 318.99 e2e_p50=11455.8ms util=0.3397 (nrows=1749) fail=0
+[bin37 h=1.706 pass0] entropy_v9       MAT=2.5175 tput= 347.89 e2e_p50=10773.8ms util=0.3636 (nrows=1643) fail=0
+[bin37 h=1.706 pass0] entropy_v10      MAT=2.3473 tput= 317.96 e2e_p50=11369.0ms util=0.3373 (nrows=1761) fail=0
+[bin37 h=1.706 pass1] echo_full_bd8    MAT=2.4208 tput= 326.18 e2e_p50=10860.3ms util=0.3482 (nrows=1708) fail=0
+[bin37 h=1.706 pass1] echo_full_bd9    MAT=2.5315 tput= 345.01 e2e_p50=10688.6ms util=0.3647 (nrows=1634) fail=0
+[bin37 h=1.706 pass1] entropy_v8       MAT=2.4009 tput= 330.77 e2e_p50=11641.0ms util=0.3461 (nrows=1722) fail=0
+[bin37 h=1.706 pass1] entropy_v9       MAT=2.3981 tput= 336.45 e2e_p50=11539.5ms util=0.3459 (nrows=1724) fail=0
+[bin37 h=1.706 pass1] entropy_v10      MAT=2.3513 tput= 317.50 e2e_p50=11703.4ms util=0.3367 (nrows=1758) fail=0
+[bin37 h=1.706 pass1] echo_full_bd7    MAT=2.4719 tput= 325.73 e2e_p50=10972.4ms util=0.3543 (nrows=1673) fail=0
+[bin37 h=1.706 pass2] echo_full_bd9    MAT=2.5347 tput= 332.49 e2e_p50=10010.4ms util=0.3655 (nrows=1632) fail=0
+[bin37 h=1.706 pass2] entropy_v8       MAT=2.3911 tput= 319.84 e2e_p50=11222.6ms util=0.3452 (nrows=1729) fail=0
+[bin37 h=1.706 pass2] entropy_v9       MAT=2.4439 tput= 327.09 e2e_p50=11106.9ms util=0.3506 (nrows=1692) fail=0
+[bin37 h=1.706 pass2] entropy_v10      MAT=2.3759 tput= 318.50 e2e_p50=11563.3ms util=0.3419 (nrows=1740) fail=0
+[bin37 h=1.706 pass2] echo_full_bd7    MAT=2.3869 tput= 332.04 e2e_p50=11698.6ms util=0.3442 (nrows=1732) fail=0
+[bin37 h=1.706 pass2] echo_full_bd8    MAT=2.4023 tput= 333.68 e2e_p50=11513.9ms util=0.3456 (nrows=1721) fail=0
+[bin37 h=1.706 pass3] entropy_v8       MAT=2.4527 tput= 325.47 e2e_p50=11254.8ms util=0.3549 (nrows=1686) fail=0
+[bin37 h=1.706 pass3] entropy_v9       MAT=2.3939 tput= 323.90 e2e_p50=11294.5ms util=0.3454 (nrows=1727) fail=0
+[bin37 h=1.706 pass3] entropy_v10      MAT=2.5441 tput= 350.85 e2e_p50=10786.0ms util=0.3673 (nrows=1626) fail=0
+[bin37 h=1.706 pass3] echo_full_bd7    MAT=2.4734 tput= 323.44 e2e_p50=10808.1ms util=0.3544 (nrows=1672) fail=0
+[bin37 h=1.706 pass3] echo_full_bd8    MAT=2.4052 tput= 324.00 e2e_p50=11201.6ms util=0.3469 (nrows=1719) fail=0
+[bin37 h=1.706 pass3] echo_full_bd9    MAT=2.4080 tput= 334.47 e2e_p50=11464.9ms util=0.3472 (nrows=1717) fail=0
+[bin37 h=1.706 pass4] entropy_v9       MAT=2.5037 tput= 347.77 e2e_p50=10843.9ms util=0.3598 (nrows=1652) fail=0
+[bin37 h=1.706 pass4] entropy_v10      MAT=2.4690 tput= 327.81 e2e_p50=10636.7ms util=0.3560 (nrows=1675) fail=0
+[bin37 h=1.706 pass4] echo_full_bd7    MAT=2.4586 tput= 347.22 e2e_p50=11579.1ms util=0.3514 (nrows=1682) fail=0
+[bin37 h=1.706 pass4] echo_full_bd8    MAT=2.7978 tput= 379.69 e2e_p50= 9297.0ms util=0.4015 (nrows=1480) fail=0
+[bin37 h=1.706 pass4] echo_full_bd9    MAT=2.4704 tput= 347.14 e2e_p50=11093.6ms util=0.3544 (nrows=1674) fail=0
+[bin37 h=1.706 pass4] entropy_v8       MAT=2.2844 tput= 310.72 e2e_p50=12143.2ms util=0.3297 (nrows=1809) fail=0
+
+=== bin 37 (h_mean~1.706) MEDIAN over 5 passes, best MAT arm: echo_full_bd9 ===
+  echo_full_bd7    MAT=2.4586 tput= 325.73 e2e_p50=11579.1ms util=0.3514
+  echo_full_bd8    MAT=2.4052 tput= 326.18 e2e_p50=11201.6ms util=0.3469
+  echo_full_bd9    MAT=2.4704 tput= 336.97 e2e_p50=11093.6ms util=0.3544
+  entropy_v8       MAT=2.3911 tput= 319.84 e2e_p50=11455.8ms util=0.3452
+  entropy_v9       MAT=2.4439 tput= 336.45 e2e_p50=11106.9ms util=0.3506
+  entropy_v10      MAT=2.3759 tput= 318.50 e2e_p50=11369.0ms util=0.3419
+
+[bin38 h=1.715 pass0] echo_full_bd7    MAT=2.2756 tput= 314.62 e2e_p50=11678.8ms util=0.3298 (nrows=1816) fail=0
+[bin38 h=1.715 pass0] echo_full_bd8    MAT=2.4410 tput= 328.93 e2e_p50=11371.4ms util=0.3515 (nrows=1694) fail=0
+[bin38 h=1.715 pass0] echo_full_bd9    MAT=2.2309 tput= 311.15 e2e_p50=12571.7ms util=0.3216 (nrows=1852) fail=0
+[bin38 h=1.715 pass0] entropy_v8       MAT=2.2642 tput= 312.95 e2e_p50=12308.2ms util=0.3259 (nrows=1825) fail=0
+[bin38 h=1.715 pass0] entropy_v9       MAT=2.3814 tput= 328.59 e2e_p50=11167.4ms util=0.3432 (nrows=1736) fail=0
+[bin38 h=1.715 pass0] entropy_v10      MAT=2.3037 tput= 314.34 e2e_p50=11901.5ms util=0.3325 (nrows=1794) fail=0
+[bin38 h=1.715 pass1] echo_full_bd8    MAT=2.2718 tput= 316.65 e2e_p50=11220.8ms util=0.3306 (nrows=1819) fail=0
+[bin38 h=1.715 pass1] echo_full_bd9    MAT=2.4945 tput= 334.21 e2e_p50=10799.0ms util=0.3607 (nrows=1658) fail=0
+[bin38 h=1.715 pass1] entropy_v8       MAT=2.3260 tput= 314.44 e2e_p50=11522.1ms util=0.3346 (nrows=1777) fail=0
+[bin38 h=1.715 pass1] entropy_v9       MAT=2.5175 tput= 336.80 e2e_p50=10839.7ms util=0.3646 (nrows=1643) fail=0
+[bin38 h=1.715 pass1] entropy_v10      MAT=2.5037 tput= 341.41 e2e_p50=10739.1ms util=0.3596 (nrows=1652) fail=0
+[bin38 h=1.715 pass1] echo_full_bd7    MAT=2.2237 tput= 309.34 e2e_p50=11937.1ms util=0.3225 (nrows=1858) fail=0
+[bin38 h=1.715 pass2] echo_full_bd9    MAT=2.6023 tput= 337.32 e2e_p50=10139.0ms util=0.3773 (nrows=1590) fail=0
+[bin38 h=1.715 pass2] entropy_v8       MAT=2.2617 tput= 309.87 e2e_p50=11884.1ms util=0.3283 (nrows=1827) fail=0
+[bin38 h=1.715 pass2] entropy_v9       MAT=2.3869 tput= 321.53 e2e_p50=10958.7ms util=0.3455 (nrows=1732) fail=0
+[bin38 h=1.715 pass2] entropy_v10      MAT=2.4265 tput= 322.20 e2e_p50=10956.6ms util=0.3504 (nrows=1704) fail=0
+[bin38 h=1.715 pass2] echo_full_bd7    MAT=2.3352 tput= 319.03 e2e_p50=11445.1ms util=0.3374 (nrows=1770) fail=0
+[bin38 h=1.715 pass2] echo_full_bd8    MAT=2.4454 tput= 326.65 e2e_p50=10707.0ms util=0.3525 (nrows=1691) fail=0
+[bin38 h=1.715 pass3] entropy_v8       MAT=2.3690 tput= 316.96 e2e_p50=11474.9ms util=0.3430 (nrows=1745) fail=0
+[bin38 h=1.715 pass3] entropy_v9       MAT=2.2069 tput= 311.44 e2e_p50=12411.9ms util=0.3179 (nrows=1872) fail=0
+[bin38 h=1.715 pass3] entropy_v10      MAT=2.3704 tput= 323.49 e2e_p50=11356.1ms util=0.3425 (nrows=1744) fail=0
+[bin38 h=1.715 pass3] echo_full_bd7    MAT=2.2998 tput= 313.73 e2e_p50=11820.2ms util=0.3325 (nrows=1797) fail=0
+[bin38 h=1.715 pass3] echo_full_bd8    MAT=2.3233 tput= 316.25 e2e_p50=11780.3ms util=0.3365 (nrows=1779) fail=0
+[bin38 h=1.715 pass3] echo_full_bd9    MAT=2.2743 tput= 315.52 e2e_p50=12365.2ms util=0.3275 (nrows=1817) fail=0
+[bin38 h=1.715 pass4] entropy_v9       MAT=2.3089 tput= 313.60 e2e_p50=11657.8ms util=0.3328 (nrows=1790) fail=0
+[bin38 h=1.715 pass4] entropy_v10      MAT=2.2617 tput= 312.17 e2e_p50=11798.4ms util=0.3248 (nrows=1827) fail=0
+[bin38 h=1.715 pass4] echo_full_bd7    MAT=2.2518 tput= 311.55 e2e_p50=12588.7ms util=0.3246 (nrows=1835) fail=0
+[bin38 h=1.715 pass4] echo_full_bd8    MAT=2.3608 tput= 324.31 e2e_p50=11320.1ms util=0.3422 (nrows=1751) fail=0
+[bin38 h=1.715 pass4] echo_full_bd9    MAT=2.2370 tput= 314.73 e2e_p50=11991.3ms util=0.3255 (nrows=1847) fail=0
+[bin38 h=1.715 pass4] entropy_v8       MAT=2.5425 tput= 336.70 e2e_p50=10126.2ms util=0.3668 (nrows=1627) fail=0
+
+=== bin 38 (h_mean~1.715) MEDIAN over 5 passes, best MAT arm: entropy_v9 ===
+  echo_full_bd7    MAT=2.2756 tput= 313.73 e2e_p50=11820.2ms util=0.3298
+  echo_full_bd8    MAT=2.3608 tput= 324.31 e2e_p50=11320.1ms util=0.3422
+  echo_full_bd9    MAT=2.2743 tput= 315.52 e2e_p50=11991.3ms util=0.3275
+  entropy_v8       MAT=2.3260 tput= 314.44 e2e_p50=11522.1ms util=0.3346
+  entropy_v9       MAT=2.3814 tput= 321.53 e2e_p50=11167.4ms util=0.3432
+  entropy_v10      MAT=2.3704 tput= 322.20 e2e_p50=11356.1ms util=0.3425
+
+[bin39 h=1.724 pass0] echo_full_bd7    MAT=2.5632 tput= 366.01 e2e_p50=10888.1ms util=0.3671 (nrows=1614) fail=0
+[bin39 h=1.724 pass0] echo_full_bd8    MAT=2.5037 tput= 319.96 e2e_p50=10963.5ms util=0.3613 (nrows=1652) fail=0
+[bin39 h=1.724 pass0] echo_full_bd9    MAT=2.4930 tput= 316.82 e2e_p50=11046.3ms util=0.3580 (nrows=1659) fail=0
+[bin39 h=1.724 pass0] entropy_v8       MAT=2.6073 tput= 336.01 e2e_p50=10027.1ms util=0.3764 (nrows=1587) fail=0
+[bin39 h=1.724 pass0] entropy_v9       MAT=2.4571 tput= 321.01 e2e_p50=10739.7ms util=0.3527 (nrows=1683) fail=0
+[bin39 h=1.724 pass0] entropy_v10      MAT=2.6409 tput= 365.45 e2e_p50=10298.4ms util=0.3789 (nrows=1567) fail=0
+[bin39 h=1.724 pass1] echo_full_bd8    MAT=2.3883 tput= 314.70 e2e_p50=11261.0ms util=0.3412 (nrows=1731) fail=0
+[bin39 h=1.724 pass1] echo_full_bd9    MAT=2.2832 tput= 315.67 e2e_p50=11796.7ms util=0.3285 (nrows=1810) fail=0
+[bin39 h=1.724 pass1] entropy_v8       MAT=2.4323 tput= 315.57 e2e_p50=10915.5ms util=0.3515 (nrows=1700) fail=0
+[bin39 h=1.724 pass1] entropy_v9       MAT=2.4749 tput= 343.22 e2e_p50=10947.8ms util=0.3539 (nrows=1671) fail=0
+[bin39 h=1.724 pass1] entropy_v10      MAT=2.5504 tput= 355.96 e2e_p50=10776.5ms util=0.3700 (nrows=1622) fail=0
+[bin39 h=1.724 pass1] echo_full_bd7    MAT=2.4930 tput= 350.51 e2e_p50=11022.9ms util=0.3575 (nrows=1659) fail=0
+[bin39 h=1.724 pass2] echo_full_bd9    MAT=2.4991 tput= 340.54 e2e_p50=10700.0ms util=0.3582 (nrows=1655) fail=0
+[bin39 h=1.724 pass2] entropy_v8       MAT=2.4794 tput= 339.21 e2e_p50=10730.3ms util=0.3593 (nrows=1668) fail=0
+[bin39 h=1.724 pass2] entropy_v9       MAT=2.5697 tput= 342.46 e2e_p50=10352.1ms util=0.3710 (nrows=1601) fail=0
+[bin39 h=1.724 pass2] entropy_v10      MAT=2.4809 tput= 330.56 e2e_p50=11024.0ms util=0.3585 (nrows=1667) fail=0
+[bin39 h=1.724 pass2] echo_full_bd7    MAT=2.4915 tput= 319.11 e2e_p50=10794.5ms util=0.3586 (nrows=1660) fail=0
+[bin39 h=1.724 pass2] echo_full_bd8    MAT=2.8366 tput= 356.28 e2e_p50= 9377.7ms util=0.4114 (nrows=1460) fail=0
+[bin39 h=1.724 pass3] entropy_v8       MAT=2.4869 tput= 319.45 e2e_p50=10619.6ms util=0.3563 (nrows=1663) fail=0
+[bin39 h=1.724 pass3] entropy_v9       MAT=2.4150 tput= 332.01 e2e_p50=11044.6ms util=0.3471 (nrows=1693) fail=0
+[bin39 h=1.724 pass3] entropy_v10      MAT=2.3406 tput= 311.38 e2e_p50=11153.8ms util=0.3342 (nrows=1766) fail=0
+[bin39 h=1.724 pass3] echo_full_bd7    MAT=2.4645 tput= 346.50 e2e_p50=11033.4ms util=0.3542 (nrows=1678) fail=0
+[bin39 h=1.724 pass3] echo_full_bd8    MAT=2.4985 tput= 337.83 e2e_p50=10392.9ms util=0.3575 (nrows=1637) fail=0
+[bin39 h=1.724 pass3] echo_full_bd9    MAT=2.3142 tput= 315.38 e2e_p50=11653.7ms util=0.3320 (nrows=1776) fail=0
+[bin39 h=1.724 pass4] entropy_v9       MAT=2.5520 tput= 343.62 e2e_p50=10239.7ms util=0.3642 (nrows=1612) fail=0
+[bin39 h=1.724 pass4] entropy_v10      MAT=2.4080 tput= 312.94 e2e_p50=11038.7ms util=0.3463 (nrows=1717) fail=0
+[bin39 h=1.724 pass4] echo_full_bd7    MAT=2.3759 tput= 330.10 e2e_p50=11412.2ms util=0.3400 (nrows=1740) fail=0
+[bin39 h=1.724 pass4] echo_full_bd8    MAT=2.7216 tput= 360.48 e2e_p50= 9850.5ms util=0.3942 (nrows=1521) fail=0
+[bin39 h=1.724 pass4] echo_full_bd9    MAT=2.4410 tput= 337.66 e2e_p50=10997.7ms util=0.3511 (nrows=1694) fail=0
+[bin39 h=1.724 pass4] entropy_v8       MAT=2.5362 tput= 344.72 e2e_p50=10801.1ms util=0.3634 (nrows=1631) fail=0
+
+=== bin 39 (h_mean~1.724) MEDIAN over 5 passes, best MAT arm: echo_full_bd8 ===
+  echo_full_bd7    MAT=2.4915 tput= 346.50 e2e_p50=11022.9ms util=0.3575
+  echo_full_bd8    MAT=2.5037 tput= 337.83 e2e_p50=10392.9ms util=0.3613
+  echo_full_bd9    MAT=2.4410 tput= 316.82 e2e_p50=11046.3ms util=0.3511
+  entropy_v8       MAT=2.4869 tput= 336.01 e2e_p50=10730.3ms util=0.3593
+  entropy_v9       MAT=2.4749 tput= 342.46 e2e_p50=10739.7ms util=0.3539
+  entropy_v10      MAT=2.4809 tput= 330.56 e2e_p50=11024.0ms util=0.3585
+
+[bin40 h=1.732 pass0] echo_full_bd7    MAT=2.5826 tput= 333.48 e2e_p50= 9967.4ms util=0.3744 (nrows=1602) fail=0
+[bin40 h=1.732 pass0] echo_full_bd8    MAT=2.7252 tput= 363.32 e2e_p50= 9838.6ms util=0.3930 (nrows=1519) fail=0
+[bin40 h=1.732 pass0] echo_full_bd9    MAT=2.5761 tput= 332.88 e2e_p50=10384.7ms util=0.3702 (nrows=1606) fail=0
+[bin40 h=1.732 pass0] entropy_v8       MAT=2.7788 tput= 350.08 e2e_p50= 9619.9ms util=0.3985 (nrows=1490) fail=0
+[bin40 h=1.732 pass0] entropy_v9       MAT=2.5632 tput= 340.20 e2e_p50=10091.9ms util=0.3714 (nrows=1614) fail=0
+[bin40 h=1.732 pass0] entropy_v10      MAT=2.6426 tput= 341.44 e2e_p50=10209.1ms util=0.3787 (nrows=1566) fail=0
+[bin40 h=1.732 pass1] echo_full_bd8    MAT=2.6859 tput= 344.31 e2e_p50=10033.2ms util=0.3862 (nrows=1541) fail=0
+[bin40 h=1.732 pass1] echo_full_bd9    MAT=2.7234 tput= 367.43 e2e_p50=10140.3ms util=0.3916 (nrows=1520) fail=0
+[bin40 h=1.732 pass1] entropy_v8       MAT=2.6223 tput= 345.13 e2e_p50=10505.1ms util=0.3776 (nrows=1578) fail=0
+[bin40 h=1.732 pass1] entropy_v9       MAT=2.6240 tput= 350.76 e2e_p50=10455.1ms util=0.3775 (nrows=1577) fail=0
+[bin40 h=1.732 pass1] entropy_v10      MAT=2.3981 tput= 322.59 e2e_p50=11293.8ms util=0.3436 (nrows=1724) fail=0
+[bin40 h=1.732 pass1] echo_full_bd7    MAT=2.8563 tput= 376.43 e2e_p50= 9380.2ms util=0.4100 (nrows=1450) fail=0
+[bin40 h=1.732 pass2] echo_full_bd9    MAT=2.7508 tput= 371.07 e2e_p50= 9945.5ms util=0.3956 (nrows=1505) fail=0
+[bin40 h=1.732 pass2] entropy_v8       MAT=2.6089 tput= 351.50 e2e_p50=10383.9ms util=0.3729 (nrows=1586) fail=0
+[bin40 h=1.732 pass2] entropy_v9       MAT=2.7380 tput= 362.51 e2e_p50= 9694.3ms util=0.3933 (nrows=1512) fail=0
+[bin40 h=1.732 pass2] entropy_v10      MAT=2.8132 tput= 357.86 e2e_p50= 9370.9ms util=0.4037 (nrows=1472) fail=0
+[bin40 h=1.732 pass2] echo_full_bd7    MAT=2.5940 tput= 343.40 e2e_p50=10737.6ms util=0.3718 (nrows=1595) fail=0
+[bin40 h=1.732 pass2] echo_full_bd8    MAT=2.5006 tput= 330.52 e2e_p50=11104.6ms util=0.3592 (nrows=1654) fail=0
+[bin40 h=1.732 pass3] entropy_v8       MAT=2.8366 tput= 374.87 e2e_p50= 9262.7ms util=0.4080 (nrows=1460) fail=0
+[bin40 h=1.732 pass3] entropy_v9       MAT=2.7902 tput= 373.13 e2e_p50= 9887.6ms util=0.4028 (nrows=1484) fail=0
+[bin40 h=1.732 pass3] entropy_v10      MAT=2.5175 tput= 333.81 e2e_p50=11048.8ms util=0.3619 (nrows=1643) fail=0
+[bin40 h=1.732 pass3] echo_full_bd7    MAT=2.4824 tput= 329.53 e2e_p50=10770.3ms util=0.3558 (nrows=1666) fail=0
+[bin40 h=1.732 pass3] echo_full_bd8    MAT=2.2857 tput= 316.83 e2e_p50=11299.9ms util=0.3291 (nrows=1808) fail=0
+[bin40 h=1.732 pass3] echo_full_bd9    MAT=2.5875 tput= 350.75 e2e_p50=10721.4ms util=0.3713 (nrows=1599) fail=0
+[bin40 h=1.732 pass4] entropy_v9       MAT=2.8366 tput= 362.30 e2e_p50= 9174.1ms util=0.4086 (nrows=1460) fail=0
+[bin40 h=1.732 pass4] entropy_v10      MAT=2.5957 tput= 349.17 e2e_p50=10589.0ms util=0.3752 (nrows=1594) fail=0
+[bin40 h=1.732 pass4] echo_full_bd7    MAT=2.7162 tput= 358.04 e2e_p50= 9385.0ms util=0.3921 (nrows=1524) fail=0
+[bin40 h=1.732 pass4] echo_full_bd8    MAT=2.6156 tput= 339.96 e2e_p50=10267.8ms util=0.3754 (nrows=1582) fail=0
+[bin40 h=1.732 pass4] echo_full_bd9    MAT=2.6684 tput= 345.55 e2e_p50= 9516.3ms util=0.3845 (nrows=1551) fail=0
+[bin40 h=1.732 pass4] entropy_v8       MAT=2.6563 tput= 363.89 e2e_p50= 9999.3ms util=0.3807 (nrows=1558) fail=0
+
+=== bin 40 (h_mean~1.732) MEDIAN over 5 passes, best MAT arm: entropy_v9 ===
+  echo_full_bd7    MAT=2.5940 tput= 343.40 e2e_p50= 9967.4ms util=0.3744
+  echo_full_bd8    MAT=2.6156 tput= 339.96 e2e_p50=10267.8ms util=0.3754
+  echo_full_bd9    MAT=2.6684 tput= 350.75 e2e_p50=10140.3ms util=0.3845
+  entropy_v8       MAT=2.6563 tput= 351.50 e2e_p50= 9999.3ms util=0.3807
+  entropy_v9       MAT=2.7380 tput= 362.30 e2e_p50= 9887.6ms util=0.3933
+  entropy_v10      MAT=2.5957 tput= 341.44 e2e_p50=10589.0ms util=0.3752
+
+[bin41 h=1.745 pass0] echo_full_bd7    MAT=2.3379 tput= 318.77 e2e_p50=11495.3ms util=0.3365 (nrows=1768) fail=0
+[bin41 h=1.745 pass0] echo_full_bd8    MAT=2.2261 tput= 305.45 e2e_p50=11889.4ms util=0.3194 (nrows=1856) fail=0
+[bin41 h=1.745 pass0] echo_full_bd9    MAT=2.1951 tput= 301.56 e2e_p50=12483.4ms util=0.3155 (nrows=1882) fail=0
+[bin41 h=1.745 pass0] entropy_v8       MAT=2.3233 tput= 315.09 e2e_p50=11648.4ms util=0.3370 (nrows=1779) fail=0
+[bin41 h=1.745 pass0] entropy_v9       MAT=2.2297 tput= 309.19 e2e_p50=11959.6ms util=0.3197 (nrows=1853) fail=0
+[bin41 h=1.745 pass0] entropy_v10      MAT=2.2141 tput= 303.13 e2e_p50=11891.1ms util=0.3179 (nrows=1866) fail=0
+[bin41 h=1.745 pass1] echo_full_bd8    MAT=2.1535 tput= 299.19 e2e_p50=12554.8ms util=0.3073 (nrows=1918) fail=0
+[bin41 h=1.745 pass1] echo_full_bd9    MAT=2.2481 tput= 305.00 e2e_p50=12011.7ms util=0.3247 (nrows=1838) fail=0
+[bin41 h=1.745 pass1] entropy_v8       MAT=2.2921 tput= 314.36 e2e_p50=11778.0ms util=0.3303 (nrows=1803) fail=0
+[bin41 h=1.745 pass1] entropy_v9       MAT=2.1787 tput= 301.93 e2e_p50=12469.7ms util=0.3137 (nrows=1896) fail=0
+[bin41 h=1.745 pass1] entropy_v10      MAT=2.2081 tput= 303.22 e2e_p50=12290.9ms util=0.3179 (nrows=1871) fail=0
+[bin41 h=1.745 pass1] echo_full_bd7    MAT=2.3731 tput= 320.89 e2e_p50=11467.0ms util=0.3415 (nrows=1742) fail=0
+[bin41 h=1.745 pass2] echo_full_bd9    MAT=2.2819 tput= 309.18 e2e_p50=11642.1ms util=0.3293 (nrows=1811) fail=0
+[bin41 h=1.745 pass2] entropy_v8       MAT=2.1776 tput= 300.13 e2e_p50=12484.4ms util=0.3118 (nrows=1897) fail=0
+[bin41 h=1.745 pass2] entropy_v9       MAT=2.2093 tput= 303.46 e2e_p50=12601.9ms util=0.3163 (nrows=1870) fail=0
+[bin41 h=1.745 pass2] entropy_v10      MAT=2.2297 tput= 305.43 e2e_p50=11794.1ms util=0.3199 (nrows=1853) fail=0
+[bin41 h=1.745 pass2] echo_full_bd7    MAT=2.2555 tput= 312.72 e2e_p50=12120.2ms util=0.3238 (nrows=1832) fail=0
+[bin41 h=1.745 pass2] echo_full_bd8    MAT=2.1834 tput= 301.02 e2e_p50=12332.2ms util=0.3139 (nrows=1892) fail=0
+[bin41 h=1.745 pass3] entropy_v8       MAT=2.3128 tput= 313.82 e2e_p50=11718.0ms util=0.3316 (nrows=1787) fail=0
+[bin41 h=1.745 pass3] entropy_v9       MAT=2.2419 tput= 310.71 e2e_p50=11456.7ms util=0.3221 (nrows=1843) fail=0
+[bin41 h=1.745 pass3] entropy_v10      MAT=2.3995 tput= 316.84 e2e_p50=11078.5ms util=0.3443 (nrows=1723) fail=0
+[bin41 h=1.745 pass3] echo_full_bd7    MAT=2.3246 tput= 313.31 e2e_p50=11516.0ms util=0.3349 (nrows=1778) fail=0
+[bin41 h=1.745 pass3] echo_full_bd8    MAT=2.1834 tput= 301.75 e2e_p50=12340.7ms util=0.3129 (nrows=1892) fail=0
+[bin41 h=1.745 pass3] echo_full_bd9    MAT=2.1626 tput= 299.46 e2e_p50=12714.7ms util=0.3099 (nrows=1910) fail=0
+[bin41 h=1.745 pass4] entropy_v9       MAT=2.1764 tput= 299.56 e2e_p50=12553.0ms util=0.3133 (nrows=1898) fail=0
+[bin41 h=1.745 pass4] entropy_v10      MAT=2.3581 tput= 318.17 e2e_p50=11637.2ms util=0.3393 (nrows=1753) fail=0
+[bin41 h=1.745 pass4] echo_full_bd7    MAT=2.2213 tput= 306.81 e2e_p50=12198.3ms util=0.3168 (nrows=1860) fail=0
+[bin41 h=1.745 pass4] echo_full_bd8    MAT=2.3011 tput= 314.75 e2e_p50=11857.8ms util=0.3314 (nrows=1796) fail=0
+[bin41 h=1.745 pass4] echo_full_bd9    MAT=2.3037 tput= 315.73 e2e_p50=11826.1ms util=0.3311 (nrows=1794) fail=0
+[bin41 h=1.745 pass4] entropy_v8       MAT=2.1776 tput= 302.08 e2e_p50=12283.9ms util=0.3127 (nrows=1897) fail=0
+
+=== bin 41 (h_mean~1.745) MEDIAN over 5 passes, best MAT arm: echo_full_bd7 ===
+  echo_full_bd7    MAT=2.3246 tput= 313.31 e2e_p50=11516.0ms util=0.3349
+  echo_full_bd8    MAT=2.1834 tput= 301.75 e2e_p50=12332.2ms util=0.3139
+  echo_full_bd9    MAT=2.2481 tput= 305.00 e2e_p50=12011.7ms util=0.3247
+  entropy_v8       MAT=2.2921 tput= 313.82 e2e_p50=11778.0ms util=0.3303
+  entropy_v9       MAT=2.2093 tput= 303.46 e2e_p50=12469.7ms util=0.3163
+  entropy_v10      MAT=2.2297 tput= 305.43 e2e_p50=11794.1ms util=0.3199
+
+[bin42 h=1.753 pass0] echo_full_bd7    MAT=2.1092 tput= 286.17 e2e_p50=13148.2ms util=0.3034 (nrows=1958) fail=0
+[bin42 h=1.753 pass0] echo_full_bd8    MAT=2.0792 tput= 290.37 e2e_p50=12831.1ms util=0.2984 (nrows=1986) fail=0
+[bin42 h=1.753 pass0] echo_full_bd9    MAT=2.0676 tput= 288.33 e2e_p50=12888.7ms util=0.2957 (nrows=1997) fail=0
+[bin42 h=1.753 pass0] entropy_v8       MAT=2.0328 tput= 284.30 e2e_p50=13108.8ms util=0.2907 (nrows=2031) fail=0
+[bin42 h=1.753 pass0] entropy_v9       MAT=2.1857 tput= 306.94 e2e_p50=12400.4ms util=0.3132 (nrows=1890) fail=0
+[bin42 h=1.753 pass0] entropy_v10      MAT=2.1615 tput= 298.05 e2e_p50=12543.8ms util=0.3102 (nrows=1911) fail=0
+[bin42 h=1.753 pass1] echo_full_bd8    MAT=2.1245 tput= 292.07 e2e_p50=12616.2ms util=0.3038 (nrows=1944) fail=0
+[bin42 h=1.753 pass1] echo_full_bd9    MAT=2.2237 tput= 303.56 e2e_p50=12428.1ms util=0.3213 (nrows=1858) fail=0
+[bin42 h=1.753 pass1] entropy_v8       MAT=1.9376 tput= 272.65 e2e_p50=14299.8ms util=0.2769 (nrows=2130) fail=0
+[bin42 h=1.753 pass1] entropy_v9       MAT=2.2069 tput= 297.28 e2e_p50=12157.4ms util=0.3171 (nrows=1872) fail=0
+[bin42 h=1.753 pass1] entropy_v10      MAT=2.0419 tput= 276.38 e2e_p50=13243.9ms util=0.2921 (nrows=2022) fail=0
+[bin42 h=1.753 pass1] echo_full_bd7    MAT=2.0845 tput= 278.81 e2e_p50=13348.7ms util=0.2999 (nrows=1981) fail=0
+[bin42 h=1.753 pass2] echo_full_bd9    MAT=2.0941 tput= 290.32 e2e_p50=12831.2ms util=0.2999 (nrows=1972) fail=0
+[bin42 h=1.753 pass2] entropy_v8       MAT=2.0656 tput= 280.08 e2e_p50=13340.7ms util=0.2979 (nrows=1999) fail=0
+[bin42 h=1.753 pass2] entropy_v9       MAT=2.0898 tput= 287.26 e2e_p50=12993.3ms util=0.2991 (nrows=1976) fail=0
+[bin42 h=1.753 pass2] entropy_v10      MAT=2.2617 tput= 314.80 e2e_p50=12408.5ms util=0.3268 (nrows=1827) fail=0
+[bin42 h=1.753 pass2] echo_full_bd7    MAT=2.1672 tput= 289.44 e2e_p50=12305.3ms util=0.3122 (nrows=1906) fail=0
+[bin42 h=1.753 pass2] echo_full_bd8    MAT=2.2022 tput= 292.91 e2e_p50=12375.5ms util=0.3183 (nrows=1876) fail=0
+[bin42 h=1.753 pass3] entropy_v8       MAT=2.0398 tput= 284.74 e2e_p50=13550.3ms util=0.2922 (nrows=2024) fail=0
+[bin42 h=1.753 pass3] entropy_v9       MAT=2.0813 tput= 287.59 e2e_p50=12958.1ms util=0.2995 (nrows=1984) fail=0
+[bin42 h=1.753 pass3] entropy_v10      MAT=2.0460 tput= 281.72 e2e_p50=12885.7ms util=0.2934 (nrows=2018) fail=0
+[bin42 h=1.753 pass3] echo_full_bd7    MAT=2.0824 tput= 283.38 e2e_p50=12859.4ms util=0.3009 (nrows=1983) fail=0
+[bin42 h=1.753 pass3] echo_full_bd8    MAT=2.1124 tput= 290.68 e2e_p50=12764.8ms util=0.3014 (nrows=1955) fail=0
+[bin42 h=1.753 pass3] echo_full_bd9    MAT=2.1660 tput= 294.88 e2e_p50=12728.5ms util=0.3120 (nrows=1907) fail=0
+[bin42 h=1.753 pass4] entropy_v9       MAT=2.1423 tput= 300.81 e2e_p50=12671.0ms util=0.3079 (nrows=1928) fail=0
+[bin42 h=1.753 pass4] entropy_v10      MAT=2.0531 tput= 284.84 e2e_p50=13261.4ms util=0.2948 (nrows=2011) fail=0
+[bin42 h=1.753 pass4] echo_full_bd7    MAT=2.1256 tput= 288.22 e2e_p50=12676.0ms util=0.3064 (nrows=1943) fail=0
+[bin42 h=1.753 pass4] echo_full_bd8    MAT=2.0118 tput= 282.37 e2e_p50=13104.7ms util=0.2877 (nrows=2052) fail=0
+[bin42 h=1.753 pass4] echo_full_bd9    MAT=2.1092 tput= 290.46 e2e_p50=12862.8ms util=0.3052 (nrows=1958) fail=0
+[bin42 h=1.753 pass4] entropy_v8       MAT=1.9961 tput= 278.32 e2e_p50=13403.0ms util=0.2850 (nrows=2068) fail=0
+
+=== bin 42 (h_mean~1.753) MEDIAN over 5 passes, best MAT arm: entropy_v9 ===
+  echo_full_bd7    MAT=2.1092 tput= 286.17 e2e_p50=12859.4ms util=0.3034
+  echo_full_bd8    MAT=2.1124 tput= 290.68 e2e_p50=12764.8ms util=0.3014
+  echo_full_bd9    MAT=2.1092 tput= 290.46 e2e_p50=12831.2ms util=0.3052
+  entropy_v8       MAT=2.0328 tput= 280.08 e2e_p50=13403.0ms util=0.2907
+  entropy_v9       MAT=2.1423 tput= 297.28 e2e_p50=12671.0ms util=0.3079
+  entropy_v10      MAT=2.0531 tput= 284.84 e2e_p50=12885.7ms util=0.2948
+
+[bin43 h=1.766 pass0] echo_full_bd7    MAT=2.2580 tput= 315.66 e2e_p50=12769.0ms util=0.3244 (nrows=1830) fail=0
+[bin43 h=1.766 pass0] echo_full_bd8    MAT=2.3690 tput= 324.71 e2e_p50=11189.7ms util=0.3406 (nrows=1745) fail=0
+[bin43 h=1.766 pass0] echo_full_bd9    MAT=2.2033 tput= 307.49 e2e_p50=12512.4ms util=0.3187 (nrows=1875) fail=0
+[bin43 h=1.766 pass0] entropy_v8       MAT=2.3786 tput= 327.57 e2e_p50=11184.6ms util=0.3438 (nrows=1738) fail=0
+[bin43 h=1.766 pass0] entropy_v9       MAT=2.2985 tput= 319.25 e2e_p50=11644.2ms util=0.3312 (nrows=1798) fail=0
+[bin43 h=1.766 pass0] entropy_v10      MAT=2.4052 tput= 331.05 e2e_p50=11134.2ms util=0.3466 (nrows=1719) fail=0
+[bin43 h=1.766 pass1] echo_full_bd8    MAT=2.2630 tput= 319.16 e2e_p50=12034.6ms util=0.3262 (nrows=1826) fail=0
+[bin43 h=1.766 pass1] echo_full_bd9    MAT=2.3690 tput= 324.89 e2e_p50=11885.2ms util=0.3406 (nrows=1745) fail=0
+[bin43 h=1.766 pass1] entropy_v8       MAT=2.2605 tput= 321.73 e2e_p50=12202.9ms util=0.3266 (nrows=1828) fail=0
+[bin43 h=1.766 pass1] entropy_v9       MAT=2.3406 tput= 321.47 e2e_p50=11824.2ms util=0.3382 (nrows=1766) fail=0
+[bin43 h=1.766 pass1] entropy_v10      MAT=2.2322 tput= 310.53 e2e_p50=12256.5ms util=0.3208 (nrows=1851) fail=0
+[bin43 h=1.766 pass1] echo_full_bd7    MAT=2.3024 tput= 319.42 e2e_p50=11930.8ms util=0.3319 (nrows=1795) fail=0
+[bin43 h=1.766 pass2] echo_full_bd9    MAT=2.2806 tput= 318.15 e2e_p50=11729.0ms util=0.3295 (nrows=1812) fail=0
+[bin43 h=1.766 pass2] entropy_v8       MAT=2.4869 tput= 337.81 e2e_p50=10751.9ms util=0.3583 (nrows=1663) fail=0
+[bin43 h=1.766 pass2] entropy_v9       MAT=2.4194 tput= 332.90 e2e_p50=11191.8ms util=0.3483 (nrows=1709) fail=0
+[bin43 h=1.766 pass2] entropy_v10      MAT=2.3432 tput= 323.59 e2e_p50=11805.5ms util=0.3379 (nrows=1764) fail=0
+[bin43 h=1.766 pass2] echo_full_bd7    MAT=2.3690 tput= 330.51 e2e_p50=11840.9ms util=0.3406 (nrows=1745) fail=0
+[bin43 h=1.766 pass2] echo_full_bd8    MAT=2.2444 tput= 315.59 e2e_p50=12113.7ms util=0.3217 (nrows=1841) fail=0
+[bin43 h=1.766 pass3] entropy_v8       MAT=2.3635 tput= 330.97 e2e_p50=11448.6ms util=0.3396 (nrows=1749) fail=0
+[bin43 h=1.766 pass3] entropy_v9       MAT=2.2832 tput= 315.54 e2e_p50=12053.7ms util=0.3324 (nrows=1810) fail=0
+[bin43 h=1.766 pass3] entropy_v10      MAT=2.2580 tput= 320.15 e2e_p50=12035.6ms util=0.3260 (nrows=1830) fail=0
+[bin43 h=1.766 pass3] echo_full_bd7    MAT=2.2285 tput= 312.91 e2e_p50=12096.9ms util=0.3201 (nrows=1854) fail=0
+[bin43 h=1.766 pass3] echo_full_bd8    MAT=2.3856 tput= 325.75 e2e_p50=11291.3ms util=0.3454 (nrows=1733) fail=0
+[bin43 h=1.766 pass3] echo_full_bd9    MAT=2.3181 tput= 320.48 e2e_p50=11757.2ms util=0.3346 (nrows=1783) fail=0
+[bin43 h=1.766 pass4] entropy_v9       MAT=2.3594 tput= 325.33 e2e_p50=11276.6ms util=0.3382 (nrows=1752) fail=0
+[bin43 h=1.766 pass4] entropy_v10      MAT=2.5648 tput= 339.19 e2e_p50=10717.4ms util=0.3719 (nrows=1613) fail=0
+[bin43 h=1.766 pass4] echo_full_bd7    MAT=2.3024 tput= 320.24 e2e_p50=11652.4ms util=0.3326 (nrows=1795) fail=0
+[bin43 h=1.766 pass4] echo_full_bd8    MAT=2.2806 tput= 321.89 e2e_p50=11972.4ms util=0.3303 (nrows=1812) fail=0
+[bin43 h=1.766 pass4] echo_full_bd9    MAT=2.2973 tput= 323.53 e2e_p50=11611.1ms util=0.3301 (nrows=1799) fail=0
+[bin43 h=1.766 pass4] entropy_v8       MAT=2.2045 tput= 314.34 e2e_p50=12361.7ms util=0.3176 (nrows=1874) fail=0
+
+=== bin 43 (h_mean~1.766) MEDIAN over 5 passes, best MAT arm: entropy_v8 ===
+  echo_full_bd7    MAT=2.3024 tput= 319.42 e2e_p50=11930.8ms util=0.3319
+  echo_full_bd8    MAT=2.2806 tput= 321.89 e2e_p50=11972.4ms util=0.3303
+  echo_full_bd9    MAT=2.2973 tput= 320.48 e2e_p50=11757.2ms util=0.3301
+  entropy_v8       MAT=2.3635 tput= 327.57 e2e_p50=11448.6ms util=0.3396
+  entropy_v9       MAT=2.3406 tput= 321.47 e2e_p50=11644.2ms util=0.3382
+  entropy_v10      MAT=2.3432 tput= 323.59 e2e_p50=11805.5ms util=0.3379
+
+[bin44 h=1.792 pass0] echo_full_bd7    MAT=2.2285 tput= 319.37 e2e_p50=12098.7ms util=0.3188 (nrows=1854) fail=0
+[bin44 h=1.792 pass0] echo_full_bd8    MAT=2.3622 tput= 316.96 e2e_p50=11483.4ms util=0.3395 (nrows=1750) fail=0
+[bin44 h=1.792 pass0] echo_full_bd9    MAT=2.2213 tput= 315.42 e2e_p50=12466.4ms util=0.3180 (nrows=1860) fail=0
+[bin44 h=1.792 pass0] entropy_v8       MAT=2.2998 tput= 321.01 e2e_p50=11952.9ms util=0.3287 (nrows=1797) fail=0
+[bin44 h=1.792 pass0] entropy_v9       MAT=2.2297 tput= 314.52 e2e_p50=11989.8ms util=0.3183 (nrows=1853) fail=0
+[bin44 h=1.792 pass0] entropy_v10      MAT=2.1799 tput= 306.75 e2e_p50=12861.5ms util=0.3125 (nrows=1895) fail=0
+[bin44 h=1.792 pass1] echo_full_bd8    MAT=2.3141 tput= 326.26 e2e_p50=11739.5ms util=0.3332 (nrows=1786) fail=0
+[bin44 h=1.792 pass1] echo_full_bd9    MAT=2.2129 tput= 313.17 e2e_p50=12518.3ms util=0.3162 (nrows=1867) fail=0
+[bin44 h=1.792 pass1] entropy_v8       MAT=2.1787 tput= 312.08 e2e_p50=12494.4ms util=0.3108 (nrows=1896) fail=0
+[bin44 h=1.792 pass1] entropy_v9       MAT=2.3392 tput= 327.62 e2e_p50=11588.3ms util=0.3350 (nrows=1767) fail=0
+[bin44 h=1.792 pass1] entropy_v10      MAT=2.2655 tput= 318.63 e2e_p50=11824.1ms util=0.3239 (nrows=1824) fail=0
+[bin44 h=1.792 pass1] echo_full_bd7    MAT=2.1962 tput= 316.97 e2e_p50=12240.9ms util=0.3153 (nrows=1881) fail=0
+[bin44 h=1.792 pass2] echo_full_bd9    MAT=2.3128 tput= 322.49 e2e_p50=11912.4ms util=0.3322 (nrows=1787) fail=0
+[bin44 h=1.792 pass2] entropy_v8       MAT=2.2432 tput= 315.02 e2e_p50=12091.3ms util=0.3222 (nrows=1842) fail=0
+[bin44 h=1.792 pass2] entropy_v9       MAT=2.3663 tput= 331.62 e2e_p50=11654.1ms util=0.3385 (nrows=1747) fail=0
+[bin44 h=1.792 pass2] entropy_v10      MAT=2.2493 tput= 313.60 e2e_p50=12420.7ms util=0.3219 (nrows=1837) fail=0
+[bin44 h=1.792 pass2] echo_full_bd7    MAT=2.3154 tput= 322.68 e2e_p50=11848.4ms util=0.3326 (nrows=1785) fail=0
+[bin44 h=1.792 pass2] echo_full_bd8    MAT=2.2617 tput= 310.22 e2e_p50=11814.6ms util=0.3243 (nrows=1827) fail=0
+[bin44 h=1.792 pass3] entropy_v8       MAT=2.1626 tput= 311.72 e2e_p50=12521.5ms util=0.3102 (nrows=1910) fail=0
+[bin44 h=1.792 pass3] entropy_v9       MAT=2.2543 tput= 325.48 e2e_p50=12071.9ms util=0.3227 (nrows=1833) fail=0
+[bin44 h=1.792 pass3] entropy_v10      MAT=2.1423 tput= 310.67 e2e_p50=12866.9ms util=0.3063 (nrows=1928) fail=0
+[bin44 h=1.792 pass3] echo_full_bd7    MAT=2.1468 tput= 309.98 e2e_p50=12816.7ms util=0.3073 (nrows=1924) fail=0
+[bin44 h=1.792 pass3] echo_full_bd8    MAT=2.2309 tput= 321.73 e2e_p50=12349.5ms util=0.3193 (nrows=1852) fail=0
+[bin44 h=1.792 pass3] echo_full_bd9    MAT=2.3554 tput= 333.72 e2e_p50=11450.4ms util=0.3363 (nrows=1755) fail=0
+[bin44 h=1.792 pass4] entropy_v9       MAT=2.1718 tput= 312.89 e2e_p50=12720.0ms util=0.3099 (nrows=1902) fail=0
+[bin44 h=1.792 pass4] entropy_v10      MAT=2.2129 tput= 314.45 e2e_p50=12038.8ms util=0.3159 (nrows=1867) fail=0
+[bin44 h=1.792 pass4] echo_full_bd7    MAT=2.1729 tput= 308.24 e2e_p50=12690.9ms util=0.3107 (nrows=1901) fail=0
+[bin44 h=1.792 pass4] echo_full_bd8    MAT=2.2334 tput= 307.84 e2e_p50=12155.5ms util=0.3207 (nrows=1850) fail=0
+[bin44 h=1.792 pass4] echo_full_bd9    MAT=2.3339 tput= 323.42 e2e_p50=11641.6ms util=0.3348 (nrows=1771) fail=0
+[bin44 h=1.792 pass4] entropy_v8       MAT=2.2297 tput= 313.33 e2e_p50=12472.9ms util=0.3201 (nrows=1853) fail=0
+
+=== bin 44 (h_mean~1.792) MEDIAN over 5 passes, best MAT arm: echo_full_bd9 ===
+  echo_full_bd7    MAT=2.1962 tput= 316.97 e2e_p50=12240.9ms util=0.3153
+  echo_full_bd8    MAT=2.2617 tput= 316.96 e2e_p50=11814.6ms util=0.3243
+  echo_full_bd9    MAT=2.3128 tput= 322.49 e2e_p50=11912.4ms util=0.3322
+  entropy_v8       MAT=2.2297 tput= 313.33 e2e_p50=12472.9ms util=0.3201
+  entropy_v9       MAT=2.2543 tput= 325.48 e2e_p50=11989.8ms util=0.3227
+  entropy_v10      MAT=2.2129 tput= 313.60 e2e_p50=12420.7ms util=0.3159
+
+
+=== FULL SUMMARY (MAT) [HELD-OUT TEST SET]: entropy_v10/v9/v8 vs static echo_full(7,8,9) across 45 entropy bins (n=16, rate=0) ===
+bin  h_mean    echo_full_bd7    echo_full_bd8    echo_full_bd9       entropy_v8       entropy_v9      entropy_v10
+  0   1.097            5.648            6.102            6.066            6.140            6.077            6.121
+  1   1.172            5.877            6.006            5.962            5.902            6.113            6.032
+  2   1.227            5.191            5.681            5.713            5.513            5.368            5.285
+  3   1.258            5.498            5.673            5.550            5.713            5.550            5.650
+  4   1.294            4.819            4.623            4.859            4.741            5.127            4.838
+  5   1.315            4.941            5.152            4.983            4.941            5.172            5.211
+  6   1.329            5.404            5.543            5.626            5.611            5.650            5.619
+  7   1.344            5.326            5.258            5.218            5.245            5.476            5.368
+  8   1.353            4.719            4.842            4.959            4.628            4.746            4.847
+  9   1.366            5.354            5.411            5.642            5.603            5.588            5.543
+ 10   1.380            4.713            4.905            4.791            4.971            4.894            4.752
+ 11   1.389            4.577            4.536            4.692            4.655            4.735            4.686
+ 12   1.402            5.076            4.953            4.977            4.923            4.905            5.044
+ 13   1.416            5.126            5.191            5.319            5.292            5.126            5.278
+ 14   1.427            5.461            5.550            5.810            5.860            5.580            5.573
+ 15   1.436            4.035            4.521            4.501            4.285            4.371            4.010
+ 16   1.449            4.943            4.694            4.757            4.800            5.030            4.762
+ 17   1.462            4.713            4.796            4.697            4.888            4.785            4.713
+ 18   1.471            5.361            5.505            5.520            5.299            5.178            5.368
+ 19   1.477            4.995            4.785            5.076            5.044            4.989            4.876
+ 20   1.486            4.789            4.622            4.628            4.665            4.859            4.719
+ 21   1.495            4.184            4.423            4.452            4.516            4.443            4.506
+ 22   1.503            4.682            4.752            4.720            4.502            4.693            4.693
+ 23   1.511            4.836            4.649            4.757            4.785            4.692            4.541
+ 24   1.523            4.719            4.935            4.802            4.796            4.808            4.876
+ 25   1.534            4.516            4.197            4.582            4.681            4.428            4.888
+ 26   1.548            4.496            4.597            4.681            4.439            4.227            4.400
+ 27   1.563            4.353            4.580            4.531            4.686            4.379            4.411
+ 28   1.574            4.137            4.218            4.258            4.180            4.258            4.267
+ 29   1.590            3.584            3.279            3.462            3.946            3.468            3.628
+ 30   1.600            3.428            3.311            3.338            3.522            3.185            3.153
+ 31   1.619            3.001            3.366            3.290            3.374            3.504            3.243
+ 32   1.639            3.210            3.269            3.094            3.266            3.259            3.327
+ 33   1.655            2.736            2.792            2.709            2.835            2.753            2.688
+ 34   1.671            2.790            2.751            2.766            2.907            3.173            2.985
+ 35   1.683            2.697            2.800            2.723            2.740            2.922            2.811
+ 36   1.695            2.679            2.709            2.731            2.641            2.763            2.683
+ 37   1.706            2.459            2.405            2.470            2.391            2.444            2.376
+ 38   1.715            2.276            2.361            2.274            2.326            2.381            2.370
+ 39   1.724            2.491            2.504            2.441            2.487            2.475            2.481
+ 40   1.732            2.594            2.616            2.668            2.656            2.738            2.596
+ 41   1.745            2.325            2.183            2.248            2.292            2.209            2.230
+ 42   1.753            2.109            2.112            2.109            2.033            2.142            2.053
+ 43   1.766            2.302            2.281            2.297            2.364            2.341            2.343
+ 44   1.792            2.196            2.262            2.313            2.230            2.254            2.213
+
+=== FULL SUMMARY (utilization) [HELD-OUT TEST SET]: across 45 entropy bins (n=16, rate=0) ===
+bin  h_mean    echo_full_bd7    echo_full_bd8    echo_full_bd9       entropy_v8       entropy_v9      entropy_v10
+  0   1.097           0.8198           0.8841           0.8759           0.8828           0.8752           0.8810
+  1   1.172           0.8535           0.8653           0.8640           0.8563           0.8860           0.8711
+  2   1.227           0.7563           0.8221           0.8256           0.8005           0.7788           0.7683
+  3   1.258           0.7929           0.8186           0.8058           0.8267           0.8079           0.8215
+  4   1.294           0.6994           0.6668           0.6927           0.6845           0.7357           0.6926
+  5   1.315           0.7187           0.7508           0.7274           0.7232           0.7560           0.7652
+  6   1.329           0.7839           0.8042           0.8180           0.8137           0.8194           0.8201
+  7   1.344           0.7678           0.7605           0.7653           0.7654           0.7997           0.7765
+  8   1.353           0.6803           0.6946           0.7184           0.6661           0.6860           0.7012
+  9   1.366           0.7745           0.7841           0.8131           0.8130           0.8070           0.8008
+ 10   1.380           0.6799           0.7042           0.6869           0.7131           0.7045           0.6930
+ 11   1.389           0.6610           0.6557           0.6772           0.6683           0.6800           0.6758
+ 12   1.402           0.7289           0.7214           0.7206           0.7082           0.7084           0.7286
+ 13   1.416           0.7469           0.7610           0.7772           0.7701           0.7526           0.7723
+ 14   1.427           0.7932           0.8049           0.8389           0.8456           0.8126           0.7999
+ 15   1.436           0.5824           0.6554           0.6520           0.6167           0.6308           0.5792
+ 16   1.449           0.7095           0.6746           0.6827           0.6882           0.7221           0.6817
+ 17   1.462           0.6826           0.6909           0.6755           0.7071           0.6964           0.6817
+ 18   1.471           0.7767           0.8002           0.8055           0.7623           0.7534           0.7834
+ 19   1.477           0.7247           0.6904           0.7372           0.7312           0.7228           0.7054
+ 20   1.486           0.6915           0.6696           0.6705           0.6732           0.7052           0.6816
+ 21   1.495           0.6062           0.6444           0.6414           0.6535           0.6447           0.6496
+ 22   1.503           0.6732           0.6846           0.6849           0.6495           0.6811           0.6761
+ 23   1.511           0.7024           0.6769           0.6947           0.6992           0.6870           0.6653
+ 24   1.523           0.6846           0.7190           0.7004           0.6943           0.7005           0.7058
+ 25   1.534           0.6581           0.6112           0.6695           0.6797           0.6432           0.7148
+ 26   1.548           0.6571           0.6719           0.6851           0.6469           0.6167           0.6431
+ 27   1.563           0.6271           0.6570           0.6477           0.6722           0.6277           0.6310
+ 28   1.574           0.5983           0.6146           0.6212           0.6044           0.6204           0.6194
+ 29   1.590           0.5151           0.4741           0.5024           0.5699           0.4983           0.5246
+ 30   1.600           0.4904           0.4763           0.4798           0.5061           0.4589           0.4519
+ 31   1.619           0.4325           0.4827           0.4725           0.4847           0.5007           0.4644
+ 32   1.639           0.4602           0.4747           0.4445           0.4712           0.4672           0.4804
+ 33   1.655           0.3936           0.4011           0.3891           0.4086           0.3966           0.3860
+ 34   1.671           0.4028           0.3947           0.3953           0.4180           0.4544           0.4274
+ 35   1.683           0.3873           0.4035           0.3900           0.3945           0.4195           0.4063
+ 36   1.695           0.3848           0.3897           0.3920           0.3792           0.3965           0.3860
+ 37   1.706           0.3514           0.3469           0.3544           0.3452           0.3506           0.3419
+ 38   1.715           0.3298           0.3422           0.3275           0.3346           0.3432           0.3425
+ 39   1.724           0.3575           0.3613           0.3511           0.3593           0.3539           0.3585
+ 40   1.732           0.3744           0.3754           0.3845           0.3807           0.3933           0.3752
+ 41   1.745           0.3349           0.3139           0.3247           0.3303           0.3163           0.3199
+ 42   1.753           0.3034           0.3014           0.3052           0.2907           0.3079           0.2948
+ 43   1.766           0.3319           0.3303           0.3301           0.3396           0.3382           0.3379
+ 44   1.792           0.3153           0.3243           0.3322           0.3201           0.3227           0.3159
+
+saved to results/entropy_v10_vs_all_by_bin45_util_TEST.json

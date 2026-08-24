@@ -1,0 +1,39 @@
+[gsm8k] 0/192 done
+[gsm8k] 16/192 done
+[gsm8k] 32/192 done
+[gsm8k] 48/192 done
+[gsm8k] 64/192 done
+[gsm8k] 80/192 done
+[gsm8k] 96/192 done
+[gsm8k] 112/192 done
+[gsm8k] 128/192 done
+[gsm8k] 144/192 done
+[gsm8k] 160/192 done
+[gsm8k] 176/192 done
+=== gsm8k: n=192, h_mean range [1.005, 1.681], median=1.408 ===
+[humaneval] 0/192 done
+[humaneval] 16/192 done
+[humaneval] 32/192 done
+[humaneval] 48/192 done
+[humaneval] 64/192 done
+[humaneval] 80/192 done
+[humaneval] 96/192 done
+[humaneval] 112/192 done
+[humaneval] 128/192 done
+[humaneval] 144/192 done
+[humaneval] 160/192 done
+[humaneval] 176/192 done
+=== humaneval: n=192, h_mean range [0.952, 1.762], median=1.410 ===
+[alpaca] 0/192 done
+[alpaca] 16/192 done
+[alpaca] 32/192 done
+[alpaca] 48/192 done
+[alpaca] 64/192 done
+[alpaca] 80/192 done
+[alpaca] 96/192 done
+[alpaca] 112/192 done
+[alpaca] 128/192 done
+[alpaca] 144/192 done
+[alpaca] 160/192 done
+[alpaca] 176/192 done
+=== alpaca: n=192, h_mean range [0.982, 1.845], median=1.696 ===

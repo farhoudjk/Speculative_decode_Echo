@@ -806,19 +806,42 @@ class EagleDraftWorker(EagleDraftWorkerBase):
                 _kv_occupancy = 1.0 - (
                     self.token_to_kv_pool_allocator.available_size() / _kv_pool_size
                 )
-        # `entropy_v6` only: mean depth-0 entropy across the ACTIVE BATCH,
-        # read once per draft call from spec_info's topk_p (already row-
-        # aligned, (orig_bs, topk) -- this is the SAME tensor `confidence`
-        # falls back to at line ~938 when scores is None, i.e. the real
-        # depth-0 distribution, not yet touched by any gating). One extra
-        # .item() sync per draft_forward call (not per depth-step) --
-        # consistent with the existing "read once per call" budget this
-        # gate already spends on _kv_occupancy above.
+        # `entropy_v6`/`entropy_v7`/`entropy_v8`/`entropy_v9`/`entropy_v10`:
+        # mean depth-0 entropy across the ACTIVE BATCH, read once per draft
+        # call from spec_info's topk_p (already row-aligned, (orig_bs, topk)
+        # -- this is the SAME tensor `confidence` falls back to at line ~938
+        # when scores is None, i.e. the real depth-0 distribution, not yet
+        # touched by any gating). One extra .item() sync per draft_forward
+        # call (not per depth-step) -- consistent with the existing "read
+        # once per call" budget this gate already spends on _kv_occupancy
+        # above. entropy_v7/v9 share this exact computation with
+        # entropy_v6/v8 (same dynamic-budget/threshold formula, see
+        # effective_budget_depth()'s docstring); only their row-selection
+        # rule inside select() differs.
+        #
+        # Also computed whenever FEATURE_LOG=1, regardless of mode -- not
+        # for gating (effective_budget_depth ignores it unless mode is one
+        # of the entropy_v6/7/8/9/10 family), but so calibration runs
+        # (mode=uniform) capture the batch-level context each row was
+        # drafted under. batch_h_std and batch_pmax_mean are NEW cheap
+        # features from the same already-materialized _p0 tensor (zero
+        # extra syncs beyond the one .item()-per-call this already costs) --
+        # collected for a future v11 classifier that might use more than
+        # h_mean alone, per the finding that h_mean-only splits don't
+        # cleanly separate the winning depth (see entropy_v10's docstring).
         _batch_h_mean = None
-        if _mvss_gate.mode == "entropy_v6" and self.topk > 1:
+        _batch_h_std = None
+        _batch_pmax_mean = None
+        if (_mvss_gate.mode in ("entropy_v6", "entropy_v7", "entropy_v8", "entropy_v9", "entropy_v10")
+                or _feature_log_on) and self.topk > 1:
             _p0 = topk_p.clamp_min(1e-30)
             _p0 = _p0 / _p0.sum(dim=-1, keepdim=True)
-            _batch_h_mean = float((-(_p0 * _p0.log()).sum(dim=-1)).mean().item())
+            _row_h = -(_p0 * _p0.log()).sum(dim=-1)
+            _row_pmax = _p0.max(dim=-1).values
+            _batch_h_mean = float(_row_h.mean().item())
+            if _feature_log_on:
+                _batch_h_std = float(_row_h.std(unbiased=False).item()) if _row_h.numel() > 1 else 0.0
+                _batch_pmax_mean = float(_row_pmax.mean().item())
         # Budget pool, in row-steps. Step 0 has already committed _orig_bs rows.
         _budget_max = int(round(
             _orig_bs * _mvss_gate.effective_budget_depth(_kv_occupancy, _batch_h_mean)
@@ -1341,6 +1364,15 @@ class EagleDraftWorker(EagleDraftWorkerBase):
                 "pmax_min": _feat_pmax_min_final.tolist(),
                 "margin_mean": (_feat_margin_sum_final / _dc).tolist(),
                 "depth_reached": _feat_depth_count_final.tolist(),
+                # Batch-level context (same value for every row in this
+                # call, NOT per-row like the fields above) -- snapshot of
+                # what the active batch looked like at depth-0, before any
+                # gating narrowed it. For a future v11 classifier; see the
+                # _batch_h_mean/_batch_h_std/_batch_pmax_mean computation
+                # above for why these three specifically.
+                "batch_h_mean": _batch_h_mean,
+                "batch_h_std": _batch_h_std,
+                "batch_pmax_mean": _batch_pmax_mean,
             }
         elif _feature_log_on:
             self._feature_log_pending = None
@@ -1828,6 +1860,9 @@ class EAGLEWorkerV2(BaseSpecWorker):
                             "pmax_min": _pending["pmax_min"][_ri],
                             "margin_mean": _pending["margin_mean"][_ri],
                             "depth_reached": _pending["depth_reached"][_ri],
+                            "batch_h_mean": _pending.get("batch_h_mean"),
+                            "batch_h_std": _pending.get("batch_h_std"),
+                            "batch_pmax_mean": _pending.get("batch_pmax_mean"),
                         })
                     _feature_log_write(_rows)
                 self.draft_worker._feature_log_pending = None

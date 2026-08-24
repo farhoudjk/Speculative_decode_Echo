@@ -1,0 +1,163 @@
+[n= 32 rate 0 pass0] entropy_v6   MAT=4.2826 tput= 621.85 e2e_p50=10215.1ms e2e_p95=12780.3ms itl_mean=167.86ms itl_p95=189.50ms fail=0
+[n= 32 rate 0 pass0] echo_full    MAT=3.8388 tput= 578.66 e2e_p50=12135.4ms e2e_p95=14073.9ms itl_mean=175.86ms itl_p95=190.41ms fail=0
+[n= 32 rate 0 pass1] echo_full    MAT=3.7550 tput= 549.49 e2e_p50=11913.0ms e2e_p95=14155.8ms itl_mean=173.05ms itl_p95=191.22ms fail=0
+[n= 32 rate 0 pass1] entropy_v6   MAT=4.2826 tput= 609.65 e2e_p50=10453.8ms e2e_p95=13038.0ms itl_mean=173.97ms itl_p95=194.42ms fail=0
+[n= 32 rate 0 pass2] entropy_v6   MAT=4.2826 tput= 616.57 e2e_p50=10322.4ms e2e_p95=12889.9ms itl_mean=171.68ms itl_p95=191.32ms fail=0
+[n= 32 rate 0 pass2] echo_full    MAT=3.8388 tput= 579.67 e2e_p50=12108.2ms e2e_p95=14048.0ms itl_mean=175.43ms itl_p95=189.25ms fail=0
+[n= 32 rate 0 pass3] echo_full    MAT=3.8388 tput= 574.13 e2e_p50=12253.9ms e2e_p95=14189.0ms itl_mean=177.60ms itl_p95=192.54ms fail=0
+[n= 32 rate 0 pass3] entropy_v6   MAT=4.2826 tput= 618.00 e2e_p50=10292.4ms e2e_p95=12857.9ms itl_mean=171.25ms itl_p95=191.40ms fail=0
+[n= 32 rate 0 pass4] entropy_v6   MAT=4.2826 tput= 616.18 e2e_p50=10323.8ms e2e_p95=12896.3ms itl_mean=171.70ms itl_p95=191.51ms fail=0
+[n= 32 rate 0 pass4] echo_full    MAT=3.8388 tput= 573.15 e2e_p50=12258.4ms e2e_p95=14205.6ms itl_mean=177.56ms itl_p95=191.57ms fail=0
+
+=== n=32 rate=0: entropy_v6 vs echo_full, PAIRED per-pass mean over 5 passes ===
+  mat          +12.06%  (n=5 passes)
+  throughput   +7.99%  (n=5 passes)
+  e2e_p50      -14.92%  (n=5 passes)
+  e2e_p95      -8.79%  (n=5 passes)
+  itl_mean     -2.61%  (n=5 passes)
+  itl_p95      +0.33%  (n=5 passes)
+
+[n= 32 rate 4 pass0] entropy_v6   MAT=4.3459 tput= 481.81 e2e_p50= 6797.3ms e2e_p95=10193.6ms itl_mean=114.23ms itl_p95=196.44ms fail=0
+[n= 32 rate 4 pass0] echo_full    MAT=3.8551 tput= 459.63 e2e_p50= 8248.6ms e2e_p95=11286.6ms itl_mean=119.59ms itl_p95=202.52ms fail=0
+[n= 32 rate 4 pass1] echo_full    MAT=3.8751 tput= 480.08 e2e_p50= 8576.9ms e2e_p95=11557.3ms itl_mean=129.87ms itl_p95=222.12ms fail=0
+[n= 32 rate 4 pass1] entropy_v6   MAT=4.4257 tput= 557.50 e2e_p50= 7346.9ms e2e_p95=10607.9ms itl_mean=126.94ms itl_p95=215.81ms fail=0
+[n= 32 rate 4 pass2] entropy_v6   MAT=4.2553 tput= 466.33 e2e_p50= 5811.4ms e2e_p95= 8881.0ms itl_mean= 96.65ms itl_p95=172.72ms fail=0
+[n= 32 rate 4 pass2] echo_full    MAT=3.8993 tput= 446.87 e2e_p50= 6904.0ms e2e_p95= 9934.7ms itl_mean=105.08ms itl_p95=186.68ms fail=0
+[n= 32 rate 4 pass3] echo_full    MAT=3.9222 tput= 474.75 e2e_p50= 8385.3ms e2e_p95=11209.7ms itl_mean=126.49ms itl_p95=204.17ms fail=0
+[n= 32 rate 4 pass3] entropy_v6   MAT=4.3367 tput= 503.58 e2e_p50= 7378.8ms e2e_p95=10274.8ms itl_mean=122.84ms itl_p95=205.41ms fail=0
+[n= 32 rate 4 pass4] entropy_v6   MAT=4.3551 tput= 511.14 e2e_p50= 6947.6ms e2e_p95= 9436.5ms itl_mean=111.37ms itl_p95=174.09ms fail=0
+[n= 32 rate 4 pass4] echo_full    MAT=3.8532 tput= 473.34 e2e_p50= 8229.4ms e2e_p95=10693.2ms itl_mean=116.29ms itl_p95=183.47ms fail=0
+
+=== n=32 rate=4: entropy_v6 vs echo_full, PAIRED per-pass mean over 5 passes ===
+  mat          +11.93%  (n=5 passes)
+  throughput   +7.87%  (n=5 passes)
+  e2e_p50      -15.07%  (n=5 passes)
+  e2e_p95      -9.72%  (n=5 passes)
+  itl_mean     -4.38%  (n=5 passes)
+  itl_p95      -3.56%  (n=5 passes)
+
+[n= 32 rate 8 pass0] entropy_v6   MAT=4.3551 tput= 560.38 e2e_p50= 9129.0ms e2e_p95=12001.3ms itl_mean=157.10ms itl_p95=236.58ms fail=0
+[n= 32 rate 8 pass0] echo_full    MAT=3.8580 tput= 519.27 e2e_p50=10396.2ms e2e_p95=13286.9ms itl_mean=162.20ms itl_p95=240.55ms fail=0
+[n= 32 rate 8 pass1] echo_full    MAT=3.7923 tput= 520.52 e2e_p50=10759.1ms e2e_p95=13310.2ms itl_mean=163.24ms itl_p95=211.11ms fail=0
+[n= 32 rate 8 pass1] entropy_v6   MAT=4.2217 tput= 554.64 e2e_p50= 9615.2ms e2e_p95=12426.5ms itl_mean=162.86ms itl_p95=219.55ms fail=0
+[n= 32 rate 8 pass2] entropy_v6   MAT=4.3667 tput= 562.46 e2e_p50= 9824.2ms e2e_p95=12539.6ms itl_mean=169.30ms itl_p95=249.66ms fail=0
+[n= 32 rate 8 pass2] echo_full    MAT=3.8396 tput= 521.45 e2e_p50=11021.1ms e2e_p95=13506.3ms itl_mean=167.57ms itl_p95=197.01ms fail=0
+[n= 32 rate 8 pass3] echo_full    MAT=3.8451 tput= 511.26 e2e_p50=10930.4ms e2e_p95=13078.5ms itl_mean=162.97ms itl_p95=241.61ms fail=0
+[n= 32 rate 8 pass3] entropy_v6   MAT=4.3500 tput= 555.93 e2e_p50= 9381.7ms e2e_p95=11638.2ms itl_mean=159.68ms itl_p95=240.01ms fail=0
+[n= 32 rate 8 pass4] entropy_v6   MAT=4.3737 tput= 554.89 e2e_p50= 8932.5ms e2e_p95=11490.2ms itl_mean=153.22ms itl_p95=231.44ms fail=0
+[n= 32 rate 8 pass4] echo_full    MAT=3.8414 tput= 511.26 e2e_p50=10547.9ms e2e_p95=12929.3ms itl_mean=157.28ms itl_p95=216.02ms fail=0
+
+=== n=32 rate=8: entropy_v6 vs echo_full, PAIRED per-pass mean over 5 passes ===
+  mat          +12.98%  (n=5 passes)
+  throughput   +7.92%  (n=5 passes)
+  e2e_p50      -12.63%  (n=5 passes)
+  e2e_p95      -9.12%  (n=5 passes)
+  itl_mean     -1.39%  (n=5 passes)
+  itl_p95      +7.11%  (n=5 passes)
+
+[n= 32 rate16 pass0] entropy_v6   MAT=4.2849 tput= 566.56 e2e_p50=10121.6ms e2e_p95=12556.9ms itl_mean=172.85ms itl_p95=195.62ms fail=0
+[n= 32 rate16 pass0] echo_full    MAT=3.8786 tput= 527.22 e2e_p50=11778.1ms e2e_p95=13540.7ms itl_mean=179.01ms itl_p95=197.49ms fail=0
+[n= 32 rate16 pass1] echo_full    MAT=3.7979 tput= 536.18 e2e_p50=12360.1ms e2e_p95=14259.2ms itl_mean=182.15ms itl_p95=199.27ms fail=0
+[n= 32 rate16 pass1] entropy_v6   MAT=4.2418 tput= 578.27 e2e_p50=10433.1ms e2e_p95=12873.3ms itl_mean=175.01ms itl_p95=207.68ms fail=0
+[n= 32 rate16 pass2] entropy_v6   MAT=4.2621 tput= 569.81 e2e_p50= 9960.6ms e2e_p95=12387.7ms itl_mean=168.20ms itl_p95=205.82ms fail=0
+[n= 32 rate16 pass2] echo_full    MAT=3.8194 tput= 529.49 e2e_p50=11533.6ms e2e_p95=13390.7ms itl_mean=172.40ms itl_p95=205.51ms fail=0
+[n= 32 rate16 pass3] echo_full    MAT=3.8551 tput= 534.09 e2e_p50=11845.1ms e2e_p95=13884.9ms itl_mean=176.27ms itl_p95=196.82ms fail=0
+[n= 32 rate16 pass3] entropy_v6   MAT=4.2183 tput= 562.69 e2e_p50=10471.2ms e2e_p95=13105.3ms itl_mean=171.79ms itl_p95=211.21ms fail=0
+[n= 32 rate16 pass4] entropy_v6   MAT=4.3598 tput= 581.63 e2e_p50=10095.6ms e2e_p95=12376.0ms itl_mean=171.89ms itl_p95=204.22ms fail=0
+[n= 32 rate16 pass4] echo_full    MAT=3.8673 tput= 534.72 e2e_p50=11459.8ms e2e_p95=13413.5ms itl_mean=172.77ms itl_p95=201.46ms fail=0
+
+=== n=32 rate=16: entropy_v6 vs echo_full, PAIRED per-pass mean over 5 passes ===
+  mat          +11.18%  (n=5 passes)
+  throughput   +7.41%  (n=5 passes)
+  e2e_p50      -13.36%  (n=5 passes)
+  e2e_p95      -7.56%  (n=5 passes)
+  itl_mean     -2.57%  (n=5 passes)
+  itl_p95      +2.42%  (n=5 passes)
+
+[n= 64 rate 0 pass0] entropy_v6   MAT=4.4481 tput= 667.70 e2e_p50=20940.9ms e2e_p95=23488.1ms itl_mean=355.96ms itl_p95=395.45ms fail=0
+[n= 64 rate 0 pass0] echo_full    MAT=3.8750 tput= 589.37 e2e_p50=24825.7ms e2e_p95=26903.5ms itl_mean=366.82ms itl_p95=397.68ms fail=0
+[n= 64 rate 0 pass1] echo_full    MAT=3.8759 tput= 600.15 e2e_p50=24415.8ms e2e_p95=26335.9ms itl_mean=361.08ms itl_p95=391.26ms fail=0
+[n= 64 rate 0 pass1] entropy_v6   MAT=4.4396 tput= 677.23 e2e_p50=20617.6ms e2e_p95=23348.6ms itl_mean=350.26ms itl_p95=390.15ms fail=0
+[n= 64 rate 0 pass2] entropy_v6   MAT=4.4396 tput= 675.91 e2e_p50=20649.1ms e2e_p95=23388.6ms itl_mean=350.85ms itl_p95=390.89ms fail=0
+[n= 64 rate 0 pass2] echo_full    MAT=3.8722 tput= 596.57 e2e_p50=24403.4ms e2e_p95=26454.2ms itl_mean=360.77ms itl_p95=392.99ms fail=0
+[n= 64 rate 0 pass3] echo_full    MAT=3.9237 tput= 589.63 e2e_p50=24961.6ms e2e_p95=26782.2ms itl_mean=372.50ms itl_p95=410.39ms fail=0
+[n= 64 rate 0 pass3] entropy_v6   MAT=4.4690 tput= 687.54 e2e_p50=20424.7ms e2e_p95=22846.0ms itl_mean=348.61ms itl_p95=387.73ms fail=0
+[n= 64 rate 0 pass4] entropy_v6   MAT=4.4542 tput= 679.95 e2e_p50=20357.9ms e2e_p95=22655.8ms itl_mean=346.50ms itl_p95=387.98ms fail=0
+[n= 64 rate 0 pass4] echo_full    MAT=3.8964 tput= 614.31 e2e_p50=23723.3ms e2e_p95=25576.3ms itl_mean=353.95ms itl_p95=382.39ms fail=0
+
+=== n=64 rate=0: entropy_v6 vs echo_full, PAIRED per-pass mean over 5 passes ===
+  mat          +14.44%  (n=5 passes)
+  throughput   +13.34%  (n=5 passes)
+  e2e_p50      -15.79%  (n=5 passes)
+  e2e_p95      -12.35%  (n=5 passes)
+  itl_mean     -3.45%  (n=5 passes)
+  itl_p95      -1.09%  (n=5 passes)
+
+[n= 64 rate 4 pass0] entropy_v6   MAT=4.4690 tput= 625.16 e2e_p50=12095.3ms e2e_p95=18391.6ms itl_mean=206.95ms itl_p95=319.64ms fail=0
+[n= 64 rate 4 pass0] echo_full    MAT=3.9448 tput= 564.88 e2e_p50=15664.9ms e2e_p95=19145.3ms itl_mean=229.21ms itl_p95=359.80ms fail=0
+[n= 64 rate 4 pass1] echo_full    MAT=3.9508 tput= 558.28 e2e_p50=17720.9ms e2e_p95=22513.6ms itl_mean=262.96ms itl_p95=403.43ms fail=0
+[n= 64 rate 4 pass1] entropy_v6   MAT=4.5113 tput= 638.08 e2e_p50=13266.7ms e2e_p95=17827.4ms itl_mean=229.44ms itl_p95=366.05ms fail=0
+[n= 64 rate 4 pass2] entropy_v6   MAT=4.5378 tput= 649.01 e2e_p50=11575.5ms e2e_p95=15390.2ms itl_mean=199.33ms itl_p95=323.64ms fail=0
+[n= 64 rate 4 pass2] echo_full    MAT=3.9356 tput= 581.33 e2e_p50=15175.5ms e2e_p95=19797.0ms itl_mean=223.46ms itl_p95=339.43ms fail=0
+[n= 64 rate 4 pass3] echo_full    MAT=3.9030 tput= 561.73 e2e_p50=14869.6ms e2e_p95=20862.3ms itl_mean=210.39ms itl_p95=328.56ms fail=0
+[n= 64 rate 4 pass3] entropy_v6   MAT=4.4567 tput= 620.39 e2e_p50=11927.9ms e2e_p95=17792.7ms itl_mean=194.97ms itl_p95=314.34ms fail=0
+[n= 64 rate 4 pass4] entropy_v6   MAT=4.4888 tput= 628.81 e2e_p50=12579.7ms e2e_p95=16979.0ms itl_mean=213.15ms itl_p95=351.26ms fail=0
+[n= 64 rate 4 pass4] echo_full    MAT=3.9256 tput= 576.51 e2e_p50=14882.1ms e2e_p95=18862.6ms itl_mean=218.42ms itl_p95=345.25ms fail=0
+
+=== n=64 rate=4: entropy_v6 vs echo_full, PAIRED per-pass mean over 5 passes ===
+  mat          +14.26%  (n=5 passes)
+  throughput   +11.22%  (n=5 passes)
+  e2e_p50      -21.38%  (n=5 passes)
+  e2e_p95      -14.34%  (n=5 passes)
+  itl_mean     -8.60%  (n=5 passes)
+  itl_p95      -5.53%  (n=5 passes)
+
+[n= 64 rate 8 pass0] entropy_v6   MAT=4.4764 tput= 654.02 e2e_p50=18032.4ms e2e_p95=21407.6ms itl_mean=315.16ms itl_p95=394.25ms fail=0
+[n= 64 rate 8 pass0] echo_full    MAT=3.9039 tput= 570.25 e2e_p50=21501.6ms e2e_p95=24745.7ms itl_mean=324.63ms itl_p95=390.38ms fail=0
+[n= 64 rate 8 pass1] echo_full    MAT=3.9001 tput= 567.06 e2e_p50=20598.5ms e2e_p95=23581.4ms itl_mean=305.30ms itl_p95=393.98ms fail=0
+[n= 64 rate 8 pass1] entropy_v6   MAT=4.4570 tput= 630.05 e2e_p50=17412.5ms e2e_p95=21229.1ms itl_mean=299.35ms itl_p95=392.60ms fail=0
+[n= 64 rate 8 pass2] entropy_v6   MAT=4.5098 tput= 637.41 e2e_p50=17605.8ms e2e_p95=21492.5ms itl_mean=304.96ms itl_p95=399.12ms fail=0
+[n= 64 rate 8 pass2] echo_full    MAT=3.9010 tput= 580.27 e2e_p50=20226.2ms e2e_p95=24538.3ms itl_mean=303.68ms itl_p95=391.44ms fail=0
+[n= 64 rate 8 pass3] echo_full    MAT=3.9404 tput= 569.95 e2e_p50=19433.2ms e2e_p95=22985.7ms itl_mean=279.24ms itl_p95=367.79ms fail=0
+[n= 64 rate 8 pass3] entropy_v6   MAT=4.4938 tput= 618.60 e2e_p50=16043.1ms e2e_p95=20474.8ms itl_mean=271.65ms itl_p95=402.83ms fail=0
+[n= 64 rate 8 pass4] entropy_v6   MAT=4.4384 tput= 644.09 e2e_p50=17043.7ms e2e_p95=20951.8ms itl_mean=291.83ms itl_p95=387.99ms fail=0
+[n= 64 rate 8 pass4] echo_full    MAT=3.9075 tput= 585.10 e2e_p50=20380.0ms e2e_p95=24382.0ms itl_mean=303.53ms itl_p95=389.96ms fail=0
+
+=== n=64 rate=8: entropy_v6 vs echo_full, PAIRED per-pass mean over 5 passes ===
+  mat          +14.44%  (n=5 passes)
+  throughput   +10.85%  (n=5 passes)
+  e2e_p50      -15.67%  (n=5 passes)
+  e2e_p95      -12.17%  (n=5 passes)
+  itl_mean     -2.20%  (n=5 passes)
+  itl_p95      +2.32%  (n=5 passes)
+
+[n= 64 rate16 pass0] entropy_v6   MAT=4.4226 tput= 631.86 e2e_p50=19031.9ms e2e_p95=22577.1ms itl_mean=325.37ms itl_p95=403.08ms fail=0
+[n= 64 rate16 pass0] echo_full    MAT=3.8991 tput= 580.29 e2e_p50=22264.9ms e2e_p95=25484.2ms itl_mean=331.64ms itl_p95=392.95ms fail=0
+[n= 64 rate16 pass1] echo_full    MAT=3.9133 tput= 583.57 e2e_p50=23039.6ms e2e_p95=25783.3ms itl_mean=349.70ms itl_p95=396.55ms fail=0
+[n= 64 rate16 pass1] entropy_v6   MAT=4.4604 tput= 638.70 e2e_p50=19790.9ms e2e_p95=23188.2ms itl_mean=341.82ms itl_p95=403.10ms fail=0
+[n= 64 rate16 pass2] entropy_v6   MAT=4.4631 tput= 654.81 e2e_p50=18742.7ms e2e_p95=22364.8ms itl_mean=322.54ms itl_p95=390.06ms fail=0
+[n= 64 rate16 pass2] echo_full    MAT=3.9218 tput= 596.47 e2e_p50=21664.5ms e2e_p95=24372.4ms itl_mean=327.10ms itl_p95=385.38ms fail=0
+[n= 64 rate16 pass3] echo_full    MAT=3.8889 tput= 592.41 e2e_p50=22425.8ms e2e_p95=25658.0ms itl_mean=342.25ms itl_p95=389.58ms fail=0
+[n= 64 rate16 pass3] entropy_v6   MAT=4.4591 tput= 645.85 e2e_p50=19444.9ms e2e_p95=22872.1ms itl_mean=339.21ms itl_p95=398.09ms fail=0
+[n= 64 rate16 pass4] entropy_v6   MAT=4.4299 tput= 619.42 e2e_p50=19573.3ms e2e_p95=23246.9ms itl_mean=337.56ms itl_p95=415.99ms fail=0
+[n= 64 rate16 pass4] echo_full    MAT=3.9234 tput= 590.42 e2e_p50=21739.5ms e2e_p95=24874.3ms itl_mean=329.54ms itl_p95=388.15ms fail=0
+
+=== n=64 rate=16: entropy_v6 vs echo_full, PAIRED per-pass mean over 5 passes ===
+  mat          +13.76%  (n=5 passes)
+  throughput   +8.41%  (n=5 passes)
+  e2e_p50      -13.07%  (n=5 passes)
+  e2e_p95      -9.42%  (n=5 passes)
+  itl_mean     -0.80%  (n=5 passes)
+  itl_p95      +2.96%  (n=5 passes)
+
+
+=== FULL SUMMARY (Llama-3.1 / HumanEval): entropy_v6 vs echo_full ===
+   n  rate          mat   throughput      e2e_p50      e2e_p95     itl_mean      itl_p95
+  32     0      +12.06%       +7.99%      -14.92%       -8.79%       -2.61%       +0.33%
+  32     4      +11.93%       +7.87%      -15.07%       -9.72%       -4.38%       -3.56%
+  32     8      +12.98%       +7.92%      -12.63%       -9.12%       -1.39%       +7.11%
+  32    16      +11.18%       +7.41%      -13.36%       -7.56%       -2.57%       +2.42%
+  64     0      +14.44%      +13.34%      -15.79%      -12.35%       -3.45%       -1.09%
+  64     4      +14.26%      +11.22%      -21.38%      -14.34%       -8.60%       -5.53%
+  64     8      +14.44%      +10.85%      -15.67%      -12.17%       -2.20%       +2.32%
+  64    16      +13.76%       +8.41%      -13.07%       -9.42%       -0.80%       +2.96%

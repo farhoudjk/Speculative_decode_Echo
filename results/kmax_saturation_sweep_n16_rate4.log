@@ -1,0 +1,133 @@
+[bd= 2 pass0] MAT=3.3274 tput= 374.48 e2e_p50= 7456.8ms sm%= 86.0 mem_ctrl%= 62.3 kv_usage=0.028095238095238097 fail=0
+[bd= 2 pass1] MAT=3.3086 tput= 379.58 e2e_p50= 6965.2ms sm%= 86.2 mem_ctrl%= 64.2 kv_usage=0.0275 fail=0
+[bd= 2 pass2] MAT=3.4048 tput= 366.45 e2e_p50= 6534.5ms sm%= 85.8 mem_ctrl%= 63.1 kv_usage=0.02619047619047619 fail=0
+[bd= 2 pass3] MAT=3.3546 tput= 370.65 e2e_p50= 6915.8ms sm%= 87.2 mem_ctrl%= 64.0 kv_usage=0.02619047619047619 fail=0
+[bd= 2 pass4] MAT=3.2050 tput= 400.19 e2e_p50= 7994.0ms sm%= 87.0 mem_ctrl%= 58.9 kv_usage=0.035 fail=0
+
+=== budget_depth=2 MEDIAN over 5 passes ===
+  MAT=3.3274  throughput=374.48  e2e_p50=6965.2ms  sm%=86.2  mem_ctrl%=63.1  kv_usage=0.0275
+
+[bd= 3 pass0] MAT=4.2010 tput= 400.24 e2e_p50= 4722.0ms sm%= 83.7 mem_ctrl%= 71.3 kv_usage=0.017 fail=0
+[bd= 3 pass1] MAT=3.9844 tput= 433.32 e2e_p50= 5790.5ms sm%= 85.4 mem_ctrl%= 64.2 kv_usage=0.02611111111111111 fail=0
+[bd= 3 pass2] MAT=4.0434 tput= 426.73 e2e_p50= 5154.6ms sm%= 85.4 mem_ctrl%= 64.4 kv_usage=0.02388888888888889 fail=0
+[bd= 3 pass3] MAT=4.0474 tput= 428.05 e2e_p50= 5129.4ms sm%= 86.1 mem_ctrl%= 64.8 kv_usage=0.023333333333333334 fail=0
+[bd= 3 pass4] MAT=4.0837 tput= 408.65 e2e_p50= 4867.9ms sm%= 85.5 mem_ctrl%= 68.0 kv_usage=0.021052631578947368 fail=0
+
+=== budget_depth=3 MEDIAN over 5 passes ===
+  MAT=4.0474  throughput=426.73  e2e_p50=5129.4ms  sm%=85.4  mem_ctrl%=64.8  kv_usage=0.023333333333333334
+
+[bd= 4 pass0] MAT=4.4863 tput= 467.96 e2e_p50= 5287.8ms sm%= 86.0 mem_ctrl%= 63.8 kv_usage=0.028823529411764706 fail=0
+[bd= 4 pass1] MAT=4.4863 tput= 466.55 e2e_p50= 4779.8ms sm%= 85.1 mem_ctrl%= 65.4 kv_usage=0.026470588235294117 fail=0
+[bd= 4 pass2] MAT=4.5110 tput= 453.19 e2e_p50= 5229.6ms sm%= 86.8 mem_ctrl%= 62.3 kv_usage=0.02764705882352941 fail=0
+[bd= 4 pass3] MAT=4.4814 tput= 478.59 e2e_p50= 5076.0ms sm%= 85.5 mem_ctrl%= 65.5 kv_usage=0.02588235294117647 fail=0
+[bd= 4 pass4] MAT=4.4233 tput= 512.69 e2e_p50= 5678.4ms sm%= 86.2 mem_ctrl%= 57.8 kv_usage=0.028666666666666667 fail=0
+
+=== budget_depth=4 MEDIAN over 5 passes ===
+  MAT=4.4863  throughput=467.96  e2e_p50=5229.6ms  sm%=86.0  mem_ctrl%=63.8  kv_usage=0.02764705882352941
+
+[bd= 5 pass0] MAT=4.9409 tput= 496.96 e2e_p50= 4356.3ms sm%= 84.2 mem_ctrl%= 67.8 kv_usage=0.021875 fail=0
+[bd= 5 pass1] MAT=4.9890 tput= 499.09 e2e_p50= 3720.5ms sm%= 86.1 mem_ctrl%= 70.8 kv_usage=0.02 fail=0
+[bd= 5 pass2] MAT=4.7135 tput= 530.51 e2e_p50= 5040.5ms sm%= 85.9 mem_ctrl%= 63.3 kv_usage=0.024 fail=0
+[bd= 5 pass3] MAT=4.8995 tput= 466.89 e2e_p50= 3599.8ms sm%= 83.4 mem_ctrl%= 72.6 kv_usage=0.020588235294117647 fail=0
+[bd= 5 pass4] MAT=4.9588 tput= 564.28 e2e_p50= 4924.5ms sm%= 86.4 mem_ctrl%= 62.2 kv_usage=0.027857142857142858 fail=0
+
+=== budget_depth=5 MEDIAN over 5 passes ===
+  MAT=4.9409  throughput=499.09  e2e_p50=4356.3ms  sm%=85.9  mem_ctrl%=67.8  kv_usage=0.021875
+
+[bd= 6 pass0] MAT=5.2513 tput= 475.04 e2e_p50= 2948.0ms sm%= 84.2 mem_ctrl%= 77.1 kv_usage=0.015882352941176472 fail=0
+[bd= 6 pass1] MAT=5.1136 tput= 532.82 e2e_p50= 3446.5ms sm%= 84.6 mem_ctrl%= 71.3 kv_usage=0.021333333333333333 fail=0
+[bd= 6 pass2] MAT=5.0258 tput= 510.43 e2e_p50= 3830.0ms sm%= 84.6 mem_ctrl%= 69.8 kv_usage=0.022666666666666665 fail=0
+[bd= 6 pass3] MAT=5.2112 tput= 569.28 e2e_p50= 4199.8ms sm%= 85.5 mem_ctrl%= 64.7 kv_usage=0.027142857142857142 fail=0
+[bd= 6 pass4] MAT=5.1848 tput= 549.53 e2e_p50= 4341.1ms sm%= 85.5 mem_ctrl%= 67.3 kv_usage=0.020666666666666667 fail=0
+
+=== budget_depth=6 MEDIAN over 5 passes ===
+  MAT=5.1848  throughput=532.82  e2e_p50=3830.0ms  sm%=84.6  mem_ctrl%=69.8  kv_usage=0.021333333333333333
+
+[bd= 8 pass0] MAT=5.4980 tput= 569.84 e2e_p50= 3332.9ms sm%= 86.2 mem_ctrl%= 70.9 kv_usage=0.02142857142857143 fail=0
+[bd= 8 pass1] MAT=5.6575 tput= 509.42 e2e_p50= 3573.0ms sm%= 85.5 mem_ctrl%= 73.7 kv_usage=0.017499999999999998 fail=0
+[bd= 8 pass2] MAT=5.5054 tput= 621.17 e2e_p50= 4641.4ms sm%= 87.2 mem_ctrl%= 62.5 kv_usage=0.02923076923076923 fail=0
+[bd= 8 pass3] MAT=5.4180 tput= 455.12 e2e_p50= 3333.5ms sm%= 85.0 mem_ctrl%= 76.4 kv_usage=0.01647058823529412 fail=0
+[bd= 8 pass4] MAT=5.6110 tput= 615.80 e2e_p50= 3693.8ms sm%= 86.0 mem_ctrl%= 66.6 kv_usage=0.026923076923076925 fail=0
+
+=== budget_depth=8 MEDIAN over 5 passes ===
+  MAT=5.5054  throughput=569.84  e2e_p50=3573.0ms  sm%=86.0  mem_ctrl%=70.9  kv_usage=0.02142857142857143
+
+[bd=12 pass0] MAT=5.4686 tput= 561.40 e2e_p50= 3889.0ms sm%= 85.7 mem_ctrl%= 68.5 kv_usage=0.025714285714285714 fail=0
+[bd=12 pass1] MAT=5.4541 tput= 553.86 e2e_p50= 3530.1ms sm%= 84.9 mem_ctrl%= 69.4 kv_usage=0.020714285714285713 fail=0
+[bd=12 pass2] MAT=5.4037 tput= 572.25 e2e_p50= 4011.0ms sm%= 86.3 mem_ctrl%= 64.9 kv_usage=0.023571428571428573 fail=0
+[bd=12 pass3] MAT=5.3895 tput= 437.84 e2e_p50= 2743.6ms sm%= 84.0 mem_ctrl%= 80.4 kv_usage=0.012222222222222223 fail=0
+[bd=12 pass4] MAT=5.4180 tput= 575.09 e2e_p50= 4039.4ms sm%= 85.7 mem_ctrl%= 64.3 kv_usage=0.024285714285714285 fail=0
+
+=== budget_depth=12 MEDIAN over 5 passes ===
+  MAT=5.4180  throughput=561.40  e2e_p50=3889.0ms  sm%=85.7  mem_ctrl%=68.5  kv_usage=0.023571428571428573
+
+[bd=13 pass0] MAT=5.4980 tput= 542.14 e2e_p50= 4121.9ms sm%= 86.2 mem_ctrl%= 68.0 kv_usage=0.02266666666666667 fail=0
+[bd=13 pass1] MAT=5.5426 tput= 511.17 e2e_p50= 3040.9ms sm%= 85.4 mem_ctrl%= 76.9 kv_usage=0.014375 fail=0
+[bd=13 pass2] MAT=5.5577 tput= 599.76 e2e_p50= 4176.3ms sm%= 86.0 mem_ctrl%= 64.8 kv_usage=0.023076923076923075 fail=0
+[bd=13 pass3] MAT=5.2716 tput= 523.86 e2e_p50= 3589.1ms sm%= 86.0 mem_ctrl%= 71.4 kv_usage=0.020666666666666667 fail=0
+[bd=13 pass4] MAT=5.5128 tput= 495.79 e2e_p50= 3654.4ms sm%= 86.8 mem_ctrl%= 73.0 kv_usage=0.018125 fail=0
+
+=== budget_depth=13 MEDIAN over 5 passes ===
+  MAT=5.5128  throughput=523.86  e2e_p50=3654.4ms  sm%=86.0  mem_ctrl%=71.4  kv_usage=0.020666666666666667
+
+[bd=14 pass0] MAT=5.4108 tput= 572.64 e2e_p50= 4019.0ms sm%= 85.8 mem_ctrl%= 65.1 kv_usage=0.02642857142857143 fail=0
+[bd=14 pass1] MAT=5.4906 tput= 548.73 e2e_p50= 4205.0ms sm%= 86.4 mem_ctrl%= 66.0 kv_usage=0.025714285714285714 fail=0
+[bd=14 pass2] MAT=5.6033 tput= 531.45 e2e_p50= 3589.9ms sm%= 85.5 mem_ctrl%= 68.8 kv_usage=0.022666666666666665 fail=0
+[bd=14 pass3] MAT=5.6497 tput= 557.64 e2e_p50= 3578.6ms sm%= 85.5 mem_ctrl%= 68.2 kv_usage=0.020714285714285713 fail=0
+[bd=14 pass4] MAT=5.3613 tput= 530.86 e2e_p50= 3504.5ms sm%= 86.2 mem_ctrl%= 70.9 kv_usage=0.022 fail=0
+
+=== budget_depth=14 MEDIAN over 5 passes ===
+  MAT=5.4906  throughput=548.73  e2e_p50=3589.9ms  sm%=85.8  mem_ctrl%=68.2  kv_usage=0.022666666666666665
+
+[bd=15 pass0] MAT=5.3333 tput= 513.47 e2e_p50= 4061.5ms sm%= 86.5 mem_ctrl%= 69.1 kv_usage=0.024 fail=0
+[bd=15 pass1] MAT=5.4541 tput= 527.69 e2e_p50= 3990.1ms sm%= 86.4 mem_ctrl%= 68.3 kv_usage=0.022 fail=0
+[bd=15 pass2] MAT=5.4833 tput= 535.78 e2e_p50= 3785.8ms sm%= 86.7 mem_ctrl%= 68.3 kv_usage=0.024 fail=0
+[bd=15 pass3] MAT=5.4541 tput= 585.01 e2e_p50= 4003.2ms sm%= 86.8 mem_ctrl%= 66.6 kv_usage=0.024285714285714285 fail=0
+[bd=15 pass4] MAT=5.4180 tput= 588.48 e2e_p50= 4236.4ms sm%= 86.5 mem_ctrl%= 63.3 kv_usage=0.027692307692307693 fail=0
+
+=== budget_depth=15 MEDIAN over 5 passes ===
+  MAT=5.4541  throughput=535.78  e2e_p50=4003.2ms  sm%=86.5  mem_ctrl%=68.3  kv_usage=0.024
+
+[bd=16 pass0] MAT=5.4613 tput= 496.81 e2e_p50= 2945.2ms sm%= 85.6 mem_ctrl%= 76.4 kv_usage=0.015 fail=0
+[bd=16 pass1] MAT=5.3057 tput= 511.69 e2e_p50= 4148.8ms sm%= 86.2 mem_ctrl%= 70.4 kv_usage=0.02 fail=0
+[bd=16 pass2] MAT=5.3542 tput= 600.76 e2e_p50= 4280.5ms sm%= 86.2 mem_ctrl%= 63.2 kv_usage=0.027692307692307693 fail=0
+[bd=16 pass3] MAT=5.7207 tput= 472.94 e2e_p50= 3507.1ms sm%= 85.6 mem_ctrl%= 73.6 kv_usage=0.01764705882352941 fail=0
+[bd=16 pass4] MAT=5.4468 tput= 555.08 e2e_p50= 3751.9ms sm%= 85.5 mem_ctrl%= 67.8 kv_usage=0.020714285714285713 fail=0
+
+=== budget_depth=16 MEDIAN over 5 passes ===
+  MAT=5.4468  throughput=511.69  e2e_p50=3751.9ms  sm%=85.6  mem_ctrl%=70.4  kv_usage=0.02
+
+[bd=17 pass0] MAT=5.4541 tput= 608.01 e2e_p50= 3787.4ms sm%= 85.9 mem_ctrl%= 65.1 kv_usage=0.026923076923076925 fail=0
+[bd=17 pass1] MAT=5.7127 tput= 571.16 e2e_p50= 3717.6ms sm%= 85.6 mem_ctrl%= 68.4 kv_usage=0.025714285714285714 fail=0
+[bd=17 pass2] MAT=5.4468 tput= 610.34 e2e_p50= 4282.6ms sm%= 86.5 mem_ctrl%= 63.7 kv_usage=0.03 fail=0
+[bd=17 pass3] MAT=5.6033 tput= 532.94 e2e_p50= 3112.4ms sm%= 86.0 mem_ctrl%= 72.5 kv_usage=0.020666666666666667 fail=0
+[bd=17 pass4] MAT=5.2648 tput= 582.34 e2e_p50= 4544.3ms sm%= 87.5 mem_ctrl%= 64.1 kv_usage=0.029285714285714286 fail=0
+
+=== budget_depth=17 MEDIAN over 5 passes ===
+  MAT=5.4541  throughput=582.34  e2e_p50=3787.4ms  sm%=86.0  mem_ctrl%=65.1  kv_usage=0.026923076923076925
+
+[bd=20 pass0] MAT=5.5202 tput= 578.45 e2e_p50= 3900.5ms sm%= 85.9 mem_ctrl%= 65.2 kv_usage=0.027142857142857142 fail=0
+[bd=20 pass1] MAT=5.4324 tput= 576.11 e2e_p50= 3734.2ms sm%= 86.0 mem_ctrl%= 68.6 kv_usage=0.024285714285714285 fail=0
+[bd=20 pass2] MAT=5.4906 tput= 470.57 e2e_p50= 2785.0ms sm%= 85.0 mem_ctrl%= 78.1 kv_usage=0.01411764705882353 fail=0
+[bd=20 pass3] MAT=5.3264 tput= 542.06 e2e_p50= 3891.4ms sm%= 86.6 mem_ctrl%= 69.4 kv_usage=0.024666666666666667 fail=0
+[bd=20 pass4] MAT=5.4759 tput= 566.50 e2e_p50= 3166.0ms sm%= 85.9 mem_ctrl%= 71.2 kv_usage=0.020714285714285713 fail=0
+
+=== budget_depth=20 MEDIAN over 5 passes ===
+  MAT=5.4759  throughput=566.50  e2e_p50=3734.2ms  sm%=85.9  mem_ctrl%=69.4  kv_usage=0.024285714285714285
+
+
+=== FULL SUMMARY: budget_depth saturation sweep (n=64, rate=8, echo_full only) ===
+ bd     MAT     tput   e2e_p50    sm%  mem_ctrl%  kv_usage
+  2   3.327   374.48    6965.2   86.2       63.1     0.028
+  3   4.047   426.73    5129.4   85.4       64.8     0.023
+  4   4.486   467.96    5229.6   86.0       63.8     0.028
+  5   4.941   499.09    4356.3   85.9       67.8     0.022
+  6   5.185   532.82    3830.0   84.6       69.8     0.021
+  8   5.505   569.84    3573.0   86.0       70.9     0.021
+ 12   5.418   561.40    3889.0   85.7       68.5     0.024
+ 13   5.513   523.86    3654.4   86.0       71.4     0.021
+ 14   5.491   548.73    3589.9   85.8       68.2     0.023
+ 15   5.454   535.78    4003.2   86.5       68.3     0.024
+ 16   5.447   511.69    3751.9   85.6       70.4     0.020
+ 17   5.454   582.34    3787.4   86.0       65.1     0.027
+ 20   5.476   566.50    3734.2   85.9       69.4     0.024

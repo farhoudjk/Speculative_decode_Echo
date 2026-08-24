@@ -1,0 +1,4 @@
+[n=256 rate16 pass0] entropy_v6   MAT=4.4548 tput= 703.85 e2e_p50=62986.2ms e2e_p95=77691.0ms itl_mean=585.65ms itl_p95=739.79ms fail=0
+[n=256 rate16 pass0] echo_full    MAT=3.8929 tput= 605.59 e2e_p50=77588.6ms e2e_p95=92564.2ms itl_mean=606.72ms itl_p95=713.79ms fail=0
+[n=256 rate16 pass1] echo_full    MAT=3.9080 tput= 598.02 e2e_p50=79208.1ms e2e_p95=94061.0ms itl_mean=613.64ms itl_p95=721.40ms fail=0
+[n=256 rate16 pass1] entropy_v6   MAT=4.4420 tput= 674.18 e2e_p50=67173.5ms e2e_p95=81497.2ms itl_mean=611.51ms itl_p95=762.03ms fail=0

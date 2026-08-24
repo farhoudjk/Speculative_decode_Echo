@@ -1,0 +1,151 @@
+{
+  "meta": {
+    "model": "meta-llama/Llama-3.1-8B-Instruct target + lmsys/SGLang-EAGLE3-Llama-3.1-8B-Instruct-SpecForge draft",
+    "gpu": "L40S 46GB",
+    "dataset": "gsm8k",
+    "entropy_v6_h_ref": 1.5914,
+    "mem_fraction_static_by_n": {
+      "32": 0.8,
+      "64": 0.8,
+      "128": 0.7,
+      "256": 0.52
+    },
+    "mt": 256,
+    "npass": 5,
+    "methodology": "paired per-pass mean percentage diff (not diff of independently-taken medians)",
+    "note": "Third model calibrated + validated this session (after Qwen3-8B and DeepSeek-R1-Distill-Llama-8B). Effect size is 3-8x larger than either prior model, and holds cleanly across all 16 n x rate cells with no decay at larger batch sizes.",
+    "script": "scripts/diag_entropy_v6_llama31_gsm8k.py"
+  },
+  "entropy_v6": {
+    "results": {
+      "n32_rate0": {
+        "mat": 17.37,
+        "throughput": 14.4,
+        "e2e_p50": -14.97,
+        "e2e_p95": -12.67,
+        "itl_mean": -0.62,
+        "itl_p95": 0.25
+      },
+      "n32_rate4": {
+        "mat": 14.65,
+        "throughput": 10.1,
+        "e2e_p50": -20.17,
+        "e2e_p95": -14.75,
+        "itl_mean": -8.67,
+        "itl_p95": -3.21
+      },
+      "n32_rate8": {
+        "mat": 17.4,
+        "throughput": 13.27,
+        "e2e_p50": -16.83,
+        "e2e_p95": -13.9,
+        "itl_mean": -1.99,
+        "itl_p95": 5.7
+      },
+      "n32_rate16": {
+        "mat": 16.97,
+        "throughput": 12.91,
+        "e2e_p50": -16.02,
+        "e2e_p95": -12.8,
+        "itl_mean": -1.23,
+        "itl_p95": -0.39
+      },
+      "n64_rate0": {
+        "mat": 18.2,
+        "throughput": 16.26,
+        "e2e_p50": -15.99,
+        "e2e_p95": -14.54,
+        "itl_mean": -1.44,
+        "itl_p95": 0.75
+      },
+      "n64_rate4": {
+        "mat": 17.06,
+        "throughput": 13.97,
+        "e2e_p50": -24.59,
+        "e2e_p95": -19.44,
+        "itl_mean": -10.39,
+        "itl_p95": -5.57
+      },
+      "n64_rate8": {
+        "mat": 17.68,
+        "throughput": 12.72,
+        "e2e_p50": -14.76,
+        "e2e_p95": -11.98,
+        "itl_mean": -0.16,
+        "itl_p95": 11.62
+      },
+      "n64_rate16": {
+        "mat": 19.06,
+        "throughput": 15.75,
+        "e2e_p50": -16.57,
+        "e2e_p95": -13.85,
+        "itl_mean": -0.63,
+        "itl_p95": 1.45
+      },
+      "n128_rate0": {
+        "mat": 18.72,
+        "throughput": 11.42,
+        "e2e_p50": -10.8,
+        "e2e_p95": -9.58,
+        "itl_mean": 5.16,
+        "itl_p95": 19.94
+      },
+      "n128_rate4": {
+        "mat": 17.03,
+        "throughput": 12.56,
+        "e2e_p50": -30.95,
+        "e2e_p95": -23.48,
+        "itl_mean": -16.06,
+        "itl_p95": -13.37
+      },
+      "n128_rate8": {
+        "mat": 18.02,
+        "throughput": 14.92,
+        "e2e_p50": -19.54,
+        "e2e_p95": -16.56,
+        "itl_mean": -5.11,
+        "itl_p95": 16.66
+      },
+      "n128_rate16": {
+        "mat": 18.61,
+        "throughput": 11.7,
+        "e2e_p50": -12.88,
+        "e2e_p95": -12.24,
+        "itl_mean": 3.48,
+        "itl_p95": 25.32
+      },
+      "n256_rate0": {
+        "mat": 18.13,
+        "throughput": 16.08,
+        "e2e_p50": -15.97,
+        "e2e_p95": -14.24,
+        "itl_mean": -0.76,
+        "itl_p95": 44.67
+      },
+      "n256_rate4": {
+        "mat": 17.6,
+        "throughput": 15.56,
+        "e2e_p50": -30.88,
+        "e2e_p95": -20.32,
+        "itl_mean": -10.24,
+        "itl_p95": -4.52
+      },
+      "n256_rate8": {
+        "mat": 17.89,
+        "throughput": 16.35,
+        "e2e_p50": -15.85,
+        "e2e_p95": -19.3,
+        "itl_mean": -2.27,
+        "itl_p95": 3.65
+      },
+      "n256_rate16": {
+        "mat": 18.3,
+        "throughput": 16.46,
+        "e2e_p50": -9.8,
+        "e2e_p95": -16.51,
+        "itl_mean": -0.69,
+        "itl_p95": 1.88
+      }
+    }
+  }
+}

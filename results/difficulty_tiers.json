@@ -1,0 +1,579 @@
+{
+  "easy": [
+    {
+      "prompt_index": 188,
+      "h_mean": 1.046386567875743,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 240,
+      "h_mean": 1.0674058850854635,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 16,
+      "h_mean": 1.0683930679831817,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 57,
+      "h_mean": 1.0746777530293912,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 180,
+      "h_mean": 1.0882404679837434,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 218,
+      "h_mean": 1.0935211303559216,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 54,
+      "h_mean": 1.0951384509151632,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 43,
+      "h_mean": 1.1096010194160044,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 195,
+      "h_mean": 1.12125533365685,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 194,
+      "h_mean": 1.1404809384890224,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 151,
+      "h_mean": 1.1411727640939795,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 96,
+      "h_mean": 1.1450275626893227,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 254,
+      "h_mean": 1.1664676884258236,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 6,
+      "h_mean": 1.1794100363040343,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 58,
+      "h_mean": 1.1960904689935536,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 141,
+      "h_mean": 1.199248556209647,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 39,
+      "h_mean": 1.218442007039602,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 56,
+      "h_mean": 1.2341342200835546,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 220,
+      "h_mean": 1.2364992866913478,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 53,
+      "h_mean": 1.2430464051387928,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 97,
+      "h_mean": 1.2651533059499882,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 22,
+      "h_mean": 1.2716962397098541,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 160,
+      "h_mean": 1.2727154382952937,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 198,
+      "h_mean": 1.2839552599650164,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 247,
+      "h_mean": 1.300394064746797,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 88,
+      "h_mean": 1.3031994013682655,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 213,
+      "h_mean": 1.3051598750882678,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 14,
+      "h_mean": 1.3054489612579345,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 56,
+      "h_mean": 1.3083589904838138,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 49,
+      "h_mean": 1.3123877031935587,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 11,
+      "h_mean": 1.3148219796518485,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 234,
+      "h_mean": 1.316234024301652,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 59,
+      "h_mean": 1.3172291996686354,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 107,
+      "h_mean": 1.3198435205221175,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 243,
+      "h_mean": 1.3237918400764466,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 108,
+      "h_mean": 1.3276072951654594,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 150,
+      "h_mean": 1.3297773336893635,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 97,
+      "h_mean": 1.3315111943653652,
+      "dataset": "alpaca"
+    }
+  ],
+  "normal": [
+    {
+      "prompt_index": 31,
+      "h_mean": 1.446576608220736,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 137,
+      "h_mean": 1.4485256870587666,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 98,
+      "h_mean": 1.4500095844268799,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 86,
+      "h_mean": 1.4507531462044552,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 71,
+      "h_mean": 1.4525503553450108,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 236,
+      "h_mean": 1.4530439057520457,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 83,
+      "h_mean": 1.4588037616220013,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 244,
+      "h_mean": 1.4588267759578983,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 175,
+      "h_mean": 1.4646086080654248,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 11,
+      "h_mean": 1.4649717984972774,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 71,
+      "h_mean": 1.4651248008012772,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 196,
+      "h_mean": 1.4702830879852689,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 197,
+      "h_mean": 1.4722615665402905,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 207,
+      "h_mean": 1.4747855265935261,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 147,
+      "h_mean": 1.4749018947283428,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 69,
+      "h_mean": 1.4758852168917656,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 8,
+      "h_mean": 1.4786872605482737,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 94,
+      "h_mean": 1.4810874185911038,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 63,
+      "h_mean": 1.4844264097156978,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 231,
+      "h_mean": 1.484974840655923,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 253,
+      "h_mean": 1.4863159014628484,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 117,
+      "h_mean": 1.4891574256347888,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 102,
+      "h_mean": 1.4930669990452854,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 62,
+      "h_mean": 1.4938834864517738,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 93,
+      "h_mean": 1.5018772933934186,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 23,
+      "h_mean": 1.5059012749365397,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 17,
+      "h_mean": 1.5063576070038047,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 59,
+      "h_mean": 1.5088448292679257,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 158,
+      "h_mean": 1.515772765295373,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 92,
+      "h_mean": 1.5162739536978982,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 226,
+      "h_mean": 1.5197563731309138,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 62,
+      "h_mean": 1.5198264573559617,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 20,
+      "h_mean": 1.5210000658035279,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 166,
+      "h_mean": 1.5237802328734562,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 145,
+      "h_mean": 1.5308840297162534,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 25,
+      "h_mean": 1.531892714401086,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 186,
+      "h_mean": 1.5334933619288837,
+      "dataset": "gsm8k"
+    },
+    {
+      "prompt_index": 92,
+      "h_mean": 1.536683888389514,
+      "dataset": "alpaca"
+    }
+  ],
+  "hard": [
+    {
+      "prompt_index": 54,
+      "h_mean": 1.6780745095395027,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 109,
+      "h_mean": 1.6795242552487355,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 111,
+      "h_mean": 1.680717299743132,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 218,
+      "h_mean": 1.684955029776602,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 116,
+      "h_mean": 1.694375848540893,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 75,
+      "h_mean": 1.6954243673997766,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 245,
+      "h_mean": 1.6993423709363649,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 2,
+      "h_mean": 1.7003091941861546,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 190,
+      "h_mean": 1.7010925662690315,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 102,
+      "h_mean": 1.7023760706186295,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 29,
+      "h_mean": 1.7051412813247195,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 192,
+      "h_mean": 1.705705394179134,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 12,
+      "h_mean": 1.7112265789147578,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 119,
+      "h_mean": 1.7131059970706701,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 220,
+      "h_mean": 1.7132528809400704,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 237,
+      "h_mean": 1.7139615073348538,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 101,
+      "h_mean": 1.722206745828901,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 206,
+      "h_mean": 1.7236163265564863,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 196,
+      "h_mean": 1.7240350341796875,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 36,
+      "h_mean": 1.7251203742894259,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 226,
+      "h_mean": 1.728791356086731,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 176,
+      "h_mean": 1.7363080805347813,
+      "dataset": "humaneval"
+    },
+    {
+      "prompt_index": 108,
+      "h_mean": 1.7365652460318346,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 130,
+      "h_mean": 1.7407703779745793,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 161,
+      "h_mean": 1.7436718557562148,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 35,
+      "h_mean": 1.743896922822726,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 229,
+      "h_mean": 1.7459053645531337,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 202,
+      "h_mean": 1.7480819259371077,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 167,
+      "h_mean": 1.7496031782319468,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 40,
+      "h_mean": 1.7515641944161777,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 248,
+      "h_mean": 1.7566858915721668,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 141,
+      "h_mean": 1.7607591917265708,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 39,
+      "h_mean": 1.7619839980052068,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 16,
+      "h_mean": 1.7665619179606438,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 87,
+      "h_mean": 1.7846796578831143,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 152,
+      "h_mean": 1.8248353232355679,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 149,
+      "h_mean": 1.842800219853719,
+      "dataset": "alpaca"
+    },
+    {
+      "prompt_index": 23,
+      "h_mean": 1.8453028169838157,
+      "dataset": "alpaca"
+    }
+  ],
+  "pooled_median_h_mean": 1.4847006251858104
+}

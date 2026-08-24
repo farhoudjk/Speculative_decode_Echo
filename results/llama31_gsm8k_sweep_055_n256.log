@@ -1,0 +1,67 @@
+[n=256 rate 0 pass0] entropy_v6   MAT=4.9224 tput= 711.63 e2e_p50=72178.1ms e2e_p95=91131.9ms itl_mean=1201.58ms itl_p95=1512.98ms fail=0
+[n=256 rate 0 pass0] echo_full    MAT=4.1258 tput= 610.18 e2e_p50=82225.4ms e2e_p95=104862.1ms itl_mean=1224.74ms itl_p95=1548.31ms fail=0
+[n=256 rate 0 pass1] echo_full    MAT=4.1471 tput= 625.06 e2e_p50=79124.8ms e2e_p95=102800.2ms itl_mean=1122.49ms itl_p95=1456.11ms fail=0
+[n=256 rate 0 pass1] entropy_v6   MAT=4.8835 tput= 704.40 e2e_p50=72324.1ms e2e_p95=90520.7ms itl_mean=1243.69ms itl_p95=1557.95ms fail=0
+[n=256 rate 0 pass2] entropy_v6   FAILED
+Traceback (most recent call last):
+  File "/home/ubuntu/projects/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1301, in _wrap_create_connection
+    sock = await aiohappyeyeballs.start_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/projects/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 124, in start_connection
+    raise first_exception
+  File "/home/ubuntu/projects/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 75, in start_connection
+    sock = await _connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/projects/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 210, in _connect_sock
+    await loop.sock_connect(sock, address)
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 651, in sock_connect
+    return await fut
+           ^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 691, in _sock_connect_cb
+    raise OSError(err, f'Connect call failed {address}')
+ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 30000)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/projects/Speculative_decode_Echo/scripts/diag_entropy_v6_llama31_gsm8k.py", line 217, in <module>
+    asyncio.run(main())
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/ubuntu/projects/Speculative_decode_Echo/scripts/diag_entropy_v6_llama31_gsm8k.py", line 176, in main
+    r = await measure(s, label, n, rate, MT, seed=seed)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/projects/Speculative_decode_Echo/scripts/diag_entropy_v6_llama31_gsm8k.py", line 148, in measure
+    await flush(s)
+  File "/home/ubuntu/projects/Speculative_decode_Echo/scripts/diag_entropy_v6_llama31_gsm8k.py", line 67, in flush
+    async with s.post("http://127.0.0.1:30000/flush_cache") as r:
+  File "/home/ubuntu/projects/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1693, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/projects/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 858, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/projects/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 812, in _connect_and_send_request
+    conn = await self._connector.connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/projects/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 657, in connect
+    proto = await self._create_connection(req, traces, timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/projects/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1242, in _create_connection
+    _, proto = await self._create_direct_connection(req, traces, timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/projects/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1620, in _create_direct_connection
+    raise last_exc
+  File "/home/ubuntu/projects/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1589, in _create_direct_connection
+    transp, proto = await self._wrap_create_connection(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/projects/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1324, in _wrap_create_connection
+    raise client_error(req.connection_key, exc) from exc
+aiohttp.client_exceptions.ClientConnectorError: Cannot connect to host 127.0.0.1:30000 ssl:default [Connect call failed ('127.0.0.1', 30000)]
