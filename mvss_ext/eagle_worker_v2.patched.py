@@ -102,6 +102,31 @@ def _tree_dump_write(rows):
     except Exception:
         pass
 
+# --- Per-decode-step wall-clock timing, for entropy_gate's h_cutoff
+# calibration (crossover h where measured speculative step time exceeds
+# measured normal/bypass step time -- see mvss_ext/sglang_budget_gate.py's
+# entropy_gate docstring). Wraps the SAME region every decode step already
+# executes in forward_batch_generation's else-branch (draft-or-trivial-
+# verify -> verify -> draft_extend), so the timing includes exactly what an
+# entropy_gate decision would be trading off, no more and no less. Requires
+# a CUDA sync at both ends (elapsed CPU wall time between async-launched GPU
+# kernels is meaningless otherwise) -- only paid when STEP_TIME_LOG=1.
+_step_time_log_on = _mvss_os.environ.get('STEP_TIME_LOG', '0') == '1'
+_step_time_log_path = _mvss_os.environ.get('STEP_TIME_LOG_PATH', '/home/ubuntu/sglang_work/step_time_log.jsonl')
+_step_time_log_fh = None
+
+
+def _step_time_log_write(row):
+    global _step_time_log_fh
+    try:
+        import json as _stj
+        if _step_time_log_fh is None:
+            _step_time_log_fh = open(_step_time_log_path, 'a')
+        _step_time_log_fh.write(_stj.dumps(row) + '\n')
+        _step_time_log_fh.flush()
+    except Exception:
+        pass
+
 def _budget_get_gate():
     """Budget-pool scheduler, hot-reloaded from a control file so policy arms
     can be switched inside one server process (cross-session machine drift is
@@ -1801,6 +1826,13 @@ class EAGLEWorkerV2(BaseSpecWorker):
                 return batch_output
         else:
             self.activate_step_by_batch(batch.seq_lens.shape[0])
+            # entropy_gate needs the gate's mode/should_bypass_speculation
+            # at THIS level (forward_batch_generation), not just inside
+            # EagleDraftWorker.draft_forward (which fetches its own copy at
+            # module scope, line ~815) -- draft_forward is never reached at
+            # all on a bypassed step, so its own gate fetch can't be relied
+            # on for the bypass decision itself.
+            _mvss_gate = _budget_get_gate()
 
             if batch.spec_info is None:
                 capture_mode = (
@@ -1819,9 +1851,77 @@ class EAGLEWorkerV2(BaseSpecWorker):
                     capture_hidden_mode=capture_mode,
                     vocab_size=self.target_worker.model_config.vocab_size,
                 )
-            if self.speculative_num_steps == 0:
-                # Drafting disabled (high batch size). _draft_extend below still
-                # runs, keeping draft KV warm for when the batch shrinks.
+            # h_mean at the point a bypass/gate decision would be made
+            # (before draft() runs), independent of gate mode. Two
+            # consumers: (1) STEP_TIME_LOG diagnostics below, unconditional
+            # on mode, for calibrating h_cutoff-style thresholds; (2)
+            # entropy_gate's actual should_bypass_speculation() decision,
+            # which needs this SAME value (not a separate computation) so
+            # the decision and the logged h always agree. Same computation
+            # entropy_v6/v8/v9/v10 already do inside draft_forward, hoisted
+            # up here since entropy_gate's bypass must be decided BEFORE
+            # draft() is ever called (the trivial-verify branch never
+            # reaches draft_forward at all, so draft_forward's own
+            # _batch_h_mean computation is unreachable on a bypassed step).
+            _step_h_mean = None
+            if (_step_time_log_on or _mvss_gate.mode == "entropy_gate") and not batch.forward_mode.is_idle():
+                _si = batch.spec_info
+                if _si is not None and getattr(_si, "topk_p", None) is not None and self.topk > 1:
+                    _stp = _si.topk_p.clamp_min(1e-30)
+                    _stp = _stp / _stp.sum(dim=-1, keepdim=True)
+                    _step_h_mean = float((-(_stp * _stp.log()).sum(dim=-1)).mean().item())
+            if _step_time_log_on:
+                torch.cuda.synchronize()
+                _step_t0 = time.perf_counter()
+
+            # entropy_gate: bypass SPECULATION ENTIRELY for this decode
+            # step when the batch looks too uncertain to amortize the
+            # draft+verify overhead (see should_bypass_speculation's
+            # docstring and entropy_gate_h_cutoff's calibration note in
+            # sglang_budget_gate.py). Deliberately NOT implemented as
+            # budget_depth=0 -- the tree-draft/verify machinery assumes at
+            # least one draft token and errors on an empty tree (spec
+            # §5's explicit warning) -- instead reuses the EXISTING
+            # speculative_num_steps==0 static-bypass code path
+            # (_build_trivial_verify_input), which already builds a
+            # correctly-shaped 1-token verify input and (unconditionally,
+            # a few lines below) still runs _draft_extend_for_decode
+            # afterward -- Strategy A (keep the drafter warm) for free,
+            # with zero new bypass-path code. Two real upstream SGLang
+            # bugs had to be fixed to make this reused path actually work
+            # at topk>1 (see verify()'s draft_token_num fix a few methods
+            # below) -- see this repo's git history for the fix.
+            #
+            # CORRECTNESS GUARD: _draft_extend_for_decode's select_index
+            # (a few methods below) indexes into a speculative_num_draft_
+            # tokens-wide KV block that only exists because a PRECEDING
+            # real draft() call allocated it (prepare_for_draft). A row
+            # fresh off prefill has NO such block yet -- prefill's own
+            # _draft_extend_for_prefill uses a different, 1-token-wide
+            # layout -- so bypassing on a row's first decode step causes an
+            # illegal CUDA memory access (confirmed empirically: crashed
+            # with exactly this error the first time this was tried without
+            # the guard). Track per-Req whether a real draft() has ever run
+            # for it (_entropy_gate_drafted, set below after a real draft()
+            # call) and require EVERY row in the current batch to have it
+            # before allowing a bypass -- decision granularity stays at the
+            # batch level (spec §5), so one fresh row anywhere in the batch
+            # forces a real draft() for the whole step, same as any other
+            # batch-level gate decision here.
+            _entropy_gate_all_drafted = all(
+                getattr(_r, "_entropy_gate_drafted", False) for _r in batch.reqs
+            )
+            _entropy_gate_bypass = (
+                _mvss_gate.mode == "entropy_gate"
+                and _entropy_gate_all_drafted
+                and _mvss_gate.should_bypass_speculation(_step_h_mean)
+            )
+
+            if self.speculative_num_steps == 0 or _entropy_gate_bypass:
+                # Drafting disabled (high batch size), OR entropy_gate
+                # decided this step's batch is too high-entropy to bother
+                # drafting. _draft_extend below still runs, keeping draft
+                # KV warm for when the batch shrinks / entropy drops.
                 verify_input = self._build_trivial_verify_input(batch)
             else:
                 with (
@@ -1833,6 +1933,9 @@ class EAGLEWorkerV2(BaseSpecWorker):
                     spec_stage_span("draft"),
                 ):
                     verify_input: EagleVerifyInput = self.draft_worker.draft(batch)
+                if _mvss_gate.mode == "entropy_gate":
+                    for _r in batch.reqs:
+                        _r._entropy_gate_drafted = True
             assert verify_input.is_verify_input()
             batch.spec_info = verify_input
             batch_output = self.verify(batch)
@@ -1905,6 +2008,35 @@ class EAGLEWorkerV2(BaseSpecWorker):
                     spec_stage_span("draft_extend"),
                 ):
                     self.draft_worker._draft_extend_for_decode(batch, batch_output)
+
+            if _step_time_log_on:
+                torch.cuda.synchronize()
+                _step_elapsed = time.perf_counter() - _step_t0
+                _step_accept_lens = (
+                    batch_output.accept_lens.tolist()
+                    if batch_output.accept_lens is not None
+                    else None
+                )
+                _step_mean_accept = (
+                    sum(_step_accept_lens) / len(_step_accept_lens)
+                    if _step_accept_lens
+                    else None
+                )
+                _step_time_log_write({
+                    "spec_steps": self.speculative_num_steps,
+                    "batch_size": int(batch.seq_lens.shape[0]),
+                    "h_mean": _step_h_mean,
+                    "elapsed_s": _step_elapsed,
+                    # mean accepted tokens PER ROW this step (includes the
+                    # bonus token, same convention as accept_lens elsewhere
+                    # in this file) -- needed to convert step wall-time into
+                    # a per-TOKEN or throughput metric for entropy_gate's
+                    # h_cutoff calibration, since a spec step always costs
+                    # more wall-clock than a bypass step but can produce
+                    # several accepted tokens per step where bypass produces
+                    # exactly 1.
+                    "mean_accept_len": _step_mean_accept,
+                })
 
             return batch_output
 
@@ -2190,6 +2322,24 @@ class EAGLEWorkerV2(BaseSpecWorker):
             dw._rebuild_topk1_chain_buffers()
 
     def verify(self, batch: ScheduleBatch):
+        # BUGFIX: run_eagle_verify's tree-path compaction
+        # (_compact_accept_to_front, eagle_worker_common.py:433-453) reshapes
+        # tensors as (bs, num_draft_tokens, ...), where num_draft_tokens MUST
+        # match the ACTUAL verify_input's tree size (draft_token_num), not
+        # this worker's static launch-time speculative_num_draft_tokens
+        # constant. Those two agree for every normal draft() call (steps>0),
+        # but diverge for _build_trivial_verify_input's steps==0 bypass
+        # (draft_token_num=1, e.g. vs speculative_num_draft_tokens=64) --
+        # passing the static constant there crashes with
+        # "RuntimeError: shape '[1, 64]' is invalid for input of size 1"
+        # the moment topk>1 triggers finalize_tree_path's compaction (topk==1
+        # skips it entirely, which is why this was never caught: single-chain
+        # decoding never exercises this branch). Reading draft_token_num off
+        # batch.spec_info (the actual EagleVerifyInput for THIS call) instead
+        # of the worker's static field fixes both the steps==0 case and any
+        # other future caller whose verify_input tree size doesn't match the
+        # launch-time constant (e.g. entropy_gate's per-step bypass).
+        verify_input: EagleVerifyInput = batch.spec_info
         return run_eagle_verify(
             batch,
             target_worker=self.target_worker,
@@ -2199,7 +2349,7 @@ class EAGLEWorkerV2(BaseSpecWorker):
             plan_stream_ctx=self.plan_stream_ctx,
             topk=self.topk,
             num_steps=self.speculative_num_steps,
-            num_draft_tokens=self.speculative_num_draft_tokens,
+            num_draft_tokens=verify_input.draft_token_num,
             device=self.device,
             metadata_ready_pre_pad=False,
             finalize_tree_path=True,

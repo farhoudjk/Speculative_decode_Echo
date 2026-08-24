@@ -462,6 +462,139 @@ class BudgetGate:
     entropy_v10_bd_low: float = 9.0   # batch_h_mean < entropy_v10_split
     entropy_v10_bd_high: float = 7.0  # batch_h_mean >= entropy_v10_split
 
+    # `entropy_gate`: superset of entropy_v6 -- SAME continuous
+    # batch_h_mean-scaled budget_depth (effective_budget_depth's
+    # entropy_v6/v7 branch handles entropy_gate too, unmodified, per
+    # explicit user instruction that entropy_gate differ from entropy_v6 by
+    # exactly one branch) PLUS a hard BYPASS above entropy_gate_h_cutoff:
+    # skip speculative decoding entirely for that decode step (single
+    # normal-decode step via the existing SGLang static-bypass mechanism,
+    # NOT budget_depth=0 -- see forward_batch_generation's entropy_gate
+    # branch for why: the spec tree/verify machinery assumes at least one
+    # draft token and errors on an empty tree).
+    #
+    # entropy_gate_h_cutoff is a BREAK-EVEN point (the h where spec's
+    # throughput drops below bypass's), a fundamentally different question
+    # from entropy_v6_h_ref (a centring/median constant) -- the two must
+    # NOT be conflated, and empirically are NOT the same number. Measured,
+    # not guessed: scripts/calibrate_entropy_gate_cutoff.py fired real
+    # traffic at n=16 (matching the observed-motivation batch size) under
+    # two separately-booted configs -- speculative_num_steps=8 (normal
+    # spec, this repo's default) and speculative_num_steps=0 +
+    # speculative_num_draft_tokens=1 (the existing SGLang static bypass,
+    # TWO REAL BUGS found and fixed to make this combination even run --
+    # see verify()'s draft_token_num fix and launch_server_llama31_spec0.sh
+    # -- turned out to be untested upstream at topk>1) -- logging per-
+    # DECODE-STEP (h_mean, elapsed_s, mean_accept_len) via STEP_TIME_LOG=1
+    # in both. Raw per-step wall time never crosses (a spec step always
+    # costs more wall-clock than a 1-token bypass step, at every h
+    # measured: 42-87ms spec vs a flat ~27ms bypass) -- the real trade-off
+    # is per-step THROUGHPUT (mean_accept_len / elapsed_s), since spec
+    # steps accept MULTIPLE tokens per step where bypass accepts exactly 1.
+    # bypass's measured throughput is ~h-independent (~36.4 tok/s flat,
+    # 2048 steps, n=16) while spec's throughput falls monotonically with h
+    # (from ~65-100 tok/s at low h down to ~25-35 tok/s at high h,
+    # 1034 steps) -- crossing below bypass's flat baseline at h~=1.77-1.87.
+    # 1.8222 (bin midpoint) is the calibrated default -- notably far above
+    # entropy_v6_h_ref=1.372 (Qwen3's median) or this model's own median,
+    # confirming h_cutoff and h_ref answer genuinely different questions as
+    # the spec anticipated. MODEL/WORKLOAD-SPECIFIC: recalibrate via the
+    # same script for any other model, topk, num_draft_tokens, or batch
+    # size regime.
+    entropy_gate_h_cutoff: float = 1.8222
+    # SAFETY DEFAULT -- KEEP FALSE. The live per-step bypass is BLOCKED by a
+    # confirmed, precisely-diagnosed but UNFIXED SGLang bug: a trivial-
+    # verify call (_build_trivial_verify_input, draft_token_num=1) that
+    # follows one or more REAL draft()/verify cycles for the same request
+    # crashes with an illegal CUDA memory access inside the TARGET model's
+    # own extend-attention Triton kernel (forward_extend ->
+    # extend_attention_fwd's _fwd_kernel, sglang/kernels/ops/attention/
+    # extend_attention.py) -- confirmed via CUDA_LAUNCH_BLOCKING=1 that this
+    # is the true fault site (an earlier trace pointing at
+    # fill_bonus_tokens_func was just where the ASYNC error surfaced, not
+    # where it occurred). Root cause is narrowed to a buffer/layout mismatch
+    # in custom_mask/positions/seq_lens_sum (_build_trivial_verify_input's
+    # manual construction, since cuda_graph_custom_mask is None with
+    # --disable-cuda-graph) that only manifests when the KV cache's actual
+    # occupied length reflects PRIOR REAL spec steps' variable accept_lens
+    # -- the STATIC speculative_num_steps==0 config (proven working this
+    # session, see launch_server_llama31_spec0.sh + this file's other two
+    # bugfixes) never hits this because EVERY step there is a trivial
+    # verify, so KV growth is always a predictable +1 and the mismatch
+    # never has a chance to appear. Pinning down the EXACT buffer requires
+    # reading extend_attention_fwd's Triton kernel indexing math against
+    # req_to_token_pool's real slot layout -- deliberately not attempted
+    # further this session (open-ended, no guaranteed small fix).
+    #
+    # Until that upstream gap is fixed, should_bypass_speculation() ALWAYS
+    # returns False regardless of entropy_gate_h_cutoff unless this flag is
+    # explicitly set True -- entropy_gate then behaves as a pure superset of
+    # entropy_v6 (identical continuous depth scaling, zero bypass), which IS
+    # fully correct and crash-free (verified: real draft()/verify() cycles
+    # under entropy_gate mode work fine end-to-end, see this file's git
+    # history). Flip to True only after the attention-kernel bug above is
+    # actually fixed and re-verified with the same live-toggle smoke test
+    # that caught this (switch modes mid-request at n=16, watch for the
+    # illegal-memory-access above).
+    entropy_gate_bypass_enabled: bool = False
+    # Strategy A (default, per explicit user instruction to implement this
+    # first): on a bypassed step, still run the draft-extend forward pass
+    # to absorb the target's hidden state and keep the draft model's KV
+    # cache warm/non-stale, at the cost of one extra draft-extend forward
+    # per bypassed step (~2ms per the spec's estimate). This is NOT new
+    # code -- forward_batch_generation's existing speculative_num_steps==0
+    # branch already does exactly this (the _draft_extend_for_decode call
+    # at the bottom is unconditional on how verify_input was built), and
+    # entropy_gate's bypass reuses that same unconditional call, so
+    # warm_drafter_on_bypass=True requires no special-casing in the worker
+    # -- it describes the ALREADY-CORRECT default behavior. Setting this
+    # False would mean building Strategy B (skip draft-extend on bypass,
+    # let draft KV go stale, accept a cold-recovery cost when re-entering
+    # SPEC) -- NOT IMPLEMENTED. SGLang's own
+    # SGLANG_SPEC_SKIP_ZERO_STEP_DRAFT_EXTEND env flag is the closest
+    # existing analog but is wired to the STATIC steps==0 config path, not
+    # to entropy_gate's per-step dynamic decision; wiring entropy_gate to
+    # honor False here (and hence Strategy B) is future work, only worth
+    # doing if profiling shows Strategy A's warm-keeping cost dominates
+    # (per the spec's own instruction: "Implement Strategy A first").
+    entropy_gate_warm_drafter_on_bypass: bool = True
+    # Hysteresis: if batch_h_mean oscillates around entropy_gate_h_cutoff,
+    # the SPEC/BYPASS mode would flap every decode step. Disabled by
+    # default (0 = no dwell requirement) per explicit user instruction
+    # ("Ship it disabled by default; enable if flapping is observed in
+    # logs.") -- NOT YET WIRED into the bypass decision itself (see
+    # should_bypass_speculation()'s docstring); this field exists so the
+    # knob is present in config/from_dict now, ready for a future pass that
+    # actually measures flapping frequency in the field-log data before
+    # deciding a dwell mechanism (min-steps-before-switch vs a dead-band of
+    # two separate on/off thresholds) is worth the added statefulness.
+    entropy_gate_bypass_dwell_steps: int = 0
+
+    def should_bypass_speculation(self, batch_h_mean: float | None) -> bool:
+        """`entropy_gate` only: True iff this decode step's batch_h_mean
+        exceeds entropy_gate_h_cutoff, i.e. speculative decoding should be
+        skipped for this step in favor of a plain single-token decode.
+
+        ALWAYS False unless entropy_gate_bypass_enabled=True -- see that
+        field's docstring for the confirmed, unfixed SGLang attention-
+        kernel crash this guards against. With the default False,
+        entropy_gate degrades to entropy_v6's exact continuous depth
+        scaling (fully correct, crash-free): a real, working mode today,
+        just without the bypass mechanism the spec ultimately asked for.
+
+        batch_h_mean=None (idle batch, or topk<=1) never bypasses -- same
+        "no signal, no action" convention entropy_v6/v8/v9/v10's
+        effective_budget_depth already uses.
+
+        entropy_gate_bypass_dwell_steps is NOT consulted here yet (see its
+        field docstring) -- this method is a stateless, one-shot check;
+        hysteresis would need the caller to track consecutive step counts,
+        deliberately left out of this first implementation.
+        """
+        if self.mode != "entropy_gate" or not self.entropy_gate_bypass_enabled or batch_h_mean is None:
+            return False
+        return batch_h_mean > self.entropy_gate_h_cutoff
+
     @classmethod
     def from_env(cls) -> "BudgetGate":
         return cls(
@@ -510,6 +643,10 @@ class BudgetGate:
             entropy_v10_split=float(d.get("entropy_v10_split", 1.5862)),
             entropy_v10_bd_low=float(d.get("entropy_v10_bd_low", 9.0)),
             entropy_v10_bd_high=float(d.get("entropy_v10_bd_high", 7.0)),
+            entropy_gate_h_cutoff=float(d.get("entropy_gate_h_cutoff", 1.8222)),
+            entropy_gate_bypass_enabled=bool(d.get("entropy_gate_bypass_enabled", False)),
+            entropy_gate_warm_drafter_on_bypass=bool(d.get("entropy_gate_warm_drafter_on_bypass", True)),
+            entropy_gate_bypass_dwell_steps=int(d.get("entropy_gate_bypass_dwell_steps", 0)),
         )
 
     def effective_budget_depth(self, kv_occupancy: float | None, batch_h_mean: float | None = None) -> float:
@@ -564,12 +701,17 @@ class BudgetGate:
                 frac = (kv_occupancy - self.kv_low) / (self.kv_high - self.kv_low)
                 scale = 1.0 - frac * (1.0 - self.depth_min_scale)
             return self.budget_depth * scale
-        if self.mode in ("entropy_v6", "entropy_v7") and batch_h_mean is not None:
+        if self.mode in ("entropy_v6", "entropy_v7", "entropy_gate") and batch_h_mean is not None:
             # entropy_v7 uses the IDENTICAL dynamic-budget formula as
             # entropy_v6 -- only its row-selection rule in select() differs
             # (entropy_v2's score/floor instead of echo_full's plain tau
             # threshold). Same h_ref/sensitivity/scale-bounds/reversed fields
             # are reused for both modes; there's no separate entropy_v7_h_ref.
+            # entropy_gate is likewise a pure SUPERSET of entropy_v6 here --
+            # identical scaling when NOT bypassed (see
+            # should_bypass_speculation(), consulted by the WORKER before
+            # this method is even called for a bypassed step -- see
+            # forward_batch_generation's entropy_gate branch).
             sign = -1.0 if self.entropy_v6_reversed else 1.0
             delta = sign * (self.entropy_v6_h_ref - batch_h_mean) * self.entropy_v6_sensitivity
             scale = 1.0 + delta  # non-reversed: H below ref -> deeper. reversed: H above ref -> deeper.
@@ -756,18 +898,22 @@ class BudgetGate:
             # collapse onto echo_full's behaviour the way priced_scaled_full
             # does.
             mask = confidence > (self.floor_scale * _tau_at(self.tau, depth))
-        elif self.mode in ("echo_full", "entropy_v3", "entropy_v6", "entropy_v8", "entropy_v10"):
-            # entropy_v3, entropy_v6, entropy_v8, and entropy_v10 all
-            # deliberately reuse echo_full's row-survival rule UNCHANGED --
-            # their own contribution happens elsewhere (entropy_v3:
-            # generation-time width narrowing, see narrow_width;
-            # entropy_v6/v8/v10: budget_depth itself is chosen/scaled by
-            # active-batch difficulty BEFORE this call, see
+        elif self.mode in ("echo_full", "entropy_v3", "entropy_v6", "entropy_v8", "entropy_v10", "entropy_gate"):
+            # entropy_v3, entropy_v6, entropy_v8, entropy_v10, and
+            # entropy_gate all deliberately reuse echo_full's row-survival
+            # rule UNCHANGED -- their own contribution happens elsewhere
+            # (entropy_v3: generation-time width narrowing, see
+            # narrow_width; entropy_v6/v8/v10/gate: budget_depth itself is
+            # chosen/scaled by active-batch difficulty BEFORE this call, see
             # effective_budget_depth -- by the time select() runs, max_rows
             # already reflects that choice, so the row-survival RULE here is
             # identical to echo_full's). Isolating each mode's new mechanism
             # to one variable: any measured difference vs echo_full is
-            # attributable to that mechanism alone.
+            # attributable to that mechanism alone. entropy_gate's OWN new
+            # mechanism -- the bypass decision -- happens even earlier, in
+            # the WORKER before select() is ever reached for a bypassed
+            # step (see forward_batch_generation), so this branch only ever
+            # runs for entropy_gate on a non-bypassed (SPEC) step.
             if depth in self.tau:
                 mask = confidence > self.tau[depth]
             else:
@@ -937,7 +1083,7 @@ class BudgetGate:
         # Equivalent selection: kept rows can never win the topk (they're
         # -inf), so the result is exactly the top-`slack` rows among the ones
         # tau_d cut, same as the index-gather version, at lower dispatch cost.
-        if self.mode in ("echo_full", "echo_dense", "priced_scaled_full", "entropy_v3", "entropy_v6", "entropy_v8", "entropy_v10") and kept < max_rows:
+        if self.mode in ("echo_full", "echo_dense", "priced_scaled_full", "entropy_v3", "entropy_v6", "entropy_v8", "entropy_v10", "entropy_gate") and kept < max_rows:
             slack = max_rows - kept
             revival_scores = confidence.masked_fill(mask, float("-inf"))
             revive_idx = torch.topk(revival_scores, min(slack, n)).indices
