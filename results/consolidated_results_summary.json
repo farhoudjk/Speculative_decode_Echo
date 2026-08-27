@@ -1,0 +1,1951 @@
+{
+  "llama": {
+    "label": "Llama-3.1-8B",
+    "subtitlePrefix": "Llama-3.1-8B-Instruct + EAGLE3",
+    "datasets": {
+      "humaneval": {
+        "label": "HumanEval",
+        "subtitle": "256 HumanEval prompts, max_new_tokens=64",
+        "batchSizes": [
+          "n1",
+          "n4",
+          "n8",
+          "n16",
+          "n20",
+          "n24",
+          "n32"
+        ],
+        "data": {
+          "n1": {
+            "nospec": {
+              "tput": 46.92,
+              "e2e": 1362.0,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 70.4,
+              "e2e": 924.2,
+              "mat": 3.354,
+              "util": 0.419
+            },
+            "echo_full_bd2": {
+              "tput": 69.96,
+              "e2e": 930.1,
+              "mat": 3.354,
+              "util": 1.677
+            },
+            "entropy_gate": {
+              "tput": 69.66,
+              "e2e": 926.1,
+              "mat": 2.769,
+              "util": 0.346
+            },
+            "entropy_gate_v4": {
+              "tput": 76.57,
+              "e2e": 844.1,
+              "mat": 3.176,
+              "util": 0.575
+            },
+            "entropy_gate_v5": {
+              "tput": 76.53,
+              "e2e": 840.4,
+              "mat": 2.612,
+              "util": 0.942
+            },
+            "entropy_gate_v6": {
+              "tput": 75.6,
+              "e2e": 851.8,
+              "mat": 2.707,
+              "util": 0.82
+            }
+          },
+          "n4": {
+            "nospec": {
+              "tput": 175.53,
+              "e2e": 1454.0,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 209.95,
+              "e2e": 1017.7,
+              "mat": 3.517,
+              "util": 0.44
+            },
+            "echo_full_bd2": {
+              "tput": 180.61,
+              "e2e": 1195.3,
+              "mat": 3.045,
+              "util": 1.522
+            },
+            "entropy_gate": {
+              "tput": 210.9,
+              "e2e": 1026.5,
+              "mat": 3.241,
+              "util": 0.405
+            },
+            "entropy_gate_v4": {
+              "tput": 223.78,
+              "e2e": 958.7,
+              "mat": 3.443,
+              "util": 0.526
+            },
+            "entropy_gate_v5": {
+              "tput": 244.35,
+              "e2e": 948.3,
+              "mat": 2.644,
+              "util": 0.944
+            },
+            "entropy_gate_v6": {
+              "tput": 233.78,
+              "e2e": 965.6,
+              "mat": 3.115,
+              "util": 0.647
+            }
+          },
+          "n8": {
+            "nospec": {
+              "tput": 338.58,
+              "e2e": 1504.8,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 329.27,
+              "e2e": 1349.6,
+              "mat": 3.483,
+              "util": 0.435
+            },
+            "echo_full_bd2": {
+              "tput": 279.28,
+              "e2e": 1645.2,
+              "mat": 2.864,
+              "util": 1.432
+            },
+            "entropy_gate": {
+              "tput": 327.0,
+              "e2e": 1349.2,
+              "mat": 3.417,
+              "util": 0.427
+            },
+            "entropy_gate_v4": {
+              "tput": 347.98,
+              "e2e": 1294.2,
+              "mat": 3.516,
+              "util": 0.477
+            },
+            "entropy_gate_v5": {
+              "tput": 414.12,
+              "e2e": 1106.5,
+              "mat": 2.82,
+              "util": 0.78
+            },
+            "entropy_gate_v6": {
+              "tput": 375.25,
+              "e2e": 1197.8,
+              "mat": 3.317,
+              "util": 0.553
+            }
+          },
+          "n16": {
+            "nospec": {
+              "tput": 636.96,
+              "e2e": 1593.4,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 402.22,
+              "e2e": 2182.5,
+              "mat": 3.445,
+              "util": 0.431
+            },
+            "echo_full_bd2": {
+              "tput": 332.99,
+              "e2e": 2770.4,
+              "mat": 2.72,
+              "util": 1.36
+            },
+            "entropy_gate": {
+              "tput": 402.78,
+              "e2e": 2187.0,
+              "mat": 3.429,
+              "util": 0.429
+            },
+            "entropy_gate_v4": {
+              "tput": 409.96,
+              "e2e": 2136.4,
+              "mat": 3.401,
+              "util": 0.485
+            },
+            "entropy_gate_v5": {
+              "tput": 682.46,
+              "e2e": 1295.6,
+              "mat": 2.55,
+              "util": 0.993
+            },
+            "entropy_gate_v6": {
+              "tput": 449.22,
+              "e2e": 1941.2,
+              "mat": 3.274,
+              "util": 0.549
+            }
+          },
+          "n20": {
+            "nospec": {
+              "tput": 732.52,
+              "e2e": 1730.3,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 424.76,
+              "e2e": 2634.7,
+              "mat": 3.47,
+              "util": 0.434
+            },
+            "echo_full_bd2": {
+              "tput": 347.94,
+              "e2e": 3340.7,
+              "mat": 2.709,
+              "util": 1.354
+            },
+            "entropy_gate": {
+              "tput": 424.41,
+              "e2e": 2644.7,
+              "mat": 3.454,
+              "util": 0.432
+            },
+            "entropy_gate_v4": {
+              "tput": 441.18,
+              "e2e": 2548.0,
+              "mat": 3.477,
+              "util": 0.48
+            },
+            "entropy_gate_v5": {
+              "tput": 727.89,
+              "e2e": 1523.0,
+              "mat": 2.537,
+              "util": 0.931
+            },
+            "entropy_gate_v6": {
+              "tput": 477.63,
+              "e2e": 2292.8,
+              "mat": 3.299,
+              "util": 0.544
+            }
+          },
+          "n24": {
+            "nospec": {
+              "tput": 857.25,
+              "e2e": 1771.3,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 429.4,
+              "e2e": 3074.6,
+              "mat": 3.45,
+              "util": 0.431
+            },
+            "echo_full_bd2": {
+              "tput": 357.94,
+              "e2e": 3913.9,
+              "mat": 2.696,
+              "util": 1.348
+            },
+            "entropy_gate": {
+              "tput": 432.71,
+              "e2e": 3082.4,
+              "mat": 3.444,
+              "util": 0.43
+            },
+            "entropy_gate_v4": {
+              "tput": 446.26,
+              "e2e": 2961.4,
+              "mat": 3.439,
+              "util": 0.49
+            },
+            "entropy_gate_v5": {
+              "tput": 800.72,
+              "e2e": 1646.3,
+              "mat": 2.575,
+              "util": 0.913
+            },
+            "entropy_gate_v6": {
+              "tput": 507.37,
+              "e2e": 2614.0,
+              "mat": 3.298,
+              "util": 0.569
+            }
+          },
+          "n32": {
+            "nospec": {
+              "tput": 1074.71,
+              "e2e": 1880.9,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 454.38,
+              "e2e": 3904.2,
+              "mat": 3.454,
+              "util": 0.432
+            },
+            "echo_full_bd2": {
+              "tput": 377.91,
+              "e2e": 4940.0,
+              "mat": 2.675,
+              "util": 1.337
+            },
+            "entropy_gate": {
+              "tput": 456.37,
+              "e2e": 3921.9,
+              "mat": 3.441,
+              "util": 0.43
+            },
+            "entropy_gate_v4": {
+              "tput": 475.46,
+              "e2e": 3785.2,
+              "mat": 3.462,
+              "util": 0.522
+            },
+            "entropy_gate_v5": {
+              "tput": 860.03,
+              "e2e": 2011.6,
+              "mat": 2.545,
+              "util": 0.947
+            },
+            "entropy_gate_v6": {
+              "tput": 533.56,
+              "e2e": 3270.3,
+              "mat": 3.279,
+              "util": 0.575
+            }
+          }
+        }
+      },
+      "gsm8k": {
+        "label": "GSM8K",
+        "subtitle": "256 GSM8K prompts, max_new_tokens=256 (longer chain-of-thought answers)",
+        "batchSizes": [
+          "n1",
+          "n4",
+          "n8",
+          "n16",
+          "n20",
+          "n24",
+          "n32"
+        ],
+        "data": {
+          "n1": {
+            "nospec": {
+              "tput": 47.25,
+              "e2e": 5416.0,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 130.5,
+              "e2e": 1991.2,
+              "mat": 5.932,
+              "util": 0.742
+            },
+            "echo_full_bd2": {
+              "tput": 129.67,
+              "e2e": 2004.1,
+              "mat": 5.932,
+              "util": 2.966
+            },
+            "entropy_gate": {
+              "tput": 126.99,
+              "e2e": 2049.4,
+              "mat": 5.203,
+              "util": 0.65
+            },
+            "entropy_gate_v4": {
+              "tput": 137.86,
+              "e2e": 1880.0,
+              "mat": 5.814,
+              "util": 0.88
+            },
+            "entropy_gate_v5": {
+              "tput": 121.84,
+              "e2e": 2135.0,
+              "mat": 4.484,
+              "util": 1.004
+            },
+            "entropy_gate_v6": {
+              "tput": 122.25,
+              "e2e": 2125.0,
+              "mat": 4.44,
+              "util": 1.033
+            }
+          },
+          "n4": {
+            "nospec": {
+              "tput": 177.4,
+              "e2e": 5691.4,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 369.04,
+              "e2e": 2419.9,
+              "mat": 5.545,
+              "util": 0.693
+            },
+            "echo_full_bd2": {
+              "tput": 265.29,
+              "e2e": 3525.6,
+              "mat": 3.96,
+              "util": 1.98
+            },
+            "entropy_gate": {
+              "tput": 367.64,
+              "e2e": 2437.4,
+              "mat": 5.163,
+              "util": 0.645
+            },
+            "entropy_gate_v4": {
+              "tput": 380.4,
+              "e2e": 2387.8,
+              "mat": 5.365,
+              "util": 0.759
+            },
+            "entropy_gate_v5": {
+              "tput": 382.57,
+              "e2e": 2382.3,
+              "mat": 4.955,
+              "util": 0.841
+            },
+            "entropy_gate_v6": {
+              "tput": 384.33,
+              "e2e": 2403.7,
+              "mat": 4.982,
+              "util": 0.836
+            }
+          },
+          "n8": {
+            "nospec": {
+              "tput": 352.16,
+              "e2e": 5769.2,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 546.72,
+              "e2e": 3134.3,
+              "mat": 5.394,
+              "util": 0.674
+            },
+            "echo_full_bd2": {
+              "tput": 366.54,
+              "e2e": 5091.8,
+              "mat": 3.403,
+              "util": 1.702
+            },
+            "entropy_gate": {
+              "tput": 553.95,
+              "e2e": 3051.7,
+              "mat": 5.085,
+              "util": 0.636
+            },
+            "entropy_gate_v4": {
+              "tput": 559.02,
+              "e2e": 2981.3,
+              "mat": 5.315,
+              "util": 0.741
+            },
+            "entropy_gate_v5": {
+              "tput": 568.5,
+              "e2e": 2933.2,
+              "mat": 4.855,
+              "util": 0.845
+            },
+            "entropy_gate_v6": {
+              "tput": 569.97,
+              "e2e": 2970.2,
+              "mat": 5.045,
+              "util": 0.806
+            }
+          },
+          "n16": {
+            "nospec": {
+              "tput": 686.28,
+              "e2e": 5914.9,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 661.8,
+              "e2e": 5103.2,
+              "mat": 5.317,
+              "util": 0.665
+            },
+            "echo_full_bd2": {
+              "tput": 423.19,
+              "e2e": 8959.5,
+              "mat": 3.127,
+              "util": 1.563
+            },
+            "entropy_gate": {
+              "tput": 693.17,
+              "e2e": 4909.7,
+              "mat": 5.128,
+              "util": 0.641
+            },
+            "entropy_gate_v4": {
+              "tput": 717.73,
+              "e2e": 4776.0,
+              "mat": 5.331,
+              "util": 0.725
+            },
+            "entropy_gate_v5": {
+              "tput": 769.23,
+              "e2e": 4444.9,
+              "mat": 4.876,
+              "util": 0.838
+            },
+            "entropy_gate_v6": {
+              "tput": 721.06,
+              "e2e": 4677.2,
+              "mat": 5.105,
+              "util": 0.791
+            }
+          },
+          "n20": {
+            "nospec": {
+              "tput": 796.84,
+              "e2e": 6349.7,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 708.81,
+              "e2e": 6131.2,
+              "mat": 5.326,
+              "util": 0.666
+            },
+            "echo_full_bd2": {
+              "tput": 435.75,
+              "e2e": 11022.6,
+              "mat": 3.054,
+              "util": 1.527
+            },
+            "entropy_gate": {
+              "tput": 735.57,
+              "e2e": 5903.0,
+              "mat": 5.115,
+              "util": 0.639
+            },
+            "entropy_gate_v4": {
+              "tput": 761.04,
+              "e2e": 5786.8,
+              "mat": 5.328,
+              "util": 0.739
+            },
+            "entropy_gate_v5": {
+              "tput": 802.39,
+              "e2e": 5421.4,
+              "mat": 4.855,
+              "util": 0.814
+            },
+            "entropy_gate_v6": {
+              "tput": 760.6,
+              "e2e": 5677.4,
+              "mat": 5.125,
+              "util": 0.783
+            }
+          },
+          "n24": {
+            "nospec": {
+              "tput": 952.24,
+              "e2e": 6392.8,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 741.69,
+              "e2e": 7112.6,
+              "mat": 5.374,
+              "util": 0.672
+            },
+            "echo_full_bd2": {
+              "tput": 444.59,
+              "e2e": 12921.3,
+              "mat": 3.006,
+              "util": 1.503
+            },
+            "entropy_gate": {
+              "tput": 769.01,
+              "e2e": 6792.1,
+              "mat": 5.15,
+              "util": 0.644
+            },
+            "entropy_gate_v4": {
+              "tput": 798.5,
+              "e2e": 6696.6,
+              "mat": 5.339,
+              "util": 0.732
+            },
+            "entropy_gate_v5": {
+              "tput": 870.67,
+              "e2e": 6141.0,
+              "mat": 4.893,
+              "util": 0.827
+            },
+            "entropy_gate_v6": {
+              "tput": 824.29,
+              "e2e": 6479.9,
+              "mat": 5.204,
+              "util": 0.758
+            }
+          },
+          "n32": {
+            "nospec": {
+              "tput": 1239.01,
+              "e2e": 6531.7,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 799.73,
+              "e2e": 9023.0,
+              "mat": 5.401,
+              "util": 0.675
+            },
+            "echo_full_bd2": {
+              "tput": 470.04,
+              "e2e": 16662.4,
+              "mat": 2.969,
+              "util": 1.484
+            },
+            "entropy_gate": {
+              "tput": 812.92,
+              "e2e": 8597.0,
+              "mat": 5.151,
+              "util": 0.644
+            },
+            "entropy_gate_v4": {
+              "tput": 848.55,
+              "e2e": 8411.6,
+              "mat": 5.333,
+              "util": 0.736
+            },
+            "entropy_gate_v5": {
+              "tput": 910.02,
+              "e2e": 7743.8,
+              "mat": 4.888,
+              "util": 0.846
+            },
+            "entropy_gate_v6": {
+              "tput": 844.72,
+              "e2e": 8276.2,
+              "mat": 5.142,
+              "util": 0.816
+            }
+          }
+        }
+      },
+      "alpaca": {
+        "label": "Alpaca",
+        "subtitle": "256 Alpaca instruction-following prompts, max_new_tokens=256",
+        "batchSizes": [
+          "n1",
+          "n4",
+          "n8",
+          "n16",
+          "n20",
+          "n24",
+          "n32"
+        ],
+        "data": {
+          "n1": {
+            "nospec": {
+              "tput": 47.26,
+              "e2e": 5415.0,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 55.45,
+              "e2e": 4707.2,
+              "mat": 2.445,
+              "util": 0.306
+            },
+            "echo_full_bd2": {
+              "tput": 55.08,
+              "e2e": 4739.4,
+              "mat": 2.445,
+              "util": 1.222
+            },
+            "entropy_gate": {
+              "tput": 59.12,
+              "e2e": 4402.0,
+              "mat": 1.972,
+              "util": 0.246
+            },
+            "entropy_gate_v4": {
+              "tput": 67.19,
+              "e2e": 3900.4,
+              "mat": 2.4,
+              "util": 0.55
+            },
+            "entropy_gate_v5": {
+              "tput": 68.7,
+              "e2e": 3770.2,
+              "mat": 2.107,
+              "util": 0.919
+            },
+            "entropy_gate_v6": {
+              "tput": 67.88,
+              "e2e": 3816.9,
+              "mat": 2.162,
+              "util": 0.766
+            }
+          },
+          "n4": {
+            "nospec": {
+              "tput": 178.64,
+              "e2e": 5675.5,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 170.65,
+              "e2e": 5163.5,
+              "mat": 2.618,
+              "util": 0.327
+            },
+            "echo_full_bd2": {
+              "tput": 158.99,
+              "e2e": 5724.4,
+              "mat": 2.404,
+              "util": 1.202
+            },
+            "entropy_gate": {
+              "tput": 170.37,
+              "e2e": 5304.5,
+              "mat": 1.868,
+              "util": 0.233
+            },
+            "entropy_gate_v4": {
+              "tput": 193.42,
+              "e2e": 4486.7,
+              "mat": 2.357,
+              "util": 0.509
+            },
+            "entropy_gate_v5": {
+              "tput": 216.84,
+              "e2e": 4216.5,
+              "mat": 2.043,
+              "util": 1.0
+            },
+            "entropy_gate_v6": {
+              "tput": 209.82,
+              "e2e": 4286.6,
+              "mat": 2.192,
+              "util": 0.731
+            }
+          },
+          "n8": {
+            "nospec": {
+              "tput": 354.59,
+              "e2e": 5733.0,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 267.61,
+              "e2e": 6360.5,
+              "mat": 2.617,
+              "util": 0.327
+            },
+            "echo_full_bd2": {
+              "tput": 251.76,
+              "e2e": 7247.6,
+              "mat": 2.392,
+              "util": 1.196
+            },
+            "entropy_gate": {
+              "tput": 289.83,
+              "e2e": 6067.4,
+              "mat": 1.882,
+              "util": 0.235
+            },
+            "entropy_gate_v4": {
+              "tput": 335.7,
+              "e2e": 5120.4,
+              "mat": 2.437,
+              "util": 0.517
+            },
+            "entropy_gate_v5": {
+              "tput": 405.84,
+              "e2e": 4428.4,
+              "mat": 2.074,
+              "util": 1.035
+            },
+            "entropy_gate_v6": {
+              "tput": 372.39,
+              "e2e": 4647.1,
+              "mat": 2.232,
+              "util": 0.754
+            }
+          },
+          "n16": {
+            "nospec": {
+              "tput": 695.6,
+              "e2e": 5834.8,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 339.62,
+              "e2e": 10166.8,
+              "mat": 2.618,
+              "util": 0.327
+            },
+            "echo_full_bd2": {
+              "tput": 309.62,
+              "e2e": 11788.6,
+              "mat": 2.323,
+              "util": 1.162
+            },
+            "entropy_gate": {
+              "tput": 420.49,
+              "e2e": 8460.3,
+              "mat": 1.863,
+              "util": 0.233
+            },
+            "entropy_gate_v4": {
+              "tput": 482.13,
+              "e2e": 7082.3,
+              "mat": 2.416,
+              "util": 0.52
+            },
+            "entropy_gate_v5": {
+              "tput": 702.12,
+              "e2e": 4931.9,
+              "mat": 2.086,
+              "util": 1.039
+            },
+            "entropy_gate_v6": {
+              "tput": 577.94,
+              "e2e": 5972.8,
+              "mat": 2.241,
+              "util": 0.716
+            }
+          },
+          "n20": {
+            "nospec": {
+              "tput": 812.18,
+              "e2e": 6243.9,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 352.96,
+              "e2e": 12219.9,
+              "mat": 2.627,
+              "util": 0.328
+            },
+            "echo_full_bd2": {
+              "tput": 321.56,
+              "e2e": 14173.6,
+              "mat": 2.308,
+              "util": 1.154
+            },
+            "entropy_gate": {
+              "tput": 455.76,
+              "e2e": 9739.3,
+              "mat": 1.822,
+              "util": 0.228
+            },
+            "entropy_gate_v4": {
+              "tput": 495.97,
+              "e2e": 8714.8,
+              "mat": 2.396,
+              "util": 0.5
+            },
+            "entropy_gate_v5": {
+              "tput": 774.95,
+              "e2e": 5502.8,
+              "mat": 2.08,
+              "util": 1.04
+            },
+            "entropy_gate_v6": {
+              "tput": 606.66,
+              "e2e": 7110.1,
+              "mat": 2.261,
+              "util": 0.696
+            }
+          },
+          "n24": {
+            "nospec": {
+              "tput": 975.56,
+              "e2e": 6263.4,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 370.89,
+              "e2e": 14263.9,
+              "mat": 2.638,
+              "util": 0.33
+            },
+            "echo_full_bd2": {
+              "tput": 327.83,
+              "e2e": 16831.0,
+              "mat": 2.264,
+              "util": 1.132
+            },
+            "entropy_gate": {
+              "tput": 481.58,
+              "e2e": 11133.1,
+              "mat": 1.854,
+              "util": 0.232
+            },
+            "entropy_gate_v4": {
+              "tput": 529.39,
+              "e2e": 9737.7,
+              "mat": 2.395,
+              "util": 0.5
+            },
+            "entropy_gate_v5": {
+              "tput": 884.32,
+              "e2e": 5832.6,
+              "mat": 2.066,
+              "util": 1.029
+            },
+            "entropy_gate_v6": {
+              "tput": 670.21,
+              "e2e": 7775.9,
+              "mat": 2.224,
+              "util": 0.707
+            }
+          },
+          "n32": {
+            "nospec": {
+              "tput": 1280.33,
+              "e2e": 6357.6,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 388.03,
+              "e2e": null,
+              "mat": 2.608,
+              "util": 0.326
+            },
+            "echo_full_bd2": {
+              "tput": 352.07,
+              "e2e": null,
+              "mat": 2.231,
+              "util": 1.115
+            },
+            "entropy_gate": {
+              "tput": 535.44,
+              "e2e": null,
+              "mat": 1.863,
+              "util": 0.233
+            },
+            "entropy_gate_v4": {
+              "tput": 558.19,
+              "e2e": null,
+              "mat": 2.421,
+              "util": 0.481
+            },
+            "entropy_gate_v5": {
+              "tput": 1007.98,
+              "e2e": null,
+              "mat": 2.076,
+              "util": 1.038
+            },
+            "entropy_gate_v6": {
+              "tput": 783.26,
+              "e2e": null,
+              "mat": 2.243,
+              "util": 0.692
+            }
+          }
+        }
+      }
+    }
+  },
+  "qwen": {
+    "label": "Qwen3-8B",
+    "subtitlePrefix": "Qwen3-8B + EAGLE3",
+    "datasets": {
+      "humaneval": {
+        "label": "HumanEval",
+        "subtitle": "256 HumanEval prompts, max_new_tokens=64",
+        "batchSizes": [
+          "n1",
+          "n4",
+          "n8",
+          "n16",
+          "n20",
+          "n24",
+          "n32"
+        ],
+        "data": {
+          "n1": {
+            "nospec": {
+              "tput": 45.32,
+              "e2e": 1410.2,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 61.58,
+              "e2e": 1066.9,
+              "mat": 2.94,
+              "util": 0.368
+            },
+            "echo_full_bd2": {
+              "tput": 61.23,
+              "e2e": 1073.3,
+              "mat": 2.94,
+              "util": 1.47
+            },
+            "entropy_gate": {
+              "tput": 62.5,
+              "e2e": 1051.9,
+              "mat": 2.704,
+              "util": 0.338
+            },
+            "entropy_gate_v4": {
+              "tput": 66.15,
+              "e2e": 989.9,
+              "mat": 2.896,
+              "util": 0.465
+            },
+            "entropy_gate_v5": {
+              "tput": 68.85,
+              "e2e": 941.3,
+              "mat": 2.493,
+              "util": 0.825
+            },
+            "entropy_gate_v6": {
+              "tput": 68.36,
+              "e2e": 954.4,
+              "mat": 2.653,
+              "util": 0.659
+            }
+          },
+          "n4": {
+            "nospec": {
+              "tput": 167.3,
+              "e2e": 1525.3,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 188.92,
+              "e2e": 1205.6,
+              "mat": 3.054,
+              "util": 0.382
+            },
+            "echo_full_bd2": {
+              "tput": 166.63,
+              "e2e": 1402.6,
+              "mat": 2.68,
+              "util": 1.34
+            },
+            "entropy_gate": {
+              "tput": 189.52,
+              "e2e": 1210.3,
+              "mat": 3.0,
+              "util": 0.375
+            },
+            "entropy_gate_v4": {
+              "tput": 187.64,
+              "e2e": 1188.8,
+              "mat": 2.994,
+              "util": 0.406
+            },
+            "entropy_gate_v5": {
+              "tput": 222.98,
+              "e2e": 1049.4,
+              "mat": 2.419,
+              "util": 0.973
+            },
+            "entropy_gate_v6": {
+              "tput": 202.94,
+              "e2e": 1127.1,
+              "mat": 2.772,
+              "util": 0.535
+            }
+          },
+          "n8": {
+            "nospec": {
+              "tput": 322.89,
+              "e2e": 1577.9,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 298.59,
+              "e2e": 1445.3,
+              "mat": 3.135,
+              "util": 0.392
+            },
+            "echo_full_bd2": {
+              "tput": 267.0,
+              "e2e": 1690.2,
+              "mat": 2.688,
+              "util": 1.344
+            },
+            "entropy_gate": {
+              "tput": 299.41,
+              "e2e": 1447.6,
+              "mat": 3.122,
+              "util": 0.39
+            },
+            "entropy_gate_v4": {
+              "tput": 304.87,
+              "e2e": 1415.5,
+              "mat": 3.153,
+              "util": 0.415
+            },
+            "entropy_gate_v5": {
+              "tput": 374.98,
+              "e2e": 1190.8,
+              "mat": 2.623,
+              "util": 0.903
+            },
+            "entropy_gate_v6": {
+              "tput": 316.65,
+              "e2e": 1376.4,
+              "mat": 3.043,
+              "util": 0.456
+            }
+          },
+          "n16": {
+            "nospec": {
+              "tput": 608.05,
+              "e2e": 1671.0,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 376.67,
+              "e2e": 2364.5,
+              "mat": 3.199,
+              "util": 0.4
+            },
+            "echo_full_bd2": {
+              "tput": 320.34,
+              "e2e": 2914.3,
+              "mat": 2.611,
+              "util": 1.306
+            },
+            "entropy_gate": {
+              "tput": 375.97,
+              "e2e": 2367.7,
+              "mat": 3.185,
+              "util": 0.398
+            },
+            "entropy_gate_v4": {
+              "tput": 384.76,
+              "e2e": 2297.6,
+              "mat": 3.195,
+              "util": 0.423
+            },
+            "entropy_gate_v5": {
+              "tput": 684.21,
+              "e2e": 1293.4,
+              "mat": 2.431,
+              "util": 1.165
+            },
+            "entropy_gate_v6": {
+              "tput": 416.25,
+              "e2e": 2139.6,
+              "mat": 3.041,
+              "util": 0.478
+            }
+          },
+          "n20": {
+            "nospec": {
+              "tput": 718.93,
+              "e2e": 1763.4,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 388.26,
+              "e2e": 2880.6,
+              "mat": 3.203,
+              "util": 0.4
+            },
+            "echo_full_bd2": {
+              "tput": 333.17,
+              "e2e": 3511.6,
+              "mat": 2.599,
+              "util": 1.3
+            },
+            "entropy_gate": {
+              "tput": 388.94,
+              "e2e": 2872.9,
+              "mat": 3.194,
+              "util": 0.399
+            },
+            "entropy_gate_v4": {
+              "tput": 396.93,
+              "e2e": 2797.7,
+              "mat": 3.19,
+              "util": 0.416
+            },
+            "entropy_gate_v5": {
+              "tput": 692.28,
+              "e2e": 1639.2,
+              "mat": 2.497,
+              "util": 1.085
+            },
+            "entropy_gate_v6": {
+              "tput": 425.86,
+              "e2e": 2613.8,
+              "mat": 3.065,
+              "util": 0.464
+            }
+          },
+          "n24": {
+            "nospec": {
+              "tput": 841.45,
+              "e2e": 1806.0,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 400.3,
+              "e2e": 3346.4,
+              "mat": 3.195,
+              "util": 0.399
+            },
+            "echo_full_bd2": {
+              "tput": 340.15,
+              "e2e": 4142.4,
+              "mat": 2.574,
+              "util": 1.287
+            },
+            "entropy_gate": {
+              "tput": 400.56,
+              "e2e": 3341.1,
+              "mat": 3.191,
+              "util": 0.399
+            },
+            "entropy_gate_v4": {
+              "tput": 407.34,
+              "e2e": 3276.1,
+              "mat": 3.188,
+              "util": 0.416
+            },
+            "entropy_gate_v5": {
+              "tput": 814.84,
+              "e2e": 1633.5,
+              "mat": 2.415,
+              "util": 1.163
+            },
+            "entropy_gate_v6": {
+              "tput": 438.79,
+              "e2e": 3039.5,
+              "mat": 3.064,
+              "util": 0.46
+            }
+          },
+          "n32": {
+            "nospec": {
+              "tput": 1045.1,
+              "e2e": 1937.0,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 430.48,
+              "e2e": 4205.8,
+              "mat": 3.207,
+              "util": 0.401
+            },
+            "echo_full_bd2": {
+              "tput": 366.55,
+              "e2e": 5166.9,
+              "mat": 2.571,
+              "util": 1.286
+            },
+            "entropy_gate": {
+              "tput": 431.57,
+              "e2e": 4211.1,
+              "mat": 3.206,
+              "util": 0.401
+            },
+            "entropy_gate_v4": {
+              "tput": 437.57,
+              "e2e": 4102.5,
+              "mat": 3.179,
+              "util": 0.408
+            },
+            "entropy_gate_v5": {
+              "tput": 943.63,
+              "e2e": 1884.0,
+              "mat": 2.417,
+              "util": 1.197
+            },
+            "entropy_gate_v6": {
+              "tput": 492.04,
+              "e2e": 3613.7,
+              "mat": 3.008,
+              "util": 0.465
+            }
+          }
+        }
+      },
+      "gsm8k": {
+        "label": "GSM8K",
+        "subtitle": "256 GSM8K prompts, max_new_tokens=256 (longer chain-of-thought answers)",
+        "batchSizes": [
+          "n1",
+          "n4",
+          "n8",
+          "n16",
+          "n20",
+          "n24"
+        ],
+        "data": {
+          "n1": {
+            "nospec": {
+              "tput": 46.1,
+              "e2e": 5550.6,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 84.84,
+              "e2e": 2942.4,
+              "mat": 3.846,
+              "util": 0.481
+            },
+            "echo_full_bd2": {
+              "tput": 84.29,
+              "e2e": 2961.5,
+              "mat": 3.846,
+              "util": 1.923
+            },
+            "entropy_gate": {
+              "tput": 80.52,
+              "e2e": 3114.1,
+              "mat": 3.351,
+              "util": 0.419
+            },
+            "entropy_gate_v4": {
+              "tput": 88.48,
+              "e2e": 2813.3,
+              "mat": 3.747,
+              "util": 0.563
+            },
+            "entropy_gate_v5": {
+              "tput": 86.78,
+              "e2e": 2967.0,
+              "mat": 3.099,
+              "util": 0.831
+            },
+            "entropy_gate_v6": {
+              "tput": 86.19,
+              "e2e": 2939.7,
+              "mat": 3.232,
+              "util": 0.727
+            }
+          },
+          "n4": {
+            "nospec": {
+              "tput": 169.84,
+              "e2e": 5975.7,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 260.39,
+              "e2e": 3547.8,
+              "mat": 3.805,
+              "util": 0.476
+            },
+            "echo_full_bd2": {
+              "tput": 215.72,
+              "e2e": 4343.8,
+              "mat": 3.19,
+              "util": 1.595
+            },
+            "entropy_gate": {
+              "tput": 256.65,
+              "e2e": 3573.7,
+              "mat": 3.713,
+              "util": 0.464
+            },
+            "entropy_gate_v4": {
+              "tput": 262.04,
+              "e2e": 3557.5,
+              "mat": 3.735,
+              "util": 0.488
+            },
+            "entropy_gate_v5": {
+              "tput": 276.19,
+              "e2e": 3418.8,
+              "mat": 3.341,
+              "util": 0.637
+            },
+            "entropy_gate_v6": {
+              "tput": 269.72,
+              "e2e": 3437.2,
+              "mat": 3.547,
+              "util": 0.57
+            }
+          },
+          "n8": {
+            "nospec": {
+              "tput": 337.69,
+              "e2e": 6056.8,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 411.08,
+              "e2e": 4531.7,
+              "mat": 3.73,
+              "util": 0.466
+            },
+            "echo_full_bd2": {
+              "tput": 335.27,
+              "e2e": 5770.2,
+              "mat": 2.987,
+              "util": 1.494
+            },
+            "entropy_gate": {
+              "tput": 413.4,
+              "e2e": 4533.2,
+              "mat": 3.711,
+              "util": 0.464
+            },
+            "entropy_gate_v4": {
+              "tput": 424.68,
+              "e2e": 4495.8,
+              "mat": 3.744,
+              "util": 0.478
+            },
+            "entropy_gate_v5": {
+              "tput": 446.96,
+              "e2e": 4200.2,
+              "mat": 3.353,
+              "util": 0.599
+            },
+            "entropy_gate_v6": {
+              "tput": 438.73,
+              "e2e": 4378.8,
+              "mat": 3.624,
+              "util": 0.515
+            }
+          },
+          "n16": {
+            "nospec": {
+              "tput": 656.99,
+              "e2e": 6218.0,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 493.04,
+              "e2e": 7572.2,
+              "mat": 3.737,
+              "util": 0.467
+            },
+            "echo_full_bd2": {
+              "tput": 388.73,
+              "e2e": 9973.8,
+              "mat": 2.86,
+              "util": 1.43
+            },
+            "entropy_gate": {
+              "tput": 492.4,
+              "e2e": 7598.7,
+              "mat": 3.719,
+              "util": 0.465
+            },
+            "entropy_gate_v4": {
+              "tput": 495.57,
+              "e2e": 7552.6,
+              "mat": 3.699,
+              "util": 0.478
+            },
+            "entropy_gate_v5": {
+              "tput": 607.4,
+              "e2e": 6153.5,
+              "mat": 3.236,
+              "util": 0.619
+            },
+            "entropy_gate_v6": {
+              "tput": 513.52,
+              "e2e": 7275.9,
+              "mat": 3.647,
+              "util": 0.507
+            }
+          },
+          "n20": {
+            "nospec": {
+              "tput": 787.86,
+              "e2e": 6470.2,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 507.71,
+              "e2e": 9351.8,
+              "mat": 3.708,
+              "util": 0.463
+            },
+            "echo_full_bd2": {
+              "tput": 400.03,
+              "e2e": 12242.3,
+              "mat": 2.832,
+              "util": 1.416
+            },
+            "entropy_gate": {
+              "tput": 508.24,
+              "e2e": 9358.6,
+              "mat": 3.703,
+              "util": 0.463
+            },
+            "entropy_gate_v4": {
+              "tput": 510.95,
+              "e2e": 9278.6,
+              "mat": 3.702,
+              "util": 0.479
+            },
+            "entropy_gate_v5": {
+              "tput": 636.1,
+              "e2e": 7430.3,
+              "mat": 3.205,
+              "util": 0.627
+            },
+            "entropy_gate_v6": {
+              "tput": 529.27,
+              "e2e": 8920.4,
+              "mat": 3.63,
+              "util": 0.507
+            }
+          },
+          "n24": {
+            "nospec": {
+              "tput": 939.75,
+              "e2e": 6510.3,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 521.42,
+              "e2e": 10915.6,
+              "mat": 3.698,
+              "util": 0.462
+            },
+            "echo_full_bd2": {
+              "tput": 410.14,
+              "e2e": 14385.8,
+              "mat": 2.813,
+              "util": 1.407
+            },
+            "entropy_gate": {
+              "tput": 521.28,
+              "e2e": 10930.9,
+              "mat": 3.695,
+              "util": 0.462
+            },
+            "entropy_gate_v4": {
+              "tput": 537.33,
+              "e2e": 10756.4,
+              "mat": 3.74,
+              "util": 0.476
+            },
+            "entropy_gate_v5": {
+              "tput": 677.06,
+              "e2e": 8397.5,
+              "mat": 3.224,
+              "util": 0.616
+            },
+            "entropy_gate_v6": {
+              "tput": 553.35,
+              "e2e": 10299.2,
+              "mat": 3.656,
+              "util": 0.509
+            }
+          },
+          "n32": {
+            "nospec": {
+              "tput": 1207.0,
+              "e2e": 6750.0,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 554.51,
+              "e2e": 13744.5,
+              "mat": 3.699,
+              "util": 0.462
+            },
+            "echo_full_bd2": {
+              "tput": 437.87,
+              "e2e": 18051.1,
+              "mat": 2.791,
+              "util": 1.395
+            },
+            "entropy_gate": {
+              "tput": 553.88,
+              "e2e": 13790.0,
+              "mat": 3.696,
+              "util": 0.462
+            },
+            "entropy_gate_v4": {
+              "tput": 569.03,
+              "e2e": 13471.1,
+              "mat": 3.738,
+              "util": 0.474
+            },
+            "entropy_gate_v5": {
+              "tput": 753.15,
+              "e2e": 10106.8,
+              "mat": 3.182,
+              "util": 0.635
+            },
+            "entropy_gate_v6": {
+              "tput": 586.89,
+              "e2e": 12866.2,
+              "mat": 3.666,
+              "util": 0.51
+            }
+          }
+        }
+      },
+      "alpaca": {
+        "label": "Alpaca",
+        "subtitle": "256 Alpaca instruction-following prompts, max_new_tokens=256 (N=32 has reduced reliability -- see note)",
+        "batchSizes": [
+          "n1",
+          "n4",
+          "n8",
+          "n16",
+          "n20",
+          "n24",
+          "n32"
+        ],
+        "data": {
+          "n1": {
+            "nospec": {
+              "tput": 46.17,
+              "e2e": 5542.3,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 73.48,
+              "e2e": 3588.0,
+              "mat": 3.307,
+              "util": 0.413
+            },
+            "echo_full_bd2": {
+              "tput": 72.97,
+              "e2e": 3612.7,
+              "mat": 3.307,
+              "util": 1.653
+            },
+            "entropy_gate": {
+              "tput": 71.35,
+              "e2e": 3671.5,
+              "mat": 2.812,
+              "util": 0.351
+            },
+            "entropy_gate_v4": {
+              "tput": 79.78,
+              "e2e": 3292.1,
+              "mat": 3.212,
+              "util": 0.55
+            },
+            "entropy_gate_v5": {
+              "tput": 79.71,
+              "e2e": 3278.4,
+              "mat": 2.701,
+              "util": 0.928
+            },
+            "entropy_gate_v6": {
+              "tput": 80.17,
+              "e2e": 3249.6,
+              "mat": 2.823,
+              "util": 0.775
+            }
+          },
+          "n4": {
+            "nospec": {
+              "tput": 171.77,
+              "e2e": 5956.6,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 229.13,
+              "e2e": 3985.4,
+              "mat": 3.396,
+              "util": 0.424
+            },
+            "echo_full_bd2": {
+              "tput": 204.62,
+              "e2e": 4708.9,
+              "mat": 3.027,
+              "util": 1.513
+            },
+            "entropy_gate": {
+              "tput": 226.12,
+              "e2e": 4033.9,
+              "mat": 3.158,
+              "util": 0.395
+            },
+            "entropy_gate_v4": {
+              "tput": 232.6,
+              "e2e": 4006.6,
+              "mat": 3.275,
+              "util": 0.466
+            },
+            "entropy_gate_v5": {
+              "tput": 258.94,
+              "e2e": 3609.3,
+              "mat": 2.77,
+              "util": 0.858
+            },
+            "entropy_gate_v6": {
+              "tput": 248.21,
+              "e2e": 3787.4,
+              "mat": 3.046,
+              "util": 0.599
+            }
+          },
+          "n8": {
+            "nospec": {
+              "tput": 331.12,
+              "e2e": 6178.6,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 348.93,
+              "e2e": 5133.3,
+              "mat": 3.3,
+              "util": 0.412
+            },
+            "echo_full_bd2": {
+              "tput": 308.47,
+              "e2e": 6139.2,
+              "mat": 2.83,
+              "util": 1.415
+            },
+            "entropy_gate": {
+              "tput": 360.42,
+              "e2e": 5057.3,
+              "mat": 3.16,
+              "util": 0.395
+            },
+            "entropy_gate_v4": {
+              "tput": 372.76,
+              "e2e": 4930.4,
+              "mat": 3.305,
+              "util": 0.447
+            },
+            "entropy_gate_v5": {
+              "tput": 459.88,
+              "e2e": 4087.9,
+              "mat": 2.726,
+              "util": 0.838
+            },
+            "entropy_gate_v6": {
+              "tput": 400.16,
+              "e2e": 4692.6,
+              "mat": 3.154,
+              "util": 0.531
+            }
+          },
+          "n16": {
+            "nospec": {
+              "tput": 624.76,
+              "e2e": 6536.3,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 440.84,
+              "e2e": 8347.5,
+              "mat": 3.355,
+              "util": 0.419
+            },
+            "echo_full_bd2": {
+              "tput": 368.95,
+              "e2e": 10316.4,
+              "mat": 2.741,
+              "util": 1.371
+            },
+            "entropy_gate": {
+              "tput": 449.84,
+              "e2e": 8199.9,
+              "mat": 3.313,
+              "util": 0.414
+            },
+            "entropy_gate_v4": {
+              "tput": 449.58,
+              "e2e": 8182.0,
+              "mat": 3.341,
+              "util": 0.439
+            },
+            "entropy_gate_v5": {
+              "tput": 776.48,
+              "e2e": 4792.8,
+              "mat": 2.622,
+              "util": 0.957
+            },
+            "entropy_gate_v6": {
+              "tput": 466.58,
+              "e2e": 7820.5,
+              "mat": 3.251,
+              "util": 0.498
+            }
+          },
+          "n20": {
+            "nospec": {
+              "tput": 750.27,
+              "e2e": 6808.2,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 448.9,
+              "e2e": 10337.9,
+              "mat": 3.312,
+              "util": 0.414
+            },
+            "echo_full_bd2": {
+              "tput": 384.48,
+              "e2e": 12602.2,
+              "mat": 2.731,
+              "util": 1.366
+            },
+            "entropy_gate": {
+              "tput": 449.29,
+              "e2e": 10327.3,
+              "mat": 3.276,
+              "util": 0.409
+            },
+            "entropy_gate_v4": {
+              "tput": 453.45,
+              "e2e": 10228.2,
+              "mat": 3.286,
+              "util": 0.429
+            },
+            "entropy_gate_v5": {
+              "tput": 771.82,
+              "e2e": 5838.4,
+              "mat": 2.617,
+              "util": 0.885
+            },
+            "entropy_gate_v6": {
+              "tput": 478.05,
+              "e2e": 9620.6,
+              "mat": 3.265,
+              "util": 0.475
+            }
+          },
+          "n24": {
+            "nospec": {
+              "tput": 962.0,
+              "e2e": 6369.6,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 464.5,
+              "e2e": 11865.6,
+              "mat": 3.32,
+              "util": 0.415
+            },
+            "echo_full_bd2": {
+              "tput": 391.88,
+              "e2e": 14846.7,
+              "mat": 2.699,
+              "util": 1.349
+            },
+            "entropy_gate": {
+              "tput": 457.19,
+              "e2e": 12010.1,
+              "mat": 3.248,
+              "util": 0.406
+            },
+            "entropy_gate_v4": {
+              "tput": 474.2,
+              "e2e": 11723.7,
+              "mat": 3.331,
+              "util": 0.435
+            },
+            "entropy_gate_v5": {
+              "tput": 900.29,
+              "e2e": 6261.7,
+              "mat": 2.607,
+              "util": 0.993
+            },
+            "entropy_gate_v6": {
+              "tput": 489.51,
+              "e2e": 11228.1,
+              "mat": 3.276,
+              "util": 0.48
+            }
+          },
+          "n32": {
+            "nospec": {
+              "tput": 1244.17,
+              "e2e": 6558.9,
+              "mat": null,
+              "util": null
+            },
+            "echo_full_bd8": {
+              "tput": 499.44,
+              "e2e": null,
+              "mat": 3.316,
+              "util": 0.415
+            },
+            "echo_full_bd2": {
+              "tput": 418.11,
+              "e2e": null,
+              "mat": 2.676,
+              "util": 1.338
+            },
+            "entropy_gate": {
+              "tput": 493.11,
+              "e2e": null,
+              "mat": 3.275,
+              "util": 0.409
+            },
+            "entropy_gate_v4": {
+              "tput": 493.43,
+              "e2e": null,
+              "mat": 3.245,
+              "util": 0.42
+            },
+            "entropy_gate_v5": {
+              "tput": 1088.12,
+              "e2e": null,
+              "mat": 2.617,
+              "util": 1.003
+            },
+            "entropy_gate_v6": {
+              "tput": 524.5,
+              "e2e": null,
+              "mat": 3.199,
+              "util": 0.473
+            }
+          }
+        }
+      }
+    }
+  }
+}

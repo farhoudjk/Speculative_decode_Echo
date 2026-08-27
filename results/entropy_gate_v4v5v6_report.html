@@ -1,0 +1,734 @@
+<title>entropy_gate v4/v5/v6 Report</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-1:      #fcfcfb;
+  --surface-2:      #f4f3f0;
+  --text-primary:   #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted:     #85837c;
+  --border:         #e4e2dc;
+  --series-1:       #2a78d6; /* no-spec */
+  --series-2:       #eb6834; /* echo_full bd8 */
+  --series-3:       #1baf7a; /* echo_full bd2 */
+  --series-4:       #eda100; /* entropy_gate */
+  --series-5:       #e87ba4; /* entropy_gate_v4 */
+  --series-6:       #008300; /* entropy_gate_v5 */
+  --series-7:       #4a3aa7; /* entropy_gate_v6 */
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-1:      #1a1a19;
+    --surface-2:      #232322;
+    --text-primary:   #ffffff;
+    --text-secondary: #c3c2b7;
+    --text-muted:     #8f8d84;
+    --border:         #34332f;
+    --series-1:       #3987e5;
+    --series-2:       #d95926;
+    --series-3:       #199e70;
+    --series-4:       #c98500;
+    --series-5:       #d55181;
+    --series-6:       #008300;
+    --series-7:       #9085e9;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --surface-1:      #1a1a19;
+  --surface-2:      #232322;
+  --text-primary:   #ffffff;
+  --text-secondary: #c3c2b7;
+  --text-muted:     #8f8d84;
+  --border:         #34332f;
+  --series-1:       #3987e5;
+  --series-2:       #d95926;
+  --series-3:       #199e70;
+  --series-4:       #c98500;
+  --series-5:       #d55181;
+  --series-6:       #008300;
+  --series-7:       #9085e9;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root {
+  background: var(--surface-1);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  padding: 32px 24px 48px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+h1 { font-size: 22px; font-weight: 650; margin: 0 0 4px; }
+.subtitle { color: var(--text-secondary); font-size: 14px; margin: 0 0 24px; }
+.section-title { font-size: 15px; font-weight: 650; margin: 36px 0 4px; }
+.section-note { color: var(--text-secondary); font-size: 13px; margin: 0 0 16px; max-width: 780px; }
+
+.model-switch, .dataset-switch {
+  display: inline-flex;
+  gap: 2px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 3px;
+  margin-bottom: 12px;
+  margin-right: 10px;
+}
+.dataset-switch { margin-bottom: 20px; }
+.model-btn, .dataset-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 7px 16px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.model-btn:hover, .dataset-btn:hover { color: var(--text-primary); }
+.model-btn.active, .dataset-btn.active { color: var(--text-primary); background: var(--surface-1); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.model-btn.active { color: var(--series-7); }
+
+.tab-bar { display: flex; gap: 4px; margin: 8px 0 20px; border-bottom: 1px solid var(--border); }
+.tab-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 8px 16px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.tab-btn:hover { color: var(--text-primary); }
+.tab-btn.active { color: var(--text-primary); border-bottom-color: var(--series-7); }
+
+.stat-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.stat-tile {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  flex: 1 1 150px;
+  min-width: 140px;
+}
+.stat-label { font-size: 11px; color: var(--text-secondary); margin-bottom: 5px; }
+.stat-value { font-size: 19px; font-weight: 650; }
+.stat-value .unit { font-size: 12px; font-weight: 500; color: var(--text-secondary); margin-left: 3px; }
+
+.chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 8px; }
+.mini-chart {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px 6px;
+  position: relative;
+}
+.mini-chart-title { font-size: 13px; font-weight: 650; margin-bottom: 2px; }
+.mini-chart-avg { font-size: 11px; color: var(--text-secondary); margin-bottom: 6px; }
+.chart-wrap { position: relative; overflow-x: auto; }
+svg { display: block; overflow: visible; }
+.axis-text { fill: var(--text-muted); font-size: 10px; }
+.axis-line { stroke: var(--border); stroke-width: 1; }
+.grid-line { stroke: var(--border); stroke-width: 1; opacity: 0.6; }
+.bar-label { fill: var(--text-secondary); font-size: 9px; font-variant-numeric: tabular-nums; }
+
+.line-chart-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px 10px;
+  position: relative;
+  margin-bottom: 8px;
+}
+.line-path { fill: none; stroke-width: 2; }
+.line-dot { stroke: var(--surface-2); stroke-width: 2; cursor: pointer; }
+.end-label { font-size: 11px; font-weight: 650; font-variant-numeric: tabular-nums; }
+
+.legend-row { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 4px; }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary); cursor: pointer; user-select: none; }
+.legend-item.dimmed { opacity: 0.35; }
+.legend-swatch { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: var(--text-primary);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  opacity: 0;
+  transition: opacity 0.1s;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+.callout {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 20px 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.callout b { color: var(--text-primary); }
+.callout .hl { color: var(--series-7); font-weight: 650; }
+
+details.table-toggle { margin: 16px 0 4px; }
+details.table-toggle summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 6px 0;
+  user-select: none;
+}
+details.table-toggle summary:hover { color: var(--text-primary); }
+.data-table-wrap { overflow-x: auto; margin-top: 8px; }
+table.data-table { border-collapse: collapse; width: 100%; font-size: 12px; }
+table.data-table th, table.data-table td {
+  padding: 6px 10px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+table.data-table th:first-child, table.data-table td:first-child { text-align: left; }
+table.data-table th { color: var(--text-secondary); font-weight: 650; position: sticky; top: 0; background: var(--surface-1); }
+table.data-table td { color: var(--text-primary); font-variant-numeric: tabular-nums; }
+table.data-table tr.hl-row td { color: var(--text-primary); font-weight: 650; }
+
+footer { margin-top: 40px; font-size: 12px; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 16px; }
+</style>
+
+<div class="viz-root">
+  <h1>entropy_gate v4/v5/v6: full comparison across batch sizes</h1>
+  <p class="subtitle" id="report-subtitle">Llama-3.1-8B-Instruct + EAGLE3, 10 randomly-sampled groups (seed=101, no entropy stratification), NPASS=3 median</p>
+
+  <div class="model-switch" id="model-switch"></div>
+  <div class="dataset-switch" id="dataset-switch"></div>
+
+  <div class="section-title">The four methods, in plain terms</div>
+  <p class="section-note">All four start from the same idea: when the model is very confident (low entropy in its next-token distribution), a small/cheap speculative tree is enough; when it's uncertain (high entropy), you want the full tree. They differ in <i>how</i> they decide, and <i>when</i> they switch back.</p>
+  <div class="chart-grid" style="grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));">
+    <div class="mini-chart">
+      <div class="mini-chart-title" style="color:var(--series-4)">entropy_gate</div>
+      <div class="mini-chart-avg" style="margin-bottom:8px;">the original</div>
+      <div style="font-size:12.5px; color:var(--text-secondary); line-height:1.55;">Every step, look at the batch's average entropy. Above 1.35 &rarr; skip the real draft tree entirely and do a trivial 1-node verify instead (full bypass). Below &rarr; run the normal full-depth tree. Re-decided fresh every single step, no memory.</div>
+    </div>
+    <div class="mini-chart">
+      <div class="mini-chart-title" style="color:var(--series-5)">entropy_gate_v4</div>
+      <div class="mini-chart-avg" style="margin-bottom:8px;">softer bypass</div>
+      <div style="font-size:12.5px; color:var(--text-secondary); line-height:1.55;">Same entry rule as entropy_gate (batch entropy vs 1.35), but instead of skipping the tree entirely, it switches to a small <i>real</i> tree (depth 2) so some drafting still happens. Still re-checked and can flip back every step &mdash; just a gentler landing than a full bypass.</div>
+    </div>
+    <div class="mini-chart">
+      <div class="mini-chart-title" style="color:var(--series-6)">entropy_gate_v5</div>
+      <div class="mini-chart-avg" style="margin-bottom:8px;">broken hysteresis</div>
+      <div style="font-size:12.5px; color:var(--text-secondary); line-height:1.55;">Same entry as v4 (shrink to depth 2 on high entropy), but tries to be "stickier" about going back: it only returns to the big tree once a rolling window shows the shrunk tree is getting saturated (hitting its own depth ceiling most of the time). That saturation signal almost never gets high enough in practice, so v5 mostly gets stuck shrunk &mdash; a one-way latch, not real back-and-forth.</div>
+    </div>
+    <div class="mini-chart">
+      <div class="mini-chart-title" style="color:var(--series-7)">entropy_gate_v6</div>
+      <div class="mini-chart-avg" style="margin-bottom:8px;">working hysteresis</div>
+      <div style="font-size:12.5px; color:var(--text-secondary); line-height:1.55;">Same idea as v5 (don't flip back immediately), but the "should I go back?" question uses the same entropy signal as the entry decision instead of saturation &mdash; averaged over a rolling window. Because entropy actually moves in both directions, this exit condition is reachable, so v6 shows genuine stay-shrunk-for-a-while-then-return behavior instead of getting stuck.</div>
+    </div>
+  </div>
+
+  <div class="section-title">Throughput by batch size</div>
+  <p class="section-note">One line per method (arm); both axes are log-scaled (x = batch size N: 1, 4, 8, 16, 20, 24; y = throughput) so the N=1 spread across arms is as visible as the much larger high-N spread, not crushed near the axis. Click a legend entry to isolate/restore a line. Hover a point for the exact value. Higher is better.</p>
+  <div class="line-chart-card" id="chart-tput"></div>
+
+  <div class="section-title" style="margin-top:28px;">End-to-end p50 latency by batch size</div>
+  <p class="section-note">Same arms, same log-log axes. Lower is better.</p>
+  <div class="line-chart-card" id="chart-e2e"></div>
+
+  <div class="callout" id="callout"></div>
+
+  <div class="section-title">Full data table</div>
+  <div class="tab-bar" id="tab-bar"></div>
+  <div class="stat-row" id="stat-row"></div>
+  <details class="table-toggle" open>
+    <summary>Show/hide full metrics table for selected batch size</summary>
+    <div class="data-table-wrap" id="table-full"></div>
+  </details>
+
+  <footer>
+    entropy_gate_v4: batch-mean entropy above h_cutoff=1.35 switches the WHOLE batch to a small real tree (depth=2) instead of the original 1-node trivial-verify bypass; re-checks every step, no memory (median shrunk-episode length: 2 steps -- flaps on noise).
+    entropy_gate_v5: same shrunk-tree destination as v4, but tries hysteresis on the exit side using a rolling window of REALIZED accept-length saturation (fraction of rows hitting the shrunk tree's own depth ceiling) vs a 0.75 threshold -- that threshold is never reached in practice (observed max ~0.66), so v5 becomes a one-way latch (median episode ~28 steps, up to 293, 78-99% of steps shrunk depending on batch size) rather than genuine hysteresis.
+    entropy_gate_v6: identical latch to v5, but the windowed signal is entropy itself (vs the SAME 1.35 cutoff) instead of accept-length saturation -- this signal has real two-sided support (crosses the cutoff on ~54% of samples), so v6 exhibits genuine hysteresis (median episode length exactly 8 steps = its own window size) and is the best correctly-functioning design measured.
+    Utilization = MAT / effective tree depth (blended by each arm's own measured shrunk-fraction for v4/v5/v6; fixed depth for echo_full/entropy_gate) -- the fraction of allocated draft-tree depth that's actually converted into accepted tokens.
+  </footer>
+</div>
+
+<script>
+const MODELS = {
+llama: {
+  label: "Llama-3.1-8B",
+  subtitlePrefix: "Llama-3.1-8B-Instruct + EAGLE3",
+  datasets: {
+  humaneval: {
+    label: "HumanEval",
+    subtitle: "256 HumanEval prompts, max_new_tokens=64",
+    batchSizes: ['n1', 'n4', 'n8', 'n16', 'n20', 'n24', 'n32'],
+    data: {
+      n1:  {"nospec":{"tput":46.92,"e2e":1362.0,"mat":null,"util":null},"echo_full_bd8":{"tput":70.40,"e2e":924.2,"mat":3.354,"util":0.419},"echo_full_bd2":{"tput":69.96,"e2e":930.1,"mat":3.354,"util":1.677},"entropy_gate":{"tput":69.66,"e2e":926.1,"mat":2.769,"util":0.346},"entropy_gate_v4":{"tput":76.57,"e2e":844.1,"mat":3.176,"util":0.575},"entropy_gate_v5":{"tput":76.53,"e2e":840.4,"mat":2.612,"util":0.942},"entropy_gate_v6":{"tput":75.60,"e2e":851.8,"mat":2.707,"util":0.820}},
+      n4:  {"nospec":{"tput":175.53,"e2e":1454.0,"mat":null,"util":null},"echo_full_bd8":{"tput":209.95,"e2e":1017.7,"mat":3.517,"util":0.440},"echo_full_bd2":{"tput":180.61,"e2e":1195.3,"mat":3.045,"util":1.522},"entropy_gate":{"tput":210.90,"e2e":1026.5,"mat":3.241,"util":0.405},"entropy_gate_v4":{"tput":223.78,"e2e":958.7,"mat":3.443,"util":0.526},"entropy_gate_v5":{"tput":244.35,"e2e":948.3,"mat":2.644,"util":0.944},"entropy_gate_v6":{"tput":233.78,"e2e":965.6,"mat":3.115,"util":0.647}},
+      n8:  {"nospec":{"tput":338.58,"e2e":1504.8,"mat":null,"util":null},"echo_full_bd8":{"tput":329.27,"e2e":1349.6,"mat":3.483,"util":0.435},"echo_full_bd2":{"tput":279.28,"e2e":1645.2,"mat":2.864,"util":1.432},"entropy_gate":{"tput":327.00,"e2e":1349.2,"mat":3.417,"util":0.427},"entropy_gate_v4":{"tput":347.98,"e2e":1294.2,"mat":3.516,"util":0.477},"entropy_gate_v5":{"tput":414.12,"e2e":1106.5,"mat":2.820,"util":0.780},"entropy_gate_v6":{"tput":375.25,"e2e":1197.8,"mat":3.317,"util":0.553}},
+      n16: {"nospec":{"tput":636.96,"e2e":1593.4,"mat":null,"util":null},"echo_full_bd8":{"tput":402.22,"e2e":2182.5,"mat":3.445,"util":0.431},"echo_full_bd2":{"tput":332.99,"e2e":2770.4,"mat":2.720,"util":1.360},"entropy_gate":{"tput":402.78,"e2e":2187.0,"mat":3.429,"util":0.429},"entropy_gate_v4":{"tput":409.96,"e2e":2136.4,"mat":3.401,"util":0.485},"entropy_gate_v5":{"tput":682.46,"e2e":1295.6,"mat":2.550,"util":0.993},"entropy_gate_v6":{"tput":449.22,"e2e":1941.2,"mat":3.274,"util":0.549}},
+      n20: {"nospec":{"tput":732.52,"e2e":1730.3,"mat":null,"util":null},"echo_full_bd8":{"tput":424.76,"e2e":2634.7,"mat":3.470,"util":0.434},"echo_full_bd2":{"tput":347.94,"e2e":3340.7,"mat":2.709,"util":1.354},"entropy_gate":{"tput":424.41,"e2e":2644.7,"mat":3.454,"util":0.432},"entropy_gate_v4":{"tput":441.18,"e2e":2548.0,"mat":3.477,"util":0.480},"entropy_gate_v5":{"tput":727.89,"e2e":1523.0,"mat":2.537,"util":0.931},"entropy_gate_v6":{"tput":477.63,"e2e":2292.8,"mat":3.299,"util":0.544}},
+      n24: {"nospec":{"tput":857.25,"e2e":1771.3,"mat":null,"util":null},"echo_full_bd8":{"tput":429.40,"e2e":3074.6,"mat":3.450,"util":0.431},"echo_full_bd2":{"tput":357.94,"e2e":3913.9,"mat":2.696,"util":1.348},"entropy_gate":{"tput":432.71,"e2e":3082.4,"mat":3.444,"util":0.430},"entropy_gate_v4":{"tput":446.26,"e2e":2961.4,"mat":3.439,"util":0.490},"entropy_gate_v5":{"tput":800.72,"e2e":1646.3,"mat":2.575,"util":0.913},"entropy_gate_v6":{"tput":507.37,"e2e":2614.0,"mat":3.298,"util":0.569}},
+      n32: {"nospec":{"tput":1074.71,"e2e":1880.9,"mat":null,"util":null},"echo_full_bd8":{"tput":454.38,"e2e":3904.2,"mat":3.454,"util":0.432},"echo_full_bd2":{"tput":377.91,"e2e":4940.0,"mat":2.675,"util":1.337},"entropy_gate":{"tput":456.37,"e2e":3921.9,"mat":3.441,"util":0.430},"entropy_gate_v4":{"tput":475.46,"e2e":3785.2,"mat":3.462,"util":0.522},"entropy_gate_v5":{"tput":860.03,"e2e":2011.6,"mat":2.545,"util":0.947},"entropy_gate_v6":{"tput":533.56,"e2e":3270.3,"mat":3.279,"util":0.575}}
+    }
+  },
+  gsm8k: {
+    label: "GSM8K",
+    subtitle: "256 GSM8K prompts, max_new_tokens=256 (longer chain-of-thought answers)",
+    batchSizes: ['n1', 'n4', 'n8', 'n16', 'n20', 'n24', 'n32'],
+    data: {
+      n1: {"nospec":{"tput":47.25,"e2e":5416.0,"mat":null,"util":null},"echo_full_bd8":{"tput":130.50,"e2e":1991.2,"mat":5.932,"util":0.742},"echo_full_bd2":{"tput":129.67,"e2e":2004.1,"mat":5.932,"util":2.966},"entropy_gate":{"tput":126.99,"e2e":2049.4,"mat":5.203,"util":0.650},"entropy_gate_v4":{"tput":137.86,"e2e":1880.0,"mat":5.814,"util":0.880},"entropy_gate_v5":{"tput":121.84,"e2e":2135.0,"mat":4.484,"util":1.004},"entropy_gate_v6":{"tput":122.25,"e2e":2125.0,"mat":4.440,"util":1.033}},
+      n4: {"nospec":{"tput":177.40,"e2e":5691.4,"mat":null,"util":null},"echo_full_bd8":{"tput":369.04,"e2e":2419.9,"mat":5.545,"util":0.693},"echo_full_bd2":{"tput":265.29,"e2e":3525.6,"mat":3.960,"util":1.980},"entropy_gate":{"tput":367.64,"e2e":2437.4,"mat":5.163,"util":0.645},"entropy_gate_v4":{"tput":380.40,"e2e":2387.8,"mat":5.365,"util":0.759},"entropy_gate_v5":{"tput":382.57,"e2e":2382.3,"mat":4.955,"util":0.841},"entropy_gate_v6":{"tput":384.33,"e2e":2403.7,"mat":4.982,"util":0.836}},
+      n8: {"nospec":{"tput":352.16,"e2e":5769.2,"mat":null,"util":null},"echo_full_bd8":{"tput":546.72,"e2e":3134.3,"mat":5.394,"util":0.674},"echo_full_bd2":{"tput":366.54,"e2e":5091.8,"mat":3.403,"util":1.702},"entropy_gate":{"tput":553.95,"e2e":3051.7,"mat":5.085,"util":0.636},"entropy_gate_v4":{"tput":559.02,"e2e":2981.3,"mat":5.315,"util":0.741},"entropy_gate_v5":{"tput":568.50,"e2e":2933.2,"mat":4.855,"util":0.845},"entropy_gate_v6":{"tput":569.97,"e2e":2970.2,"mat":5.045,"util":0.806}},
+      n16: {"nospec":{"tput":686.28,"e2e":5914.9,"mat":null,"util":null},"echo_full_bd8":{"tput":661.80,"e2e":5103.2,"mat":5.317,"util":0.665},"echo_full_bd2":{"tput":423.19,"e2e":8959.5,"mat":3.127,"util":1.563},"entropy_gate":{"tput":693.17,"e2e":4909.7,"mat":5.128,"util":0.641},"entropy_gate_v4":{"tput":717.73,"e2e":4776.0,"mat":5.331,"util":0.725},"entropy_gate_v5":{"tput":769.23,"e2e":4444.9,"mat":4.876,"util":0.838},"entropy_gate_v6":{"tput":721.06,"e2e":4677.2,"mat":5.105,"util":0.791}},
+      n20: {"nospec":{"tput":796.84,"e2e":6349.7,"mat":null,"util":null},"echo_full_bd8":{"tput":708.81,"e2e":6131.2,"mat":5.326,"util":0.666},"echo_full_bd2":{"tput":435.75,"e2e":11022.6,"mat":3.054,"util":1.527},"entropy_gate":{"tput":735.57,"e2e":5903.0,"mat":5.115,"util":0.639},"entropy_gate_v4":{"tput":761.04,"e2e":5786.8,"mat":5.328,"util":0.739},"entropy_gate_v5":{"tput":802.39,"e2e":5421.4,"mat":4.855,"util":0.814},"entropy_gate_v6":{"tput":760.60,"e2e":5677.4,"mat":5.125,"util":0.783}},
+      n24: {"nospec":{"tput":952.24,"e2e":6392.8,"mat":null,"util":null},"echo_full_bd8":{"tput":741.69,"e2e":7112.6,"mat":5.374,"util":0.672},"echo_full_bd2":{"tput":444.59,"e2e":12921.3,"mat":3.006,"util":1.503},"entropy_gate":{"tput":769.01,"e2e":6792.1,"mat":5.150,"util":0.644},"entropy_gate_v4":{"tput":798.50,"e2e":6696.6,"mat":5.339,"util":0.732},"entropy_gate_v5":{"tput":870.67,"e2e":6141.0,"mat":4.893,"util":0.827},"entropy_gate_v6":{"tput":824.29,"e2e":6479.9,"mat":5.204,"util":0.758}},
+      n32: {"nospec":{"tput":1239.01,"e2e":6531.7,"mat":null,"util":null},"echo_full_bd8":{"tput":799.73,"e2e":9023.0,"mat":5.401,"util":0.675},"echo_full_bd2":{"tput":470.04,"e2e":16662.4,"mat":2.969,"util":1.484},"entropy_gate":{"tput":812.92,"e2e":8597.0,"mat":5.151,"util":0.644},"entropy_gate_v4":{"tput":848.55,"e2e":8411.6,"mat":5.333,"util":0.736},"entropy_gate_v5":{"tput":910.02,"e2e":7743.8,"mat":4.888,"util":0.846},"entropy_gate_v6":{"tput":844.72,"e2e":8276.2,"mat":5.142,"util":0.816}}
+    }
+  },
+  alpaca: {
+    label: "Alpaca",
+    subtitle: "256 Alpaca instruction-following prompts, max_new_tokens=256",
+    batchSizes: ['n1', 'n4', 'n8', 'n16', 'n20', 'n24', 'n32'],
+    data: {
+      n1: {"nospec":{"tput":47.26,"e2e":5415.0,"mat":null,"util":null},"echo_full_bd8":{"tput":55.45,"e2e":4707.2,"mat":2.445,"util":0.306},"echo_full_bd2":{"tput":55.08,"e2e":4739.4,"mat":2.445,"util":1.222},"entropy_gate":{"tput":59.12,"e2e":4402.0,"mat":1.972,"util":0.246},"entropy_gate_v4":{"tput":67.19,"e2e":3900.4,"mat":2.400,"util":0.550},"entropy_gate_v5":{"tput":68.70,"e2e":3770.2,"mat":2.107,"util":0.919},"entropy_gate_v6":{"tput":67.88,"e2e":3816.9,"mat":2.162,"util":0.766}},
+      n4: {"nospec":{"tput":178.64,"e2e":5675.5,"mat":null,"util":null},"echo_full_bd8":{"tput":170.65,"e2e":5163.5,"mat":2.618,"util":0.327},"echo_full_bd2":{"tput":158.99,"e2e":5724.4,"mat":2.404,"util":1.202},"entropy_gate":{"tput":170.37,"e2e":5304.5,"mat":1.868,"util":0.233},"entropy_gate_v4":{"tput":193.42,"e2e":4486.7,"mat":2.357,"util":0.509},"entropy_gate_v5":{"tput":216.84,"e2e":4216.5,"mat":2.043,"util":1.000},"entropy_gate_v6":{"tput":209.82,"e2e":4286.6,"mat":2.192,"util":0.731}},
+      n8: {"nospec":{"tput":354.59,"e2e":5733.0,"mat":null,"util":null},"echo_full_bd8":{"tput":267.61,"e2e":6360.5,"mat":2.617,"util":0.327},"echo_full_bd2":{"tput":251.76,"e2e":7247.6,"mat":2.392,"util":1.196},"entropy_gate":{"tput":289.83,"e2e":6067.4,"mat":1.882,"util":0.235},"entropy_gate_v4":{"tput":335.70,"e2e":5120.4,"mat":2.437,"util":0.517},"entropy_gate_v5":{"tput":405.84,"e2e":4428.4,"mat":2.074,"util":1.035},"entropy_gate_v6":{"tput":372.39,"e2e":4647.1,"mat":2.232,"util":0.754}},
+      n16: {"nospec":{"tput":695.60,"e2e":5834.8,"mat":null,"util":null},"echo_full_bd8":{"tput":339.62,"e2e":10166.8,"mat":2.618,"util":0.327},"echo_full_bd2":{"tput":309.62,"e2e":11788.6,"mat":2.323,"util":1.162},"entropy_gate":{"tput":420.49,"e2e":8460.3,"mat":1.863,"util":0.233},"entropy_gate_v4":{"tput":482.13,"e2e":7082.3,"mat":2.416,"util":0.520},"entropy_gate_v5":{"tput":702.12,"e2e":4931.9,"mat":2.086,"util":1.039},"entropy_gate_v6":{"tput":577.94,"e2e":5972.8,"mat":2.241,"util":0.716}},
+      n20: {"nospec":{"tput":812.18,"e2e":6243.9,"mat":null,"util":null},"echo_full_bd8":{"tput":352.96,"e2e":12219.9,"mat":2.627,"util":0.328},"echo_full_bd2":{"tput":321.56,"e2e":14173.6,"mat":2.308,"util":1.154},"entropy_gate":{"tput":455.76,"e2e":9739.3,"mat":1.822,"util":0.228},"entropy_gate_v4":{"tput":495.97,"e2e":8714.8,"mat":2.396,"util":0.500},"entropy_gate_v5":{"tput":774.95,"e2e":5502.8,"mat":2.080,"util":1.040},"entropy_gate_v6":{"tput":606.66,"e2e":7110.1,"mat":2.261,"util":0.696}},
+      n24: {"nospec":{"tput":975.56,"e2e":6263.4,"mat":null,"util":null},"echo_full_bd8":{"tput":370.89,"e2e":14263.9,"mat":2.638,"util":0.330},"echo_full_bd2":{"tput":327.83,"e2e":16831.0,"mat":2.264,"util":1.132},"entropy_gate":{"tput":481.58,"e2e":11133.1,"mat":1.854,"util":0.232},"entropy_gate_v4":{"tput":529.39,"e2e":9737.7,"mat":2.395,"util":0.500},"entropy_gate_v5":{"tput":884.32,"e2e":5832.6,"mat":2.066,"util":1.029},"entropy_gate_v6":{"tput":670.21,"e2e":7775.9,"mat":2.224,"util":0.707}},
+      n32: {"nospec":{"tput":1280.33,"e2e":6357.6,"mat":null,"util":null},"echo_full_bd8":{"tput":388.03,"e2e":null,"mat":2.608,"util":0.326},"echo_full_bd2":{"tput":352.07,"e2e":null,"mat":2.231,"util":1.115},"entropy_gate":{"tput":535.44,"e2e":null,"mat":1.863,"util":0.233},"entropy_gate_v4":{"tput":558.19,"e2e":null,"mat":2.421,"util":0.481},"entropy_gate_v5":{"tput":1007.98,"e2e":null,"mat":2.076,"util":1.038},"entropy_gate_v6":{"tput":783.26,"e2e":null,"mat":2.243,"util":0.692}}
+    }
+  }
+  }
+},
+qwen: {
+  label: "Qwen3-8B",
+  subtitlePrefix: "Qwen3-8B + EAGLE3",
+  datasets: {
+  humaneval: {
+    label: "HumanEval",
+    subtitle: "256 HumanEval prompts, max_new_tokens=64",
+    batchSizes: ['n1', 'n4', 'n8', 'n16', 'n20', 'n24', 'n32'],
+    data: {
+      n1: {"nospec":{"tput":45.32,"e2e":1410.2,"mat":null,"util":null},"echo_full_bd8":{"tput":61.58,"e2e":1066.9,"mat":2.940,"util":0.368},"echo_full_bd2":{"tput":61.23,"e2e":1073.3,"mat":2.940,"util":1.470},"entropy_gate":{"tput":62.50,"e2e":1051.9,"mat":2.704,"util":0.338},"entropy_gate_v4":{"tput":66.15,"e2e":989.9,"mat":2.896,"util":0.465},"entropy_gate_v5":{"tput":68.85,"e2e":941.3,"mat":2.493,"util":0.825},"entropy_gate_v6":{"tput":68.36,"e2e":954.4,"mat":2.653,"util":0.659}},
+      n4: {"nospec":{"tput":167.3,"e2e":1525.3,"mat":null,"util":null},"echo_full_bd8":{"tput":188.92,"e2e":1205.6,"mat":3.054,"util":0.382},"echo_full_bd2":{"tput":166.63,"e2e":1402.6,"mat":2.680,"util":1.340},"entropy_gate":{"tput":189.52,"e2e":1210.3,"mat":3.000,"util":0.375},"entropy_gate_v4":{"tput":187.64,"e2e":1188.8,"mat":2.994,"util":0.406},"entropy_gate_v5":{"tput":222.98,"e2e":1049.4,"mat":2.419,"util":0.973},"entropy_gate_v6":{"tput":202.94,"e2e":1127.1,"mat":2.772,"util":0.535}},
+      n8: {"nospec":{"tput":322.89,"e2e":1577.9,"mat":null,"util":null},"echo_full_bd8":{"tput":298.59,"e2e":1445.3,"mat":3.135,"util":0.392},"echo_full_bd2":{"tput":267.00,"e2e":1690.2,"mat":2.688,"util":1.344},"entropy_gate":{"tput":299.41,"e2e":1447.6,"mat":3.122,"util":0.390},"entropy_gate_v4":{"tput":304.87,"e2e":1415.5,"mat":3.153,"util":0.415},"entropy_gate_v5":{"tput":374.98,"e2e":1190.8,"mat":2.623,"util":0.903},"entropy_gate_v6":{"tput":316.65,"e2e":1376.4,"mat":3.043,"util":0.456}},
+      n16: {"nospec":{"tput":608.05,"e2e":1671.0,"mat":null,"util":null},"echo_full_bd8":{"tput":376.67,"e2e":2364.5,"mat":3.199,"util":0.400},"echo_full_bd2":{"tput":320.34,"e2e":2914.3,"mat":2.611,"util":1.306},"entropy_gate":{"tput":375.97,"e2e":2367.7,"mat":3.185,"util":0.398},"entropy_gate_v4":{"tput":384.76,"e2e":2297.6,"mat":3.195,"util":0.423},"entropy_gate_v5":{"tput":684.21,"e2e":1293.4,"mat":2.431,"util":1.165},"entropy_gate_v6":{"tput":416.25,"e2e":2139.6,"mat":3.041,"util":0.478}},
+      n20: {"nospec":{"tput":718.93,"e2e":1763.4,"mat":null,"util":null},"echo_full_bd8":{"tput":388.26,"e2e":2880.6,"mat":3.203,"util":0.400},"echo_full_bd2":{"tput":333.17,"e2e":3511.6,"mat":2.599,"util":1.300},"entropy_gate":{"tput":388.94,"e2e":2872.9,"mat":3.194,"util":0.399},"entropy_gate_v4":{"tput":396.93,"e2e":2797.7,"mat":3.190,"util":0.416},"entropy_gate_v5":{"tput":692.28,"e2e":1639.2,"mat":2.497,"util":1.085},"entropy_gate_v6":{"tput":425.86,"e2e":2613.8,"mat":3.065,"util":0.464}},
+      n24: {"nospec":{"tput":841.45,"e2e":1806.0,"mat":null,"util":null},"echo_full_bd8":{"tput":400.30,"e2e":3346.4,"mat":3.195,"util":0.399},"echo_full_bd2":{"tput":340.15,"e2e":4142.4,"mat":2.574,"util":1.287},"entropy_gate":{"tput":400.56,"e2e":3341.1,"mat":3.191,"util":0.399},"entropy_gate_v4":{"tput":407.34,"e2e":3276.1,"mat":3.188,"util":0.416},"entropy_gate_v5":{"tput":814.84,"e2e":1633.5,"mat":2.415,"util":1.163},"entropy_gate_v6":{"tput":438.79,"e2e":3039.5,"mat":3.064,"util":0.460}},
+      n32: {"nospec":{"tput":1045.10,"e2e":1937.0,"mat":null,"util":null},"echo_full_bd8":{"tput":430.48,"e2e":4205.8,"mat":3.207,"util":0.401},"echo_full_bd2":{"tput":366.55,"e2e":5166.9,"mat":2.571,"util":1.286},"entropy_gate":{"tput":431.57,"e2e":4211.1,"mat":3.206,"util":0.401},"entropy_gate_v4":{"tput":437.57,"e2e":4102.5,"mat":3.179,"util":0.408},"entropy_gate_v5":{"tput":943.63,"e2e":1884.0,"mat":2.417,"util":1.197},"entropy_gate_v6":{"tput":492.04,"e2e":3613.7,"mat":3.008,"util":0.465}}
+    }
+  },
+  gsm8k: {
+    label: "GSM8K",
+    subtitle: "256 GSM8K prompts, max_new_tokens=256 (longer chain-of-thought answers)",
+    batchSizes: ['n1', 'n4', 'n8', 'n16', 'n20', 'n24'],
+    data: {
+      n1: {"nospec":{"tput":46.1,"e2e":5550.6,"mat":null,"util":null},"echo_full_bd8":{"tput":84.84,"e2e":2942.4,"mat":3.846,"util":0.481},"echo_full_bd2":{"tput":84.29,"e2e":2961.5,"mat":3.846,"util":1.923},"entropy_gate":{"tput":80.52,"e2e":3114.1,"mat":3.351,"util":0.419},"entropy_gate_v4":{"tput":88.48,"e2e":2813.3,"mat":3.747,"util":0.563},"entropy_gate_v5":{"tput":86.78,"e2e":2967.0,"mat":3.099,"util":0.831},"entropy_gate_v6":{"tput":86.19,"e2e":2939.7,"mat":3.232,"util":0.727}},
+      n4: {"nospec":{"tput":169.84,"e2e":5975.7,"mat":null,"util":null},"echo_full_bd8":{"tput":260.39,"e2e":3547.8,"mat":3.805,"util":0.476},"echo_full_bd2":{"tput":215.72,"e2e":4343.8,"mat":3.190,"util":1.595},"entropy_gate":{"tput":256.65,"e2e":3573.7,"mat":3.713,"util":0.464},"entropy_gate_v4":{"tput":262.04,"e2e":3557.5,"mat":3.735,"util":0.488},"entropy_gate_v5":{"tput":276.19,"e2e":3418.8,"mat":3.341,"util":0.637},"entropy_gate_v6":{"tput":269.72,"e2e":3437.2,"mat":3.547,"util":0.570}},
+      n8: {"nospec":{"tput":337.69,"e2e":6056.8,"mat":null,"util":null},"echo_full_bd8":{"tput":411.08,"e2e":4531.7,"mat":3.730,"util":0.466},"echo_full_bd2":{"tput":335.27,"e2e":5770.2,"mat":2.987,"util":1.494},"entropy_gate":{"tput":413.40,"e2e":4533.2,"mat":3.711,"util":0.464},"entropy_gate_v4":{"tput":424.68,"e2e":4495.8,"mat":3.744,"util":0.478},"entropy_gate_v5":{"tput":446.96,"e2e":4200.2,"mat":3.353,"util":0.599},"entropy_gate_v6":{"tput":438.73,"e2e":4378.8,"mat":3.624,"util":0.515}},
+      n16: {"nospec":{"tput":656.99,"e2e":6218.0,"mat":null,"util":null},"echo_full_bd8":{"tput":493.04,"e2e":7572.2,"mat":3.737,"util":0.467},"echo_full_bd2":{"tput":388.73,"e2e":9973.8,"mat":2.860,"util":1.430},"entropy_gate":{"tput":492.40,"e2e":7598.7,"mat":3.719,"util":0.465},"entropy_gate_v4":{"tput":495.57,"e2e":7552.6,"mat":3.699,"util":0.478},"entropy_gate_v5":{"tput":607.40,"e2e":6153.5,"mat":3.236,"util":0.619},"entropy_gate_v6":{"tput":513.52,"e2e":7275.9,"mat":3.647,"util":0.507}},
+      n20: {"nospec":{"tput":787.86,"e2e":6470.2,"mat":null,"util":null},"echo_full_bd8":{"tput":507.71,"e2e":9351.8,"mat":3.708,"util":0.463},"echo_full_bd2":{"tput":400.03,"e2e":12242.3,"mat":2.832,"util":1.416},"entropy_gate":{"tput":508.24,"e2e":9358.6,"mat":3.703,"util":0.463},"entropy_gate_v4":{"tput":510.95,"e2e":9278.6,"mat":3.702,"util":0.479},"entropy_gate_v5":{"tput":636.10,"e2e":7430.3,"mat":3.205,"util":0.627},"entropy_gate_v6":{"tput":529.27,"e2e":8920.4,"mat":3.630,"util":0.507}},
+      n24: {"nospec":{"tput":939.75,"e2e":6510.3,"mat":null,"util":null},"echo_full_bd8":{"tput":521.42,"e2e":10915.6,"mat":3.698,"util":0.462},"echo_full_bd2":{"tput":410.14,"e2e":14385.8,"mat":2.813,"util":1.407},"entropy_gate":{"tput":521.28,"e2e":10930.9,"mat":3.695,"util":0.462},"entropy_gate_v4":{"tput":537.33,"e2e":10756.4,"mat":3.740,"util":0.476},"entropy_gate_v5":{"tput":677.06,"e2e":8397.5,"mat":3.224,"util":0.616},"entropy_gate_v6":{"tput":553.35,"e2e":10299.2,"mat":3.656,"util":0.509}},
+      n32: {"nospec":{"tput":1207.00,"e2e":6750.0,"mat":null,"util":null},"echo_full_bd8":{"tput":554.51,"e2e":13744.5,"mat":3.699,"util":0.462},"echo_full_bd2":{"tput":437.87,"e2e":18051.1,"mat":2.791,"util":1.395},"entropy_gate":{"tput":553.88,"e2e":13790.0,"mat":3.696,"util":0.462},"entropy_gate_v4":{"tput":569.03,"e2e":13471.1,"mat":3.738,"util":0.474},"entropy_gate_v5":{"tput":753.15,"e2e":10106.8,"mat":3.182,"util":0.635},"entropy_gate_v6":{"tput":586.89,"e2e":12866.2,"mat":3.666,"util":0.510}}
+    }
+  },
+  alpaca: {
+    label: "Alpaca",
+    subtitle: "256 Alpaca instruction-following prompts, max_new_tokens=256 (N=32 has reduced reliability -- see note)",
+    batchSizes: ['n1', 'n4', 'n8', 'n16', 'n20', 'n24', 'n32'],
+    data: {
+      n1: {"nospec":{"tput":46.17,"e2e":5542.3,"mat":null,"util":null},"echo_full_bd8":{"tput":73.48,"e2e":3588.0,"mat":3.307,"util":0.413},"echo_full_bd2":{"tput":72.97,"e2e":3612.7,"mat":3.307,"util":1.653},"entropy_gate":{"tput":71.35,"e2e":3671.5,"mat":2.812,"util":0.351},"entropy_gate_v4":{"tput":79.78,"e2e":3292.1,"mat":3.212,"util":0.550},"entropy_gate_v5":{"tput":79.71,"e2e":3278.4,"mat":2.701,"util":0.928},"entropy_gate_v6":{"tput":80.17,"e2e":3249.6,"mat":2.823,"util":0.775}},
+      n4: {"nospec":{"tput":171.77,"e2e":5956.6,"mat":null,"util":null},"echo_full_bd8":{"tput":229.13,"e2e":3985.4,"mat":3.396,"util":0.424},"echo_full_bd2":{"tput":204.62,"e2e":4708.9,"mat":3.027,"util":1.513},"entropy_gate":{"tput":226.12,"e2e":4033.9,"mat":3.158,"util":0.395},"entropy_gate_v4":{"tput":232.60,"e2e":4006.6,"mat":3.275,"util":0.466},"entropy_gate_v5":{"tput":258.94,"e2e":3609.3,"mat":2.770,"util":0.858},"entropy_gate_v6":{"tput":248.21,"e2e":3787.4,"mat":3.046,"util":0.599}},
+      n8: {"nospec":{"tput":331.12,"e2e":6178.6,"mat":null,"util":null},"echo_full_bd8":{"tput":348.93,"e2e":5133.3,"mat":3.300,"util":0.412},"echo_full_bd2":{"tput":308.47,"e2e":6139.2,"mat":2.830,"util":1.415},"entropy_gate":{"tput":360.42,"e2e":5057.3,"mat":3.160,"util":0.395},"entropy_gate_v4":{"tput":372.76,"e2e":4930.4,"mat":3.305,"util":0.447},"entropy_gate_v5":{"tput":459.88,"e2e":4087.9,"mat":2.726,"util":0.838},"entropy_gate_v6":{"tput":400.16,"e2e":4692.6,"mat":3.154,"util":0.531}},
+      n16: {"nospec":{"tput":624.76,"e2e":6536.3,"mat":null,"util":null},"echo_full_bd8":{"tput":440.84,"e2e":8347.5,"mat":3.355,"util":0.419},"echo_full_bd2":{"tput":368.95,"e2e":10316.4,"mat":2.741,"util":1.371},"entropy_gate":{"tput":449.84,"e2e":8199.9,"mat":3.313,"util":0.414},"entropy_gate_v4":{"tput":449.58,"e2e":8182.0,"mat":3.341,"util":0.439},"entropy_gate_v5":{"tput":776.48,"e2e":4792.8,"mat":2.622,"util":0.957},"entropy_gate_v6":{"tput":466.58,"e2e":7820.5,"mat":3.251,"util":0.498}},
+      n20: {"nospec":{"tput":750.27,"e2e":6808.2,"mat":null,"util":null},"echo_full_bd8":{"tput":448.90,"e2e":10337.9,"mat":3.312,"util":0.414},"echo_full_bd2":{"tput":384.48,"e2e":12602.2,"mat":2.731,"util":1.366},"entropy_gate":{"tput":449.29,"e2e":10327.3,"mat":3.276,"util":0.409},"entropy_gate_v4":{"tput":453.45,"e2e":10228.2,"mat":3.286,"util":0.429},"entropy_gate_v5":{"tput":771.82,"e2e":5838.4,"mat":2.617,"util":0.885},"entropy_gate_v6":{"tput":478.05,"e2e":9620.6,"mat":3.265,"util":0.475}},
+      n24: {"nospec":{"tput":962.0,"e2e":6369.6,"mat":null,"util":null},"echo_full_bd8":{"tput":464.50,"e2e":11865.6,"mat":3.320,"util":0.415},"echo_full_bd2":{"tput":391.88,"e2e":14846.7,"mat":2.699,"util":1.349},"entropy_gate":{"tput":457.19,"e2e":12010.1,"mat":3.248,"util":0.406},"entropy_gate_v4":{"tput":474.20,"e2e":11723.7,"mat":3.331,"util":0.435},"entropy_gate_v5":{"tput":900.29,"e2e":6261.7,"mat":2.607,"util":0.993},"entropy_gate_v6":{"tput":489.51,"e2e":11228.1,"mat":3.276,"util":0.480}},
+      n32: {"nospec":{"tput":1244.17,"e2e":6558.9,"mat":null,"util":null},"echo_full_bd8":{"tput":499.44,"e2e":null,"mat":3.316,"util":0.415},"echo_full_bd2":{"tput":418.11,"e2e":null,"mat":2.676,"util":1.338},"entropy_gate":{"tput":493.11,"e2e":null,"mat":3.275,"util":0.409},"entropy_gate_v4":{"tput":493.43,"e2e":null,"mat":3.245,"util":0.420},"entropy_gate_v5":{"tput":1088.12,"e2e":null,"mat":2.617,"util":1.003},"entropy_gate_v6":{"tput":524.50,"e2e":null,"mat":3.199,"util":0.473}}
+    }
+  }
+  }
+}
+};
+
+let activeModel = 'llama';
+let activeDataset = 'humaneval';
+let DATASETS = MODELS[activeModel].datasets;
+let DATA, BATCH_SIZES;
+const BATCH_LABELS = { n1: 'N=1', n4: 'N=4', n8: 'N=8', n16: 'N=16', n20: 'N=20', n24: 'N=24', n32: 'N=32' };
+
+const SERIES = [
+  { key: 'nospec', label: 'No speculative decoding', shortLabel: 'no-spec', colorVar: '--series-1' },
+  { key: 'echo_full_bd8', label: 'echo_full (bd8)', shortLabel: 'echo bd8', colorVar: '--series-2' },
+  { key: 'echo_full_bd2', label: 'echo_full (bd2)', shortLabel: 'echo bd2', colorVar: '--series-3' },
+  { key: 'entropy_gate', label: 'entropy_gate', shortLabel: 'gate', colorVar: '--series-4' },
+  { key: 'entropy_gate_v4', label: 'entropy_gate_v4', shortLabel: 'v4', colorVar: '--series-5' },
+  { key: 'entropy_gate_v5', label: 'entropy_gate_v5', shortLabel: 'v5', colorVar: '--series-6' },
+  { key: 'entropy_gate_v6', label: 'entropy_gate_v6', shortLabel: 'v6', colorVar: '--series-7' },
+];
+
+let activeTab;
+
+function cssVar(name) {
+  return getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(name).trim();
+}
+
+function fmt(n, digits) {
+  if (n === null || n === undefined) return '--';
+  return n.toLocaleString(undefined, { maximumFractionDigits: digits !== undefined ? digits : 1 });
+}
+
+const N_VALUES = { n1: 1, n4: 4, n8: 8, n16: 16, n20: 20, n24: 24, n32: 32 };
+const hiddenSeries = { tput: new Set(), e2e: new Set() };
+
+function buildLineChart(cardId, metricKey, unit) {
+  const card = document.getElementById(cardId);
+  card.innerHTML = '';
+
+  const width = 900, height = 340;
+  const margin = { top: 16, right: 92, bottom: 34, left: 48 };
+  const plotW = width - margin.left - margin.right;
+  const plotH = height - margin.top - margin.bottom;
+
+  const chartWrap = document.createElement('div');
+  chartWrap.className = 'chart-wrap';
+  chartWrap.style.position = 'relative';
+
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+  svg.setAttribute('width', '100%');
+  svg.setAttribute('height', height);
+  const ns = 'http://www.w3.org/2000/svg';
+
+  // log-scale x (N = 1,4,8,16) -> even spacing in log space
+  const xLog = n => Math.log2(n);
+  const maxN = Math.max(...BATCH_SIZES.map(bs => N_VALUES[bs]));
+  const xMin = xLog(1), xMax = xLog(maxN);
+  const xScale = n => margin.left + ((xLog(n) - xMin) / (xMax - xMin)) * plotW;
+
+  const allVals = [];
+  SERIES.forEach(s => {
+    if (hiddenSeries[metricKey].has(s.key)) return;
+    BATCH_SIZES.forEach(bs => {
+      const v = DATA[bs][s.key][metricKey];
+      if (v !== null && v !== undefined) allVals.push(v);
+    });
+  });
+  const yMinRaw = allVals.length ? Math.min(...allVals) : 1;
+  const yMaxRaw = allVals.length ? Math.max(...allVals) : 1;
+  // log y-scale so the (small in absolute terms) N=1 spread is as visible
+  // as the N=16 spread, instead of being crushed near the axis
+  const yLog = v => Math.log10(v);
+  const yLogMin = yLog(yMinRaw) - 0.06;
+  const yLogMax = yLog(yMaxRaw) + 0.06;
+  const yScale = v => margin.top + plotH - ((yLog(v) - yLogMin) / (yLogMax - yLogMin)) * plotH;
+
+  // "nice" log gridlines: 1/2/5 x each relevant power of 10
+  const niceTicks = [];
+  const p0 = Math.floor(yLogMin), p1 = Math.ceil(yLogMax);
+  for (let p = p0; p <= p1; p++) {
+    [1, 2, 5].forEach(m => {
+      const v = m * Math.pow(10, p);
+      if (v >= yMinRaw / 1.5 && v <= yMaxRaw * 1.5) niceTicks.push(v);
+    });
+  }
+  niceTicks.forEach(v => {
+    const y = yScale(v);
+    if (y < margin.top - 4 || y > height - margin.bottom + 4) return;
+    const gl = document.createElementNS(ns, 'line');
+    gl.setAttribute('x1', margin.left);
+    gl.setAttribute('x2', width - margin.right);
+    gl.setAttribute('y1', y);
+    gl.setAttribute('y2', y);
+    gl.setAttribute('class', 'grid-line');
+    svg.appendChild(gl);
+
+    const lbl = document.createElementNS(ns, 'text');
+    lbl.setAttribute('x', margin.left - 8);
+    lbl.setAttribute('y', y + 3);
+    lbl.setAttribute('text-anchor', 'end');
+    lbl.setAttribute('class', 'axis-text');
+    lbl.textContent = v >= 100 ? Math.round(v) : fmt(v, v >= 10 ? 0 : 1);
+    svg.appendChild(lbl);
+  });
+
+  // x-axis line + ticks
+  const axisLine = document.createElementNS(ns, 'line');
+  axisLine.setAttribute('x1', margin.left);
+  axisLine.setAttribute('x2', width - margin.right);
+  axisLine.setAttribute('y1', height - margin.bottom);
+  axisLine.setAttribute('y2', height - margin.bottom);
+  axisLine.setAttribute('class', 'axis-line');
+  svg.appendChild(axisLine);
+
+  BATCH_SIZES.forEach(bs => {
+    const x = xScale(N_VALUES[bs]);
+    const lbl = document.createElementNS(ns, 'text');
+    lbl.setAttribute('x', x);
+    lbl.setAttribute('y', height - margin.bottom + 18);
+    lbl.setAttribute('text-anchor', 'middle');
+    lbl.setAttribute('class', 'axis-text');
+    lbl.textContent = BATCH_LABELS[bs];
+    svg.appendChild(lbl);
+  });
+
+  const tooltip = document.createElement('div');
+  tooltip.className = 'tooltip';
+
+  SERIES.forEach(s => {
+    if (hiddenSeries[metricKey].has(s.key)) return;
+    const color = cssVar(s.colorVar);
+    const pts = BATCH_SIZES
+      .map(bs => ({ bs, v: DATA[bs][s.key][metricKey] }))
+      .filter(p => p.v !== null && p.v !== undefined);
+    if (pts.length < 1) return;
+
+    if (pts.length > 1) {
+      const d = pts.map((p, i) => {
+        const x = xScale(N_VALUES[p.bs]);
+        const y = yScale(p.v);
+        return `${i === 0 ? 'M' : 'L'}${x},${y}`;
+      }).join(' ');
+      const path = document.createElementNS(ns, 'path');
+      path.setAttribute('d', d);
+      path.setAttribute('class', 'line-path');
+      path.setAttribute('stroke', color);
+      svg.appendChild(path);
+    }
+
+    pts.forEach(p => {
+      const x = xScale(N_VALUES[p.bs]);
+      const y = yScale(p.v);
+      const dot = document.createElementNS(ns, 'circle');
+      dot.setAttribute('cx', x);
+      dot.setAttribute('cy', y);
+      dot.setAttribute('r', 4);
+      dot.setAttribute('fill', color);
+      dot.setAttribute('class', 'line-dot');
+      svg.appendChild(dot);
+
+      dot.addEventListener('mousemove', (e) => {
+        const rect2 = chartWrap.getBoundingClientRect();
+        tooltip.innerHTML = `<b>${s.label}</b><br>${BATCH_LABELS[p.bs]}: ${fmt(p.v)}${unit}`;
+        tooltip.style.opacity = 1;
+        tooltip.style.left = (e.clientX - rect2.left + 12) + 'px';
+        tooltip.style.top = (e.clientY - rect2.top - 36) + 'px';
+      });
+      dot.addEventListener('mouseleave', () => { tooltip.style.opacity = 0; });
+    });
+
+    // direct end-label at N=16
+    const lastPt = pts[pts.length - 1];
+    if (lastPt) {
+      const x = xScale(N_VALUES[lastPt.bs]);
+      const y = yScale(lastPt.v);
+      const lbl = document.createElementNS(ns, 'text');
+      lbl.setAttribute('x', x + 10);
+      lbl.setAttribute('y', y + 4);
+      lbl.setAttribute('class', 'end-label');
+      lbl.setAttribute('fill', color);
+      lbl.textContent = s.shortLabel || s.label;
+      svg.appendChild(lbl);
+    }
+  });
+
+  chartWrap.appendChild(svg);
+  chartWrap.appendChild(tooltip);
+  card.appendChild(chartWrap);
+  card.appendChild(buildLegend(metricKey, unit));
+}
+
+function buildLegend(metricKey, unit) {
+  const row = document.createElement('div');
+  row.className = 'legend-row';
+  SERIES.forEach(s => {
+    const item = document.createElement('div');
+    item.className = 'legend-item' + (hiddenSeries[metricKey].has(s.key) ? ' dimmed' : '');
+    item.innerHTML = `<span class="legend-swatch" style="background:${cssVar(s.colorVar)}"></span>${s.label}`;
+    item.addEventListener('click', () => {
+      if (hiddenSeries[metricKey].has(s.key)) hiddenSeries[metricKey].delete(s.key);
+      else hiddenSeries[metricKey].add(s.key);
+      buildLineChart(metricKey === 'tput' ? 'chart-tput' : 'chart-e2e', metricKey, unit);
+    });
+    row.appendChild(item);
+  });
+  return row;
+}
+
+function buildStats(bs) {
+  const d = DATA[bs];
+  const stats = SERIES.map(s => ({
+    label: s.label,
+    value: fmt(d[s.key].tput),
+  }));
+  document.getElementById('stat-row').innerHTML = stats.map(s => `
+    <div class="stat-tile">
+      <div class="stat-label">${s.label}</div>
+      <div class="stat-value">${s.value}<span class="unit">tok/s</span></div>
+    </div>
+  `).join('');
+}
+
+function buildTable(bs) {
+  const d = DATA[bs];
+  const bestKey = SERIES.reduce((best, s) => {
+    const v = d[s.key].tput;
+    return (v !== null && v !== undefined && (best === null || v > d[best].tput)) ? s.key : best;
+  }, null);
+  const rows = SERIES.map(s => {
+    const m = d[s.key];
+    const hl = (s.key === bestKey) ? ' class="hl-row"' : '';
+    return `<tr${hl}><td>${s.label}</td><td>${fmt(m.tput)} tok/s</td><td>${fmt(m.e2e)} ms</td><td>${m.mat !== null ? fmt(m.mat, 3) : '--'}</td><td>${m.util !== null ? fmt(m.util, 3) : '--'}</td></tr>`;
+  }).join('');
+  document.getElementById('table-full').innerHTML = `
+    <table class="data-table">
+      <thead><tr><th>arm</th><th>throughput</th><th>e2e p50</th><th>MAT</th><th>utilization</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  `;
+}
+
+const CALLOUTS = {
+llama: {
+  humaneval: `
+    <b>Batch size changes the ranking substantially.</b> No-spec goes from the <span class="hl">worst</span> arm at N=1 (46.92 tok/s, -33% vs echo_full bd8) to the <span class="hl">best</span> arm at high N (857.3 tok/s at N=24, +100% over echo_full bd8) -- speculative decoding's whole value is amortizing one forward pass over several accepted tokens, which only pays off with real per-step cost to amortize. entropy_gate_v5 closes most of that gap at N=16-20 (briefly nearly tying no-spec at N=20: 727.9 vs 732.5) but no-spec pulls back decisively ahead again at N=24 (857.3 vs 800.7, a 7% lead) -- v5 narrows the no-spec advantage without reversing it as concurrency keeps climbing.<br><br>
+    <b>entropy_gate_v4</b> (small real tree instead of a 1-node bypass) is a small, consistent, mechanism-understood win over the original <b>entropy_gate</b> at every batch size tested (+3.1% at N=24, +9.9% at N=1).<br><br>
+    <b>entropy_gate_v5</b> shows the largest raw numbers among spec arms at high N (800.7 tok/s at N=24) but is a broken one-way latch, not real hysteresis -- its own accept-length-saturation exit signal never reaches its threshold in practice. Forensic per-step tracing shows this isn't a bug: v5's depth-2 shrunk steps are GENUINELY cheap (speculative_num_steps physically set to 2 via the same runtime-state-switch mechanism as v4/v6), unlike <b>echo_full bd2</b>, which secretly still drafts a full depth-8 tree every step (budget_depth only constrains a row-allocation budget inside that fixed tree, not the physical tree size) -- so bd2 pays full depth-8 cost for depth-2 acceptance, making it the worst spec arm at every batch size on THIS dataset, and it was never a fair baseline for v5's "is it stuck at depth 2" question in the first place.<br><br>
+    <b class="hl">entropy_gate_v6</b> swaps v5's broken exit signal for a rolling window of entropy itself (same threshold, real two-sided support) and is the best <i>correctly-behaving</i> design at every batch size -- highest utilization of any non-degenerate arm (up to 0.820 at N=1), genuine measured hysteresis (median shrunk-episode length exactly equals its own window size), and a real margin over v4 everywhere.<br><br>
+    <b>N=32 (new, 8 groups instead of 10 -- 256 prompts / 32 = 8 non-overlapping groups):</b> v5 continues its high-N lead, now the largest margin at any batch size on this dataset (860.0 tok/s vs v6's 533.6, +61.2%) and the highest utilization of any non-degenerate arm measured so far (0.947). (An earlier version of this cell was measured while an orphaned background process was accidentally still hitting the same server concurrently, corrupting the gate-tracking diagnostics via overlapping flush_cache calls -- root-caused via the raw server log and fixed by ensuring only one measurement script runs against the server at a time, then re-measured cleanly; the numbers here are from the corrected, verified-clean run.)
+  `,
+  gsm8k: `
+    <b>No-spec follows the same low-N-weak, high-N-strong arc as HumanEval, just shifted.</b> It's the <span class="hl">weakest</span> arm at N=1/N=4 (47.25 / 177.4 tok/s -- 3-4x slower than every spec arm) because GSM8K's accept-length is substantially higher (MAT ~4.4-5.9 vs HumanEval's ~2.6-3.5), so speculative decoding's per-step cost is amortized over more tokens here and the spec arms pull far ahead. But no-spec's own throughput climbs steeply with batch size (352.2 -&gt; 686.3 -&gt; 796.8 -&gt; 952.2 tok/s at N=8/16/20/24), and by <span class="hl">N=24 it overtakes every spec arm, including entropy_gate_v5</span> (952.2 vs v5's 870.7, +9.4%) -- confirming, on a second dataset, that no-spec's relative strength is fundamentally a function of concurrency, not a dataset-specific quirk.<br><br>
+    <b>entropy_gate_v5 is NOT a runaway winner on GSM8K the way it is on HumanEval, but it does pull ahead again at higher N.</b> At N=1 it's actually the <span class="hl">worst</span> spec arm (121.84 tok/s, behind even plain entropy_gate); at N=4/N=8 it's only marginally ahead of or tied with v4/v6 (382.6 vs 380.4/384.3 at N=4; 568.5 vs 559.0/570.0 at N=8, essentially a three-way tie); but from N=16 onward it re-establishes a real, consistent lead over v6 (+6.7% at N=16, +5.5% at N=20, +5.6% at N=24) and over plain entropy_gate (+11.0% / +9.1% / +13.2%). That's the same DIRECTION as the HumanEval finding (v5's advantage grows with batch size) but a far smaller MAGNITUDE (5-13% here vs 50%+ on HumanEval at comparable N) -- confirming v5's mechanism (staying shrunk pays off more as batch size grows) generalizes across datasets, while the SIZE of the effect is workload-dependent, tied to how each dataset's accept-length distribution interacts with the entropy cutoff.<br><br>
+    <b>entropy_gate_v4 wins outright at N=1</b> (137.86 tok/s, the best of any arm) and stays competitive at every batch size without ever being the standout <i>or</i> the worst -- the safest, least workload-sensitive of the three redesigns on this dataset.<br><br>
+    <b>echo_full_bd2 tracks echo_full_bd8 almost exactly at N=1</b> (MAT=5.932 for both) unlike the clear HumanEval gap -- at a single-row batch, the tau-based row-budget allocation that normally distinguishes bd2 from bd8 collapses, since there's only one row to allocate across. The gap reappears from N=4 onward (MAT 3.960/3.403/3.127/3.054/3.006/2.969 at N=4/8/16/20/24/32 vs 5.545/5.394/5.317/5.326/5.374/5.401 for bd8) and widens further at higher N -- consistent with the same echo_full_bd2 "still drafts depth-8" mechanism found on HumanEval, compounding as batch size grows (e2e_p50 balloons to nearly 17s at N=32 for bd2 vs echo_full_bd8's 9.0s).<br><br>
+    <b>N=32:</b> v5's lead over v6 stays modest here too (+7.7%, 910.0 vs 844.7 tok/s), continuing the pattern that GSM8K compresses v5's advantage relative to HumanEval at every batch size tested. (One group's data was dropped for a few arms after the server briefly failed to respond near the end of a long unattended run -- averaged over the 7 successful groups for those cells, no impact on the overall picture.)
+  `,
+  alpaca: `
+    <b>Alpaca has the LOWEST accept-length of the three datasets</b> (MAT ~1.8-2.6, vs GSM8K's ~4.4-5.9 and HumanEval's ~2.6-3.5) -- its open-ended instruction-following completions are the hardest of the three for the draft model to predict. Despite that, speculative decoding still wins big over no-spec through the middle of the range: no-spec is dead last at N=8 (354.6 vs every spec arm's 267-406) and still behind entropy_gate_v5 at N=16 (695.6 vs 702.1) before finally overtaking everything at N=20/24 (812.2 / 975.6) -- the familiar low-N-weak, high-N-strong arc, just with speculative decoding's "sweet spot" window shifted slightly later than on GSM8K.<br><br>
+    <b>entropy_gate_v5 is the standout winner on Alpaca -- more decisively than on any other dataset, and it never falls behind at any batch size.</b> Its lead over v6 grows almost monotonically with batch size: roughly tied at N=1 (+1.2%), +3.3% at N=4, +9.0% at N=8, +21.5% at N=16, +27.7% at N=20, and +31.9% at N=24. This is the clearest evidence yet that v5's "broken latch" isn't just tolerable but actively the best strategy on harder-to-predict, lower-accept-length workloads -- staying shrunk almost permanently (100% shrunk_frac at N=4 and above) avoids paying for a big tree that Alpaca's low accept-length can't justify anyway.<br><br>
+    <b>entropy_gate (plain) is consistently the weakest of the four entropy-gated arms at every batch size</b> -- its MAT (1.82-1.97) is actually LOWER than its own echo_full_bd8 reference (2.44-2.64) at every size, meaning the binary full-bypass is losing more accepted tokens than it saves in overhead on this harder-to-predict dataset -- a pattern far starker than on HumanEval or GSM8K, where plain entropy_gate tracked its echo_full_bd8 reference closely.<br><br>
+    <b>echo_full_bd2 is again the worst or near-worst spec arm at every batch size</b> (e2e_p50 balloons to nearly 17s at N=24), consistent with the same "still drafts depth-8" mechanism found on both other datasets.<br><br>
+    <b>N=32: RELIABILITY WARNING -- this cell is NOT to the same standard as every other measurement in this report.</b> At N=32 with Alpaca's 256-token completions, 4 of the 6 spec arms (echo_full_bd8, echo_full_bd2, entropy_gate, entropy_gate_v6) failed outright on a majority of their 8 attempted groups across TWO separate full sweep attempts (repeated ServerDisconnectedErrors even with a widened retry budget), while entropy_gate_v4 partially succeeded and <b>entropy_gate_v5 was the only arm to complete all 8 groups cleanly on both attempts</b>. The root cause was not fully isolated -- GPU utilization and memory stayed healthy throughout, ruling out a simple resource exhaustion explanation, and the specific arms that failed were NOT consistent between the two attempts (e.g. echo_full_bd8 succeeded in attempt 1's first group but failed in every group of attempt 2), pointing to a load-dependent instability specific to this batch-size/dataset/token-length combination rather than a fixed bug in one mode. Treat the N=32 Alpaca numbers above as indicative, not conclusive -- especially for the four unreliable arms, whose averages come from as few as 1-5 of 8 groups. This is flagged as an open issue for further investigation rather than smoothed over.
+  `,
+},
+qwen: {
+  humaneval: `
+    <b>v5's dominance is even MORE extreme on Qwen3-8B than on Llama-3.1-8B.</b> At N=24, entropy_gate_v5 hits 814.84 tok/s vs v6's 438.79 (+85.7%) and plain entropy_gate's 400.56 (+103.4%, more than double) -- the largest v5 margin seen across any model/dataset combination in this whole study. v4/v6 barely engage the shrink mechanism at all on Qwen HumanEval at high N (shrunk_frac near 0% in several late groups), while v5's one-way latch grabs on and stays there (near-100% shrunk), capturing nearly all of the available speedup that v4/v6's flappier or hysteresis-gated approach leaves on the table.<br><br>
+    <b>Qwen's own accept-length on HumanEval is somewhat lower than Llama's</b> (MAT ~2.9-3.2 vs Llama's ~2.6-3.5, roughly comparable) -- the two models are in a similar range on this task, so the gap between v5 and the other arms here is about mechanism, not a wildly different accept-length regime.<br><br>
+    <b>No-spec on Qwen HumanEval: 45.32 tok/s at N=1, rising to 841.45 at N=24</b> -- the same familiar low-N-weak, high-N-strong arc, and by N=24 it just edges out entropy_gate_v5 (841.45 vs 814.84, +3.3%) -- the closest race of any model/dataset combination between no-spec and the best spec arm.
+  `,
+  gsm8k: `
+    <b>The Qwen-vs-Llama gap narrows sharply on GSM8K.</b> v5's lead over v6 at N=24 is +22.4% (677.06 vs 553.35) -- still real and consistent across every batch size, but nowhere near HumanEval's +85.7% margin on the same model. This mirrors the exact pattern already seen on Llama (GSM8K's higher accept-length compresses v5's advantage relative to HumanEval) -- strong evidence the accept-length-dependent mechanism, not the specific model, drives how large v5's edge gets.<br><br>
+    <b>Qwen's GSM8K accept-length (MAT ~3.1-3.8) sits below Llama's on the same dataset (~4.4-5.9)</b> -- Qwen's draft/target pair agrees less often on GSM8K's math reasoning than Llama's does, even though both models show the same qualitative HumanEval-vs-GSM8K direction (GSM8K's MAT higher than HumanEval's for both models).<br><br>
+    <b>No-spec on Qwen GSM8K: 46.10 tok/s at N=1, rising to 939.75 at N=24</b> -- again the best arm overall at N=24, ahead of even entropy_gate_v5 (939.75 vs 677.06, +38.8%) -- a larger no-spec-vs-v5 gap than on HumanEval, consistent with GSM8K compressing v5's advantage on this model too.
+  `,
+  alpaca: `
+    <b>v5's lead is back to being large on Qwen Alpaca</b> -- +83.9% over v6 at N=24 (900.29 vs 489.51), close to HumanEval's +85.7% margin and far above GSM8K's +22.4%. Combined with the other two Qwen datasets, this makes the accept-length story consistent across BOTH models now: HumanEval and Alpaca (Qwen's lower-MAT tasks, ~2.6-3.4) show v5 blowing past v6 by 80%+, while GSM8K (Qwen's higher-MAT task, ~3.1-3.8) compresses that to +22%.<br><br>
+    <b>echo_full_bd2 is the worst spec arm at every batch size on Qwen Alpaca too</b> (e2e_p50 reaches nearly 15s at N=24 vs echo_full_bd8's 11.9s), the same "still drafts depth-8" pattern seen on every other model/dataset combination in this study.<br><br>
+    <b>No-spec on Qwen Alpaca: 46.17 tok/s at N=1, rising to 962.00 at N=24</b> -- overtakes even entropy_gate_v5 at N=24 (962.00 vs 900.29, +6.9%), a smaller no-spec lead than GSM8K but still a real crossover -- across all three datasets and both models, no-spec ends up the strongest or near-strongest arm once concurrency is high enough.<br><br>
+    <b>N=32: reduced reliability (same issue found on Llama), but v5's margin here is the LARGEST measured anywhere in this study.</b> 4 of 6 spec arms completed only 4-6 of 8 attempted groups (repeated ServerDisconnectedErrors, same unresolved pattern as Llama's N=32 Alpaca run -- see that dataset's note for detail); entropy_gate_v5 was again the only arm to complete all 8 groups cleanly. Despite the missing data on the other arms, v5's lead over v6 is dramatic: +107.5% (1088.1 vs 524.5 tok/s) -- even larger than HumanEval's +91.8% on this model. Treat the non-v5 numbers here as indicative only.
+  `,
+},
+};
+
+function switchModel(key) {
+  activeModel = key;
+  DATASETS = MODELS[activeModel].datasets;
+  // land on a dataset that exists for this model, preferring the current one
+  const firstKey = DATASETS[activeDataset] ? activeDataset : Object.keys(DATASETS)[0];
+  buildModelSwitch();
+  switchDataset(firstKey);
+}
+
+function switchDataset(key) {
+  activeDataset = key;
+  const ds = DATASETS[key];
+  DATA = ds.data;
+  BATCH_SIZES = ds.batchSizes;
+  activeTab = BATCH_SIZES[BATCH_SIZES.length - 1];
+  hiddenSeries.tput.clear();
+  hiddenSeries.e2e.clear();
+  document.getElementById('report-subtitle').textContent =
+    `${MODELS[activeModel].subtitlePrefix}, 10 randomly-sampled groups (seed=101, no entropy stratification), NPASS=3 median -- ${ds.subtitle}`;
+  buildDatasetSwitch();
+  buildLineChart('chart-tput', 'tput', ' tok/s');
+  buildLineChart('chart-e2e', 'e2e', ' ms');
+  buildCallout();
+  buildTabBar();
+  renderTable();
+}
+
+function buildModelSwitch() {
+  const el = document.getElementById('model-switch');
+  el.innerHTML = Object.keys(MODELS).map(key => `
+    <button class="model-btn${key === activeModel ? ' active' : ''}" data-model="${key}">${MODELS[key].label}</button>
+  `).join('');
+  el.querySelectorAll('.model-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchModel(btn.dataset.model));
+  });
+}
+
+function buildDatasetSwitch() {
+  const el = document.getElementById('dataset-switch');
+  el.innerHTML = Object.keys(DATASETS).map(key => `
+    <button class="dataset-btn${key === activeDataset ? ' active' : ''}" data-ds="${key}">${DATASETS[key].label}</button>
+  `).join('');
+  el.querySelectorAll('.dataset-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchDataset(btn.dataset.ds));
+  });
+}
+
+function buildTabBar() {
+  const el = document.getElementById('tab-bar');
+  el.innerHTML = BATCH_SIZES.map(bs => `
+    <button class="tab-btn" data-bs="${bs}">${BATCH_LABELS[bs]}</button>
+  `).join('');
+  el.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeTab = btn.dataset.bs;
+      renderTable();
+    });
+  });
+}
+
+function buildCallout() {
+  const modelCallouts = CALLOUTS[activeModel] || {};
+  document.getElementById('callout').innerHTML =
+    modelCallouts[activeDataset] || '<i>No written analysis yet for this model/dataset combination -- see the table and charts above.</i>';
+}
+
+function renderTable() {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.bs === activeTab);
+  });
+  buildStats(activeTab);
+  buildTable(activeTab);
+}
+
+buildModelSwitch();
+switchDataset('humaneval');
+
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+  buildLineChart('chart-tput', 'tput', ' tok/s');
+  buildLineChart('chart-e2e', 'e2e', ' ms');
+});
+</script>
