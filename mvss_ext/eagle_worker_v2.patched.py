@@ -10,6 +10,7 @@ import torch
 # --- MVSS integration (added by patch_draft_forward.py) --------------------
 import sys as _mvss_sys
 import os as _mvss_os
+import json as _mvss_json
 _mvss_gate_singleton = None
 
 
@@ -79,10 +80,61 @@ def _conf_dump(depth, conf):
 # field, so this ships with zero new patching risk. Answers "do lower-
 # confidence / higher-entropy generations get shorter accepted runs", not
 # "did this exact token get accepted".
-_feature_log_on = _mvss_os.environ.get('FEATURE_LOG', '0') == '1'
+# Sentinel FILE, not env var -- same reason as _echo_trunc_debug_sentinel
+# below: env vars set before server launch do not reliably reach the
+# SGLang scheduler subprocess (confirmed again calibrating entropy_v6_h_ref
+# for Qwen3-32B: FEATURE_LOG=1 was visible in the launcher process's own
+# environ but absent from the scheduler subprocess's, via /proc/<pid>/environ).
+_feature_log_sentinel = '/home/ubuntu/sglang_work/feature_log.enable'
 _feature_log_path = _mvss_os.environ.get('FEATURE_LOG_PATH', '/home/ubuntu/sglang_work/feature_log.jsonl')
 _feature_log_fh = None
+
+
+def _feature_log_on():
+    """True iff the sentinel file exists -- checked fresh every call (cheap
+    stat), not cached, mirroring _echo_trunc_debug_enabled's pattern."""
+    return _mvss_os.path.exists(_feature_log_sentinel)
 _feature_pending = {}  # id(batch) -> per-request feature dict, consumed after verify
+
+# ECHO Phase-2 (paper-faithful width expansion) development flag. OFF by
+# default -- zero cost, zero behavior change for every existing mode
+# (echo_full's revival path is untouched) until a "echo_paper" mode exists
+# and opts in. First slice: just CAPTURE per-row state at the exact moment
+# a row is cut (mirrors the existing narrowing hook at
+# `if keep_local.numel() < keep_mask.shape[0]:`), log it, verify it's
+# correct BEFORE any budget is spent acting on it. See sglang_budget_gate.py
+# module docstring's echo_full entry for why the current revival mechanism
+# (un-cutting rows back into the depth loop) is NOT the paper's Phase 2
+# (widening truncated rows' branch count at their cut depth, not reviving
+# their depth).
+#
+# Sentinel FILE, not env var -- same reason as _step_time_log_sentinel
+# below: env vars set before server launch do not reliably reach the
+# SGLang scheduler subprocess (root-caused earlier in this project's
+# history; confirmed again while developing this flag -- ECHO_TRUNC_DEBUG=1
+# was visible in the launcher process's own environ but absent from the
+# scheduler subprocess's, so the flag silently read False there and no
+# capture ever fired despite echo_full genuinely running and cutting rows).
+_echo_trunc_debug_sentinel = '/home/ubuntu/sglang_work/echo_trunc_debug.enable'
+_echo_trunc_log_path = _mvss_os.environ.get('ECHO_TRUNC_LOG_PATH', '/home/ubuntu/sglang_work/echo_trunc_debug.jsonl')
+_echo_trunc_log_fh = None
+
+
+def _echo_trunc_debug_enabled():
+    """True iff the sentinel file exists -- checked fresh every call (cheap
+    stat), not cached, mirroring _step_time_log_enabled's pattern below."""
+    return _mvss_os.path.exists(_echo_trunc_debug_sentinel)
+
+
+def _echo_trunc_log_write(rows):
+    global _echo_trunc_log_fh
+    if not rows:
+        return
+    if _echo_trunc_log_fh is None:
+        _echo_trunc_log_fh = open(_echo_trunc_log_path, 'a')
+    for r in rows:
+        _echo_trunc_log_fh.write(_mvss_json.dumps(r) + '\n')
+    _echo_trunc_log_fh.flush()
 
 
 def _feature_log_write(rows):
@@ -813,7 +865,7 @@ class EagleDraftWorker(EagleDraftWorkerBase):
         # entirely, and without this a stale prior call's features would get
         # silently joined against the CURRENT call's accept_lens at the
         # forward_batch_generation call site.
-        if _feature_log_on:
+        if _feature_log_on():
             self._feature_log_pending = None
         if _tree_dump_on:
             self._tree_dump_pending = None
@@ -908,13 +960,13 @@ class EagleDraftWorker(EagleDraftWorkerBase):
         _batch_h_std = None
         _batch_pmax_mean = None
         if (_mvss_gate.mode in ("entropy_v6", "entropy_v7", "entropy_v8", "entropy_v9", "entropy_v10")
-                or _feature_log_on) and self.topk > 1:
+                or _feature_log_on()) and self.topk > 1:
             _p0 = topk_p.clamp_min(1e-30)
             _p0 = _p0 / _p0.sum(dim=-1, keepdim=True)
             _row_h = -(_p0 * _p0.log()).sum(dim=-1)
             _row_pmax = _p0.max(dim=-1).values
             _batch_h_mean = float(_row_h.mean().item())
-            if _feature_log_on:
+            if _feature_log_on():
                 _batch_h_std = float(_row_h.std(unbiased=False).item()) if _row_h.numel() > 1 else 0.0
                 _batch_pmax_mean = float(_row_pmax.mean().item())
         # Budget pool, in row-steps. Step 0 has already committed _orig_bs rows.
@@ -923,6 +975,14 @@ class EagleDraftWorker(EagleDraftWorkerBase):
         ))
         _budget_used = _orig_bs
         _budget_depth_hist = []
+        # Reset echo_full's cumulative revival-spend counter once per draft
+        # call -- `_mvss_gate` is a process-lifetime singleton reused
+        # across every request, so without this reset revival's real spend
+        # cap (echo_revival_budget_frac * K_max) would silently shrink call
+        # over call, eventually hitting 0 and disabling revival entirely
+        # after enough calls. See select()'s step_revival_cap docstring for
+        # why this exists.
+        _mvss_gate._revival_spent_this_call = 0
         if _mvss_active:
             active_idx = torch.arange(_orig_bs, device=topk_p.device)
             # positions is (b*topk,) row-major, matching input_ids/hidden_states --
@@ -949,7 +1009,7 @@ class EagleDraftWorker(EagleDraftWorkerBase):
             # narrowed out partway through stop accumulating), for correct
             # means -- mirrors how MAT divides by real verify rounds, not a
             # fixed depth count.
-            if _feature_log_on:
+            if _feature_log_on():
                 _feat_h_sum = torch.zeros(_orig_bs, device=topk_p.device)
                 _feat_h_min = torch.full((_orig_bs,), float('inf'), device=topk_p.device)
                 _feat_pmax_sum = torch.zeros(_orig_bs, device=topk_p.device)
@@ -1055,6 +1115,16 @@ class EagleDraftWorker(EagleDraftWorkerBase):
                 else:
                     confidence = topk_p[:, 0]
                 _max_rows = _budget_max - _budget_used
+                # Passed to select() as `step_revival_cap` -- K_max (the
+                # call's ORIGINAL full pool), UNCHANGED at every depth. The
+                # gate caps Priority-2 revival's CUMULATIVE spend against
+                # this internally (echo_revival_budget_frac * K_max, via
+                # self._revival_spent_this_call). A per-step share of the
+                # REMAINING budget was tried first and confirmed empirically
+                # to never constrain anything at budget_depth values large
+                # relative to batch size (this project's most-used config,
+                # budget_depth=8 on N<=8 batches) -- see select()'s
+                # step_revival_cap docstring for the full history.
                 _conf_dump(i, confidence)
                 # FEATURE_LOG only: H (top-k-restricted entropy, nats), Pmax
                 # (this step's own top-1 prob, non-cumulative), margin
@@ -1065,7 +1135,7 @@ class EagleDraftWorker(EagleDraftWorkerBase):
                 # decision narrows active_idx, then narrowed in lockstep
                 # exactly like cur_entropy_sum, so the accumulators always
                 # match whichever rows are still active.
-                if _feature_log_on:
+                if _feature_log_on():
                     _fdist = scores if scores is not None else topk_p.unsqueeze(1)
                     _fp_flat = _fdist.reshape(_fdist.shape[0], -1).clamp_min(1e-30)
                     _fp = _fp_flat / _fp_flat.sum(dim=-1, keepdim=True)
@@ -1111,6 +1181,7 @@ class EagleDraftWorker(EagleDraftWorkerBase):
                     keep_mask = _mvss_gate.select(
                         i, confidence, _max_rows,
                         entropy_sum=cur_entropy_sum, step_top1=_step_top1,
+                        step_revival_cap=_budget_max,
                     )
                 elif _mvss_gate.mode == "entropy_v5":
                     # Depth-0 only: capture THIS row's own entropy and derive
@@ -1129,9 +1200,13 @@ class EagleDraftWorker(EagleDraftWorkerBase):
                         _row_tau_mult = _mvss_gate.row_tau_mult(_h0)
                     keep_mask = _mvss_gate.select(
                         i, confidence, _max_rows, row_tau_mult=_row_tau_mult,
+                        step_revival_cap=_budget_max,
                     )
                 else:
-                    keep_mask = _mvss_gate.select(i, confidence, _max_rows)
+                    keep_mask = _mvss_gate.select(
+                        i, confidence, _max_rows,
+                        step_revival_cap=_budget_max,
+                    )
                 # Always compute keep_local via nonzero() rather than gating on
                 # `bool(keep_mask.all())` first: that boolean-reduction forces
                 # its own GPU->CPU sync on every gated step, stacking on top of
@@ -1144,7 +1219,30 @@ class EagleDraftWorker(EagleDraftWorkerBase):
                 keep_local = keep_mask.nonzero(as_tuple=True)[0]
                 _budget_used += keep_local.numel()
                 _budget_depth_hist.append(keep_local.numel())
-                if _feature_log_on:
+                if _echo_trunc_debug_enabled():
+                    # Development-only capture of the ECHO paper's Phase-2
+                    # trunc_set: for every row `keep_mask` cuts THIS depth,
+                    # log its original batch index, this cut depth, and its
+                    # cut-time confidence -- all still valid here since this
+                    # runs BEFORE any narrowing below. Zero effect on
+                    # `mask`/`active_idx`/budget: this branch only reads and
+                    # logs, it does not act on trunc_set yet (that's the next
+                    # slice, once this capture is verified correct).
+                    _cut_local = (~keep_mask).nonzero(as_tuple=True)[0]
+                    if _cut_local.numel() > 0:
+                        _cut_orig_idx = active_idx[_cut_local]
+                        _cut_conf = confidence[_cut_local]
+                        _echo_trunc_log_write([
+                            {
+                                "depth": i,
+                                "orig_row": int(_cut_orig_idx[_j].item()),
+                                "confidence": float(_cut_conf[_j].item()),
+                                "budget_used_before_cut": int(_budget_used - keep_local.numel()),
+                                "max_rows": int(_max_rows),
+                            }
+                            for _j in range(_cut_local.numel())
+                        ])
+                if _feature_log_on():
                     # Snapshot BEFORE narrowing, using the still-valid
                     # pre-narrowing active_idx -- this depth's accumulated
                     # state becomes each active row's "final" value unless a
@@ -1172,7 +1270,7 @@ class EagleDraftWorker(EagleDraftWorkerBase):
                         # recomputed after depth 0 -- just kept in sync with
                         # whichever rows survive.
                         _row_tau_mult = _row_tau_mult[keep_local].contiguous()
-                    if _feature_log_on:
+                    if _feature_log_on():
                         _feat_h_sum = _feat_h_sum[keep_local].contiguous()
                         _feat_h_min = _feat_h_min[keep_local].contiguous()
                         _feat_pmax_sum = _feat_pmax_sum[keep_local].contiguous()
@@ -1411,7 +1509,7 @@ class EagleDraftWorker(EagleDraftWorkerBase):
         # last iteration -- i == speculative_num_steps-1 -- never reaches,
         # it `break`s first). Uses the CURRENT (possibly-narrowed) accumulators
         # and CURRENT active_idx, both still correctly paired at this point.
-        if _feature_log_on and _mvss_active:
+        if _feature_log_on() and _mvss_active:
             _feat_h_sum_final[active_idx] = _feat_h_sum
             _feat_h_min_final[active_idx] = _feat_h_min
             _feat_pmax_sum_final[active_idx] = _feat_pmax_sum
@@ -1429,7 +1527,7 @@ class EagleDraftWorker(EagleDraftWorkerBase):
         # not something to perturb for a debug feature.
         # EAGLEWorkerV2.forward_batch_generation reads
         # self.draft_worker._feature_log_pending after this call.
-        if _feature_log_on and _mvss_active:
+        if _feature_log_on() and _mvss_active:
             _dc = _feat_depth_count_final.clamp_min(1.0)
             self._feature_log_pending = {
                 "mode": _mvss_gate.mode,
@@ -1449,7 +1547,7 @@ class EagleDraftWorker(EagleDraftWorkerBase):
                 "batch_h_std": _batch_h_std,
                 "batch_pmax_mean": _batch_pmax_mean,
             }
-        elif _feature_log_on:
+        elif _feature_log_on():
             self._feature_log_pending = None
 
         return parent_list, top_scores_index, draft_tokens, draft_probs
@@ -2986,7 +3084,7 @@ class EAGLEWorkerV2(BaseSpecWorker):
             # in eagle_worker_common.py; per-request accept_lens is the
             # ground truth actually available here). Row order is stable:
             # same batch, no reordering between draft() and verify().
-            if _feature_log_on:
+            if _feature_log_on():
                 _pending = getattr(self.draft_worker, '_feature_log_pending', None)
                 if _pending is not None and batch_output.accept_lens is not None:
                     _accept_lens = batch_output.accept_lens.tolist()

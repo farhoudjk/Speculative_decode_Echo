@@ -1,0 +1,294 @@
+{
+  "1": {
+    "0": {
+      "eagle3_vanilla": {
+        "fail": 0,
+        "throughput": 43.53002285279171,
+        "mat": 1.9236641221374047,
+        "e2e_p50": 5.782891515642405,
+        "gate_steps": null,
+        "shrunk_frac": null
+      },
+      "echo_full_bd8": {
+        "fail": 0,
+        "throughput": 42.58317726249605,
+        "mat": 1.9236641221374047,
+        "e2e_p50": 5.908230435103178,
+        "gate_steps": null,
+        "shrunk_frac": null
+      },
+      "echo_full_bd2": {
+        "fail": 0,
+        "throughput": 43.198390808104556,
+        "mat": 1.9236641221374047,
+        "e2e_p50": 5.827683735638857,
+        "gate_steps": null,
+        "shrunk_frac": null
+      },
+      "entropy_gate": {
+        "fail": 0,
+        "throughput": 43.537000980648,
+        "mat": 1.5705521472392638,
+        "e2e_p50": 5.875284235924482,
+        "gate_steps": null,
+        "shrunk_frac": null
+      },
+      "entropy_gate_v4": {
+        "fail": 0,
+        "throughput": 51.15445788865594,
+        "mat": 1.9248120300751879,
+        "e2e_p50": 4.991890985518694,
+        "gate_steps": 402,
+        "shrunk_frac": 0.6044776119402985
+      },
+      "entropy_gate_v5": {
+        "fail": 0,
+        "throughput": 57.499687490333145,
+        "mat": 1.8962962962962964,
+        "e2e_p50": 4.44660784304142,
+        "gate_steps": 408,
+        "shrunk_frac": 1.0
+      },
+      "entropy_gate_v6": {
+        "fail": 0,
+        "throughput": 58.77003327838279,
+        "mat": 2.1333333333333333,
+        "e2e_p50": 4.350916255265474,
+        "gate_steps": 363,
+        "shrunk_frac": 0.7272727272727273
+      }
+    },
+    "1": {
+      "eagle3_vanilla": {
+        "fail": 0,
+        "throughput": 42.98184720977446,
+        "mat": 1.8962962962962964,
+        "e2e_p50": 5.950513742864132,
+        "gate_steps": null,
+        "shrunk_frac": null
+      },
+      "echo_full_bd8": {
+        "fail": 0,
+        "throughput": 43.025623269200594,
+        "mat": 1.8962962962962964,
+        "e2e_p50": 5.9442623518407345,
+        "gate_steps": null,
+        "shrunk_frac": null
+      },
+      "echo_full_bd2": {
+        "fail": 0,
+        "throughput": 42.6467615156524,
+        "mat": 1.8962962962962964,
+        "e2e_p50": 5.997362907975912,
+        "gate_steps": null,
+        "shrunk_frac": null
+      },
+      "entropy_gate": {
+        "fail": 0,
+        "throughput": 42.332582621810396,
+        "mat": 1.5058823529411764,
+        "e2e_p50": 6.041624512523413,
+        "gate_steps": null,
+        "shrunk_frac": null
+      },
+      "entropy_gate_v4": {
+        "fail": 0,
+        "throughput": 46.964871479377216,
+        "mat": 1.8028169014084507,
+        "e2e_p50": 5.445417359471321,
+        "gate_steps": 429,
+        "shrunk_frac": 0.5594405594405595
+      },
+      "entropy_gate_v5": {
+        "fail": 0,
+        "throughput": 53.86811909641691,
+        "mat": 1.8028169014084507,
+        "e2e_p50": 4.74673543125391,
+        "gate_steps": 429,
+        "shrunk_frac": 1.0
+      },
+      "entropy_gate_v6": {
+        "fail": 0,
+        "throughput": 52.61839362021683,
+        "mat": 1.8028169014084507,
+        "e2e_p50": 4.860060788691044,
+        "gate_steps": 429,
+        "shrunk_frac": 0.9020979020979021
+      }
+    },
+    "2": {
+      "eagle3_vanilla": {
+        "fail": 0,
+        "throughput": 43.06871980059572,
+        "mat": 1.8962962962962964,
+        "e2e_p50": 5.9396909810602665,
+        "gate_steps": null,
+        "shrunk_frac": null
+      },
+      "echo_full_bd8": {
+        "fail": 0,
+        "throughput": 43.03791240826808,
+        "mat": 1.8962962962962964,
+        "e2e_p50": 5.942706596106291,
+        "gate_steps": null,
+        "shrunk_frac": null
+      },
+      "echo_full_bd2": {
+        "fail": 0,
+        "throughput": 42.407660361368684,
+        "mat": 1.8962962962962964,
+        "e2e_p50": 6.0329005271196365,
+        "gate_steps": null,
+        "shrunk_frac": null
+      },
+      "entropy_gate": {
+        "fail": 0,
+        "throughput": 41.033579473410356,
+        "mat": 1.5609756097560976,
+        "e2e_p50": 6.23332817107439,
+        "gate_steps": null,
+        "shrunk_frac": null
+      },
+      "entropy_gate_v4": {
+        "fail": 0,
+        "throughput": 47.4635821693405,
+        "mat": 1.8686131386861313,
+        "e2e_p50": 5.3879581689834595,
+        "gate_steps": 414,
+        "shrunk_frac": 0.45652173913043476
+      },
+      "entropy_gate_v5": {
+        "fail": 0,
+        "throughput": 57.29060805351315,
+        "mat": 1.8962962962962964,
+        "e2e_p50": 4.4627471305429935,
+        "gate_steps": 408,
+        "shrunk_frac": 1.0
+      },
+      "entropy_gate_v6": {
+        "fail": 0,
+        "throughput": 52.80824889571747,
+        "mat": 1.8962962962962964,
+        "e2e_p50": 4.842152554541826,
+        "gate_steps": 408,
+        "shrunk_frac": 0.8529411764705882
+      }
+    },
+    "3": {
+      "eagle3_vanilla": {
+        "fail": 0,
+        "throughput": 44.934445210208835,
+        "mat": 2.048,
+        "e2e_p50": 5.693235199898481,
+        "gate_steps": null,
+        "shrunk_frac": null
+      },
+      "echo_full_bd8": {
+        "fail": 0,
+        "throughput": 45.47288475206302,
+        "mat": 2.048,
+        "e2e_p50": 5.624008573591709,
+        "gate_steps": null,
+        "shrunk_frac": null
+      },
+      "echo_full_bd2": {
+        "fail": 0,
+        "throughput": 44.31318395259464,
+        "mat": 2.048,
+        "e2e_p50": 5.771272379904985,
+        "gate_steps": null,
+        "shrunk_frac": null
+      },
+      "entropy_gate": {
+        "fail": 0,
+        "throughput": 40.44332979508394,
+        "mat": 1.4883720930232558,
+        "e2e_p50": 6.32440746948123,
+        "gate_steps": null,
+        "shrunk_frac": null
+      },
+      "entropy_gate_v4": {
+        "fail": 0,
+        "throughput": 49.08465260430803,
+        "mat": 1.8823529411764706,
+        "e2e_p50": 5.206126306205988,
+        "gate_steps": 411,
+        "shrunk_frac": 0.5474452554744526
+      },
+      "entropy_gate_v5": {
+        "fail": 0,
+        "throughput": 52.40141119538962,
+        "mat": 1.7414965986394557,
+        "e2e_p50": 4.879882764071226,
+        "gate_steps": 444,
+        "shrunk_frac": 0.9932432432432432
+      },
+      "entropy_gate_v6": {
+        "fail": 0,
+        "throughput": 50.57567150326041,
+        "mat": 1.7777777777777777,
+        "e2e_p50": 5.056571144610643,
+        "gate_steps": 435,
+        "shrunk_frac": 0.8206896551724138
+      }
+    },
+    "4": {
+      "eagle3_vanilla": {
+        "fail": 0,
+        "throughput": 48.35274273269419,
+        "mat": 2.1512605042016806,
+        "e2e_p50": 5.289548676460981,
+        "gate_steps": null,
+        "shrunk_frac": null
+      },
+      "echo_full_bd8": {
+        "fail": 0,
+        "throughput": 48.77334686693295,
+        "mat": 2.1512605042016806,
+        "e2e_p50": 5.24314097315073,
+        "gate_steps": null,
+        "shrunk_frac": null
+      },
+      "echo_full_bd2": {
+        "fail": 0,
+        "throughput": 46.92694737975767,
+        "mat": 2.1512605042016806,
+        "e2e_p50": 5.451656796038151,
+        "gate_steps": null,
+        "shrunk_frac": null
+      },
+      "entropy_gate": {
+        "fail": 0,
+        "throughput": 43.90918023601388,
+        "mat": 1.5802469135802468,
+        "e2e_p50": 5.824926987290382,
+        "gate_steps": null,
+        "shrunk_frac": null
+      },
+      "entropy_gate_v4": {
+        "fail": 0,
+        "throughput": 54.37480405327973,
+        "mat": 2.064516129032258,
+        "e2e_p50": 4.702913980931044,
+        "gate_steps": 375,
+        "shrunk_frac": 0.592
+      },
+      "entropy_gate_v5": {
+        "fail": 0,
+        "throughput": 59.52406150052768,
+        "mat": 2.0,
+        "e2e_p50": 4.29551113024354,
+        "gate_steps": 387,
+        "shrunk_frac": 0.9612403100775194
+      },
+      "entropy_gate_v6": {
+        "fail": 0,
+        "throughput": 58.349581472849934,
+        "mat": 2.0813008130081303,
+        "e2e_p50": 4.381990648806095,
+        "gate_steps": 372,
+        "shrunk_frac": 0.8387096774193549
+      }
+    }
+  }
+}

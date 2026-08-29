@@ -271,6 +271,33 @@ class BudgetGate:
     # n=128 remains an open problem this knob alone doesn't solve.
     revival_scale: float = 0.10           # `priced_v2`: revival floor = revival_scale * tau_at(depth); must be > floor_scale
     revival_frac: float = 0.5             # `priced_v2`: fraction of freed slack spendable on width revival per step
+    # `echo_full`'s own revival cap, separate from priced_v2's revival_frac
+    # above (different mechanism, different unit -- see step_revival_cap's
+    # docstring on select() for the bug this fixes): at budget_depth values
+    # large relative to batch size (e.g. budget_depth=8 on an 8-row batch,
+    # this project's most-used config), K_max = batch*budget_depth is so
+    # generous that no PER-STEP division of the remaining pool ever binds
+    # (confirmed empirically: dividing by remaining_steps still yielded a
+    # per-step cap >= the row count at every depth). The real defect is
+    # unbounded CUMULATIVE revival across the whole draft call, not a wrong
+    # per-step split -- so this caps total row-steps revival may spend
+    # across the ENTIRE call to `echo_revival_budget_frac * K_max`, tracked
+    # via a running `_revival_spent` counter in the worker (separate from
+    # `_budget_used`, which already tracks Priority-1 survival cost). 0.25
+    # reserves 75% of the pool for genuine Priority-1 depth-survival,
+    # letting Priority 2 spend the rest -- UNVALIDATED default, not swept;
+    # first goal is confirming tau-selectivity survives to the final mask
+    # at all, not tuning this value.
+    echo_revival_budget_frac: float = 0.25
+    # Cumulative row-steps Priority-2 revival has spent THIS draft call.
+    # Caller (worker) MUST reset to 0 at the start of every draft call --
+    # this gate instance is a process-lifetime singleton reused across many
+    # separate requests/batches, so without an explicit per-call reset this
+    # would leak spend across unrelated calls and undercount every
+    # revival's real budget after the first call. repr=False: transient
+    # bookkeeping, not part of the gate's identity -- keeps the existing
+    # "[BUDGET] gate switched: BudgetGate(...)" log line unchanged.
+    _revival_spent_this_call: int = field(default=0, repr=False)
 
     # Dynamic budget: scale budget_depth down as KV cache occupancy rises,
     # instead of using the static K_max = batch * budget_depth at every batch
@@ -2012,6 +2039,7 @@ class BudgetGate:
             floor_scale=float(d.get("floor_scale", 0.05)),
             revival_scale=float(d.get("revival_scale", 0.10)),
             revival_frac=float(d.get("revival_frac", 0.5)),
+            echo_revival_budget_frac=float(d.get("echo_revival_budget_frac", 0.25)),
             dynamic_budget=bool(d.get("dynamic_budget", False)),
             kv_low=float(d.get("kv_low", 0.30)),
             kv_high=float(d.get("kv_high", 0.80)),
@@ -2223,6 +2251,7 @@ class BudgetGate:
         entropy_sum: torch.Tensor | None = None,
         step_top1: torch.Tensor | None = None,
         row_tau_mult: torch.Tensor | None = None,
+        step_revival_cap: int | None = None,
     ) -> torch.Tensor:
         """Return bool keep-mask over the currently-active rows.
 
@@ -2250,6 +2279,46 @@ class BudgetGate:
         row_tau_mult: (active_rows,) per-row tau multiplier from that row's
                       OWN depth-0 entropy, held fixed for the whole request
                       (see row_tau_mult() docstring). `entropy_v5` only.
+        step_revival_cap: K_max -- the call's ORIGINAL full budget pool
+                      (batch * budget_depth), caller-computed ONCE and
+                      passed UNCHANGED at every depth of the same call (NOT
+                      a per-step or remaining-budget quantity, despite the
+                      name -- kept for call-site continuity, consider
+                      renaming to `call_k_max` if this sees more use).
+                      `echo_full` (and modes sharing its revival branch)
+                      uses this to cap Priority-2 revival's spend to
+                      `echo_revival_budget_frac * K_max` CUMULATIVELY
+                      across the whole call, tracked via
+                      `self._revival_spent_this_call` (the worker MUST
+                      reset this to 0 once per draft call -- see that
+                      field's docstring). An earlier version tried
+                      dividing the remaining pool by remaining steps
+                      instead of tracking cumulative spend, but at
+                      budget_depth values large relative to batch size
+                      (e.g. budget_depth=8 on an 8-row batch, this
+                      project's most-used config), K_max stays so generous
+                      that EVERY per-step division of it still exceeds the
+                      row count -- confirmed empirically the per-step
+                      version never actually constrained anything; only
+                      cumulative tracking across the whole call does. The
+                      underlying defect this fixes: `max_rows` (the
+                      REMAINING multi-step pool at this depth) is almost
+                      always >> this step's own active-row count once a
+                      few rows have already finished, so the old
+                      `min(max_rows - kept, n)` slack cap collapsed to `n`
+                      on nearly every gated step and revival silently
+                      un-cut every row tau_d ever cut, making echo_full's
+                      Priority-1 selectivity never survive to the final
+                      mask at any budget_depth large enough to keep
+                      max_rows generous (confirmed via direct
+                      confidence-vs-tau logging: conf_min was below
+                      tau_at_depth on ~every observed step, yet
+                      keep_local.numel() always equalled the pre-revival
+                      row count -- zero net cuts, ever, at budget_depth=8).
+                      None (the default) preserves the OLD unbounded
+                      behavior for any caller that hasn't been updated to
+                      pass it -- opt-in, not a silent behavior change for
+                      unmigrated call sites.
         """
         n = confidence.shape[0]
 
@@ -2530,9 +2599,30 @@ class BudgetGate:
         # tau_d cut, same as the index-gather version, at lower dispatch cost.
         if self.mode in ("echo_full", "echo_dense", "priced_scaled_full", "entropy_v3", "entropy_v6", "entropy_v8", "entropy_v10", "entropy_gate", "entropy_gate_v4", "entropy_gate_v5", "entropy_gate_v6") and kept < max_rows:
             slack = max_rows - kept
+            # `step_revival_cap` here carries K_max (the call's ORIGINAL
+            # full budget pool, batch*budget_depth), not a per-step or
+            # remaining-budget quantity -- caller-computed once and passed
+            # unchanged at every depth (see the worker's call site comment).
+            # Revival's real cap is `echo_revival_budget_frac * K_max` spent
+            # CUMULATIVELY across the whole call, tracked via
+            # `self._revival_spent_this_call` (the worker resets this to 0
+            # once per draft call -- see that reset's comment for why a
+            # per-step division of the pool doesn't work at budget_depth
+            # values large relative to batch size: it never actually
+            # constrains anything, confirmed empirically). Falls back to
+            # the OLD unbounded `min(slack, n)` when K_max isn't provided,
+            # so any caller that hasn't been updated to pass it keeps prior
+            # behavior -- opt-in, not a silent behavior change.
+            _revival_n = min(slack, n)
+            if step_revival_cap is not None:
+                _echo_revival_budget = int(self.echo_revival_budget_frac * step_revival_cap)
+                _echo_revival_remaining = max(_echo_revival_budget - self._revival_spent_this_call, 0)
+                _revival_n = min(_revival_n, _echo_revival_remaining)
             revival_scores = confidence.masked_fill(mask, float("-inf"))
-            revive_idx = torch.topk(revival_scores, min(slack, n)).indices
+            revive_idx = torch.topk(revival_scores, _revival_n).indices
             mask[revive_idx] = True
+            if step_revival_cap is not None:
+                self._revival_spent_this_call += _revival_n
         elif self.mode == "priced_v2" and kept < max_rows:
             # Fix 2: only spend part of the freed slack on width this step --
             # the rest rolls over to depth extension for survivors (Priority
