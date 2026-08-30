@@ -1,0 +1,166 @@
+{
+  "groups": [
+    [
+      2,
+      16,
+      31,
+      41,
+      43,
+      44,
+      51,
+      52,
+      53,
+      60,
+      61,
+      65,
+      66,
+      67,
+      73,
+      77
+    ],
+    [
+      0,
+      1,
+      3,
+      8,
+      11,
+      18,
+      22,
+      26,
+      33,
+      35,
+      38,
+      55,
+      57,
+      58,
+      70,
+      79
+    ],
+    [
+      4,
+      7,
+      13,
+      14,
+      17,
+      19,
+      21,
+      29,
+      37,
+      39,
+      46,
+      47,
+      48,
+      63,
+      75,
+      76
+    ],
+    [
+      5,
+      10,
+      12,
+      15,
+      20,
+      23,
+      25,
+      30,
+      34,
+      40,
+      49,
+      50,
+      54,
+      68,
+      71,
+      78
+    ],
+    [
+      6,
+      9,
+      24,
+      27,
+      28,
+      32,
+      36,
+      42,
+      45,
+      56,
+      59,
+      62,
+      64,
+      69,
+      72,
+      74
+    ]
+  ],
+  "results": {
+    "0": {
+      "depth8": {
+        "fail": 0,
+        "throughput": 25.10562284101349,
+        "mat": 1.5747126436781609,
+        "effective_depth": 8.0,
+        "utilization": 0.1968390804597701,
+        "e2e_p50": 16.367614284157753,
+        "h_mean_avg": null,
+        "n_steps_logged": 0,
+        "gate_steps": 0,
+        "shrunk_frac": null
+      }
+    },
+    "1": {
+      "depth8": {
+        "fail": 0,
+        "throughput": 26.9437511549448,
+        "mat": 1.7259786476868328,
+        "effective_depth": 8.0,
+        "utilization": 0.2157473309608541,
+        "e2e_p50": 17.99653935059905,
+        "h_mean_avg": null,
+        "n_steps_logged": 0,
+        "gate_steps": 0,
+        "shrunk_frac": null
+      }
+    },
+    "2": {
+      "depth8": {
+        "fail": 0,
+        "throughput": 32.71524854695944,
+        "mat": 2.1880341880341883,
+        "effective_depth": 8.0,
+        "utilization": 0.27350427350427353,
+        "e2e_p50": 31.2972579523921,
+        "h_mean_avg": null,
+        "n_steps_logged": 0,
+        "gate_steps": 0,
+        "shrunk_frac": null
+      }
+    },
+    "3": {
+      "depth8": {
+        "fail": 0,
+        "throughput": 28.549363325628942,
+        "mat": 1.8892988929889298,
+        "effective_depth": 8.0,
+        "utilization": 0.23616236162361623,
+        "e2e_p50": 35.86539480090141,
+        "h_mean_avg": null,
+        "n_steps_logged": 0,
+        "gate_steps": 0,
+        "shrunk_frac": null
+      }
+    },
+    "4": {
+      "depth8": {
+        "fail": 0,
+        "throughput": 28.338876037481704,
+        "mat": 1.8487584650112867,
+        "effective_depth": 8.0,
+        "utilization": 0.23109480812641084,
+        "e2e_p50": 28.89670053869486,
+        "h_mean_avg": null,
+        "n_steps_logged": 0,
+        "gate_steps": 0,
+        "shrunk_frac": null
+      }
+    }
+  }
+}
