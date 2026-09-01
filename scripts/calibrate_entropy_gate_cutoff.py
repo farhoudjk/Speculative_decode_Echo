@@ -25,9 +25,19 @@ ALREADY running with STEP_TIME_LOG=1, fires load, then the caller must
 restart the server with the other config and re-run this script pointed at
 a different output path.
 
-Usage: python3 calibrate_entropy_gate_cutoff.py <arm_label> <output_suffix>
+Usage: python3 calibrate_entropy_gate_cutoff.py <arm_label> <output_suffix> [batch_size] [pool]
   arm_label: informational only, stamped into each row
   output_suffix: results/entropy_gate_calib_<output_suffix>.json
+  batch_size: N for this calibration pass (default 16) -- added to check
+  whether the fraction of steps above h_cutoff, and the resulting go/no-go
+  ceiling, is stable across batch sizes (n=8, n=16, n=20 all checked) or
+  shifts with batch composition.
+  pool: "full" (default, all 45-bin prompts) or "hardest" (top-6-bin-only
+  pool from scripts/build_hardest_pool.py) -- random draws from the full
+  pool almost never produce a batch whose MEAN h clears entropy_gate's high
+  cutoff (needs most/all rows independently hard), so "hardest" restricts
+  the draw pool to already-hard individual prompts to get enough natural
+  high-h-batch coverage for a less noisy throughput-at-high-h estimate.
 """
 import asyncio, json, os, sys, time
 
@@ -35,17 +45,22 @@ import aiohttp
 
 URL = "http://127.0.0.1:30000/generate"
 STEP_TIME_LOG_PATH = "/home/ubuntu/sglang_work/step_time_log.jsonl"
-N = 16
+N = int(sys.argv[3]) if len(sys.argv) > 3 else 16
 MT = 256
-NPASS = 8  # enough passes at n=16 to get a wide h spread and many decode steps per pass
+NPASS = 8  # enough passes to get a wide h spread and many decode steps per pass
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARM_LABEL = sys.argv[1] if len(sys.argv) > 1 else "unknown"
 OUT_SUFFIX = sys.argv[2] if len(sys.argv) > 2 else ARM_LABEL
+POOL_CHOICE = sys.argv[4] if len(sys.argv) > 4 else "full"
 
-with open(os.path.join(ROOT, "results", "entropy_bins_45.json")) as f:
-    BINS = json.load(f)
-POOL = [p for b in BINS for p in b["prompts"]]
+if POOL_CHOICE == "hardest":
+    with open(os.path.join(ROOT, "prompts", "prompts_hardest_tier.json")) as f:
+        POOL = json.load(f)
+else:
+    with open(os.path.join(ROOT, "results", "entropy_bins_45.json")) as f:
+        BINS = json.load(f)
+    POOL = [p for b in BINS for p in b["prompts"]]
 
 
 async def flush(s):

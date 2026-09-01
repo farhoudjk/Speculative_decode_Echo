@@ -1,0 +1,10 @@
+[pass 0] 146 step-rows, fail=0, h_mean range=[0.022,1.979]
+[pass 1] 152 step-rows, fail=0, h_mean range=[0.706,2.061]
+[pass 2] 130 step-rows, fail=0, h_mean range=[0.465,1.971]
+[pass 3] 150 step-rows, fail=0, h_mean range=[0.586,2.040]
+[pass 4] 138 step-rows, fail=0, h_mean range=[0.472,1.993]
+[pass 5] 127 step-rows, fail=0, h_mean range=[0.348,1.853]
+[pass 6] 136 step-rows, fail=0, h_mean range=[0.245,2.012]
+[pass 7] 157 step-rows, fail=0, h_mean range=[0.098,2.008]
+
+saved 1136 step-rows (fail=0) to /home/ubuntu/projects/Speculative_decode_Echo/results/entropy_gate_calib_spec_hard_n16.json

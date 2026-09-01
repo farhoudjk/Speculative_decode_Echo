@@ -1,0 +1,995 @@
+[bin 0 h=1.047 pass0] entropy_gate_stratA  MAT=6.2439 tput= 149.80 e2e_p50= 1706.5ms fail=0
+[bin 0 h=1.047 pass0] entropy_gate_stratB  MAT=4.4912 tput= 118.65 e2e_p50= 2155.2ms fail=0
+[bin 0 h=1.047 pass0] echo_full_bd9        MAT=6.4000 tput= 142.79 e2e_p50= 1790.5ms fail=0
+[bin 0 h=1.047 pass1] entropy_gate_stratB  MAT=5.3333 tput= 128.25 e2e_p50= 1993.8ms fail=0
+[bin 0 h=1.047 pass1] echo_full_bd9        MAT=6.4000 tput= 143.31 e2e_p50= 1783.9ms fail=0
+[bin 0 h=1.047 pass1] entropy_gate_stratA  MAT=5.8182 tput= 136.76 e2e_p50= 1868.9ms fail=0
+[bin 0 h=1.047 pass2] echo_full_bd9        MAT=6.7368 tput= 148.10 e2e_p50= 1726.1ms fail=0
+[bin 0 h=1.047 pass2] entropy_gate_stratA  MAT=6.5641 tput= 148.82 e2e_p50= 1717.5ms fail=0
+[bin 0 h=1.047 pass2] entropy_gate_stratB  MAT=4.0000 tput= 110.14 e2e_p50= 2321.5ms fail=0
+[bin 0 h=1.047 pass3] entropy_gate_stratA  MAT=6.5641 tput= 144.97 e2e_p50= 1762.8ms fail=0
+[bin 0 h=1.047 pass3] entropy_gate_stratB  MAT=5.3333 tput= 127.63 e2e_p50= 2002.5ms fail=0
+[bin 0 h=1.047 pass3] echo_full_bd9        MAT=6.2439 tput= 140.33 e2e_p50= 1821.9ms fail=0
+[bin 0 h=1.047 pass4] entropy_gate_stratB  MAT=3.5556 tput= 101.62 e2e_p50= 2516.8ms fail=0
+[bin 0 h=1.047 pass4] echo_full_bd9        MAT=6.4000 tput= 143.10 e2e_p50= 1786.2ms fail=0
+[bin 0 h=1.047 pass4] entropy_gate_stratA  MAT=5.9535 tput= 135.85 e2e_p50= 1880.8ms fail=0
+
+=== bin 0 (h_mean~1.047) MEDIAN over 5 passes, best tput arm: entropy_gate_stratA ===
+  entropy_gate_stratA  MAT=6.2439 tput= 144.97 e2e_p50= 1762.8ms
+  entropy_gate_stratB  MAT=4.4912 tput= 118.65 e2e_p50= 2155.2ms
+  echo_full_bd9        MAT=6.4000 tput= 143.10 e2e_p50= 1786.2ms
+
+[bin 1 h=1.130 pass0] entropy_gate_stratA  MAT=5.4468 tput= 129.53 e2e_p50= 1973.8ms fail=0
+[bin 1 h=1.130 pass0] entropy_gate_stratB  MAT=3.4133 tput=  96.67 e2e_p50= 2645.3ms fail=0
+[bin 1 h=1.130 pass0] echo_full_bd9        MAT=6.5641 tput= 146.09 e2e_p50= 1749.8ms fail=0
+[bin 1 h=1.130 pass1] entropy_gate_stratB  MAT=4.3390 tput=  99.27 e2e_p50= 2575.8ms fail=0
+[bin 1 h=1.130 pass1] echo_full_bd9        MAT=6.4000 tput= 143.52 e2e_p50= 1780.8ms fail=0
+[bin 1 h=1.130 pass1] entropy_gate_stratA  MAT=6.4000 tput= 149.32 e2e_p50= 1711.9ms fail=0
+[bin 1 h=1.130 pass2] echo_full_bd9        MAT=5.6889 tput= 127.29 e2e_p50= 2008.0ms fail=0
+[bin 1 h=1.130 pass2] entropy_gate_stratA  MAT=5.9535 tput= 136.45 e2e_p50= 1873.3ms fail=0
+[bin 1 h=1.130 pass2] entropy_gate_stratB  MAT=3.0843 tput=  96.54 e2e_p50= 2648.9ms fail=0
+[bin 1 h=1.130 pass3] entropy_gate_stratA  MAT=5.3333 tput= 124.07 e2e_p50= 2060.7ms fail=0
+[bin 1 h=1.130 pass3] entropy_gate_stratB  MAT=4.2667 tput= 114.02 e2e_p50= 2242.3ms fail=0
+[bin 1 h=1.130 pass3] echo_full_bd9        MAT=6.7368 tput= 151.10 e2e_p50= 1691.2ms fail=0
+[bin 1 h=1.130 pass4] entropy_gate_stratB  MAT=4.2667 tput= 114.90 e2e_p50= 2225.1ms fail=0
+[bin 1 h=1.130 pass4] echo_full_bd9        MAT=6.4000 tput= 143.21 e2e_p50= 1784.4ms fail=0
+[bin 1 h=1.130 pass4] entropy_gate_stratA  MAT=6.7368 tput= 152.31 e2e_p50= 1677.7ms fail=0
+
+=== bin 1 (h_mean~1.130) MEDIAN over 5 passes, best tput arm: echo_full_bd9 ===
+  entropy_gate_stratA  MAT=5.9535 tput= 136.45 e2e_p50= 1873.3ms
+  entropy_gate_stratB  MAT=4.2667 tput=  99.27 e2e_p50= 2575.8ms
+  echo_full_bd9        MAT=6.4000 tput= 143.52 e2e_p50= 1780.8ms
+
+[bin 2 h=1.196 pass0] entropy_gate_stratA  MAT=5.8182 tput= 141.51 e2e_p50= 1806.1ms fail=0
+[bin 2 h=1.196 pass0] entropy_gate_stratB  MAT=3.4595 tput= 101.01 e2e_p50= 2531.8ms fail=0
+[bin 2 h=1.196 pass0] echo_full_bd9        MAT=6.0952 tput= 136.89 e2e_p50= 1866.9ms fail=0
+[bin 2 h=1.196 pass1] entropy_gate_stratB  MAT=4.5714 tput= 119.86 e2e_p50= 2133.3ms fail=0
+[bin 2 h=1.196 pass1] echo_full_bd9        MAT=5.1200 tput= 114.67 e2e_p50= 2229.2ms fail=0
+[bin 2 h=1.196 pass1] entropy_gate_stratA  MAT=5.3333 tput= 130.47 e2e_p50= 1959.4ms fail=0
+[bin 2 h=1.196 pass2] echo_full_bd9        MAT=5.1200 tput= 115.21 e2e_p50= 2219.4ms fail=0
+[bin 2 h=1.196 pass2] entropy_gate_stratA  MAT=5.9535 tput= 142.17 e2e_p50= 1797.6ms fail=0
+[bin 2 h=1.196 pass2] entropy_gate_stratB  MAT=3.0843 tput=  94.57 e2e_p50= 2704.3ms fail=0
+[bin 2 h=1.196 pass3] entropy_gate_stratA  MAT=6.2439 tput= 148.26 e2e_p50= 1723.9ms fail=0
+[bin 2 h=1.196 pass3] entropy_gate_stratB  MAT=2.9091 tput=  90.19 e2e_p50= 2835.3ms fail=0
+[bin 2 h=1.196 pass3] echo_full_bd9        MAT=6.2439 tput= 139.90 e2e_p50= 1827.3ms fail=0
+[bin 2 h=1.196 pass4] entropy_gate_stratB  MAT=3.2821 tput=  94.62 e2e_p50= 2703.1ms fail=0
+[bin 2 h=1.196 pass4] echo_full_bd9        MAT=6.2439 tput= 139.82 e2e_p50= 1828.0ms fail=0
+[bin 2 h=1.196 pass4] entropy_gate_stratA  MAT=4.8302 tput= 117.56 e2e_p50= 2174.7ms fail=0
+
+=== bin 2 (h_mean~1.196) MEDIAN over 5 passes, best tput arm: entropy_gate_stratA ===
+  entropy_gate_stratA  MAT=5.8182 tput= 141.51 e2e_p50= 1806.1ms
+  entropy_gate_stratB  MAT=3.2821 tput=  94.62 e2e_p50= 2703.1ms
+  echo_full_bd9        MAT=6.0952 tput= 136.89 e2e_p50= 1866.9ms
+
+[bin 3 h=1.232 pass0] entropy_gate_stratA  MAT=5.2245 tput= 122.95 e2e_p50= 2079.5ms fail=0
+[bin 3 h=1.232 pass0] entropy_gate_stratB  MAT=5.3333 tput= 131.08 e2e_p50= 1949.8ms fail=0
+[bin 3 h=1.232 pass0] echo_full_bd9        MAT=5.6889 tput= 127.11 e2e_p50= 2011.4ms fail=0
+[bin 3 h=1.232 pass1] entropy_gate_stratB  MAT=4.0000 tput= 113.84 e2e_p50= 2246.2ms fail=0
+[bin 3 h=1.232 pass1] echo_full_bd9        MAT=4.3390 tput=  98.31 e2e_p50= 2601.2ms fail=0
+[bin 3 h=1.232 pass1] entropy_gate_stratA  MAT=5.9535 tput= 134.09 e2e_p50= 1906.4ms fail=0
+[bin 3 h=1.232 pass2] echo_full_bd9        MAT=4.4912 tput= 101.95 e2e_p50= 2508.1ms fail=0
+[bin 3 h=1.232 pass2] entropy_gate_stratA  MAT=4.7407 tput= 118.82 e2e_p50= 2151.3ms fail=0
+[bin 3 h=1.232 pass2] entropy_gate_stratB  MAT=4.2667 tput= 106.77 e2e_p50= 2394.7ms fail=0
+[bin 3 h=1.232 pass3] entropy_gate_stratA  MAT=4.4912 tput= 108.36 e2e_p50= 2360.0ms fail=0
+[bin 3 h=1.232 pass3] entropy_gate_stratB  MAT=3.1220 tput=  84.01 e2e_p50= 3044.9ms fail=0
+[bin 3 h=1.232 pass3] echo_full_bd9        MAT=5.4468 tput= 122.25 e2e_p50= 2091.3ms fail=0
+[bin 3 h=1.232 pass4] entropy_gate_stratB  MAT=4.0000 tput= 113.56 e2e_p50= 2251.3ms fail=0
+[bin 3 h=1.232 pass4] echo_full_bd9        MAT=6.4000 tput= 143.18 e2e_p50= 1784.7ms fail=0
+[bin 3 h=1.232 pass4] entropy_gate_stratA  MAT=5.8182 tput= 139.57 e2e_p50= 1831.4ms fail=0
+
+=== bin 3 (h_mean~1.232) MEDIAN over 5 passes, best tput arm: entropy_gate_stratA ===
+  entropy_gate_stratA  MAT=5.2245 tput= 122.95 e2e_p50= 2079.5ms
+  entropy_gate_stratB  MAT=4.0000 tput= 113.56 e2e_p50= 2251.3ms
+  echo_full_bd9        MAT=5.4468 tput= 122.25 e2e_p50= 2091.3ms
+
+[bin 4 h=1.263 pass0] entropy_gate_stratA  MAT=5.5652 tput= 133.92 e2e_p50= 1908.5ms fail=0
+[bin 4 h=1.263 pass0] entropy_gate_stratB  MAT=3.4133 tput=  99.73 e2e_p50= 2563.9ms fail=0
+[bin 4 h=1.263 pass0] echo_full_bd9        MAT=4.2667 tput=  96.99 e2e_p50= 2636.5ms fail=0
+[bin 4 h=1.263 pass1] entropy_gate_stratB  MAT=3.5556 tput= 101.28 e2e_p50= 2525.0ms fail=0
+[bin 4 h=1.263 pass1] echo_full_bd9        MAT=6.4000 tput= 143.02 e2e_p50= 1787.5ms fail=0
+[bin 4 h=1.263 pass1] entropy_gate_stratA  MAT=5.1200 tput= 115.17 e2e_p50= 2220.2ms fail=0
+[bin 4 h=1.263 pass2] echo_full_bd9        MAT=4.2667 tput=  96.84 e2e_p50= 2640.6ms fail=0
+[bin 4 h=1.263 pass2] entropy_gate_stratA  MAT=5.4468 tput= 130.95 e2e_p50= 1952.1ms fail=0
+[bin 4 h=1.263 pass2] entropy_gate_stratB  MAT=3.4133 tput=  88.86 e2e_p50= 2877.7ms fail=0
+[bin 4 h=1.263 pass3] entropy_gate_stratA  MAT=5.9535 tput= 134.61 e2e_p50= 1899.2ms fail=0
+[bin 4 h=1.263 pass3] entropy_gate_stratB  MAT=3.5556 tput= 101.63 e2e_p50= 2516.5ms fail=0
+[bin 4 h=1.263 pass3] echo_full_bd9        MAT=5.2245 tput= 117.92 e2e_p50= 2168.2ms fail=0
+[bin 4 h=1.263 pass4] entropy_gate_stratB  MAT=3.5556 tput= 101.70 e2e_p50= 2514.3ms fail=0
+[bin 4 h=1.263 pass4] echo_full_bd9        MAT=6.5641 tput= 147.09 e2e_p50= 1737.4ms fail=0
+[bin 4 h=1.263 pass4] entropy_gate_stratA  MAT=3.8209 tput=  92.01 e2e_p50= 2778.8ms fail=0
+
+=== bin 4 (h_mean~1.263) MEDIAN over 5 passes, best tput arm: entropy_gate_stratA ===
+  entropy_gate_stratA  MAT=5.4468 tput= 130.95 e2e_p50= 1952.1ms
+  entropy_gate_stratB  MAT=3.5556 tput= 101.28 e2e_p50= 2525.0ms
+  echo_full_bd9        MAT=5.2245 tput= 117.92 e2e_p50= 2168.2ms
+
+[bin 5 h=1.285 pass0] entropy_gate_stratA  MAT=3.6571 tput=  98.03 e2e_p50= 2608.6ms fail=0
+[bin 5 h=1.285 pass0] entropy_gate_stratB  MAT=3.7101 tput= 107.16 e2e_p50= 2386.4ms fail=0
+[bin 5 h=1.285 pass0] echo_full_bd9        MAT=4.8302 tput= 109.09 e2e_p50= 2343.4ms fail=0
+[bin 5 h=1.285 pass1] entropy_gate_stratB  MAT=3.7101 tput= 107.52 e2e_p50= 2378.3ms fail=0
+[bin 5 h=1.285 pass1] echo_full_bd9        MAT=6.5641 tput= 147.98 e2e_p50= 1727.8ms fail=0
+[bin 5 h=1.285 pass1] entropy_gate_stratA  MAT=5.4468 tput= 124.09 e2e_p50= 2060.9ms fail=0
+[bin 5 h=1.285 pass2] echo_full_bd9        MAT=5.5652 tput= 126.19 e2e_p50= 2026.6ms fail=0
+[bin 5 h=1.285 pass2] entropy_gate_stratA  MAT=5.4468 tput= 123.97 e2e_p50= 2063.0ms fail=0
+[bin 5 h=1.285 pass2] entropy_gate_stratB  MAT=4.6545 tput= 123.12 e2e_p50= 2077.1ms fail=0
+[bin 5 h=1.285 pass3] entropy_gate_stratA  MAT=5.3333 tput= 124.05 e2e_p50= 2061.7ms fail=0
+[bin 5 h=1.285 pass3] entropy_gate_stratB  MAT=3.2821 tput=  89.22 e2e_p50= 2867.3ms fail=0
+[bin 5 h=1.285 pass3] echo_full_bd9        MAT=5.5652 tput= 125.99 e2e_p50= 2029.8ms fail=0
+[bin 5 h=1.285 pass4] entropy_gate_stratB  MAT=2.7527 tput=  80.05 e2e_p50= 3195.9ms fail=0
+[bin 5 h=1.285 pass4] echo_full_bd9        MAT=4.5714 tput= 103.86 e2e_p50= 2462.7ms fail=0
+[bin 5 h=1.285 pass4] entropy_gate_stratA  MAT=3.6571 tput=  98.16 e2e_p50= 2606.0ms fail=0
+
+=== bin 5 (h_mean~1.285) MEDIAN over 5 passes, best tput arm: echo_full_bd9 ===
+  entropy_gate_stratA  MAT=5.3333 tput= 123.97 e2e_p50= 2063.0ms
+  entropy_gate_stratB  MAT=3.7101 tput= 107.16 e2e_p50= 2386.4ms
+  echo_full_bd9        MAT=5.5652 tput= 125.99 e2e_p50= 2029.8ms
+
+[bin 6 h=1.301 pass0] entropy_gate_stratA  MAT=3.5556 tput=  98.04 e2e_p50= 2609.1ms fail=0
+[bin 6 h=1.301 pass0] entropy_gate_stratB  MAT=5.2245 tput= 129.66 e2e_p50= 1972.1ms fail=0
+[bin 6 h=1.301 pass0] echo_full_bd9        MAT=5.1200 tput= 116.02 e2e_p50= 2204.2ms fail=0
+[bin 6 h=1.301 pass1] entropy_gate_stratB  MAT=3.0843 tput=  85.25 e2e_p50= 3000.5ms fail=0
+[bin 6 h=1.301 pass1] echo_full_bd9        MAT=4.6545 tput= 105.82 e2e_p50= 2417.1ms fail=0
+[bin 6 h=1.301 pass1] entropy_gate_stratA  MAT=5.9535 tput= 137.64 e2e_p50= 1857.3ms fail=0
+[bin 6 h=1.301 pass2] echo_full_bd9        MAT=6.2439 tput= 140.38 e2e_p50= 1821.1ms fail=0
+[bin 6 h=1.301 pass2] entropy_gate_stratA  MAT=5.9535 tput= 137.90 e2e_p50= 1854.1ms fail=0
+[bin 6 h=1.301 pass2] entropy_gate_stratB  MAT=3.7101 tput=  95.11 e2e_p50= 2689.2ms fail=0
+[bin 6 h=1.301 pass3] entropy_gate_stratA  MAT=4.7407 tput= 111.28 e2e_p50= 2298.1ms fail=0
+[bin 6 h=1.301 pass3] entropy_gate_stratB  MAT=4.0635 tput= 108.60 e2e_p50= 2354.9ms fail=0
+[bin 6 h=1.301 pass3] echo_full_bd9        MAT=6.5641 tput= 147.36 e2e_p50= 1735.0ms fail=0
+[bin 6 h=1.301 pass4] entropy_gate_stratB  MAT=3.7101 tput=  95.09 e2e_p50= 2689.7ms fail=0
+[bin 6 h=1.301 pass4] echo_full_bd9        MAT=5.0196 tput= 113.64 e2e_p50= 2250.3ms fail=0
+[bin 6 h=1.301 pass4] entropy_gate_stratA  MAT=4.7407 tput= 111.21 e2e_p50= 2299.5ms fail=0
+
+=== bin 6 (h_mean~1.301) MEDIAN over 5 passes, best tput arm: echo_full_bd9 ===
+  entropy_gate_stratA  MAT=4.7407 tput= 111.28 e2e_p50= 2298.1ms
+  entropy_gate_stratB  MAT=3.7101 tput=  95.11 e2e_p50= 2689.2ms
+  echo_full_bd9        MAT=5.1200 tput= 116.02 e2e_p50= 2204.2ms
+
+[bin 7 h=1.311 pass0] entropy_gate_stratA  MAT=4.4912 tput= 110.46 e2e_p50= 2315.1ms fail=0
+[bin 7 h=1.311 pass0] entropy_gate_stratB  MAT=4.8302 tput= 114.70 e2e_p50= 2229.3ms fail=0
+[bin 7 h=1.311 pass0] echo_full_bd9        MAT=4.1967 tput=  95.74 e2e_p50= 2671.2ms fail=0
+[bin 7 h=1.311 pass1] entropy_gate_stratB  MAT=3.9385 tput= 101.49 e2e_p50= 2519.6ms fail=0
+[bin 7 h=1.311 pass1] echo_full_bd9        MAT=5.5652 tput= 125.68 e2e_p50= 2034.6ms fail=0
+[bin 7 h=1.311 pass1] entropy_gate_stratA  MAT=3.4595 tput=  95.12 e2e_p50= 2689.0ms fail=0
+[bin 7 h=1.311 pass2] echo_full_bd9        MAT=5.3333 tput= 120.22 e2e_p50= 2126.8ms fail=0
+[bin 7 h=1.311 pass2] entropy_gate_stratA  MAT=4.9231 tput= 116.47 e2e_p50= 2195.1ms fail=0
+[bin 7 h=1.311 pass2] entropy_gate_stratB  MAT=3.7647 tput=  99.82 e2e_p50= 2562.0ms fail=0
+[bin 7 h=1.311 pass3] entropy_gate_stratA  MAT=4.4912 tput= 110.48 e2e_p50= 2314.5ms fail=0
+[bin 7 h=1.311 pass3] entropy_gate_stratB  MAT=2.7527 tput=  74.56 e2e_p50= 3430.2ms fail=0
+[bin 7 h=1.311 pass3] echo_full_bd9        MAT=4.9231 tput= 111.57 e2e_p50= 2291.5ms fail=0
+[bin 7 h=1.311 pass4] entropy_gate_stratB  MAT=3.5068 tput=  99.44 e2e_p50= 2571.9ms fail=0
+[bin 7 h=1.311 pass4] echo_full_bd9        MAT=4.9231 tput= 111.54 e2e_p50= 2292.3ms fail=0
+[bin 7 h=1.311 pass4] entropy_gate_stratA  MAT=5.4468 tput= 123.69 e2e_p50= 2067.4ms fail=0
+
+=== bin 7 (h_mean~1.311) MEDIAN over 5 passes, best tput arm: echo_full_bd9 ===
+  entropy_gate_stratA  MAT=4.4912 tput= 110.48 e2e_p50= 2314.5ms
+  entropy_gate_stratB  MAT=3.7647 tput=  99.82 e2e_p50= 2562.0ms
+  echo_full_bd9        MAT=4.9231 tput= 111.57 e2e_p50= 2291.5ms
+
+[bin 8 h=1.325 pass0] entropy_gate_stratA  MAT=5.0196 tput= 124.00 e2e_p50= 2062.0ms fail=0
+[bin 8 h=1.325 pass0] entropy_gate_stratB  MAT=4.5714 tput= 120.73 e2e_p50= 2118.0ms fail=0
+[bin 8 h=1.325 pass0] echo_full_bd9        MAT=5.6889 tput= 128.17 e2e_p50= 1994.9ms fail=0
+[bin 8 h=1.325 pass1] entropy_gate_stratB  MAT=4.4138 tput= 115.74 e2e_p50= 2208.8ms fail=0
+[bin 8 h=1.325 pass1] echo_full_bd9        MAT=6.7368 tput= 151.00 e2e_p50= 1692.6ms fail=0
+[bin 8 h=1.325 pass1] entropy_gate_stratA  MAT=5.6889 tput= 136.56 e2e_p50= 1872.3ms fail=0
+[bin 8 h=1.325 pass2] echo_full_bd9        MAT=6.7368 tput= 151.16 e2e_p50= 1691.4ms fail=0
+[bin 8 h=1.325 pass2] entropy_gate_stratA  MAT=3.8209 tput= 100.63 e2e_p50= 2541.5ms fail=0
+[bin 8 h=1.325 pass2] entropy_gate_stratB  MAT=3.6056 tput=  96.75 e2e_p50= 2643.9ms fail=0
+[bin 8 h=1.325 pass3] entropy_gate_stratA  MAT=5.6889 tput= 135.72 e2e_p50= 1883.6ms fail=0
+[bin 8 h=1.325 pass3] entropy_gate_stratB  MAT=3.6056 tput=  96.39 e2e_p50= 2653.2ms fail=0
+[bin 8 h=1.325 pass3] echo_full_bd9        MAT=6.2439 tput= 140.05 e2e_p50= 1825.0ms fail=0
+[bin 8 h=1.325 pass4] entropy_gate_stratB  MAT=3.4595 tput=  97.87 e2e_p50= 2613.1ms fail=0
+[bin 8 h=1.325 pass4] echo_full_bd9        MAT=5.3333 tput= 119.96 e2e_p50= 2131.8ms fail=0
+[bin 8 h=1.325 pass4] entropy_gate_stratA  MAT=4.8302 tput= 112.69 e2e_p50= 2269.4ms fail=0
+
+=== bin 8 (h_mean~1.325) MEDIAN over 5 passes, best tput arm: echo_full_bd9 ===
+  entropy_gate_stratA  MAT=5.0196 tput= 124.00 e2e_p50= 2062.0ms
+  entropy_gate_stratB  MAT=3.6056 tput=  97.87 e2e_p50= 2613.1ms
+  echo_full_bd9        MAT=6.2439 tput= 140.05 e2e_p50= 1825.0ms
+
+[bin 9 h=1.336 pass0] entropy_gate_stratA  MAT=4.0000 tput= 106.38 e2e_p50= 2404.3ms fail=0
+[bin 9 h=1.336 pass0] entropy_gate_stratB  MAT=2.0813 tput=  69.97 e2e_p50= 3656.4ms fail=0
+[bin 9 h=1.336 pass0] echo_full_bd9        MAT=5.3333 tput= 121.03 e2e_p50= 2113.1ms fail=0
+[bin 9 h=1.336 pass1] entropy_gate_stratB  MAT=2.9767 tput=  81.84 e2e_p50= 3125.9ms fail=0
+[bin 9 h=1.336 pass1] echo_full_bd9        MAT=6.4000 tput= 144.06 e2e_p50= 1775.0ms fail=0
+[bin 9 h=1.336 pass1] entropy_gate_stratA  MAT=5.1200 tput= 125.20 e2e_p50= 2042.7ms fail=0
+[bin 9 h=1.336 pass2] echo_full_bd9        MAT=4.6545 tput= 105.79 e2e_p50= 2417.6ms fail=0
+[bin 9 h=1.336 pass2] entropy_gate_stratA  MAT=4.0000 tput= 106.45 e2e_p50= 2402.7ms fail=0
+[bin 9 h=1.336 pass2] entropy_gate_stratB  MAT=4.3390 tput= 113.77 e2e_p50= 2248.2ms fail=0
+[bin 9 h=1.336 pass3] entropy_gate_stratA  MAT=4.3390 tput= 100.45 e2e_p50= 2546.5ms fail=0
+[bin 9 h=1.336 pass3] entropy_gate_stratB  MAT=4.0000 tput= 100.44 e2e_p50= 2546.8ms fail=0
+[bin 9 h=1.336 pass3] echo_full_bd9        MAT=6.4000 tput= 144.00 e2e_p50= 1775.7ms fail=0
+[bin 9 h=1.336 pass4] entropy_gate_stratB  MAT=4.4912 tput= 103.03 e2e_p50= 2482.5ms fail=0
+[bin 9 h=1.336 pass4] echo_full_bd9        MAT=5.9535 tput= 134.53 e2e_p50= 1900.6ms fail=0
+[bin 9 h=1.336 pass4] entropy_gate_stratA  MAT=5.4468 tput= 130.47 e2e_p50= 1959.7ms fail=0
+
+=== bin 9 (h_mean~1.336) MEDIAN over 5 passes, best tput arm: echo_full_bd9 ===
+  entropy_gate_stratA  MAT=4.3390 tput= 106.45 e2e_p50= 2402.7ms
+  entropy_gate_stratB  MAT=4.0000 tput= 100.44 e2e_p50= 2546.8ms
+  echo_full_bd9        MAT=5.9535 tput= 134.53 e2e_p50= 1900.6ms
+
+[bin10 h=1.348 pass0] entropy_gate_stratA  MAT=4.3390 tput= 107.23 e2e_p50= 2384.9ms fail=0
+[bin10 h=1.348 pass0] entropy_gate_stratB  MAT=2.0157 tput=  66.58 e2e_p50= 3842.2ms fail=0
+[bin10 h=1.348 pass0] echo_full_bd9        MAT=6.4000 tput= 143.49 e2e_p50= 1781.3ms fail=0
+[bin10 h=1.348 pass1] entropy_gate_stratB  MAT=4.0000 tput= 109.91 e2e_p50= 2326.0ms fail=0
+[bin10 h=1.348 pass1] echo_full_bd9        MAT=3.8788 tput=  88.49 e2e_p50= 2889.9ms fail=0
+[bin10 h=1.348 pass1] entropy_gate_stratA  MAT=4.3390 tput= 107.43 e2e_p50= 2380.0ms fail=0
+[bin10 h=1.348 pass2] echo_full_bd9        MAT=5.6889 tput= 127.58 e2e_p50= 2003.7ms fail=0
+[bin10 h=1.348 pass2] entropy_gate_stratA  MAT=4.0000 tput= 103.31 e2e_p50= 2475.5ms fail=0
+[bin10 h=1.348 pass2] entropy_gate_stratB  MAT=3.6056 tput= 106.26 e2e_p50= 2406.0ms fail=0
+[bin10 h=1.348 pass3] entropy_gate_stratA  MAT=3.3247 tput=  88.11 e2e_p50= 2902.7ms fail=0
+[bin10 h=1.348 pass3] entropy_gate_stratB  MAT=2.1513 tput=  71.33 e2e_p50= 3585.9ms fail=0
+[bin10 h=1.348 pass3] echo_full_bd9        MAT=4.5714 tput= 103.41 e2e_p50= 2472.6ms fail=0
+[bin10 h=1.348 pass4] entropy_gate_stratB  MAT=2.1513 tput=  71.50 e2e_p50= 3577.7ms fail=0
+[bin10 h=1.348 pass4] echo_full_bd9        MAT=5.2245 tput= 117.01 e2e_p50= 2185.1ms fail=0
+[bin10 h=1.348 pass4] entropy_gate_stratA  MAT=5.4468 tput= 130.06 e2e_p50= 1965.5ms fail=0
+
+=== bin 10 (h_mean~1.348) MEDIAN over 5 passes, best tput arm: echo_full_bd9 ===
+  entropy_gate_stratA  MAT=4.3390 tput= 107.23 e2e_p50= 2384.9ms
+  entropy_gate_stratB  MAT=2.1513 tput=  71.50 e2e_p50= 3577.7ms
+  echo_full_bd9        MAT=5.2245 tput= 117.01 e2e_p50= 2185.1ms
+
+[bin11 h=1.358 pass0] entropy_gate_stratA  MAT=4.9231 tput= 117.92 e2e_p50= 2168.3ms fail=0
+[bin11 h=1.358 pass0] entropy_gate_stratB  MAT=2.4615 tput=  68.78 e2e_p50= 3719.4ms fail=0
+[bin11 h=1.358 pass0] echo_full_bd9        MAT=4.6538 tput= 102.06 e2e_p50= 1182.6ms fail=0
+[bin11 h=1.358 pass1] entropy_gate_stratB  MAT=3.0250 tput=  89.07 e2e_p50= 1355.6ms fail=0
+[bin11 h=1.358 pass1] echo_full_bd9        MAT=5.2245 tput= 117.46 e2e_p50= 2176.3ms fail=0
+[bin11 h=1.358 pass1] entropy_gate_stratA  MAT=4.2667 tput= 107.67 e2e_p50= 2374.6ms fail=0
+[bin11 h=1.358 pass2] echo_full_bd9        MAT=4.6538 tput= 101.65 e2e_p50= 1186.9ms fail=0
+[bin11 h=1.358 pass2] entropy_gate_stratA  MAT=4.4815 tput= 110.70 e2e_p50= 1090.5ms fail=0
+[bin11 h=1.358 pass2] entropy_gate_stratB  MAT=3.2405 tput=  96.29 e2e_p50= 2656.3ms fail=0
+[bin11 h=1.358 pass3] entropy_gate_stratA  MAT=4.8302 tput= 114.12 e2e_p50= 2240.5ms fail=0
+[bin11 h=1.358 pass3] entropy_gate_stratB  MAT=3.0843 tput=  86.97 e2e_p50= 2941.0ms fail=0
+[bin11 h=1.358 pass3] echo_full_bd9        MAT=5.8182 tput= 130.57 e2e_p50= 1958.2ms fail=0
+[bin11 h=1.358 pass4] entropy_gate_stratB  MAT=2.4615 tput=  68.72 e2e_p50= 3722.7ms fail=0
+[bin11 h=1.358 pass4] echo_full_bd9        MAT=5.8182 tput= 130.75 e2e_p50= 1955.0ms fail=0
+[bin11 h=1.358 pass4] entropy_gate_stratA  MAT=3.5068 tput=  95.89 e2e_p50= 2666.2ms fail=0
+
+=== bin 11 (h_mean~1.358) MEDIAN over 5 passes, best tput arm: echo_full_bd9 ===
+  entropy_gate_stratA  MAT=4.4815 tput= 110.70 e2e_p50= 2240.5ms
+  entropy_gate_stratB  MAT=3.0250 tput=  86.97 e2e_p50= 2941.0ms
+  echo_full_bd9        MAT=5.2245 tput= 117.46 e2e_p50= 1955.0ms
+
+[bin12 h=1.372 pass0] entropy_gate_stratA  MAT=5.4468 tput= 138.28 e2e_p50= 1848.5ms fail=0
+[bin12 h=1.372 pass0] entropy_gate_stratB  MAT=1.9248 tput=  64.70 e2e_p50= 3954.3ms fail=0
+[bin12 h=1.372 pass0] echo_full_bd9        MAT=4.7407 tput= 107.29 e2e_p50= 2383.6ms fail=0
+[bin12 h=1.372 pass1] entropy_gate_stratB  MAT=2.4854 tput=  77.53 e2e_p50= 3298.8ms fail=0
+[bin12 h=1.372 pass1] echo_full_bd9        MAT=4.2667 tput=  96.81 e2e_p50= 2642.0ms fail=0
+[bin12 h=1.372 pass1] entropy_gate_stratA  MAT=5.4468 tput= 138.39 e2e_p50= 1846.7ms fail=0
+[bin12 h=1.372 pass2] echo_full_bd9        MAT=6.4000 tput= 143.21 e2e_p50= 1784.3ms fail=0
+[bin12 h=1.372 pass2] entropy_gate_stratA  MAT=5.6889 tput= 135.30 e2e_p50= 1889.3ms fail=0
+[bin12 h=1.372 pass2] entropy_gate_stratB  MAT=2.7234 tput=  86.65 e2e_p50= 2951.4ms fail=0
+[bin12 h=1.372 pass3] entropy_gate_stratA  MAT=4.6545 tput= 115.85 e2e_p50= 2206.4ms fail=0
+[bin12 h=1.372 pass3] entropy_gate_stratB  MAT=3.0843 tput=  85.14 e2e_p50= 3003.5ms fail=0
+[bin12 h=1.372 pass3] echo_full_bd9        MAT=4.4138 tput= 100.15 e2e_p50= 2552.9ms fail=0
+[bin12 h=1.372 pass4] entropy_gate_stratB  MAT=3.6056 tput= 100.12 e2e_p50= 2554.1ms fail=0
+[bin12 h=1.372 pass4] echo_full_bd9        MAT=5.9535 tput= 133.71 e2e_p50= 1911.5ms fail=0
+[bin12 h=1.372 pass4] entropy_gate_stratA  MAT=5.5652 tput= 131.80 e2e_p50= 1939.7ms fail=0
+
+=== bin 12 (h_mean~1.372) MEDIAN over 5 passes, best tput arm: entropy_gate_stratA ===
+  entropy_gate_stratA  MAT=5.4468 tput= 135.30 e2e_p50= 1889.3ms
+  entropy_gate_stratB  MAT=2.7234 tput=  85.14 e2e_p50= 3003.5ms
+  echo_full_bd9        MAT=4.7407 tput= 107.29 e2e_p50= 2383.6ms
+
+[bin13 h=1.386 pass0] entropy_gate_stratA  MAT=4.0000 tput=  95.59 e2e_p50= 2675.0ms fail=0
+[bin13 h=1.386 pass0] entropy_gate_stratB  MAT=2.6667 tput=  82.59 e2e_p50= 3097.0ms fail=0
+[bin13 h=1.386 pass0] echo_full_bd9        MAT=3.6571 tput=  82.92 e2e_p50= 3084.6ms fail=0
+[bin13 h=1.386 pass1] entropy_gate_stratB  MAT=2.4854 tput=  73.31 e2e_p50= 3489.3ms fail=0
+[bin13 h=1.386 pass1] echo_full_bd9        MAT=5.1200 tput= 116.05 e2e_p50= 2203.1ms fail=0
+[bin13 h=1.386 pass1] entropy_gate_stratA  MAT=4.9231 tput= 124.43 e2e_p50= 2054.2ms fail=0
+[bin13 h=1.386 pass2] echo_full_bd9        MAT=5.6889 tput= 128.31 e2e_p50= 1992.1ms fail=0
+[bin13 h=1.386 pass2] entropy_gate_stratA  MAT=4.1967 tput= 105.30 e2e_p50= 2428.2ms fail=0
+[bin13 h=1.386 pass2] entropy_gate_stratB  MAT=3.0843 tput=  80.95 e2e_p50= 3159.7ms fail=0
+[bin13 h=1.386 pass3] entropy_gate_stratA  MAT=4.0000 tput= 103.87 e2e_p50= 2461.9ms fail=0
+[bin13 h=1.386 pass3] entropy_gate_stratB  MAT=1.9248 tput=  66.45 e2e_p50= 3849.6ms fail=0
+[bin13 h=1.386 pass3] echo_full_bd9        MAT=5.1026 tput= 114.18 e2e_p50= 1740.0ms fail=0
+[bin13 h=1.386 pass4] entropy_gate_stratB  MAT=3.3684 tput=  98.78 e2e_p50= 2588.6ms fail=0
+[bin13 h=1.386 pass4] echo_full_bd9        MAT=6.0952 tput= 136.41 e2e_p50= 1873.8ms fail=0
+[bin13 h=1.386 pass4] entropy_gate_stratA  MAT=4.1967 tput= 105.01 e2e_p50= 2435.0ms fail=0
+
+=== bin 13 (h_mean~1.386) MEDIAN over 5 passes, best tput arm: echo_full_bd9 ===
+  entropy_gate_stratA  MAT=4.1967 tput= 105.01 e2e_p50= 2435.0ms
+  entropy_gate_stratB  MAT=2.6667 tput=  80.95 e2e_p50= 3159.7ms
+  echo_full_bd9        MAT=5.1200 tput= 116.05 e2e_p50= 1992.1ms
+
+[bin14 h=1.398 pass0] entropy_gate_stratA  MAT=3.8209 tput= 102.21 e2e_p50= 2502.0ms fail=0
+[bin14 h=1.398 pass0] entropy_gate_stratB  MAT=4.0000 tput= 109.51 e2e_p50= 2334.9ms fail=0
+[bin14 h=1.398 pass0] echo_full_bd9        MAT=6.2439 tput= 139.42 e2e_p50= 1833.1ms fail=0
+[bin14 h=1.398 pass1] entropy_gate_stratB  MAT=3.7101 tput=  99.17 e2e_p50= 2578.2ms fail=0
+[bin14 h=1.398 pass1] echo_full_bd9        MAT=4.3390 tput=  98.42 e2e_p50= 2597.8ms fail=0
+[bin14 h=1.398 pass1] entropy_gate_stratA  MAT=3.8209 tput= 102.13 e2e_p50= 2503.9ms fail=0
+[bin14 h=1.398 pass2] echo_full_bd9        MAT=5.1200 tput= 115.95 e2e_p50= 2205.1ms fail=0
+[bin14 h=1.398 pass2] entropy_gate_stratA  MAT=5.5652 tput= 127.29 e2e_p50= 2008.4ms fail=0
+[bin14 h=1.398 pass2] entropy_gate_stratB  MAT=2.6947 tput=  83.35 e2e_p50= 3068.6ms fail=0
+[bin14 h=1.398 pass3] entropy_gate_stratA  MAT=4.5714 tput= 105.93 e2e_p50= 2413.8ms fail=0
+[bin14 h=1.398 pass3] entropy_gate_stratB  MAT=3.7101 tput=  99.03 e2e_p50= 2582.2ms fail=0
+[bin14 h=1.398 pass3] echo_full_bd9        MAT=5.0196 tput= 112.04 e2e_p50= 2282.1ms fail=0
+[bin14 h=1.398 pass4] entropy_gate_stratB  MAT=2.4854 tput=  78.67 e2e_p50= 3251.0ms fail=0
+[bin14 h=1.398 pass4] echo_full_bd9        MAT=5.4468 tput= 122.61 e2e_p50= 2085.4ms fail=0
+[bin14 h=1.398 pass4] entropy_gate_stratA  MAT=4.5714 tput= 116.40 e2e_p50= 2196.1ms fail=0
+
+=== bin 14 (h_mean~1.398) MEDIAN over 5 passes, best tput arm: echo_full_bd9 ===
+  entropy_gate_stratA  MAT=4.5714 tput= 105.93 e2e_p50= 2413.8ms
+  entropy_gate_stratB  MAT=3.7101 tput=  99.03 e2e_p50= 2582.2ms
+  echo_full_bd9        MAT=5.1200 tput= 115.95 e2e_p50= 2205.1ms
+
+[bin15 h=1.409 pass0] entropy_gate_stratA  MAT=4.1290 tput= 109.64 e2e_p50= 2332.5ms fail=0
+[bin15 h=1.409 pass0] entropy_gate_stratB  MAT=3.2821 tput=  89.07 e2e_p50= 2871.8ms fail=0
+[bin15 h=1.409 pass0] echo_full_bd9        MAT=5.9535 tput= 133.80 e2e_p50= 1910.8ms fail=0
+[bin15 h=1.409 pass1] entropy_gate_stratB  MAT=2.5347 tput=  81.19 e2e_p50= 3150.1ms fail=0
+[bin15 h=1.409 pass1] echo_full_bd9        MAT=5.2245 tput= 117.98 e2e_p50= 2167.0ms fail=0
+[bin15 h=1.409 pass1] entropy_gate_stratA  MAT=4.1290 tput= 109.69 e2e_p50= 2331.1ms fail=0
+[bin15 h=1.409 pass2] echo_full_bd9        MAT=4.2667 tput=  96.70 e2e_p50= 2644.8ms fail=0
+[bin15 h=1.409 pass2] entropy_gate_stratA  MAT=5.0196 tput= 119.55 e2e_p50= 2138.6ms fail=0
+[bin15 h=1.409 pass2] entropy_gate_stratB  MAT=1.9692 tput=  67.11 e2e_p50= 3812.3ms fail=0
+[bin15 h=1.409 pass3] entropy_gate_stratA  MAT=5.2245 tput= 135.63 e2e_p50= 1885.4ms fail=0
+[bin15 h=1.409 pass3] entropy_gate_stratB  MAT=2.7527 tput=  84.49 e2e_p50= 3027.8ms fail=0
+[bin15 h=1.409 pass3] echo_full_bd9        MAT=4.9231 tput= 111.85 e2e_p50= 2286.8ms fail=0
+[bin15 h=1.409 pass4] entropy_gate_stratB  MAT=3.6571 tput= 107.11 e2e_p50= 2387.9ms fail=0
+[bin15 h=1.409 pass4] echo_full_bd9        MAT=5.0196 tput= 114.47 e2e_p50= 2234.2ms fail=0
+[bin15 h=1.409 pass4] entropy_gate_stratA  MAT=4.1290 tput= 100.33 e2e_p50= 2549.6ms fail=0
+
+=== bin 15 (h_mean~1.409) MEDIAN over 5 passes, best tput arm: echo_full_bd9 ===
+  entropy_gate_stratA  MAT=4.1290 tput= 109.69 e2e_p50= 2331.1ms
+  entropy_gate_stratB  MAT=2.7527 tput=  84.49 e2e_p50= 3027.8ms
+  echo_full_bd9        MAT=5.0196 tput= 114.47 e2e_p50= 2234.2ms
+
+[bin16 h=1.422 pass0] entropy_gate_stratA  MAT=3.2821 tput=  80.70 e2e_p50= 3169.7ms fail=0
+[bin16 h=1.422 pass0] entropy_gate_stratB  MAT=2.9767 tput=  88.57 e2e_p50= 2888.2ms fail=0
+[bin16 h=1.422 pass0] echo_full_bd9        MAT=5.0196 tput= 113.52 e2e_p50= 2252.7ms fail=0
+[bin16 h=1.422 pass1] entropy_gate_stratB  MAT=3.2821 tput=  94.77 e2e_p50= 2699.0ms fail=0
+[bin16 h=1.422 pass1] echo_full_bd9        MAT=5.6889 tput= 128.38 e2e_p50= 1992.0ms fail=0
+[bin16 h=1.422 pass1] entropy_gate_stratA  MAT=4.6545 tput= 112.44 e2e_p50= 2274.5ms fail=0
+[bin16 h=1.422 pass2] echo_full_bd9        MAT=5.6889 tput= 128.80 e2e_p50= 1985.2ms fail=0
+[bin16 h=1.422 pass2] entropy_gate_stratA  MAT=3.2821 tput=  80.46 e2e_p50= 3179.3ms fail=0
+[bin16 h=1.422 pass2] entropy_gate_stratB  MAT=1.4623 tput=  50.35 e2e_p50= 3076.0ms fail=0
+[bin16 h=1.422 pass3] entropy_gate_stratA  MAT=5.9535 tput= 141.80 e2e_p50= 1803.1ms fail=0
+[bin16 h=1.422 pass3] entropy_gate_stratB  MAT=3.2821 tput=  94.98 e2e_p50= 2692.9ms fail=0
+[bin16 h=1.422 pass3] echo_full_bd9        MAT=6.7368 tput= 151.53 e2e_p50= 1687.0ms fail=0
+[bin16 h=1.422 pass4] entropy_gate_stratB  MAT=2.4615 tput=  69.11 e2e_p50= 3701.8ms fail=0
+[bin16 h=1.422 pass4] echo_full_bd9        MAT=6.7368 tput= 151.38 e2e_p50= 1689.0ms fail=0
+[bin16 h=1.422 pass4] entropy_gate_stratA  MAT=5.4468 tput= 133.00 e2e_p50= 1922.5ms fail=0
+
+=== bin 16 (h_mean~1.422) MEDIAN over 5 passes, best tput arm: echo_full_bd9 ===
+  entropy_gate_stratA  MAT=4.6545 tput= 112.44 e2e_p50= 2274.5ms
+  entropy_gate_stratB  MAT=2.9767 tput=  88.57 e2e_p50= 2888.2ms
+  echo_full_bd9        MAT=5.6889 tput= 128.80 e2e_p50= 1985.2ms
+
+[bin17 h=1.432 pass0] entropy_gate_stratA  MAT=4.4912 tput= 117.41 e2e_p50= 2178.2ms fail=0
+[bin17 h=1.432 pass0] entropy_gate_stratB  MAT=3.2821 tput=  89.65 e2e_p50= 2853.2ms fail=0
+[bin17 h=1.432 pass0] echo_full_bd9        MAT=5.6889 tput= 128.68 e2e_p50= 1987.2ms fail=0
+[bin17 h=1.432 pass1] entropy_gate_stratB  MAT=2.5859 tput=  75.15 e2e_p50= 3404.5ms fail=0
+[bin17 h=1.432 pass1] echo_full_bd9        MAT=5.3333 tput= 121.18 e2e_p50= 2110.3ms fail=0
+[bin17 h=1.432 pass1] entropy_gate_stratA  MAT=3.9385 tput=  92.11 e2e_p50= 2776.8ms fail=0
+[bin17 h=1.432 pass2] echo_full_bd9        MAT=4.7407 tput= 107.88 e2e_p50= 2370.6ms fail=0
+[bin17 h=1.432 pass2] entropy_gate_stratA  MAT=4.1967 tput= 112.22 e2e_p50= 2278.9ms fail=0
+[bin17 h=1.432 pass2] entropy_gate_stratB  MAT=1.9542 tput=  65.25 e2e_p50= 3921.1ms fail=0
+[bin17 h=1.432 pass3] entropy_gate_stratA  MAT=4.8302 tput= 120.91 e2e_p50= 2115.1ms fail=0
+[bin17 h=1.432 pass3] entropy_gate_stratB  MAT=2.4381 tput=  78.46 e2e_p50= 3260.2ms fail=0
+[bin17 h=1.432 pass3] echo_full_bd9        MAT=5.6889 tput= 125.74 e2e_p50= 2033.5ms fail=0
+[bin17 h=1.432 pass4] entropy_gate_stratB  MAT=2.3704 tput=  76.96 e2e_p50= 3324.0ms fail=0
+[bin17 h=1.432 pass4] echo_full_bd9        MAT=4.7407 tput= 107.65 e2e_p50= 2375.7ms fail=0
+[bin17 h=1.432 pass4] entropy_gate_stratA  MAT=4.8302 tput= 120.85 e2e_p50= 2115.9ms fail=0
+
+=== bin 17 (h_mean~1.432) MEDIAN over 5 passes, best tput arm: echo_full_bd9 ===
+  entropy_gate_stratA  MAT=4.4912 tput= 117.41 e2e_p50= 2178.2ms
+  entropy_gate_stratB  MAT=2.4381 tput=  76.96 e2e_p50= 3324.0ms
+  echo_full_bd9        MAT=5.3333 tput= 121.18 e2e_p50= 2110.3ms
+
+[bin18 h=1.444 pass0] entropy_gate_stratA  MAT=4.0635 tput= 107.32 e2e_p50= 2383.0ms fail=0
+[bin18 h=1.444 pass0] entropy_gate_stratB  MAT=2.1513 tput=  69.38 e2e_p50= 3687.5ms fail=0
+[bin18 h=1.444 pass0] echo_full_bd9        MAT=4.3390 tput=  98.51 e2e_p50= 2596.4ms fail=0
+[bin18 h=1.444 pass1] entropy_gate_stratB  MAT=2.1513 tput=  69.39 e2e_p50= 3686.8ms fail=0
+[bin18 h=1.444 pass1] echo_full_bd9        MAT=4.3390 tput=  98.48 e2e_p50= 2597.3ms fail=0
+[bin18 h=1.444 pass1] entropy_gate_stratA  MAT=3.9385 tput= 103.53 e2e_p50= 2470.6ms fail=0
+[bin18 h=1.444 pass2] echo_full_bd9        MAT=4.4912 tput= 102.25 e2e_p50= 2501.4ms fail=0
+[bin18 h=1.444 pass2] entropy_gate_stratA  MAT=4.8302 tput= 121.22 e2e_p50= 2109.6ms fail=0
+[bin18 h=1.444 pass2] entropy_gate_stratB  MAT=3.2405 tput=  98.88 e2e_p50= 2586.6ms fail=0
+[bin18 h=1.444 pass3] entropy_gate_stratA  MAT=4.6545 tput= 107.60 e2e_p50= 2377.0ms fail=0
+[bin18 h=1.444 pass3] entropy_gate_stratB  MAT=3.1605 tput=  85.15 e2e_p50= 3004.1ms fail=0
+[bin18 h=1.444 pass3] echo_full_bd9        MAT=4.9231 tput= 111.62 e2e_p50= 2291.1ms fail=0
+[bin18 h=1.444 pass4] entropy_gate_stratB  MAT=3.5068 tput=  94.13 e2e_p50= 2717.5ms fail=0
+[bin18 h=1.444 pass4] echo_full_bd9        MAT=4.9231 tput= 111.49 e2e_p50= 2293.7ms fail=0
+[bin18 h=1.444 pass4] entropy_gate_stratA  MAT=4.0635 tput= 107.34 e2e_p50= 2382.7ms fail=0
+
+=== bin 18 (h_mean~1.444) MEDIAN over 5 passes, best tput arm: entropy_gate_stratA ===
+  entropy_gate_stratA  MAT=4.0635 tput= 107.34 e2e_p50= 2382.7ms
+  entropy_gate_stratB  MAT=3.1605 tput=  85.15 e2e_p50= 3004.1ms
+  echo_full_bd9        MAT=4.4912 tput= 102.25 e2e_p50= 2501.4ms
+
+[bin19 h=1.456 pass0] entropy_gate_stratA  MAT=4.3390 tput= 113.77 e2e_p50= 2247.8ms fail=0
+[bin19 h=1.456 pass0] entropy_gate_stratB  MAT=2.2456 tput=  68.76 e2e_p50= 3720.8ms fail=0
+[bin19 h=1.456 pass0] echo_full_bd9        MAT=4.4912 tput= 101.72 e2e_p50= 2514.4ms fail=0
+[bin19 h=1.456 pass1] entropy_gate_stratB  MAT=1.8963 tput=  63.66 e2e_p50= 4019.3ms fail=0
+[bin19 h=1.456 pass1] echo_full_bd9        MAT=4.3390 tput=  98.85 e2e_p50= 2587.4ms fail=0
+[bin19 h=1.456 pass1] entropy_gate_stratA  MAT=3.7647 tput=  95.38 e2e_p50= 2681.8ms fail=0
+[bin19 h=1.456 pass2] echo_full_bd9        MAT=5.0196 tput= 114.18 e2e_p50= 2239.9ms fail=0
+[bin19 h=1.456 pass2] entropy_gate_stratA  MAT=5.3333 tput= 127.79 e2e_p50= 2001.0ms fail=0
+[bin19 h=1.456 pass2] entropy_gate_stratB  MAT=1.9394 tput=  66.88 e2e_p50= 3825.3ms fail=0
+[bin19 h=1.456 pass3] entropy_gate_stratA  MAT=4.9231 tput= 123.24 e2e_p50= 2075.1ms fail=0
+[bin19 h=1.456 pass3] entropy_gate_stratB  MAT=2.7527 tput=  84.07 e2e_p50= 3043.0ms fail=0
+[bin19 h=1.456 pass3] echo_full_bd9        MAT=3.0843 tput=  71.17 e2e_p50= 3594.6ms fail=0
+[bin19 h=1.456 pass4] entropy_gate_stratB  MAT=2.4615 tput=  75.67 e2e_p50= 3380.7ms fail=0
+[bin19 h=1.456 pass4] echo_full_bd9        MAT=5.0196 tput= 113.58 e2e_p50= 2251.6ms fail=0
+[bin19 h=1.456 pass4] entropy_gate_stratA  MAT=4.3390 tput= 112.74 e2e_p50= 2268.4ms fail=0
+
+=== bin 19 (h_mean~1.456) MEDIAN over 5 passes, best tput arm: entropy_gate_stratA ===
+  entropy_gate_stratA  MAT=4.3390 tput= 113.77 e2e_p50= 2247.8ms
+  entropy_gate_stratB  MAT=2.2456 tput=  68.76 e2e_p50= 3720.8ms
+  echo_full_bd9        MAT=4.4912 tput= 101.72 e2e_p50= 2514.4ms
+
+[bin20 h=1.469 pass0] entropy_gate_stratA  MAT=4.7407 tput= 107.32 e2e_p50= 2383.3ms fail=0
+[bin20 h=1.469 pass0] entropy_gate_stratB  MAT=1.5802 tput=  57.24 e2e_p50= 4469.6ms fail=0
+[bin20 h=1.469 pass0] echo_full_bd9        MAT=3.1220 tput=  71.58 e2e_p50= 3574.1ms fail=0
+[bin20 h=1.469 pass1] entropy_gate_stratB  MAT=1.8286 tput=  61.57 e2e_p50= 4155.3ms fail=0
+[bin20 h=1.469 pass1] echo_full_bd9        MAT=5.0196 tput= 113.41 e2e_p50= 2254.4ms fail=0
+[bin20 h=1.469 pass1] entropy_gate_stratA  MAT=2.7826 tput=  77.38 e2e_p50= 3305.2ms fail=0
+[bin20 h=1.469 pass2] echo_full_bd9        MAT=5.4468 tput= 122.61 e2e_p50= 2084.7ms fail=0
+[bin20 h=1.469 pass2] entropy_gate_stratA  MAT=4.2667 tput= 101.85 e2e_p50= 2510.8ms fail=0
+[bin20 h=1.469 pass2] entropy_gate_stratB  MAT=2.9767 tput=  82.58 e2e_p50= 3097.1ms fail=0
+[bin20 h=1.469 pass3] entropy_gate_stratA  MAT=4.4912 tput= 110.91 e2e_p50= 2305.5ms fail=0
+[bin20 h=1.469 pass3] entropy_gate_stratB  MAT=1.5802 tput=  57.35 e2e_p50= 4461.7ms fail=0
+[bin20 h=1.469 pass3] echo_full_bd9        MAT=5.0196 tput= 113.72 e2e_p50= 2248.0ms fail=0
+[bin20 h=1.469 pass4] entropy_gate_stratB  MAT=1.7415 tput=  59.52 e2e_p50= 4298.9ms fail=0
+[bin20 h=1.469 pass4] echo_full_bd9        MAT=4.7407 tput= 107.26 e2e_p50= 2384.5ms fail=0
+[bin20 h=1.469 pass4] entropy_gate_stratA  MAT=2.7826 tput=  77.76 e2e_p50= 3289.8ms fail=0
+
+=== bin 20 (h_mean~1.469) MEDIAN over 5 passes, best tput arm: echo_full_bd9 ===
+  entropy_gate_stratA  MAT=4.2667 tput= 101.85 e2e_p50= 2510.8ms
+  entropy_gate_stratB  MAT=1.7415 tput=  59.52 e2e_p50= 4298.9ms
+  echo_full_bd9        MAT=5.0196 tput= 113.41 e2e_p50= 2254.4ms
+
+[bin21 h=1.481 pass0] entropy_gate_stratA  MAT=4.1967 tput= 104.96 e2e_p50= 2437.0ms fail=0
+[bin21 h=1.481 pass0] entropy_gate_stratB  MAT=3.4133 tput=  86.44 e2e_p50= 2959.6ms fail=0
+[bin21 h=1.481 pass0] echo_full_bd9        MAT=3.3247 tput=  75.72 e2e_p50= 3378.4ms fail=0
+[bin21 h=1.481 pass1] entropy_gate_stratB  MAT=1.2800 tput=  42.66 e2e_p50= 5998.8ms fail=0
+[bin21 h=1.481 pass1] echo_full_bd9        MAT=5.6889 tput= 128.49 e2e_p50= 1990.2ms fail=0
+[bin21 h=1.481 pass1] entropy_gate_stratA  MAT=1.9104 tput=  59.05 e2e_p50= 4333.1ms fail=0
+[bin21 h=1.481 pass2] echo_full_bd9        MAT=5.0196 tput= 113.16 e2e_p50= 2260.2ms fail=0
+[bin21 h=1.481 pass2] entropy_gate_stratA  MAT=1.6410 tput=  44.02 e2e_p50= 5812.8ms fail=0
+[bin21 h=1.481 pass2] entropy_gate_stratB  MAT=2.9091 tput=  83.68 e2e_p50= 3056.7ms fail=0
+[bin21 h=1.481 pass3] entropy_gate_stratA  MAT=4.9231 tput= 121.49 e2e_p50= 2104.9ms fail=0
+[bin21 h=1.481 pass3] entropy_gate_stratB  MAT=2.4854 tput=  77.53 e2e_p50= 3298.9ms fail=0
+[bin21 h=1.481 pass3] echo_full_bd9        MAT=4.9231 tput= 111.90 e2e_p50= 2285.1ms fail=0
+[bin21 h=1.481 pass4] entropy_gate_stratB  MAT=2.8764 tput=  82.06 e2e_p50= 3116.8ms fail=0
+[bin21 h=1.481 pass4] echo_full_bd9        MAT=5.6889 tput= 128.65 e2e_p50= 1987.3ms fail=0
+[bin21 h=1.481 pass4] entropy_gate_stratA  MAT=4.4138 tput= 107.95 e2e_p50= 2368.9ms fail=0
+
+=== bin 21 (h_mean~1.481) MEDIAN over 5 passes, best tput arm: echo_full_bd9 ===
+  entropy_gate_stratA  MAT=4.1967 tput= 104.96 e2e_p50= 2437.0ms
+  entropy_gate_stratB  MAT=2.8764 tput=  82.06 e2e_p50= 3116.8ms
+  echo_full_bd9        MAT=5.0196 tput= 113.16 e2e_p50= 2260.2ms
+
+[bin22 h=1.491 pass0] entropy_gate_stratA  MAT=3.9385 tput=  98.93 e2e_p50= 2585.4ms fail=0
+[bin22 h=1.491 pass0] entropy_gate_stratB  MAT=2.5426 tput=  79.90 e2e_p50= 2989.0ms fail=0
+[bin22 h=1.491 pass0] echo_full_bd9        MAT=4.6545 tput= 105.83 e2e_p50= 2416.7ms fail=0
+[bin22 h=1.491 pass1] entropy_gate_stratB  MAT=2.9091 tput=  83.71 e2e_p50= 3055.7ms fail=0
+[bin22 h=1.491 pass1] echo_full_bd9        MAT=5.8182 tput= 131.52 e2e_p50= 1944.1ms fail=0
+[bin22 h=1.491 pass1] entropy_gate_stratA  MAT=5.3333 tput= 133.48 e2e_p50= 1915.5ms fail=0
+[bin22 h=1.491 pass2] echo_full_bd9        MAT=5.5581 tput= 125.27 e2e_p50= 1905.6ms fail=0
+[bin22 h=1.491 pass2] entropy_gate_stratA  MAT=3.3684 tput=  86.89 e2e_p50= 2943.4ms fail=0
+[bin22 h=1.491 pass2] entropy_gate_stratB  MAT=2.7826 tput=  77.02 e2e_p50= 3321.0ms fail=0
+[bin22 h=1.491 pass3] entropy_gate_stratA  MAT=5.3333 tput= 134.70 e2e_p50= 1897.7ms fail=0
+[bin22 h=1.491 pass3] entropy_gate_stratB  MAT=3.0476 tput=  93.62 e2e_p50= 2732.1ms fail=0
+[bin22 h=1.491 pass3] echo_full_bd9        MAT=4.1290 tput=  94.42 e2e_p50= 2708.5ms fail=0
+[bin22 h=1.491 pass4] entropy_gate_stratB  MAT=3.0843 tput=  90.12 e2e_p50= 2838.1ms fail=0
+[bin22 h=1.491 pass4] echo_full_bd9        MAT=5.1200 tput= 115.76 e2e_p50= 2209.2ms fail=0
+[bin22 h=1.491 pass4] entropy_gate_stratA  MAT=5.3333 tput= 133.68 e2e_p50= 1912.2ms fail=0
+
+=== bin 22 (h_mean~1.491) MEDIAN over 5 passes, best tput arm: entropy_gate_stratA ===
+  entropy_gate_stratA  MAT=5.3333 tput= 133.48 e2e_p50= 1915.5ms
+  entropy_gate_stratB  MAT=2.9091 tput=  83.71 e2e_p50= 2989.0ms
+  echo_full_bd9        MAT=5.1200 tput= 115.76 e2e_p50= 2209.2ms
+
+[bin23 h=1.501 pass0] entropy_gate_stratA  MAT=3.3684 tput=  86.59 e2e_p50= 2953.8ms fail=0
+[bin23 h=1.501 pass0] entropy_gate_stratB  MAT=2.0645 tput=  70.05 e2e_p50= 3651.8ms fail=0
+[bin23 h=1.501 pass0] echo_full_bd9        MAT=4.4138 tput= 100.61 e2e_p50= 2541.7ms fail=0
+[bin23 h=1.501 pass1] entropy_gate_stratB  MAT=2.4615 tput=  75.68 e2e_p50= 3380.1ms fail=0
+[bin23 h=1.501 pass1] echo_full_bd9        MAT=5.1200 tput= 115.66 e2e_p50= 2210.5ms fail=0
+[bin23 h=1.501 pass1] entropy_gate_stratA  MAT=4.0635 tput=  98.55 e2e_p50= 2594.6ms fail=0
+[bin23 h=1.501 pass2] echo_full_bd9        MAT=5.3333 tput= 120.34 e2e_p50= 2124.7ms fail=0
+[bin23 h=1.501 pass2] entropy_gate_stratA  MAT=3.2405 tput=  88.83 e2e_p50= 2879.0ms fail=0
+[bin23 h=1.501 pass2] entropy_gate_stratB  MAT=2.6667 tput=  78.16 e2e_p50= 3273.2ms fail=0
+[bin23 h=1.501 pass3] entropy_gate_stratA  MAT=4.5714 tput= 112.31 e2e_p50= 2277.0ms fail=0
+[bin23 h=1.501 pass3] entropy_gate_stratB  MAT=2.0984 tput=  67.88 e2e_p50= 3769.2ms fail=0
+[bin23 h=1.501 pass3] echo_full_bd9        MAT=5.3333 tput= 119.77 e2e_p50= 2134.4ms fail=0
+[bin23 h=1.501 pass4] entropy_gate_stratB  MAT=2.8444 tput=  81.11 e2e_p50= 3154.0ms fail=0
+[bin23 h=1.501 pass4] echo_full_bd9        MAT=4.4138 tput= 100.66 e2e_p50= 2540.3ms fail=0
+[bin23 h=1.501 pass4] entropy_gate_stratA  MAT=3.7647 tput=  98.45 e2e_p50= 2597.9ms fail=0
+
+=== bin 23 (h_mean~1.501) MEDIAN over 5 passes, best tput arm: echo_full_bd9 ===
+  entropy_gate_stratA  MAT=3.7647 tput=  98.45 e2e_p50= 2597.9ms
+  entropy_gate_stratB  MAT=2.4615 tput=  75.68 e2e_p50= 3380.1ms
+  echo_full_bd9        MAT=5.1200 tput= 115.66 e2e_p50= 2210.5ms
+
+[bin24 h=1.512 pass0] entropy_gate_stratA  MAT=4.6545 tput= 110.95 e2e_p50= 2304.9ms fail=0
+[bin24 h=1.512 pass0] entropy_gate_stratB  MAT=2.5859 tput=  72.97 e2e_p50= 3506.0ms fail=0
+[bin24 h=1.512 pass0] echo_full_bd9        MAT=5.8182 tput= 131.13 e2e_p50= 1949.6ms fail=0
+[bin24 h=1.512 pass1] entropy_gate_stratB  MAT=2.8132 tput=  77.99 e2e_p50= 3279.8ms fail=0
+[bin24 h=1.512 pass1] echo_full_bd9        MAT=5.0196 tput= 113.16 e2e_p50= 2259.7ms fail=0
+[bin24 h=1.512 pass1] entropy_gate_stratA  MAT=3.7101 tput=  92.00 e2e_p50= 2779.8ms fail=0
+[bin24 h=1.512 pass2] echo_full_bd9        MAT=4.3390 tput=  97.27 e2e_p50= 2628.4ms fail=0
+[bin24 h=1.512 pass2] entropy_gate_stratA  MAT=4.6545 tput= 111.83 e2e_p50= 2286.1ms fail=0
+[bin24 h=1.512 pass2] entropy_gate_stratB  MAT=2.8132 tput=  77.91 e2e_p50= 3282.6ms fail=0
+[bin24 h=1.512 pass3] entropy_gate_stratA  MAT=2.9091 tput=  84.20 e2e_p50= 3038.1ms fail=0
+[bin24 h=1.512 pass3] entropy_gate_stratB  MAT=2.3486 tput=  74.62 e2e_p50= 3428.4ms fail=0
+[bin24 h=1.512 pass3] echo_full_bd9        MAT=4.6545 tput= 105.88 e2e_p50= 2415.7ms fail=0
+[bin24 h=1.512 pass4] entropy_gate_stratB  MAT=5.0196 tput= 134.42 e2e_p50= 1902.1ms fail=0
+[bin24 h=1.512 pass4] echo_full_bd9        MAT=5.0196 tput= 113.56 e2e_p50= 2252.2ms fail=0
+[bin24 h=1.512 pass4] entropy_gate_stratA  MAT=4.6545 tput= 111.28 e2e_p50= 2298.3ms fail=0
+
+=== bin 24 (h_mean~1.512) MEDIAN over 5 passes, best tput arm: echo_full_bd9 ===
+  entropy_gate_stratA  MAT=4.6545 tput= 110.95 e2e_p50= 2304.9ms
+  entropy_gate_stratB  MAT=2.8132 tput=  77.91 e2e_p50= 3282.6ms
+  echo_full_bd9        MAT=5.0196 tput= 113.16 e2e_p50= 2259.7ms
+
+[bin25 h=1.530 pass0] entropy_gate_stratA  MAT=2.3925 tput=  71.41 e2e_p50= 3583.0ms fail=0
+[bin25 h=1.530 pass0] entropy_gate_stratB  MAT=1.3690 tput=  49.22 e2e_p50= 5198.7ms fail=0
+[bin25 h=1.530 pass0] echo_full_bd9        MAT=4.0635 tput=  92.70 e2e_p50= 2759.5ms fail=0
+[bin25 h=1.530 pass1] entropy_gate_stratB  MAT=2.1333 tput=  70.95 e2e_p50= 3605.7ms fail=0
+[bin25 h=1.530 pass1] echo_full_bd9        MAT=5.2245 tput= 118.75 e2e_p50= 2153.7ms fail=0
+[bin25 h=1.530 pass1] entropy_gate_stratA  MAT=4.8302 tput= 116.33 e2e_p50= 2198.4ms fail=0
+[bin25 h=1.530 pass2] echo_full_bd9        MAT=5.2245 tput= 118.93 e2e_p50= 2150.3ms fail=0
+[bin25 h=1.530 pass2] entropy_gate_stratA  MAT=4.3390 tput= 111.57 e2e_p50= 2292.3ms fail=0
+[bin25 h=1.530 pass2] entropy_gate_stratB  MAT=1.6842 tput=  59.69 e2e_p50= 4287.0ms fail=0
+[bin25 h=1.530 pass3] entropy_gate_stratA  MAT=4.4138 tput= 115.64 e2e_p50= 2211.3ms fail=0
+[bin25 h=1.530 pass3] entropy_gate_stratB  MAT=1.3690 tput=  49.18 e2e_p50= 5202.8ms fail=0
+[bin25 h=1.530 pass3] echo_full_bd9        MAT=4.1290 tput=  93.81 e2e_p50= 2726.7ms fail=0
+[bin25 h=1.530 pass4] entropy_gate_stratB  MAT=1.7067 tput=  56.45 e2e_p50= 4532.1ms fail=0
+[bin25 h=1.530 pass4] echo_full_bd9        MAT=5.2245 tput= 118.65 e2e_p50= 2155.3ms fail=0
+[bin25 h=1.530 pass4] entropy_gate_stratA  MAT=2.3925 tput=  71.05 e2e_p50= 3600.3ms fail=0
+
+=== bin 25 (h_mean~1.530) MEDIAN over 5 passes, best tput arm: echo_full_bd9 ===
+  entropy_gate_stratA  MAT=4.3390 tput= 111.57 e2e_p50= 2292.3ms
+  entropy_gate_stratB  MAT=1.6842 tput=  56.45 e2e_p50= 4532.1ms
+  echo_full_bd9        MAT=5.2245 tput= 118.65 e2e_p50= 2155.3ms
+
+[bin26 h=1.546 pass0] entropy_gate_stratA  MAT=3.4595 tput=  93.02 e2e_p50= 2749.4ms fail=0
+[bin26 h=1.546 pass0] entropy_gate_stratB  MAT=1.4382 tput=  44.79 e2e_p50= 5713.0ms fail=0
+[bin26 h=1.546 pass0] echo_full_bd9        MAT=3.8788 tput=  88.15 e2e_p50= 2900.9ms fail=0
+[bin26 h=1.546 pass1] entropy_gate_stratB  MAT=2.1333 tput=  71.33 e2e_p50= 3586.4ms fail=0
+[bin26 h=1.546 pass1] echo_full_bd9        MAT=5.1200 tput= 113.98 e2e_p50= 2242.8ms fail=0
+[bin26 h=1.546 pass1] entropy_gate_stratA  MAT=3.4133 tput=  85.68 e2e_p50= 2985.0ms fail=0
+[bin26 h=1.546 pass2] echo_full_bd9        MAT=5.5652 tput= 125.37 e2e_p50= 2039.5ms fail=0
+[bin26 h=1.546 pass2] entropy_gate_stratA  MAT=3.6056 tput=  91.73 e2e_p50= 2788.4ms fail=0
+[bin26 h=1.546 pass2] entropy_gate_stratB  MAT=1.8551 tput=  62.42 e2e_p50= 4098.1ms fail=0
+[bin26 h=1.546 pass3] entropy_gate_stratA  MAT=3.7101 tput= 101.35 e2e_p50= 2522.6ms fail=0
+[bin26 h=1.546 pass3] entropy_gate_stratB  MAT=1.1797 tput=  43.84 e2e_p50= 5836.1ms fail=0
+[bin26 h=1.546 pass3] echo_full_bd9        MAT=5.5652 tput= 125.09 e2e_p50= 2043.9ms fail=0
+[bin26 h=1.546 pass4] entropy_gate_stratB  MAT=1.1797 tput=  44.21 e2e_p50= 5787.9ms fail=0
+[bin26 h=1.546 pass4] echo_full_bd9        MAT=4.0635 tput=  92.70 e2e_p50= 2759.3ms fail=0
+[bin26 h=1.546 pass4] entropy_gate_stratA  MAT=3.7101 tput= 101.95 e2e_p50= 2508.3ms fail=0
+
+=== bin 26 (h_mean~1.546) MEDIAN over 5 passes, best tput arm: echo_full_bd9 ===
+  entropy_gate_stratA  MAT=3.6056 tput=  93.02 e2e_p50= 2749.4ms
+  entropy_gate_stratB  MAT=1.4382 tput=  44.79 e2e_p50= 5713.0ms
+  echo_full_bd9        MAT=5.1200 tput= 113.98 e2e_p50= 2242.8ms
+
+[bin27 h=1.562 pass0] entropy_gate_stratA  MAT=4.1967 tput= 110.41 e2e_p50= 2316.5ms fail=0
+[bin27 h=1.562 pass0] entropy_gate_stratB  MAT=1.7778 tput=  58.91 e2e_p50= 4342.7ms fail=0
+[bin27 h=1.562 pass0] echo_full_bd9        MAT=4.0635 tput=  92.71 e2e_p50= 2758.2ms fail=0
+[bin27 h=1.562 pass1] entropy_gate_stratB  MAT=1.6203 tput=  57.86 e2e_p50= 4422.0ms fail=0
+[bin27 h=1.562 pass1] echo_full_bd9        MAT=4.0635 tput=  92.79 e2e_p50= 2755.9ms fail=0
+[bin27 h=1.562 pass1] entropy_gate_stratA  MAT=4.7407 tput= 113.49 e2e_p50= 2252.9ms fail=0
+[bin27 h=1.562 pass2] echo_full_bd9        MAT=3.8788 tput=  87.98 e2e_p50= 2906.9ms fail=0
+[bin27 h=1.562 pass2] entropy_gate_stratA  MAT=4.7407 tput= 113.75 e2e_p50= 2247.5ms fail=0
+[bin27 h=1.562 pass2] entropy_gate_stratB  MAT=2.4615 tput=  75.14 e2e_p50= 3404.3ms fail=0
+[bin27 h=1.562 pass3] entropy_gate_stratA  MAT=2.8132 tput=  75.72 e2e_p50= 3378.2ms fail=0
+[bin27 h=1.562 pass3] entropy_gate_stratB  MAT=1.6203 tput=  57.90 e2e_p50= 4418.3ms fail=0
+[bin27 h=1.562 pass3] echo_full_bd9        MAT=5.0196 tput= 113.67 e2e_p50= 2249.2ms fail=0
+[bin27 h=1.562 pass4] entropy_gate_stratB  MAT=1.6954 tput=  57.65 e2e_p50= 4437.6ms fail=0
+[bin27 h=1.562 pass4] echo_full_bd9        MAT=5.3333 tput= 120.35 e2e_p50= 2124.5ms fail=0
+[bin27 h=1.562 pass4] entropy_gate_stratA  MAT=3.2000 tput=  81.42 e2e_p50= 3141.6ms fail=0
+
+=== bin 27 (h_mean~1.562) MEDIAN over 5 passes, best tput arm: entropy_gate_stratA ===
+  entropy_gate_stratA  MAT=4.1967 tput= 110.41 e2e_p50= 2316.5ms
+  entropy_gate_stratB  MAT=1.6954 tput=  57.90 e2e_p50= 4418.3ms
+  echo_full_bd9        MAT=4.0635 tput=  92.79 e2e_p50= 2755.9ms
+
+[bin28 h=1.576 pass0] entropy_gate_stratA  MAT=3.8209 tput=  90.59 e2e_p50= 2823.6ms fail=0
+[bin28 h=1.576 pass0] entropy_gate_stratB  MAT=1.2427 tput=  46.22 e2e_p50= 5536.5ms fail=0
+[bin28 h=1.576 pass0] echo_full_bd9        MAT=4.1290 tput=  94.01 e2e_p50= 2720.5ms fail=0
+[bin28 h=1.576 pass1] entropy_gate_stratB  MAT=1.2929 tput=  44.45 e2e_p50= 5756.6ms fail=0
+[bin28 h=1.576 pass1] echo_full_bd9        MAT=4.1290 tput=  93.90 e2e_p50= 2724.0ms fail=0
+[bin28 h=1.576 pass1] entropy_gate_stratA  MAT=5.2245 tput= 126.12 e2e_p50= 2027.2ms fail=0
+[bin28 h=1.576 pass2] echo_full_bd9        MAT=3.0476 tput=  70.25 e2e_p50= 3641.4ms fail=0
+[bin28 h=1.576 pass2] entropy_gate_stratA  MAT=3.6571 tput=  97.57 e2e_p50= 2621.1ms fail=0
+[bin28 h=1.576 pass2] entropy_gate_stratB  MAT=3.0843 tput=  95.19 e2e_p50= 2686.0ms fail=0
+[bin28 h=1.576 pass3] entropy_gate_stratA  MAT=3.8788 tput= 103.61 e2e_p50= 2468.1ms fail=0
+[bin28 h=1.576 pass3] entropy_gate_stratB  MAT=3.2000 tput=  88.06 e2e_p50= 2904.0ms fail=0
+[bin28 h=1.576 pass3] echo_full_bd9        MAT=6.2439 tput= 139.81 e2e_p50= 1828.3ms fail=0
+[bin28 h=1.576 pass4] entropy_gate_stratB  MAT=1.2427 tput=  46.11 e2e_p50= 5548.1ms fail=0
+[bin28 h=1.576 pass4] echo_full_bd9        MAT=3.0476 tput=  69.92 e2e_p50= 3657.9ms fail=0
+[bin28 h=1.576 pass4] entropy_gate_stratA  MAT=5.2245 tput= 125.83 e2e_p50= 2031.2ms fail=0
+
+=== bin 28 (h_mean~1.576) MEDIAN over 5 passes, best tput arm: entropy_gate_stratA ===
+  entropy_gate_stratA  MAT=3.8788 tput= 103.61 e2e_p50= 2468.1ms
+  entropy_gate_stratB  MAT=1.2929 tput=  46.22 e2e_p50= 5536.5ms
+  echo_full_bd9        MAT=4.1290 tput=  93.90 e2e_p50= 2724.0ms
+
+[bin29 h=1.596 pass0] entropy_gate_stratA  MAT=3.4595 tput=  96.92 e2e_p50= 2638.9ms fail=0
+[bin29 h=1.596 pass0] entropy_gate_stratB  MAT=2.0000 tput=  68.59 e2e_p50= 3730.3ms fail=0
+[bin29 h=1.596 pass0] echo_full_bd9        MAT=4.3390 tput=  98.92 e2e_p50= 2585.8ms fail=0
+[bin29 h=1.596 pass1] entropy_gate_stratB  MAT=1.9248 tput=  65.14 e2e_p50= 3927.5ms fail=0
+[bin29 h=1.596 pass1] echo_full_bd9        MAT=4.9231 tput= 111.66 e2e_p50= 2290.0ms fail=0
+[bin29 h=1.596 pass1] entropy_gate_stratA  MAT=3.3247 tput=  94.01 e2e_p50= 2720.3ms fail=0
+[bin29 h=1.596 pass2] echo_full_bd9        MAT=4.7407 tput= 107.70 e2e_p50= 2374.4ms fail=0
+[bin29 h=1.596 pass2] entropy_gate_stratA  MAT=4.9231 tput= 119.72 e2e_p50= 2135.7ms fail=0
+[bin29 h=1.596 pass2] entropy_gate_stratB  MAT=1.9248 tput=  63.67 e2e_p50= 4018.2ms fail=0
+[bin29 h=1.596 pass3] entropy_gate_stratA  MAT=3.3247 tput=  90.97 e2e_p50= 2811.8ms fail=0
+[bin29 h=1.596 pass3] entropy_gate_stratB  MAT=1.9248 tput=  64.88 e2e_p50= 3942.9ms fail=0
+[bin29 h=1.596 pass3] echo_full_bd9        MAT=3.0476 tput=  69.91 e2e_p50= 3658.5ms fail=0
+[bin29 h=1.596 pass4] entropy_gate_stratB  MAT=2.1513 tput=  65.89 e2e_p50= 3882.1ms fail=0
+[bin29 h=1.596 pass4] echo_full_bd9        MAT=4.7407 tput= 107.42 e2e_p50= 2380.0ms fail=0
+[bin29 h=1.596 pass4] entropy_gate_stratA  MAT=4.4912 tput= 118.97 e2e_p50= 2148.9ms fail=0
+
+=== bin 29 (h_mean~1.596) MEDIAN over 5 passes, best tput arm: echo_full_bd9 ===
+  entropy_gate_stratA  MAT=3.4595 tput=  96.92 e2e_p50= 2638.9ms
+  entropy_gate_stratB  MAT=1.9248 tput=  65.14 e2e_p50= 3927.5ms
+  echo_full_bd9        MAT=4.7407 tput= 107.42 e2e_p50= 2380.0ms
+
+[bin30 h=1.613 pass0] entropy_gate_stratA  MAT=4.1967 tput= 106.28 e2e_p50= 2406.1ms fail=0
+[bin30 h=1.613 pass0] entropy_gate_stratB  MAT=1.3333 tput=  47.69 e2e_p50= 5364.5ms fail=0
+[bin30 h=1.613 pass0] echo_full_bd9        MAT=3.6056 tput=  82.70 e2e_p50= 3093.0ms fail=0
+[bin30 h=1.613 pass1] entropy_gate_stratB  MAT=1.9104 tput=  63.78 e2e_p50= 4011.4ms fail=0
+[bin30 h=1.613 pass1] echo_full_bd9        MAT=2.6122 tput=  60.27 e2e_p50= 4244.8ms fail=0
+[bin30 h=1.613 pass1] entropy_gate_stratA  MAT=4.1967 tput= 106.28 e2e_p50= 2406.3ms fail=0
+[bin30 h=1.613 pass2] echo_full_bd9        MAT=5.1200 tput= 116.37 e2e_p50= 2197.2ms fail=0
+[bin30 h=1.613 pass2] entropy_gate_stratA  MAT=4.0635 tput= 105.75 e2e_p50= 2417.9ms fail=0
+[bin30 h=1.613 pass2] entropy_gate_stratB  MAT=1.2864 tput=  46.68 e2e_p50= 5481.9ms fail=0
+[bin30 h=1.613 pass3] entropy_gate_stratA  MAT=1.9845 tput=  58.01 e2e_p50= 4410.3ms fail=0
+[bin30 h=1.613 pass3] entropy_gate_stratB  MAT=1.3333 tput=  47.81 e2e_p50= 5351.3ms fail=0
+[bin30 h=1.613 pass3] echo_full_bd9        MAT=5.1200 tput= 115.46 e2e_p50= 2214.0ms fail=0
+[bin30 h=1.613 pass4] entropy_gate_stratB  MAT=2.7234 tput=  82.39 e2e_p50= 3103.9ms fail=0
+[bin30 h=1.613 pass4] echo_full_bd9        MAT=4.4138 tput=  99.67 e2e_p50= 2565.5ms fail=0
+[bin30 h=1.613 pass4] entropy_gate_stratA  MAT=2.6947 tput=  75.67 e2e_p50= 3380.4ms fail=0
+
+=== bin 30 (h_mean~1.613) MEDIAN over 5 passes, best tput arm: entropy_gate_stratA ===
+  entropy_gate_stratA  MAT=4.0635 tput= 105.75 e2e_p50= 2417.9ms
+  entropy_gate_stratB  MAT=1.3333 tput=  47.81 e2e_p50= 5351.3ms
+  echo_full_bd9        MAT=4.4138 tput=  99.67 e2e_p50= 2565.5ms
+
+[bin31 h=1.625 pass0] entropy_gate_stratA  MAT=3.3247 tput=  88.37 e2e_p50= 2894.2ms fail=0
+[bin31 h=1.625 pass0] entropy_gate_stratB  MAT=2.1157 tput=  66.86 e2e_p50= 3825.7ms fail=0
+[bin31 h=1.625 pass0] echo_full_bd9        MAT=4.8302 tput= 109.33 e2e_p50= 2339.2ms fail=0
+[bin31 h=1.625 pass1] entropy_gate_stratB  MAT=1.2249 tput=  45.99 e2e_p50= 5564.4ms fail=0
+[bin31 h=1.625 pass1] echo_full_bd9        MAT=3.0118 tput=  69.13 e2e_p50= 3700.8ms fail=0
+[bin31 h=1.625 pass1] entropy_gate_stratA  MAT=4.5714 tput= 115.77 e2e_p50= 2208.5ms fail=0
+[bin31 h=1.625 pass2] echo_full_bd9        MAT=4.8302 tput= 109.26 e2e_p50= 2340.5ms fail=0
+[bin31 h=1.625 pass2] entropy_gate_stratA  MAT=1.7415 tput=  55.25 e2e_p50= 4630.7ms fail=0
+[bin31 h=1.625 pass2] entropy_gate_stratB  MAT=1.0746 tput=  41.51 e2e_p50= 5201.0ms fail=0
+[bin31 h=1.625 pass3] entropy_gate_stratA  MAT=1.5515 tput=  50.23 e2e_p50= 5093.8ms fail=0
+[bin31 h=1.625 pass3] entropy_gate_stratB  MAT=1.1034 tput=  42.61 e2e_p50= 6005.5ms fail=0
+[bin31 h=1.625 pass3] echo_full_bd9        MAT=3.6056 tput=  82.71 e2e_p50= 3092.8ms fail=0
+[bin31 h=1.625 pass4] entropy_gate_stratB  MAT=1.0579 tput=  41.81 e2e_p50= 6120.7ms fail=0
+[bin31 h=1.625 pass4] echo_full_bd9        MAT=4.7407 tput= 108.15 e2e_p50= 2364.8ms fail=0
+[bin31 h=1.625 pass4] entropy_gate_stratA  MAT=2.3063 tput=  69.01 e2e_p50= 3707.3ms fail=0
+
+=== bin 31 (h_mean~1.625) MEDIAN over 5 passes, best tput arm: echo_full_bd9 ===
+  entropy_gate_stratA  MAT=2.3063 tput=  69.01 e2e_p50= 3707.3ms
+  entropy_gate_stratB  MAT=1.1034 tput=  42.61 e2e_p50= 5564.4ms
+  echo_full_bd9        MAT=4.7407 tput= 108.15 e2e_p50= 2364.8ms
+
+[bin32 h=1.636 pass0] entropy_gate_stratA  MAT=2.3925 tput=  71.39 e2e_p50= 3583.8ms fail=0
+[bin32 h=1.636 pass0] entropy_gate_stratB  MAT=1.1963 tput=  45.09 e2e_p50= 5675.7ms fail=0
+[bin32 h=1.636 pass0] echo_full_bd9        MAT=2.5098 tput=  58.13 e2e_p50= 4401.6ms fail=0
+[bin32 h=1.636 pass1] entropy_gate_stratB  MAT=1.7181 tput=  60.14 e2e_p50= 4254.3ms fail=0
+[bin32 h=1.636 pass1] echo_full_bd9        MAT=2.9767 tput=  68.79 e2e_p50= 3719.2ms fail=0
+[bin32 h=1.636 pass1] entropy_gate_stratA  MAT=2.4381 tput=  69.09 e2e_p50= 3702.8ms fail=0
+[bin32 h=1.636 pass2] echo_full_bd9        MAT=2.9767 tput=  68.80 e2e_p50= 3718.3ms fail=0
+[bin32 h=1.636 pass2] entropy_gate_stratA  MAT=3.4595 tput=  89.67 e2e_p50= 2852.9ms fail=0
+[bin32 h=1.636 pass2] entropy_gate_stratB  MAT=1.2133 tput=  45.24 e2e_p50= 5656.6ms fail=0
+[bin32 h=1.636 pass3] entropy_gate_stratA  MAT=5.0196 tput= 117.45 e2e_p50= 2177.3ms fail=0
+[bin32 h=1.636 pass3] entropy_gate_stratB  MAT=2.1333 tput=  71.22 e2e_p50= 3591.8ms fail=0
+[bin32 h=1.636 pass3] echo_full_bd9        MAT=3.8788 tput=  88.62 e2e_p50= 2886.4ms fail=0
+[bin32 h=1.636 pass4] entropy_gate_stratB  MAT=2.1333 tput=  71.05 e2e_p50= 3600.6ms fail=0
+[bin32 h=1.636 pass4] echo_full_bd9        MAT=2.5098 tput=  57.78 e2e_p50= 4427.8ms fail=0
+[bin32 h=1.636 pass4] entropy_gate_stratA  MAT=1.8417 tput=  56.39 e2e_p50= 4537.2ms fail=0
+
+=== bin 32 (h_mean~1.636) MEDIAN over 5 passes, best tput arm: entropy_gate_stratA ===
+  entropy_gate_stratA  MAT=2.4381 tput=  71.39 e2e_p50= 3583.8ms
+  entropy_gate_stratB  MAT=1.7181 tput=  60.14 e2e_p50= 4254.3ms
+  echo_full_bd9        MAT=2.9767 tput=  68.79 e2e_p50= 3719.2ms
+
+[bin33 h=1.643 pass0] entropy_gate_stratA  MAT=2.2261 tput=  67.92 e2e_p50= 3766.4ms fail=0
+[bin33 h=1.643 pass0] entropy_gate_stratB  MAT=1.1130 tput=  42.85 e2e_p50= 5972.3ms fail=0
+[bin33 h=1.643 pass0] echo_full_bd9        MAT=2.4151 tput=  55.89 e2e_p50= 4577.7ms fail=0
+[bin33 h=1.643 pass1] entropy_gate_stratB  MAT=1.3128 tput=  44.42 e2e_p50= 5760.5ms fail=0
+[bin33 h=1.643 pass1] echo_full_bd9        MAT=2.3486 tput=  54.36 e2e_p50= 4707.3ms fail=0
+[bin33 h=1.643 pass1] entropy_gate_stratA  MAT=2.2456 tput=  68.40 e2e_p50= 3739.9ms fail=0
+[bin33 h=1.643 pass2] echo_full_bd9        MAT=2.6947 tput=  62.21 e2e_p50= 4112.4ms fail=0
+[bin33 h=1.643 pass2] entropy_gate_stratA  MAT=5.9535 tput= 140.55 e2e_p50= 1819.0ms fail=0
+[bin33 h=1.643 pass2] entropy_gate_stratB  MAT=1.0987 tput=  42.63 e2e_p50= 6003.1ms fail=0
+[bin33 h=1.643 pass3] entropy_gate_stratA  MAT=1.8686 tput=  56.34 e2e_p50= 4540.8ms fail=0
+[bin33 h=1.643 pass3] entropy_gate_stratB  MAT=1.0940 tput=  42.70 e2e_p50= 5992.3ms fail=0
+[bin33 h=1.643 pass3] echo_full_bd9        MAT=2.3925 tput=  55.20 e2e_p50= 4635.4ms fail=0
+[bin33 h=1.643 pass4] entropy_gate_stratB  MAT=1.7297 tput=  56.05 e2e_p50= 4565.1ms fail=0
+[bin33 h=1.643 pass4] echo_full_bd9        MAT=2.8764 tput=  66.20 e2e_p50= 3864.2ms fail=0
+[bin33 h=1.643 pass4] entropy_gate_stratA  MAT=1.5610 tput=  50.15 e2e_p50= 5102.1ms fail=0
+
+=== bin 33 (h_mean~1.643) MEDIAN over 5 passes, best tput arm: entropy_gate_stratA ===
+  entropy_gate_stratA  MAT=2.2261 tput=  67.92 e2e_p50= 3766.4ms
+  entropy_gate_stratB  MAT=1.1130 tput=  42.85 e2e_p50= 5972.3ms
+  echo_full_bd9        MAT=2.4151 tput=  55.89 e2e_p50= 4577.7ms
+
+[bin34 h=1.665 pass0] entropy_gate_stratA  MAT=2.4151 tput=  67.11 e2e_p50= 3811.8ms fail=0
+[bin34 h=1.665 pass0] entropy_gate_stratB  MAT=1.1907 tput=  45.23 e2e_p50= 5657.1ms fail=0
+[bin34 h=1.665 pass0] echo_full_bd9        MAT=2.7234 tput=  62.86 e2e_p50= 4069.6ms fail=0
+[bin34 h=1.665 pass1] entropy_gate_stratB  MAT=1.2929 tput=  45.09 e2e_p50= 5674.6ms fail=0
+[bin34 h=1.665 pass1] echo_full_bd9        MAT=2.2456 tput=  52.10 e2e_p50= 4911.0ms fail=0
+[bin34 h=1.665 pass1] entropy_gate_stratA  MAT=1.7415 tput=  54.32 e2e_p50= 4710.0ms fail=0
+[bin34 h=1.665 pass2] echo_full_bd9        MAT=2.8764 tput=  66.52 e2e_p50= 3846.2ms fail=0
+[bin34 h=1.665 pass2] entropy_gate_stratA  MAT=2.5347 tput=  76.14 e2e_p50= 3359.7ms fail=0
+[bin34 h=1.665 pass2] entropy_gate_stratB  MAT=1.3264 tput=  48.56 e2e_p50= 5269.8ms fail=0
+[bin34 h=1.665 pass3] entropy_gate_stratA  MAT=1.8686 tput=  55.24 e2e_p50= 4632.1ms fail=0
+[bin34 h=1.665 pass3] entropy_gate_stratB  MAT=1.0622 tput=  41.77 e2e_p50= 6125.4ms fail=0
+[bin34 h=1.665 pass3] echo_full_bd9        MAT=3.2405 tput=  74.58 e2e_p50= 3429.8ms fail=0
+[bin34 h=1.665 pass4] entropy_gate_stratB  MAT=1.1743 tput=  44.55 e2e_p50= 5743.8ms fail=0
+[bin34 h=1.665 pass4] echo_full_bd9        MAT=2.6667 tput=  61.62 e2e_p50= 4151.7ms fail=0
+[bin34 h=1.665 pass4] entropy_gate_stratA  MAT=2.5347 tput=  76.09 e2e_p50= 3361.8ms fail=0
+
+=== bin 34 (h_mean~1.665) MEDIAN over 5 passes, best tput arm: entropy_gate_stratA ===
+  entropy_gate_stratA  MAT=2.4151 tput=  67.11 e2e_p50= 3811.8ms
+  entropy_gate_stratB  MAT=1.1907 tput=  45.09 e2e_p50= 5674.6ms
+  echo_full_bd9        MAT=2.7234 tput=  62.86 e2e_p50= 4069.6ms
+
+[bin35 h=1.680 pass0] entropy_gate_stratA  MAT=1.5148 tput=  48.15 e2e_p50= 5313.7ms fail=0
+[bin35 h=1.680 pass0] entropy_gate_stratB  MAT=1.2549 tput=  46.53 e2e_p50= 5498.5ms fail=0
+[bin35 h=1.680 pass0] echo_full_bd9        MAT=2.3486 tput=  54.40 e2e_p50= 4703.2ms fail=0
+[bin35 h=1.680 pass1] entropy_gate_stratB  MAT=2.3273 tput=  75.18 e2e_p50= 3402.8ms fail=0
+[bin35 h=1.680 pass1] echo_full_bd9        MAT=2.3486 tput=  54.37 e2e_p50= 4706.0ms fail=0
+[bin35 h=1.680 pass1] entropy_gate_stratA  MAT=1.7902 tput=  54.60 e2e_p50= 4686.2ms fail=0
+[bin35 h=1.680 pass2] echo_full_bd9        MAT=2.8132 tput=  64.94 e2e_p50= 3939.9ms fail=0
+[bin35 h=1.680 pass2] entropy_gate_stratA  MAT=1.5422 tput=  50.01 e2e_p50= 5116.5ms fail=0
+[bin35 h=1.680 pass2] entropy_gate_stratB  MAT=2.3273 tput=  75.22 e2e_p50= 3400.7ms fail=0
+[bin35 h=1.680 pass3] entropy_gate_stratA  MAT=2.1513 tput=  65.87 e2e_p50= 3884.0ms fail=0
+[bin35 h=1.680 pass3] entropy_gate_stratB  MAT=2.3925 tput=  76.56 e2e_p50= 3341.4ms fail=0
+[bin35 h=1.680 pass3] echo_full_bd9        MAT=2.9425 tput=  67.85 e2e_p50= 3770.5ms fail=0
+[bin35 h=1.680 pass4] entropy_gate_stratB  MAT=1.1130 tput=  42.66 e2e_p50= 5999.0ms fail=0
+[bin35 h=1.680 pass4] echo_full_bd9        MAT=2.2857 tput=  53.01 e2e_p50= 4827.1ms fail=0
+[bin35 h=1.680 pass4] entropy_gate_stratA  MAT=4.1967 tput= 112.27 e2e_p50= 2278.0ms fail=0
+
+=== bin 35 (h_mean~1.680) MEDIAN over 5 passes, best tput arm: entropy_gate_stratB ===
+  entropy_gate_stratA  MAT=1.7902 tput=  54.60 e2e_p50= 4686.2ms
+  entropy_gate_stratB  MAT=2.3273 tput=  75.18 e2e_p50= 3402.8ms
+  echo_full_bd9        MAT=2.3486 tput=  54.40 e2e_p50= 4703.2ms
+
+[bin36 h=1.694 pass0] entropy_gate_stratA  MAT=2.0000 tput=  58.24 e2e_p50= 4393.0ms fail=0
+[bin36 h=1.694 pass0] entropy_gate_stratB  MAT=1.1532 tput=  42.44 e2e_p50= 6029.8ms fail=0
+[bin36 h=1.694 pass0] echo_full_bd9        MAT=2.9767 tput=  68.84 e2e_p50= 3716.7ms fail=0
+[bin36 h=1.694 pass1] entropy_gate_stratB  MAT=1.1429 tput=  43.50 e2e_p50= 5883.0ms fail=0
+[bin36 h=1.694 pass1] echo_full_bd9        MAT=3.7101 tput=  85.37 e2e_p50= 2996.2ms fail=0
+[bin36 h=1.694 pass1] entropy_gate_stratA  MAT=1.9542 tput=  60.94 e2e_p50= 4198.7ms fail=0
+[bin36 h=1.694 pass2] echo_full_bd9        MAT=2.8444 tput=  65.84 e2e_p50= 3885.8ms fail=0
+[bin36 h=1.694 pass2] entropy_gate_stratA  MAT=1.7534 tput=  53.33 e2e_p50= 4798.4ms fail=0
+[bin36 h=1.694 pass2] entropy_gate_stratB  MAT=1.1429 tput=  43.44 e2e_p50= 5891.1ms fail=0
+[bin36 h=1.694 pass3] entropy_gate_stratA  MAT=1.7902 tput=  54.73 e2e_p50= 4674.8ms fail=0
+[bin36 h=1.694 pass3] entropy_gate_stratB  MAT=1.1743 tput=  44.39 e2e_p50= 5764.1ms fail=0
+[bin36 h=1.694 pass3] echo_full_bd9        MAT=2.7527 tput=  63.65 e2e_p50= 4019.9ms fail=0
+[bin36 h=1.694 pass4] entropy_gate_stratB  MAT=1.1532 tput=  42.38 e2e_p50= 6038.5ms fail=0
+[bin36 h=1.694 pass4] echo_full_bd9        MAT=2.5600 tput=  59.12 e2e_p50= 4327.1ms fail=0
+[bin36 h=1.694 pass4] entropy_gate_stratA  MAT=2.1157 tput=  62.62 e2e_p50= 4085.4ms fail=0
+
+=== bin 36 (h_mean~1.694) MEDIAN over 5 passes, best tput arm: echo_full_bd9 ===
+  entropy_gate_stratA  MAT=1.9542 tput=  58.24 e2e_p50= 4393.0ms
+  entropy_gate_stratB  MAT=1.1532 tput=  43.44 e2e_p50= 5891.1ms
+  echo_full_bd9        MAT=2.8444 tput=  65.84 e2e_p50= 3885.8ms
+
+[bin37 h=1.703 pass0] entropy_gate_stratA  MAT=1.9394 tput=  60.79 e2e_p50= 4208.9ms fail=0
+[bin37 h=1.703 pass0] entropy_gate_stratB  MAT=1.0847 tput=  41.24 e2e_p50= 6205.7ms fail=0
+[bin37 h=1.703 pass0] echo_full_bd9        MAT=2.7527 tput=  63.42 e2e_p50= 4033.8ms fail=0
+[bin37 h=1.703 pass1] entropy_gate_stratB  MAT=1.1378 tput=  43.67 e2e_p50= 5858.2ms fail=0
+[bin37 h=1.703 pass1] echo_full_bd9        MAT=2.0317 tput=  46.96 e2e_p50= 5448.9ms fail=0
+[bin37 h=1.703 pass1] entropy_gate_stratA  MAT=1.6101 tput=  49.15 e2e_p50= 5205.0ms fail=0
+[bin37 h=1.703 pass2] echo_full_bd9        MAT=2.0317 tput=  47.13 e2e_p50= 5429.3ms fail=0
+[bin37 h=1.703 pass2] entropy_gate_stratA  MAT=1.8286 tput=  56.06 e2e_p50= 4564.2ms fail=0
+[bin37 h=1.703 pass2] entropy_gate_stratB  MAT=1.2249 tput=  44.12 e2e_p50= 5799.2ms fail=0
+[bin37 h=1.703 pass3] entropy_gate_stratA  MAT=1.6623 tput=  51.65 e2e_p50= 4953.0ms fail=0
+[bin37 h=1.703 pass3] entropy_gate_stratB  MAT=1.0847 tput=  41.23 e2e_p50= 6206.5ms fail=0
+[bin37 h=1.703 pass3] echo_full_bd9        MAT=2.3486 tput=  54.27 e2e_p50= 4714.5ms fail=0
+[bin37 h=1.703 pass4] entropy_gate_stratB  MAT=1.0711 tput=  42.16 e2e_p50= 6069.5ms fail=0
+[bin37 h=1.703 pass4] echo_full_bd9        MAT=2.8444 tput=  65.58 e2e_p50= 3901.2ms fail=0
+[bin37 h=1.703 pass4] entropy_gate_stratA  MAT=1.5422 tput=  50.64 e2e_p50= 5052.1ms fail=0
+
+=== bin 37 (h_mean~1.703) MEDIAN over 5 passes, best tput arm: echo_full_bd9 ===
+  entropy_gate_stratA  MAT=1.6623 tput=  51.65 e2e_p50= 4953.0ms
+  entropy_gate_stratB  MAT=1.0847 tput=  42.16 e2e_p50= 6069.5ms
+  echo_full_bd9        MAT=2.3486 tput=  54.27 e2e_p50= 4714.5ms
+
+[bin38 h=1.712 pass0] entropy_gate_stratA  MAT=1.4382 tput=  43.62 e2e_p50= 5865.9ms fail=0
+[bin38 h=1.712 pass0] entropy_gate_stratB  MAT=1.1082 tput=  42.25 e2e_p50= 6056.6ms fail=0
+[bin38 h=1.712 pass0] echo_full_bd9        MAT=2.4615 tput=  56.64 e2e_p50= 4517.3ms fail=0
+[bin38 h=1.712 pass1] entropy_gate_stratB  MAT=1.3474 tput=  48.61 e2e_p50= 5263.8ms fail=0
+[bin38 h=1.712 pass1] echo_full_bd9        MAT=2.5600 tput=  59.22 e2e_p50= 4319.7ms fail=0
+[bin38 h=1.712 pass1] entropy_gate_stratA  MAT=1.4066 tput=  45.97 e2e_p50= 5566.0ms fail=0
+[bin38 h=1.712 pass2] echo_full_bd9        MAT=3.5556 tput=  81.70 e2e_p50= 3130.7ms fail=0
+[bin38 h=1.712 pass2] entropy_gate_stratA  MAT=1.9542 tput=  58.08 e2e_p50= 4404.7ms fail=0
+[bin38 h=1.712 pass2] entropy_gate_stratB  MAT=1.3474 tput=  48.69 e2e_p50= 5255.6ms fail=0
+[bin38 h=1.712 pass3] entropy_gate_stratA  MAT=1.6623 tput=  52.10 e2e_p50= 4911.3ms fail=0
+[bin38 h=1.712 pass3] entropy_gate_stratB  MAT=1.0802 tput=  42.36 e2e_p50= 6040.3ms fail=0
+[bin38 h=1.712 pass3] echo_full_bd9        MAT=2.5600 tput=  59.24 e2e_p50= 4319.6ms fail=0
+[bin38 h=1.712 pass4] entropy_gate_stratB  MAT=1.1907 tput=  45.90 e2e_p50= 5575.1ms fail=0
+[bin38 h=1.712 pass4] echo_full_bd9        MAT=1.9394 tput=  45.04 e2e_p50= 5681.6ms fail=0
+[bin38 h=1.712 pass4] entropy_gate_stratA  MAT=2.2456 tput=  68.28 e2e_p50= 3746.9ms fail=0
+
+=== bin 38 (h_mean~1.712) MEDIAN over 5 passes, best tput arm: echo_full_bd9 ===
+  entropy_gate_stratA  MAT=1.6623 tput=  52.10 e2e_p50= 4911.3ms
+  entropy_gate_stratB  MAT=1.1907 tput=  45.90 e2e_p50= 5575.1ms
+  echo_full_bd9        MAT=2.5600 tput=  59.22 e2e_p50= 4319.7ms
+
+[bin39 h=1.722 pass0] entropy_gate_stratA  MAT=2.0645 tput=  60.43 e2e_p50= 4234.2ms fail=0
+[bin39 h=1.722 pass0] entropy_gate_stratB  MAT=1.1480 tput=  44.11 e2e_p50= 5801.1ms fail=0
+[bin39 h=1.722 pass0] echo_full_bd9        MAT=3.2821 tput=  75.58 e2e_p50= 3385.1ms fail=0
+[bin39 h=1.722 pass1] entropy_gate_stratB  MAT=1.1963 tput=  45.31 e2e_p50= 5648.3ms fail=0
+[bin39 h=1.722 pass1] echo_full_bd9        MAT=2.6122 tput=  60.47 e2e_p50= 4231.1ms fail=0
+[bin39 h=1.722 pass1] entropy_gate_stratA  MAT=1.8551 tput=  56.56 e2e_p50= 4523.6ms fail=0
+[bin39 h=1.722 pass2] echo_full_bd9        MAT=3.1220 tput=  71.92 e2e_p50= 3557.2ms fail=0
+[bin39 h=1.722 pass2] entropy_gate_stratA  MAT=2.3486 tput=  67.75 e2e_p50= 3776.2ms fail=0
+[bin39 h=1.722 pass2] entropy_gate_stratB  MAT=1.3690 tput=  48.04 e2e_p50= 5325.6ms fail=0
+[bin39 h=1.722 pass3] entropy_gate_stratA  MAT=1.8028 tput=  56.92 e2e_p50= 4494.5ms fail=0
+[bin39 h=1.722 pass3] entropy_gate_stratB  MAT=1.3690 tput=  48.10 e2e_p50= 5319.9ms fail=0
+[bin39 h=1.722 pass3] echo_full_bd9        MAT=2.8132 tput=  64.88 e2e_p50= 3942.9ms fail=0
+[bin39 h=1.722 pass4] entropy_gate_stratB  MAT=1.0756 tput=  41.66 e2e_p50= 6141.8ms fail=0
+[bin39 h=1.722 pass4] echo_full_bd9        MAT=2.3704 tput=  54.74 e2e_p50= 4673.9ms fail=0
+[bin39 h=1.722 pass4] entropy_gate_stratA  MAT=1.5901 tput=  52.33 e2e_p50= 4888.6ms fail=0
+
+=== bin 39 (h_mean~1.722) MEDIAN over 5 passes, best tput arm: echo_full_bd9 ===
+  entropy_gate_stratA  MAT=1.8551 tput=  56.92 e2e_p50= 4494.5ms
+  entropy_gate_stratB  MAT=1.1963 tput=  45.31 e2e_p50= 5648.3ms
+  echo_full_bd9        MAT=2.8132 tput=  64.88 e2e_p50= 3942.9ms
+
+[bin40 h=1.730 pass0] entropy_gate_stratA  MAT=1.8028 tput=  56.97 e2e_p50= 4490.3ms fail=0
+[bin40 h=1.730 pass0] entropy_gate_stratB  MAT=1.2736 tput=  45.76 e2e_p50= 5591.7ms fail=0
+[bin40 h=1.730 pass0] echo_full_bd9        MAT=2.2857 tput=  52.80 e2e_p50= 4845.7ms fail=0
+[bin40 h=1.730 pass1] entropy_gate_stratB  MAT=1.1907 tput=  45.21 e2e_p50= 5659.9ms fail=0
+[bin40 h=1.730 pass1] echo_full_bd9        MAT=3.1605 tput=  72.64 e2e_p50= 3521.3ms fail=0
+[bin40 h=1.730 pass1] entropy_gate_stratA  MAT=1.8551 tput=  59.59 e2e_p50= 4293.3ms fail=0
+[bin40 h=1.730 pass2] echo_full_bd9        MAT=2.1880 tput=  50.63 e2e_p50= 5053.4ms fail=0
+[bin40 h=1.730 pass2] entropy_gate_stratA  MAT=1.8963 tput=  60.82 e2e_p50= 4206.5ms fail=0
+[bin40 h=1.730 pass2] entropy_gate_stratB  MAT=1.0281 tput=  40.68 e2e_p50= 6290.5ms fail=0
+[bin40 h=1.730 pass3] entropy_gate_stratA  MAT=1.6516 tput=  52.53 e2e_p50= 4870.5ms fail=0
+[bin40 h=1.730 pass3] entropy_gate_stratB  MAT=1.1228 tput=  42.77 e2e_p50= 5982.4ms fail=0
+[bin40 h=1.730 pass3] echo_full_bd9        MAT=2.4381 tput=  56.17 e2e_p50= 4555.4ms fail=0
+[bin40 h=1.730 pass4] entropy_gate_stratB  MAT=1.2736 tput=  45.88 e2e_p50= 5576.4ms fail=0
+[bin40 h=1.730 pass4] echo_full_bd9        MAT=3.1605 tput=  72.83 e2e_p50= 3512.0ms fail=0
+[bin40 h=1.730 pass4] entropy_gate_stratA  MAT=1.3264 tput=  44.78 e2e_p50= 5714.1ms fail=0
+
+=== bin 40 (h_mean~1.730) MEDIAN over 5 passes, best tput arm: entropy_gate_stratA ===
+  entropy_gate_stratA  MAT=1.8028 tput=  56.97 e2e_p50= 4490.3ms
+  entropy_gate_stratB  MAT=1.1907 tput=  45.21 e2e_p50= 5659.9ms
+  echo_full_bd9        MAT=2.4381 tput=  56.17 e2e_p50= 4555.4ms
+
+[bin41 h=1.742 pass0] entropy_gate_stratA  MAT=1.7902 tput=  55.40 e2e_p50= 4618.9ms fail=0
+[bin41 h=1.742 pass0] entropy_gate_stratB  MAT=1.0407 tput=  41.56 e2e_p50= 6156.6ms fail=0
+[bin41 h=1.742 pass0] echo_full_bd9        MAT=3.3684 tput=  77.37 e2e_p50= 3306.2ms fail=0
+[bin41 h=1.742 pass1] entropy_gate_stratB  MAT=1.0667 tput=  41.73 e2e_p50= 6131.7ms fail=0
+[bin41 h=1.742 pass1] echo_full_bd9        MAT=1.8963 tput=  43.98 e2e_p50= 5818.3ms fail=0
+[bin41 h=1.742 pass1] entropy_gate_stratA  MAT=2.0000 tput=  62.28 e2e_p50= 4107.8ms fail=0
+[bin41 h=1.742 pass2] echo_full_bd9        MAT=2.7234 tput=  62.89 e2e_p50= 4067.6ms fail=0
+[bin41 h=1.742 pass2] entropy_gate_stratA  MAT=1.5706 tput=  51.17 e2e_p50= 5000.1ms fail=0
+[bin41 h=1.742 pass2] entropy_gate_stratB  MAT=1.2611 tput=  46.66 e2e_p50= 5484.0ms fail=0
+[bin41 h=1.742 pass3] entropy_gate_stratA  MAT=1.7902 tput=  55.44 e2e_p50= 4614.5ms fail=0
+[bin41 h=1.742 pass3] entropy_gate_stratB  MAT=1.0940 tput=  42.54 e2e_p50= 6015.9ms fail=0
+[bin41 h=1.742 pass3] echo_full_bd9        MAT=2.0317 tput=  47.11 e2e_p50= 5432.2ms fail=0
+[bin41 h=1.742 pass4] entropy_gate_stratB  MAT=1.0987 tput=  42.39 e2e_p50= 6036.9ms fail=0
+[bin41 h=1.742 pass4] echo_full_bd9        MAT=2.1513 tput=  49.77 e2e_p50= 5141.9ms fail=0
+[bin41 h=1.742 pass4] entropy_gate_stratA  MAT=1.7534 tput=  54.12 e2e_p50= 4727.6ms fail=0
+
+=== bin 41 (h_mean~1.742) MEDIAN over 5 passes, best tput arm: entropy_gate_stratA ===
+  entropy_gate_stratA  MAT=1.7902 tput=  55.40 e2e_p50= 4618.9ms
+  entropy_gate_stratB  MAT=1.0940 tput=  42.39 e2e_p50= 6036.9ms
+  echo_full_bd9        MAT=2.1513 tput=  49.77 e2e_p50= 5141.9ms
+
+[bin42 h=1.753 pass0] entropy_gate_stratA  MAT=1.7778 tput=  54.83 e2e_p50= 4666.2ms fail=0
+[bin42 h=1.753 pass0] entropy_gate_stratB  MAT=1.1852 tput=  43.89 e2e_p50= 5829.7ms fail=0
+[bin42 h=1.753 pass0] echo_full_bd9        MAT=2.8132 tput=  64.98 e2e_p50= 3937.1ms fail=0
+[bin42 h=1.753 pass1] entropy_gate_stratB  MAT=1.0667 tput=  41.88 e2e_p50= 6109.6ms fail=0
+[bin42 h=1.753 pass1] echo_full_bd9        MAT=2.4151 tput=  55.80 e2e_p50= 4584.8ms fail=0
+[bin42 h=1.753 pass1] entropy_gate_stratA  MAT=2.7826 tput=  77.51 e2e_p50= 3299.8ms fail=0
+[bin42 h=1.753 pass2] echo_full_bd9        MAT=2.5859 tput=  59.53 e2e_p50= 4297.7ms fail=0
+[bin42 h=1.753 pass2] entropy_gate_stratA  MAT=1.9845 tput=  61.03 e2e_p50= 4192.1ms fail=0
+[bin42 h=1.753 pass2] entropy_gate_stratB  MAT=1.1130 tput=  42.75 e2e_p50= 5985.3ms fail=0
+[bin42 h=1.753 pass3] entropy_gate_stratA  MAT=1.9845 tput=  60.99 e2e_p50= 4194.5ms fail=0
+[bin42 h=1.753 pass3] entropy_gate_stratB  MAT=1.2611 tput=  45.91 e2e_p50= 5573.8ms fail=0
+[bin42 h=1.753 pass3] echo_full_bd9        MAT=2.5859 tput=  59.49 e2e_p50= 4300.1ms fail=0
+[bin42 h=1.753 pass4] entropy_gate_stratB  MAT=1.0667 tput=  41.86 e2e_p50= 6112.7ms fail=0
+[bin42 h=1.753 pass4] echo_full_bd9        MAT=2.4151 tput=  55.79 e2e_p50= 4585.6ms fail=0
+[bin42 h=1.753 pass4] entropy_gate_stratA  MAT=1.5706 tput=  49.94 e2e_p50= 5123.4ms fail=0
+
+=== bin 42 (h_mean~1.753) MEDIAN over 5 passes, best tput arm: entropy_gate_stratA ===
+  entropy_gate_stratA  MAT=1.9845 tput=  60.99 e2e_p50= 4194.5ms
+  entropy_gate_stratB  MAT=1.1130 tput=  42.75 e2e_p50= 5985.3ms
+  echo_full_bd9        MAT=2.5859 tput=  59.49 e2e_p50= 4300.1ms
+
+[bin43 h=1.769 pass0] entropy_gate_stratA  MAT=1.3545 tput=  45.83 e2e_p50= 5582.9ms fail=0
+[bin43 h=1.769 pass0] entropy_gate_stratB  MAT=1.0492 tput=  41.99 e2e_p50= 6094.8ms fail=0
+[bin43 h=1.769 pass0] echo_full_bd9        MAT=2.9091 tput=  67.14 e2e_p50= 3809.4ms fail=0
+[bin43 h=1.769 pass1] entropy_gate_stratB  MAT=1.1743 tput=  44.31 e2e_p50= 5774.1ms fail=0
+[bin43 h=1.769 pass1] echo_full_bd9        MAT=2.0645 tput=  47.68 e2e_p50= 5366.0ms fail=0
+[bin43 h=1.769 pass1] entropy_gate_stratA  MAT=1.3545 tput=  45.69 e2e_p50= 5599.8ms fail=0
+[bin43 h=1.769 pass2] echo_full_bd9        MAT=2.3273 tput=  53.96 e2e_p50= 4742.2ms fail=0
+[bin43 h=1.769 pass2] entropy_gate_stratA  MAT=1.3545 tput=  45.90 e2e_p50= 5574.7ms fail=0
+[bin43 h=1.769 pass2] entropy_gate_stratB  MAT=1.0281 tput=  40.86 e2e_p50= 6263.4ms fail=0
+[bin43 h=1.769 pass3] entropy_gate_stratA  MAT=1.2308 tput=  42.16 e2e_p50= 6069.2ms fail=0
+[bin43 h=1.769 pass3] entropy_gate_stratB  MAT=1.1743 tput=  44.42 e2e_p50= 5761.0ms fail=0
+[bin43 h=1.769 pass3] echo_full_bd9        MAT=3.8788 tput=  89.17 e2e_p50= 2868.8ms fail=0
+[bin43 h=1.769 pass4] entropy_gate_stratB  MAT=1.0281 tput=  40.85 e2e_p50= 6264.9ms fail=0
+[bin43 h=1.769 pass4] echo_full_bd9        MAT=2.3273 tput=  53.89 e2e_p50= 4748.4ms fail=0
+[bin43 h=1.769 pass4] entropy_gate_stratA  MAT=1.5515 tput=  49.02 e2e_p50= 5220.1ms fail=0
+
+=== bin 43 (h_mean~1.769) MEDIAN over 5 passes, best tput arm: echo_full_bd9 ===
+  entropy_gate_stratA  MAT=1.3545 tput=  45.83 e2e_p50= 5582.9ms
+  entropy_gate_stratB  MAT=1.0492 tput=  41.99 e2e_p50= 6094.8ms
+  echo_full_bd9        MAT=2.3273 tput=  53.96 e2e_p50= 4742.2ms
+
+[bin44 h=1.809 pass0] entropy_gate_stratA  MAT=1.6623 tput=  53.41 e2e_p50= 4791.0ms fail=0
+[bin44 h=1.809 pass0] entropy_gate_stratB  MAT=1.0987 tput=  42.90 e2e_p50= 5964.5ms fail=0
+[bin44 h=1.809 pass0] echo_full_bd9        MAT=2.1695 tput=  50.35 e2e_p50= 5081.9ms fail=0
+[bin44 h=1.809 pass1] entropy_gate_stratB  MAT=1.1327 tput=  44.11 e2e_p50= 5800.8ms fail=0
+[bin44 h=1.809 pass1] echo_full_bd9        MAT=2.5098 tput=  58.07 e2e_p50= 4406.2ms fail=0
+[bin44 h=1.809 pass1] entropy_gate_stratA  MAT=1.5422 tput=  51.88 e2e_p50= 4932.5ms fail=0
+[bin44 h=1.809 pass2] echo_full_bd9        MAT=2.1513 tput=  50.00 e2e_p50= 5117.8ms fail=0
+[bin44 h=1.809 pass2] entropy_gate_stratA  MAT=1.1480 tput=  40.13 e2e_p50= 6377.4ms fail=0
+[bin44 h=1.809 pass2] entropy_gate_stratB  MAT=1.0492 tput=  40.81 e2e_p50= 6270.8ms fail=0
+[bin44 h=1.809 pass3] entropy_gate_stratA  MAT=1.3264 tput=  45.68 e2e_p50= 5601.3ms fail=0
+[bin44 h=1.809 pass3] entropy_gate_stratB  MAT=1.0940 tput=  42.21 e2e_p50= 6062.6ms fail=0
+[bin44 h=1.809 pass3] echo_full_bd9        MAT=2.5859 tput=  59.78 e2e_p50= 4279.5ms fail=0
+[bin44 h=1.809 pass4] entropy_gate_stratB  MAT=1.0667 tput=  41.85 e2e_p50= 6113.0ms fail=0
+[bin44 h=1.809 pass4] echo_full_bd9        MAT=2.5098 tput=  57.91 e2e_p50= 4417.4ms fail=0
+[bin44 h=1.809 pass4] entropy_gate_stratA  MAT=1.5148 tput=  50.49 e2e_p50= 5067.2ms fail=0
+
+=== bin 44 (h_mean~1.809) MEDIAN over 5 passes, best tput arm: echo_full_bd9 ===
+  entropy_gate_stratA  MAT=1.5148 tput=  50.49 e2e_p50= 5067.2ms
+  entropy_gate_stratB  MAT=1.0940 tput=  42.21 e2e_p50= 6062.6ms
+  echo_full_bd9        MAT=2.5098 tput=  57.91 e2e_p50= 4417.4ms
+
+
+=== FULL SUMMARY: entropy_gate Strategy A/B vs static echo_full bd9 across 45 entropy bins (n=1, rate=0) ===
+bin  h_mean  entropy_gate_stratA  entropy_gate_stratB        echo_full_bd9
+  0   1.047                145.0                118.7                143.1
+  1   1.130                136.4                 99.3                143.5
+  2   1.196                141.5                 94.6                136.9
+  3   1.232                122.9                113.6                122.2
+  4   1.263                130.9                101.3                117.9
+  5   1.285                124.0                107.2                126.0
+  6   1.301                111.3                 95.1                116.0
+  7   1.311                110.5                 99.8                111.6
+  8   1.325                124.0                 97.9                140.1
+  9   1.336                106.5                100.4                134.5
+ 10   1.348                107.2                 71.5                117.0
+ 11   1.358                110.7                 87.0                117.5
+ 12   1.372                135.3                 85.1                107.3
+ 13   1.386                105.0                 80.9                116.1
+ 14   1.398                105.9                 99.0                116.0
+ 15   1.409                109.7                 84.5                114.5
+ 16   1.422                112.4                 88.6                128.8
+ 17   1.432                117.4                 77.0                121.2
+ 18   1.444                107.3                 85.2                102.2
+ 19   1.456                113.8                 68.8                101.7
+ 20   1.469                101.9                 59.5                113.4
+ 21   1.481                105.0                 82.1                113.2
+ 22   1.491                133.5                 83.7                115.8
+ 23   1.501                 98.5                 75.7                115.7
+ 24   1.512                110.9                 77.9                113.2
+ 25   1.530                111.6                 56.5                118.6
+ 26   1.546                 93.0                 44.8                114.0
+ 27   1.562                110.4                 57.9                 92.8
+ 28   1.576                103.6                 46.2                 93.9
+ 29   1.596                 96.9                 65.1                107.4
+ 30   1.613                105.7                 47.8                 99.7
+ 31   1.625                 69.0                 42.6                108.2
+ 32   1.636                 71.4                 60.1                 68.8
+ 33   1.643                 67.9                 42.8                 55.9
+ 34   1.665                 67.1                 45.1                 62.9
+ 35   1.680                 54.6                 75.2                 54.4
+ 36   1.694                 58.2                 43.4                 65.8
+ 37   1.703                 51.7                 42.2                 54.3
+ 38   1.712                 52.1                 45.9                 59.2
+ 39   1.722                 56.9                 45.3                 64.9
+ 40   1.730                 57.0                 45.2                 56.2
+ 41   1.742                 55.4                 42.4                 49.8
+ 42   1.753                 61.0                 42.8                 59.5
+ 43   1.769                 45.8                 42.0                 54.0
+ 44   1.809                 50.5                 42.2                 57.9
+
+saved to results/n1_gate_a_b_bd9_by_bin.json

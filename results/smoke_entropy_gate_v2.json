@@ -1,0 +1,14 @@
+{
+  "entropy_gate": {
+    "best_tput": 375.9362440681666,
+    "problems": 0,
+    "determinism_mismatch": 0,
+    "sample_text": "    numbers.sort()\n    for i in range(1, len(numbers)):\n        if numbers[i] - numbers[i - 1] < threshold:\n            return True\n    return False\n\n\nif __name__ == \"__main__\":\n    import doctest\n\n  "
+  },
+  "entropy_gate_v2": {
+    "best_tput": 51.5647960468608,
+    "problems": 0,
+    "determinism_mismatch": 0,
+    "sample_text": "    numbers.sort()\n    for i in range(1, len(numbers)):\n        if numbers[i] - numbers[i - 1] < threshold:\n            return True\n    return False\n\n\nif __name__ == \"__main__\":\n    import doctest\n\n  "
+  }
+}

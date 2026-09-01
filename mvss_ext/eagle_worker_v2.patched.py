@@ -1,4 +1,5 @@
 import contextlib
+import copy
 import logging
 import time
 from dataclasses import replace
@@ -9,7 +10,36 @@ import torch
 # --- MVSS integration (added by patch_draft_forward.py) --------------------
 import sys as _mvss_sys
 import os as _mvss_os
+import json as _mvss_json
 _mvss_gate_singleton = None
+
+
+class _EntropyGateV2NoopSamplingFilter:
+    """Stand-in for batch.sampling_info during entropy_gate_v2's in-forward
+    ScheduleBatch.filter_batch call.
+
+    ScheduleBatch.filter_batch invokes self.sampling_info.filter_batch(...)
+    unconditionally (schedule_batch.py -- unlike spec_info, which it
+    guards with a truthiness check), and the real SamplingBatchInfo.
+    filter_batch opens with an unconditional
+    self.penalizer_orchestrator.filter(...). Inside a forward the
+    orchestrator is None by design: the scheduler's _forward_isolation
+    substitutes sampling_info.copy_for_forward(), which is
+    dataclasses.replace(self, penalizer_orchestrator=None) taken after the
+    penalties have been folded into a standing buffer, exactly so the
+    forward carries no orchestrator dependency. Calling the stock method
+    there raises AttributeError (confirmed live before this shim existed).
+
+    Swapping this in for the duration of the call lets the batch-level
+    filter do its own work untouched, while entropy_gate_v2 filters the
+    real sampling_info's row-indexed tensors itself immediately
+    afterwards. Nothing else ever sees this object: it is installed and
+    replaced within a few statements, and _forward_isolation restores the
+    scheduler's original sampling_info when the forward returns.
+    """
+
+    def filter_batch(self, keep_indices, keep_indices_device):
+        return None
 _mvss_ctrl_mtime = None
 _budget_gate_singleton = None
 _budget_ctrl_mtime = None
@@ -50,10 +80,94 @@ def _conf_dump(depth, conf):
 # field, so this ships with zero new patching risk. Answers "do lower-
 # confidence / higher-entropy generations get shorter accepted runs", not
 # "did this exact token get accepted".
-_feature_log_on = _mvss_os.environ.get('FEATURE_LOG', '0') == '1'
+# Sentinel FILE, not env var -- same reason as _echo_trunc_debug_sentinel
+# below: env vars set before server launch do not reliably reach the
+# SGLang scheduler subprocess (confirmed again calibrating entropy_v6_h_ref
+# for Qwen3-32B: FEATURE_LOG=1 was visible in the launcher process's own
+# environ but absent from the scheduler subprocess's, via /proc/<pid>/environ).
+_feature_log_sentinel = '/home/ubuntu/sglang_work/feature_log.enable'
 _feature_log_path = _mvss_os.environ.get('FEATURE_LOG_PATH', '/home/ubuntu/sglang_work/feature_log.jsonl')
 _feature_log_fh = None
+
+
+def _feature_log_on():
+    """True iff the sentinel file exists -- checked fresh every call (cheap
+    stat), not cached, mirroring _echo_trunc_debug_enabled's pattern."""
+    return _mvss_os.path.exists(_feature_log_sentinel)
 _feature_pending = {}  # id(batch) -> per-request feature dict, consumed after verify
+
+# Tau calibration logging: per-row CONFIDENCE at each candidate calibration
+# depth (0, 2, 4 -- matching echo_full's tau schedule), joined against that
+# row's eventual accept_len after verify, in uniform mode (no gate-selection
+# bias in the calibration data itself -- same reasoning as feature_log's own
+# mode=uniform convention). Answers the specific question tau is supposed to
+# answer: "at depth d, does this row's cumulative confidence predict whether
+# extending past d actually gets used (accept_len > d)?" -- which the
+# existing FEATURE_LOG mechanism above does NOT answer (it logs per-request
+# aggregates like h_mean/pmax_mean across ALL depths reached, not per-depth
+# confidence at specific fixed depths).
+#
+# Sentinel FILE, not env var -- same reason as every other debug flag in
+# this file.
+_tau_calib_sentinel = '/home/ubuntu/sglang_work/tau_calib.enable'
+_tau_calib_log_path = _mvss_os.environ.get('TAU_CALIB_LOG_PATH', '/home/ubuntu/sglang_work/tau_calib.jsonl')
+_tau_calib_log_fh = None
+_TAU_CALIB_DEPTHS = (0, 2, 4)
+
+
+def _tau_calib_on():
+    return _mvss_os.path.exists(_tau_calib_sentinel)
+
+
+def _tau_calib_log_write(rows):
+    global _tau_calib_log_fh
+    if not rows:
+        return
+    if _tau_calib_log_fh is None:
+        _tau_calib_log_fh = open(_tau_calib_log_path, 'a')
+    for r in rows:
+        _tau_calib_log_fh.write(_mvss_json.dumps(r) + '\n')
+    _tau_calib_log_fh.flush()
+
+# ECHO Phase-2 (paper-faithful width expansion) development flag. OFF by
+# default -- zero cost, zero behavior change for every existing mode
+# (echo_full's revival path is untouched) until a "echo_paper" mode exists
+# and opts in. First slice: just CAPTURE per-row state at the exact moment
+# a row is cut (mirrors the existing narrowing hook at
+# `if keep_local.numel() < keep_mask.shape[0]:`), log it, verify it's
+# correct BEFORE any budget is spent acting on it. See sglang_budget_gate.py
+# module docstring's echo_full entry for why the current revival mechanism
+# (un-cutting rows back into the depth loop) is NOT the paper's Phase 2
+# (widening truncated rows' branch count at their cut depth, not reviving
+# their depth).
+#
+# Sentinel FILE, not env var -- same reason as _step_time_log_sentinel
+# below: env vars set before server launch do not reliably reach the
+# SGLang scheduler subprocess (root-caused earlier in this project's
+# history; confirmed again while developing this flag -- ECHO_TRUNC_DEBUG=1
+# was visible in the launcher process's own environ but absent from the
+# scheduler subprocess's, so the flag silently read False there and no
+# capture ever fired despite echo_full genuinely running and cutting rows).
+_echo_trunc_debug_sentinel = '/home/ubuntu/sglang_work/echo_trunc_debug.enable'
+_echo_trunc_log_path = _mvss_os.environ.get('ECHO_TRUNC_LOG_PATH', '/home/ubuntu/sglang_work/echo_trunc_debug.jsonl')
+_echo_trunc_log_fh = None
+
+
+def _echo_trunc_debug_enabled():
+    """True iff the sentinel file exists -- checked fresh every call (cheap
+    stat), not cached, mirroring _step_time_log_enabled's pattern below."""
+    return _mvss_os.path.exists(_echo_trunc_debug_sentinel)
+
+
+def _echo_trunc_log_write(rows):
+    global _echo_trunc_log_fh
+    if not rows:
+        return
+    if _echo_trunc_log_fh is None:
+        _echo_trunc_log_fh = open(_echo_trunc_log_path, 'a')
+    for r in rows:
+        _echo_trunc_log_fh.write(_mvss_json.dumps(r) + '\n')
+    _echo_trunc_log_fh.flush()
 
 
 def _feature_log_write(rows):
@@ -110,10 +224,31 @@ def _tree_dump_write(rows):
 # verify -> verify -> draft_extend), so the timing includes exactly what an
 # entropy_gate decision would be trading off, no more and no less. Requires
 # a CUDA sync at both ends (elapsed CPU wall time between async-launched GPU
-# kernels is meaningless otherwise) -- only paid when STEP_TIME_LOG=1.
-_step_time_log_on = _mvss_os.environ.get('STEP_TIME_LOG', '0') == '1'
+# kernels is meaningless otherwise) -- only paid when enabled.
+#
+# LIVE FILE CHECK, NOT A BOOT-TIME ENV VAR: STEP_TIME_LOG=1 set via shell
+# export/prefix does NOT reliably reach this module -- confirmed empirically
+# that the sglang scheduler subprocess's actual os.environ (verified via
+# /proc/<pid>/environ) does not contain custom env vars set on the parent
+# shell before launch, even though sglang's own source has no env-filtering
+# code (multiprocessing's spawn method should inherit environ wholesale per
+# CPython semantics; root cause not fully isolated, something upstream of
+# this module clears it before the scheduler forks). Every other file-based
+# control in this module (BudgetGate's control file, MVSS_SGLANG_CONTROL_
+# FILE) reads via the SAME live-file-stat pattern for exactly this reason --
+# it works regardless of env propagation since it's pure file I/O, checked
+# fresh on every call rather than latched once at import time.
+_step_time_log_sentinel = '/home/ubuntu/sglang_work/step_time_log.enable'
 _step_time_log_path = _mvss_os.environ.get('STEP_TIME_LOG_PATH', '/home/ubuntu/sglang_work/step_time_log.jsonl')
 _step_time_log_fh = None
+
+
+def _step_time_log_enabled():
+    """True iff the sentinel file exists -- checked fresh every call (cheap
+    stat), not cached, so toggling take effect on the very next decode step
+    without a server restart. See the module-level comment above for why
+    this replaced a boot-time STEP_TIME_LOG env var."""
+    return _mvss_os.path.exists(_step_time_log_sentinel)
 
 
 def _step_time_log_write(row):
@@ -763,8 +898,10 @@ class EagleDraftWorker(EagleDraftWorkerBase):
         # entirely, and without this a stale prior call's features would get
         # silently joined against the CURRENT call's accept_lens at the
         # forward_batch_generation call site.
-        if _feature_log_on:
+        if _feature_log_on():
             self._feature_log_pending = None
+        if _tau_calib_on():
+            self._tau_calib_pending = None
         if _tree_dump_on:
             self._tree_dump_pending = None
 
@@ -858,13 +995,13 @@ class EagleDraftWorker(EagleDraftWorkerBase):
         _batch_h_std = None
         _batch_pmax_mean = None
         if (_mvss_gate.mode in ("entropy_v6", "entropy_v7", "entropy_v8", "entropy_v9", "entropy_v10")
-                or _feature_log_on) and self.topk > 1:
+                or _feature_log_on()) and self.topk > 1:
             _p0 = topk_p.clamp_min(1e-30)
             _p0 = _p0 / _p0.sum(dim=-1, keepdim=True)
             _row_h = -(_p0 * _p0.log()).sum(dim=-1)
             _row_pmax = _p0.max(dim=-1).values
             _batch_h_mean = float(_row_h.mean().item())
-            if _feature_log_on:
+            if _feature_log_on():
                 _batch_h_std = float(_row_h.std(unbiased=False).item()) if _row_h.numel() > 1 else 0.0
                 _batch_pmax_mean = float(_row_pmax.mean().item())
         # Budget pool, in row-steps. Step 0 has already committed _orig_bs rows.
@@ -873,6 +1010,14 @@ class EagleDraftWorker(EagleDraftWorkerBase):
         ))
         _budget_used = _orig_bs
         _budget_depth_hist = []
+        # Reset echo_full's cumulative revival-spend counter once per draft
+        # call -- `_mvss_gate` is a process-lifetime singleton reused
+        # across every request, so without this reset revival's real spend
+        # cap (echo_revival_budget_frac * K_max) would silently shrink call
+        # over call, eventually hitting 0 and disabling revival entirely
+        # after enough calls. See select()'s step_revival_cap docstring for
+        # why this exists.
+        _mvss_gate._revival_spent_this_call = 0
         if _mvss_active:
             active_idx = torch.arange(_orig_bs, device=topk_p.device)
             # positions is (b*topk,) row-major, matching input_ids/hidden_states --
@@ -899,7 +1044,7 @@ class EagleDraftWorker(EagleDraftWorkerBase):
             # narrowed out partway through stop accumulating), for correct
             # means -- mirrors how MAT divides by real verify rounds, not a
             # fixed depth count.
-            if _feature_log_on:
+            if _feature_log_on():
                 _feat_h_sum = torch.zeros(_orig_bs, device=topk_p.device)
                 _feat_h_min = torch.full((_orig_bs,), float('inf'), device=topk_p.device)
                 _feat_pmax_sum = torch.zeros(_orig_bs, device=topk_p.device)
@@ -922,6 +1067,16 @@ class EagleDraftWorker(EagleDraftWorkerBase):
                 _feat_pmax_min_final = torch.full((_orig_bs,), float('inf'), device=topk_p.device)
                 _feat_margin_sum_final = torch.zeros(_orig_bs, device=topk_p.device)
                 _feat_depth_count_final = torch.zeros(_orig_bs, device=topk_p.device)
+
+            if _tau_calib_on():
+                # One column per calibration depth (0, 2, 4) -- NaN-filled by
+                # default so a row that never reaches a given depth (cut
+                # earlier, or the request's own accept_len ended the tree
+                # first) is distinguishable from a genuine confidence of 0.0,
+                # not silently zero (same NaN-safety reasoning as the
+                # feature-log accumulators above, which caught a 98.8%
+                # silent-NaN bug from a naive end-of-loop-only scatter).
+                _tau_calib_conf = torch.full((_orig_bs, len(_TAU_CALIB_DEPTHS)), float('nan'), device=topk_p.device)
 
             def _scatter_full(tensor, fill_value):
                 """Place `tensor` (rows = active_idx) into a full-orig-batch
@@ -1005,7 +1160,27 @@ class EagleDraftWorker(EagleDraftWorkerBase):
                 else:
                     confidence = topk_p[:, 0]
                 _max_rows = _budget_max - _budget_used
+                # Passed to select() as `step_revival_cap` -- K_max (the
+                # call's ORIGINAL full pool), UNCHANGED at every depth. The
+                # gate caps Priority-2 revival's CUMULATIVE spend against
+                # this internally (echo_revival_budget_frac * K_max, via
+                # self._revival_spent_this_call). A per-step share of the
+                # REMAINING budget was tried first and confirmed empirically
+                # to never constrain anything at budget_depth values large
+                # relative to batch size (this project's most-used config,
+                # budget_depth=8 on N<=8 batches) -- see select()'s
+                # step_revival_cap docstring for the full history.
                 _conf_dump(i, confidence)
+                if _tau_calib_on() and i in _TAU_CALIB_DEPTHS:
+                    # confidence here is row-aligned to active_idx at depth i,
+                    # BEFORE this depth's gate decision narrows anything --
+                    # exactly the value tau_d would be compared against for
+                    # a row still active at this depth. Scatter into the
+                    # per-orig-batch-row column for this depth; rows not in
+                    # active_idx (already cut by an EARLIER depth's decision
+                    # in a non-uniform mode, or simply narrower calls) keep
+                    # their NaN fill.
+                    _tau_calib_conf[active_idx, _TAU_CALIB_DEPTHS.index(i)] = confidence
                 # FEATURE_LOG only: H (top-k-restricted entropy, nats), Pmax
                 # (this step's own top-1 prob, non-cumulative), margin
                 # (top1-top2) -- computed from the same row-aligned `scores`/
@@ -1015,7 +1190,7 @@ class EagleDraftWorker(EagleDraftWorkerBase):
                 # decision narrows active_idx, then narrowed in lockstep
                 # exactly like cur_entropy_sum, so the accumulators always
                 # match whichever rows are still active.
-                if _feature_log_on:
+                if _feature_log_on():
                     _fdist = scores if scores is not None else topk_p.unsqueeze(1)
                     _fp_flat = _fdist.reshape(_fdist.shape[0], -1).clamp_min(1e-30)
                     _fp = _fp_flat / _fp_flat.sum(dim=-1, keepdim=True)
@@ -1061,6 +1236,7 @@ class EagleDraftWorker(EagleDraftWorkerBase):
                     keep_mask = _mvss_gate.select(
                         i, confidence, _max_rows,
                         entropy_sum=cur_entropy_sum, step_top1=_step_top1,
+                        step_revival_cap=_budget_max,
                     )
                 elif _mvss_gate.mode == "entropy_v5":
                     # Depth-0 only: capture THIS row's own entropy and derive
@@ -1079,9 +1255,13 @@ class EagleDraftWorker(EagleDraftWorkerBase):
                         _row_tau_mult = _mvss_gate.row_tau_mult(_h0)
                     keep_mask = _mvss_gate.select(
                         i, confidence, _max_rows, row_tau_mult=_row_tau_mult,
+                        step_revival_cap=_budget_max,
                     )
                 else:
-                    keep_mask = _mvss_gate.select(i, confidence, _max_rows)
+                    keep_mask = _mvss_gate.select(
+                        i, confidence, _max_rows,
+                        step_revival_cap=_budget_max,
+                    )
                 # Always compute keep_local via nonzero() rather than gating on
                 # `bool(keep_mask.all())` first: that boolean-reduction forces
                 # its own GPU->CPU sync on every gated step, stacking on top of
@@ -1094,7 +1274,30 @@ class EagleDraftWorker(EagleDraftWorkerBase):
                 keep_local = keep_mask.nonzero(as_tuple=True)[0]
                 _budget_used += keep_local.numel()
                 _budget_depth_hist.append(keep_local.numel())
-                if _feature_log_on:
+                if _echo_trunc_debug_enabled():
+                    # Development-only capture of the ECHO paper's Phase-2
+                    # trunc_set: for every row `keep_mask` cuts THIS depth,
+                    # log its original batch index, this cut depth, and its
+                    # cut-time confidence -- all still valid here since this
+                    # runs BEFORE any narrowing below. Zero effect on
+                    # `mask`/`active_idx`/budget: this branch only reads and
+                    # logs, it does not act on trunc_set yet (that's the next
+                    # slice, once this capture is verified correct).
+                    _cut_local = (~keep_mask).nonzero(as_tuple=True)[0]
+                    if _cut_local.numel() > 0:
+                        _cut_orig_idx = active_idx[_cut_local]
+                        _cut_conf = confidence[_cut_local]
+                        _echo_trunc_log_write([
+                            {
+                                "depth": i,
+                                "orig_row": int(_cut_orig_idx[_j].item()),
+                                "confidence": float(_cut_conf[_j].item()),
+                                "budget_used_before_cut": int(_budget_used - keep_local.numel()),
+                                "max_rows": int(_max_rows),
+                            }
+                            for _j in range(_cut_local.numel())
+                        ])
+                if _feature_log_on():
                     # Snapshot BEFORE narrowing, using the still-valid
                     # pre-narrowing active_idx -- this depth's accumulated
                     # state becomes each active row's "final" value unless a
@@ -1122,7 +1325,7 @@ class EagleDraftWorker(EagleDraftWorkerBase):
                         # recomputed after depth 0 -- just kept in sync with
                         # whichever rows survive.
                         _row_tau_mult = _row_tau_mult[keep_local].contiguous()
-                    if _feature_log_on:
+                    if _feature_log_on():
                         _feat_h_sum = _feat_h_sum[keep_local].contiguous()
                         _feat_h_min = _feat_h_min[keep_local].contiguous()
                         _feat_pmax_sum = _feat_pmax_sum[keep_local].contiguous()
@@ -1361,7 +1564,7 @@ class EagleDraftWorker(EagleDraftWorkerBase):
         # last iteration -- i == speculative_num_steps-1 -- never reaches,
         # it `break`s first). Uses the CURRENT (possibly-narrowed) accumulators
         # and CURRENT active_idx, both still correctly paired at this point.
-        if _feature_log_on and _mvss_active:
+        if _feature_log_on() and _mvss_active:
             _feat_h_sum_final[active_idx] = _feat_h_sum
             _feat_h_min_final[active_idx] = _feat_h_min
             _feat_pmax_sum_final[active_idx] = _feat_pmax_sum
@@ -1379,7 +1582,7 @@ class EagleDraftWorker(EagleDraftWorkerBase):
         # not something to perturb for a debug feature.
         # EAGLEWorkerV2.forward_batch_generation reads
         # self.draft_worker._feature_log_pending after this call.
-        if _feature_log_on and _mvss_active:
+        if _feature_log_on() and _mvss_active:
             _dc = _feat_depth_count_final.clamp_min(1.0)
             self._feature_log_pending = {
                 "mode": _mvss_gate.mode,
@@ -1399,8 +1602,16 @@ class EagleDraftWorker(EagleDraftWorkerBase):
                 "batch_h_std": _batch_h_std,
                 "batch_pmax_mean": _batch_pmax_mean,
             }
-        elif _feature_log_on:
+        elif _feature_log_on():
             self._feature_log_pending = None
+
+        if _tau_calib_on() and _mvss_active:
+            self._tau_calib_pending = {
+                "mode": _mvss_gate.mode,
+                "conf": _tau_calib_conf.tolist(),  # (orig_bs, len(_TAU_CALIB_DEPTHS)), NaN where not reached
+            }
+        elif _tau_calib_on():
+            self._tau_calib_pending = None
 
         return parent_list, top_scores_index, draft_tokens, draft_probs
 
@@ -1700,6 +1911,27 @@ class EAGLEWorkerV2(BaseSpecWorker):
         self.topk = server_args.speculative_eagle_topk
         self.speculative_num_steps = server_args.speculative_num_steps
         self.speculative_num_draft_tokens = server_args.speculative_num_draft_tokens
+        # entropy_gate: self.speculative_num_steps is MUTATED by
+        # apply_runtime_state (it IS the live "which shape is active right
+        # now" flag) -- checking it directly to detect "boot-time static
+        # steps=0 config" breaks the moment entropy_gate switches TO its
+        # own steps=0 bypass state, since the two become indistinguishable
+        # (confirmed empirically: caused a permanent bypass lock-in, every
+        # subsequent step took the static branch and never re-evaluated
+        # should_bypass_speculation again, regardless of entropy dropping
+        # back down). This immutable copy of the ORIGINAL launch-time value
+        # is what the static-config check must use instead.
+        self._launch_speculative_num_steps = server_args.speculative_num_steps
+        # Same hazard, same fix, for the draft-token count: apply_runtime_
+        # state ALSO writes speculative_num_draft_tokens back onto
+        # server_args (see its "Sync server_args" override), so
+        # server_args is not a stable record of the launch shape either
+        # once any switch has happened. entropy_gate_v4 rebuilds its
+        # normal state lazily and possibly mid-run, so it needs a copy
+        # taken here, before anything can mutate it.
+        self._launch_speculative_num_draft_tokens = (
+            server_args.speculative_num_draft_tokens
+        )
         self.ps = ps
         self.gpu_id = gpu_id
         self.device = server_args.device
@@ -1730,6 +1962,153 @@ class EAGLEWorkerV2(BaseSpecWorker):
                 self,
                 config_path=server_args.speculative_adaptive_config,
             )
+
+        # entropy_gate: lazily-built, cached SpecRuntimeState for the
+        # bypass shape (steps=0, draft_tokens=1). Built via THIS worker's
+        # own build_adaptive_runtime_state (the exact mechanism
+        # AdaptiveController uses for step-count switching -- see
+        # apply_runtime_state's docstring: "Switching adaptive steps means
+        # swapping the entire state atomically"), independent of whether
+        # --speculative-adaptive is enabled. NOT built at __init__ time --
+        # target/draft attention backends don't exist yet this early (see
+        # init_cuda_graphs's own "after target and draft backends exist"
+        # comment for adaptive_controller's states); built on first
+        # entropy_gate bypass instead, see forward_batch_generation.
+        self._entropy_gate_bypass_state: Optional[SpecRuntimeState] = None
+        self._entropy_gate_normal_state: Optional[SpecRuntimeState] = None
+        # entropy_gate_v4: the THIRD shape -- a small REAL tree
+        # (steps=entropy_gate_v4_shrunk_depth, draft_tokens=depth*topk),
+        # sitting between the normal 8-step/64-token tree and the
+        # steps=0/draft_tokens=1 bypass. Built by the SAME
+        # build_adaptive_runtime_state call the other two use and cached
+        # here for the same reason (each build initializes attention
+        # backends and captures CUDA graphs -- far too expensive to
+        # repeat per step).
+        #
+        # Cached SEPARATELY from the bypass/normal pair rather than
+        # alongside them in _entropy_gate_ensure_shape_states: v4 never
+        # needs the bypass state at all (it constructs no trivial verify),
+        # and entropy_gate/v3 never need the shrunk one, so building all
+        # three together would make every mode pay the other modes'
+        # backend/graph memory. Keyed by the depth it was built for so a
+        # control-file change to entropy_gate_v4_shrunk_depth rebuilds
+        # instead of silently keeping the old shape -- the sweep switches
+        # depth live, and a stale cached state there would report one
+        # depth's numbers under another depth's label.
+        self._entropy_gate_v4_shrunk_state: Optional[SpecRuntimeState] = None
+        self._entropy_gate_v4_shrunk_depth_built: Optional[int] = None
+        # entropy_gate Strategy B (entropy_gate_warm_drafter_on_bypass=
+        # False): cache of the last REAL (non-stubbed) next_draft_input
+        # fields, refreshed every time a genuine draft-extend runs (see
+        # forward_batch_generation's else-branch) and restored (not
+        # zeroed) by _entropy_gate_stub_skipped_draft_extend on a bypassed
+        # step -- fixes a self-reinforcing bypass lock-in a zeroed topk_p
+        # would otherwise cause (uniform distribution -> maximum possible
+        # entropy -> always reads as "should bypass", confirmed
+        # empirically). None until the first real draft-extend of the
+        # server's life; entropy_gate's bypass-eligibility guard
+        # (_entropy_gate_drafted) already ensures at least one real
+        # draft() has run for every row before any bypass is attempted, so
+        # these are guaranteed populated before first use.
+        self._entropy_gate_last_topk_p = None
+        self._entropy_gate_last_topk_index = None
+        self._entropy_gate_last_hidden_states = None
+        # entropy_gate: target-model-derived full-vocabulary entropy,
+        # DIAGNOSTIC ONLY (STEP_TIME_LOG's vocab_h_mean field) -- measured
+        # to correlate with mean_accept_len at only r=-0.243, far weaker
+        # than the draft model's own top-k entropy at r=-0.854, so it is
+        # NOT used for any bypass/return decision (see entropy_gate_
+        # warm_drafter_on_bypass's docstring in sglang_budget_gate.py for
+        # the full history). Kept only so the correlation stays visible
+        # in ongoing logs. Refreshed every bypassed step from
+        # next_token_logits (already computed for the trivial verify, no
+        # extra forward pass).
+        self._entropy_gate_vocab_h = None
+        # entropy_gate: consecutive-steps-bypassed counter, for
+        # entropy_gate_bypass_dwell_steps' hysteresis and entropy_gate_
+        # probe_interval's periodic real draft-extend (see forward_batch_
+        # generation's bypass-decision block). Reset to 0 the instant a
+        # step is NOT bypassed.
+        self._entropy_gate_bypass_streak = 0
+        # entropy_gate_v5: the asymmetric gate's two pieces of state.
+        #
+        # _entropy_gate_v5_shrunk is the LATCH -- True while the mode is in
+        # its degraded (shrunk-tree) state. v4 has no equivalent because v4
+        # is stateless: it recomputes "am I above the cutoff" from scratch
+        # every step and the answer IS the state. v5 needs a real latch
+        # precisely because its exit condition is not the negation of its
+        # entry condition (entropy in, realized acceptance out), so
+        # "degraded" is no longer a pure function of this step's entropy.
+        #
+        # _entropy_gate_v5_accept_window is the rolling evidence buffer: one
+        # float per shrunk step, each the FRACTION of that step's rows whose
+        # accept_len hit the shrunk tree's own ceiling (see
+        # should_exit_shrink_v5 and entropy_gate_v5_exit_saturation for why
+        # saturation rather than mean accept length). Appended after
+        # verify() returns, since that is when the step's realized
+        # accept_lens exist -- the decision made at the TOP of a step
+        # therefore reads only PRIOR steps' outcomes, which is exactly the
+        # lagging-signal property v5 wants and is why no lookahead or
+        # re-ordering is needed to implement it.
+        #
+        # PER-WORKER, NOT PER-REQUEST -- and that is correct, not a
+        # shortcut. The quantity being smoothed is a property of the STEP
+        # (which shape should this decode step run), and a step has one
+        # shape for the whole batch; there is no per-request shape to
+        # track. This is the same scope _entropy_gate_bypass_streak already
+        # uses, and the same scope _step_h_mean itself has (a mean over
+        # whichever rows are co-scheduled). It does NOT create a new class
+        # of cross-request coupling: under temperature=0 the tree shape
+        # changes how MANY tokens a step accepts, never WHICH -- verify()
+        # accepts the greedy-argmax prefix against the same target model
+        # either way -- so a request's output text is invariant to which
+        # shape its steps ran under. That is why v4's batch-mean gate
+        # measured 16/16 byte-identical despite the same coupling, and v5
+        # is tested against the same bar rather than assumed to inherit it.
+        self._entropy_gate_v5_shrunk = False
+        self._entropy_gate_v5_accept_window: list = []
+        # entropy_gate_v6: the SAME two pieces of state v5 has, deliberately
+        # mirrored field-for-field rather than shared -- v6 is a controlled
+        # single-variable A/B against v5 (see the entropy_gate_v6 block in
+        # sglang_budget_gate.py), and separate attributes guarantee neither
+        # mode can ever observe the other's buffer if both are exercised in
+        # one server's lifetime by a live control-file switch.
+        #
+        # _entropy_gate_v6_shrunk is the latch, identical in role to
+        # _entropy_gate_v5_shrunk: True while the mode is in its degraded
+        # (shrunk-tree) state. Needed for the same reason v5 needs one --
+        # the exit condition is not the negation of the entry condition
+        # (single-step entropy in, WINDOWED-AVERAGE entropy out), so
+        # "degraded" is not a pure function of this step's reading the way
+        # it is under v4.
+        #
+        # _entropy_gate_v6_h_window is the rolling evidence buffer, and it
+        # is the ONE thing that differs from v5 anywhere in this file: v5
+        # buffers realized accept-length SATURATION FRACTIONS (computed
+        # after verify() returns), v6 buffers the raw _step_h_mean entropy
+        # readings that entropy_gate/v4 already compute at the TOP of every
+        # step. Because the signal is available before draft() rather than
+        # after verify(), v6 appends at decision time rather than post-
+        # verify -- see the append site in forward_batch_generation for why
+        # that keeps the same "decide on prior evidence" property v5 has.
+        #
+        # PER-WORKER, NOT PER-REQUEST, for exactly the reasons spelled out
+        # for v5 above: the quantity being smoothed is a property of the
+        # STEP (one tree shape per step for the whole batch), it is the
+        # same scope _step_h_mean itself already has, and under
+        # temperature=0 tree shape changes how MANY tokens a step accepts,
+        # never WHICH -- so a request's output text is invariant to it.
+        # Verified the same way v4/v5 were rather than assumed inherited.
+        self._entropy_gate_v6_shrunk = False
+        self._entropy_gate_v6_h_window: list = []
+        # entropy_gate_v5 / v4 diagnostics: count of normal<->shrunk
+        # transitions since the last counter reset, exposed in STEP_TIME_LOG
+        # so v5's whole hypothesis (hysteresis => measurably fewer state
+        # switches than v4) can be COUNTED on a real workload rather than
+        # inferred from throughput. Incremented on an actual change of
+        # shape, not on every shrunk step.
+        self._entropy_gate_shape_switches = 0
+        self._entropy_gate_prev_shrunk = False
 
         # Some dummy tensors
         self.num_new_pages_per_topk = torch.empty(
@@ -1863,13 +2242,101 @@ class EAGLEWorkerV2(BaseSpecWorker):
             # draft() is ever called (the trivial-verify branch never
             # reaches draft_forward at all, so draft_forward's own
             # _batch_h_mean computation is unreachable on a bypassed step).
+            # Checked once per call (cheap stat), not cached at import time
+            # -- see _step_time_log_enabled's docstring for why this is a
+            # live file check instead of a boot-time env var.
+            _step_time_log_on = _step_time_log_enabled()
             _step_h_mean = None
-            if (_step_time_log_on or _mvss_gate.mode == "entropy_gate") and not batch.forward_mode.is_idle():
+            # entropy_gate_v2: the SAME top-k-restricted Shannon entropy
+            # (nats) _step_h_mean is the .mean() of, kept at PER-ROW
+            # granularity -- shape (active_rows,), one value per row of
+            # spec_info.topk_p, in batch.reqs order. Computed from the
+            # identical clamp/renormalize/-(p*log p).sum(-1) expression
+            # rather than a parallel one, so v2's per-row verdicts and
+            # entropy_gate's batch-mean verdict can never disagree because
+            # of a numerical difference in how the entropy was formed --
+            # only because of the mean-vs-per-row question actually under
+            # test. Costs the same single .item()-class D2H sync the
+            # scalar path already pays (one .tolist() on a (bs,) tensor),
+            # and only on entropy_gate_v2 steps.
+            _step_row_h = None
+            _eg2_mode = _mvss_gate.mode == "entropy_gate_v2"
+            # entropy_gate_v3 needs the SAME per-row entropy vector v2 does
+            # (it computes an identical split -- see
+            # select_kept_rows_by_entropy_v3), so it joins the same
+            # single-.tolist() collection below rather than recomputing.
+            _eg3_mode = _mvss_gate.mode == "entropy_gate_v3"
+            # entropy_gate_v4 MUST be in this condition. _step_h_mean is
+            # the ONLY input to should_shrink_speculation, and it stays
+            # None on any step this block skips -- and None means "no
+            # signal, no action", i.e. never shrink. Omitting v4 here
+            # made the mode silently inert: it loaded, logged its config,
+            # built both runtime states, and then ran plain echo_full
+            # forever, EXCEPT when the STEP_TIME_LOG sentinel happened to
+            # be present (which sets _step_time_log_on and so computed
+            # the entropy anyway as a side effect of diagnostics).
+            # Caught empirically -- the same config measured 325 tok/s /
+            # MAT 2.616 (exactly echo_full's) with the log off and 482
+            # tok/s / MAT 2.299 with it on. A diagnostic flag must never
+            # be load-bearing for a policy decision; it is listed first
+            # here only because it also legitimately wants the value.
+            if (
+                _step_time_log_on
+                or _mvss_gate.mode == "entropy_gate"
+                or _mvss_gate.mode == "entropy_gate_v4"
+                # entropy_gate_v5 MUST be here too, for the identical
+                # reason v4 must (see the note just above): _step_h_mean is
+                # the sole input to should_enter_shrink_v5, so omitting the
+                # mode here would leave it None on every step, the gate
+                # would never ENTER the degraded state at all, and the mode
+                # would silently run as plain echo_full -- while still
+                # loading, logging its config and building both shapes.
+                # That failure is invisible except as a throughput number
+                # that happens to match echo_full's, which is exactly how
+                # it went undetected for v4.
+                or _mvss_gate.mode == "entropy_gate_v5"
+                # entropy_gate_v6 MUST be here for the same reason v4 and
+                # v5 must, and the stakes are HIGHER for v6 than for
+                # either: _step_h_mean is the sole input to BOTH of v6's
+                # rules (should_enter_shrink_v6 AND the window that feeds
+                # should_exit_shrink_v6), so leaving it None would make
+                # the mode inert in both directions -- never entering,
+                # never buffering -- while still loading, logging its
+                # config and building both shapes. That is precisely the
+                # failure that went undetected for v4 and showed up only
+                # as a throughput number coincidentally equal to
+                # echo_full's, and for v6 it would be even more
+                # misleading: an inert v6 reports ZERO transitions, which
+                # is exactly the "one-way latch" signature this mode
+                # exists to test for. A silently-disabled v6 and a
+                # permanently-latched v6 would be indistinguishable in the
+                # headline metric.
+                or _mvss_gate.mode == "entropy_gate_v6"
+                or _eg2_mode
+                or _eg3_mode
+            ) and not batch.forward_mode.is_idle():
                 _si = batch.spec_info
                 if _si is not None and getattr(_si, "topk_p", None) is not None and self.topk > 1:
                     _stp = _si.topk_p.clamp_min(1e-30)
                     _stp = _stp / _stp.sum(dim=-1, keepdim=True)
-                    _step_h_mean = float((-(_stp * _stp.log()).sum(dim=-1)).mean().item())
+                    _row_h_t = -(_stp * _stp.log()).sum(dim=-1)
+                    _step_h_mean = float(_row_h_t.mean().item())
+                    # Also collected when STEP_TIME_LOG is on in ANY mode,
+                    # so the row_h_values field below can build a real
+                    # per-ROW entropy histogram from live traffic. That
+                    # histogram is what entropy_gate_h_cutoff was never
+                    # calibrated against: the cutoff came from
+                    # results/entropy_bins_45.json, whose 45 rows are batch
+                    # MEANS, and v3 measured MAT collapsing to ~1.15 at
+                    # h=1.35 -- consistent with a per-row right tail far
+                    # fatter than the mean distribution's, but never
+                    # actually measured until this field existed. Same
+                    # single .tolist() the v2/v3 paths already pay, and
+                    # only on steps where the (already opt-in, sentinel-
+                    # file-gated) log is live, so the non-diagnostic hot
+                    # path is byte-for-byte unchanged.
+                    if _eg2_mode or _eg3_mode or _step_time_log_on:
+                        _step_row_h = _row_h_t.tolist()
             if _step_time_log_on:
                 torch.cuda.synchronize()
                 _step_t0 = time.perf_counter()
@@ -1881,49 +2348,630 @@ class EAGLEWorkerV2(BaseSpecWorker):
             # sglang_budget_gate.py). Deliberately NOT implemented as
             # budget_depth=0 -- the tree-draft/verify machinery assumes at
             # least one draft token and errors on an empty tree (spec
-            # §5's explicit warning) -- instead reuses the EXISTING
-            # speculative_num_steps==0 static-bypass code path
-            # (_build_trivial_verify_input), which already builds a
-            # correctly-shaped 1-token verify input and (unconditionally,
-            # a few lines below) still runs _draft_extend_for_decode
-            # afterward -- Strategy A (keep the drafter warm) for free,
-            # with zero new bypass-path code. Two real upstream SGLang
-            # bugs had to be fixed to make this reused path actually work
-            # at topk>1 (see verify()'s draft_token_num fix a few methods
-            # below) -- see this repo's git history for the fix.
+            # §5's explicit warning).
             #
-            # CORRECTNESS GUARD: _draft_extend_for_decode's select_index
-            # (a few methods below) indexes into a speculative_num_draft_
-            # tokens-wide KV block that only exists because a PRECEDING
-            # real draft() call allocated it (prepare_for_draft). A row
-            # fresh off prefill has NO such block yet -- prefill's own
-            # _draft_extend_for_prefill uses a different, 1-token-wide
-            # layout -- so bypassing on a row's first decode step causes an
-            # illegal CUDA memory access (confirmed empirically: crashed
-            # with exactly this error the first time this was tried without
-            # the guard). Track per-Req whether a real draft() has ever run
-            # for it (_entropy_gate_drafted, set below after a real draft()
-            # call) and require EVERY row in the current batch to have it
-            # before allowing a bypass -- decision granularity stays at the
-            # batch level (spec §5), so one fresh row anywhere in the batch
-            # forces a real draft() for the whole step, same as any other
-            # batch-level gate decision here.
+            # SHAPE-SAFE REDESIGN (v2): the first implementation reused
+            # _build_trivial_verify_input while leaving speculative_num_
+            # draft_tokens fixed at its normal-mode value (64) -- this
+            # crashed with an illegal CUDA memory access inside the target
+            # model's own extend-attention kernel the moment a trivial
+            # verify followed a REAL prior draft()/verify cycle
+            # (CUDA_LAUNCH_BLOCKING=1 confirmed this as the true fault
+            # site). Root cause: switching verify shape (draft_token_num
+            # 64->1) WITHOUT also switching speculative_num_draft_tokens
+            # and re-initializing the attention backends for the new shape
+            # left the target attention backend's internal state built for
+            # the OLD (64-wide) shape while being fed 1-wide verify
+            # buffers. SGLang's own AdaptiveController (adaptive_runtime_
+            # state.py) exists for exactly this class of problem --
+            # "Switching adaptive steps means swapping the entire state
+            # atomically" (SpecRuntimeState's docstring) -- and always
+            # changes speculative_num_draft_tokens together with
+            # speculative_num_steps (see AdaptiveController.init_states:
+            # speculative_num_draft_tokens=steps+1) precisely because the
+            # two must never drift apart. This redesign reuses that SAME
+            # mechanism (build_adaptive_runtime_state + apply_runtime_state)
+            # directly, independent of whether --speculative-adaptive is
+            # enabled, instead of hand-rolling a shape switch: atomically
+            # swap to a lazily-built, cached steps=0/draft_tokens=1
+            # SpecRuntimeState (correct attention backends included) on a
+            # bypassed step, then atomically swap back before the next real
+            # draft() call.
+            #
+            # CORRECTNESS GUARD (still required): _draft_extend_for_decode's
+            # select_index (a few methods below) indexes into a
+            # speculative_num_draft_tokens-wide KV block that only exists
+            # because a PRECEDING real draft() call allocated it
+            # (prepare_for_draft). A row fresh off prefill has NO such block
+            # yet -- prefill's own _draft_extend_for_prefill uses a
+            # different, 1-token-wide layout -- so bypassing on a row's
+            # first decode step is still unsafe regardless of the atomic
+            # state switch above (this guard is orthogonal to the shape-
+            # switching bug just fixed). Track per-Req whether a real
+            # draft() has ever run for it (_entropy_gate_drafted, set below
+            # after a real draft() call) and require EVERY row in the
+            # current batch to have it before allowing a bypass -- decision
+            # granularity stays at the batch level (spec §5), so one fresh
+            # row anywhere in the batch forces a real draft() for the whole
+            # step, same as any other batch-level gate decision here.
             _entropy_gate_all_drafted = all(
                 getattr(_r, "_entropy_gate_drafted", False) for _r in batch.reqs
             )
-            _entropy_gate_bypass = (
+            # Strategy B mid-streak: _step_h_mean (from spec_info.topk_p)
+            # is STALE the moment a bypass streak begins -- the draft
+            # model never runs while bypassed under Strategy B, so that
+            # tensor stops being refreshed (confirmed empirically: without
+            # this branch, a cached/restored stale reading just freezes
+            # the gate at whatever entropy triggered entry, forever).
+            # self._entropy_gate_vocab_h holds the FRESH, target-model-
+            # derived reading from the immediately preceding step (set
+            # after verify() below) whenever that step was itself a
+            # bypass -- SUPERSEDED by the periodic-real-probe design (see
+            # entropy_gate_probe_interval's docstring): the target-vocab
+            # signal correlates with mean_accept_len at only -0.243
+            # (measured), far weaker than the draft model's own top-k
+            # entropy at -0.854 -- it is simply the wrong proxy, not a
+            # threshold-tuning problem, and no amount of cutoff/dwell/
+            # smoothing on top of it fixed the underlying weak signal
+            # (tried: fixed dwell alone, instantaneous early-exit,
+            # rolling-window-smoothed early-exit -- all tuned against a
+            # fundamentally unreliable input). The fix instead makes
+            # _step_h_mean ITSELF periodically fresh and REAL: every
+            # entropy_gate_probe_interval-th bypassed step runs the actual
+            # draft-model forward pass (see _entropy_gate_is_probe_step
+            # below), so should_bypass_speculation's existing draft-based
+            # check can be used uniformly for both entry AND return
+            # decisions, no separate vocab-based method needed.
+            #
+            # Dwell is still useful here too: _step_h_mean is only
+            # refreshed on probe steps, so between probes it's necessarily
+            # stale (holding the LAST probe's reading, via the existing
+            # cache/restore stub) -- dwell prevents a single probe's read
+            # from causing an immediate flap before the signal has had a
+            # chance to stabilize across at least one full probe interval.
+            # entropy_dependent via effective_dwell_steps(): a flat dwell
+            # measured to lose real throughput on one side of the entropy
+            # range no matter which value was picked (see entropy_gate_
+            # bypass_dwell_steps's docstring for the 5-bin sweep) --
+            # low-entropy batches want dwell=0 (return to spec fast),
+            # high-entropy batches want a real dwell floor (stay committed
+            # long enough for a probe to confirm it's still worth it).
+            _entropy_gate_streak = getattr(self, "_entropy_gate_bypass_streak", 0)
+            _entropy_gate_dwell = _mvss_gate.effective_dwell_steps(_step_h_mean)
+            _entropy_gate_within_dwell = (
                 _mvss_gate.mode == "entropy_gate"
-                and _entropy_gate_all_drafted
-                and _mvss_gate.should_bypass_speculation(_step_h_mean)
+                and not _mvss_gate.entropy_gate_warm_drafter_on_bypass
+                and _entropy_gate_dwell > 0
+                and _entropy_gate_streak < _entropy_gate_dwell
+            )
+            if _entropy_gate_within_dwell:
+                _entropy_gate_bypass = _mvss_gate.mode == "entropy_gate" and _entropy_gate_all_drafted
+            else:
+                _entropy_gate_bypass = (
+                    _mvss_gate.mode == "entropy_gate"
+                    and _entropy_gate_all_drafted
+                    and _mvss_gate.should_bypass_speculation(_step_h_mean)
+                )
+            if _mvss_gate.mode == "entropy_gate":
+                self._entropy_gate_bypass_streak = (
+                    _entropy_gate_streak + 1 if _entropy_gate_bypass else 0
+                )
+                if not _entropy_gate_bypass:
+                    # Left the bypass streak (or never entered one) -- clear
+                    # the diagnostic-only vocab-h reading (see its field
+                    # comment in __init__) so it never straddles two
+                    # different streaks in STEP_TIME_LOG.
+                    self._entropy_gate_vocab_h = None
+
+            # === entropy_gate_v4: SHRUNK REAL TREE above the cutoff ==========
+            # Same batch-level gate as entropy_gate (one verdict per decode
+            # step from the same _step_h_mean, same calibrated cutoff -- see
+            # should_shrink_speculation), and the same atomic shape switch.
+            # The ONE difference, which is the entire experiment: where
+            # entropy_gate answers "above cutoff" with a 1-node trivial
+            # verify, v4 answers it with a small REAL tree (steps=
+            # entropy_gate_v4_shrunk_depth, draft_tokens=depth*topk) and
+            # then calls draft()+verify() completely normally.
+            #
+            # NO _entropy_gate_all_drafted GUARD, deliberately -- and this
+            # is a real difference from the bypass, not an oversight. That
+            # guard exists because a trivial verify indexes into a
+            # speculative_num_draft_tokens-wide KV block that only a
+            # PRECEDING real draft() (prepare_for_draft) allocates, so a
+            # row fresh off prefill has no such block and bypassing it is
+            # unsafe. v4's shrunk branch calls the real draft() itself, so
+            # prepare_for_draft runs for the shrunk shape on this very step
+            # and allocates the block it will then index -- there is no
+            # "borrowed from a previous step's allocation" step to be
+            # missing. Requiring the guard anyway would only force a
+            # pointless full-depth step for every batch containing a fresh
+            # row.
+            #
+            # Decided BEFORE the v2/v3 filter block below so a v4 step can
+            # never be confused with a per-row split (v4 is batch-level;
+            # _eg2_mode/_eg3_mode are both False under mode=
+            # entropy_gate_v4, so the filter block is a no-op regardless --
+            # this ordering just makes that independence explicit).
+            _entropy_gate_v4_mode = _mvss_gate.mode == "entropy_gate_v4"
+            _entropy_gate_v4_shrink = (
+                _entropy_gate_v4_mode
+                and self._launch_speculative_num_steps != 0
+                and not batch.forward_mode.is_idle()
+                and _mvss_gate.should_shrink_speculation(_step_h_mean)
             )
 
-            if self.speculative_num_steps == 0 or _entropy_gate_bypass:
-                # Drafting disabled (high batch size), OR entropy_gate
-                # decided this step's batch is too high-entropy to bother
-                # drafting. _draft_extend below still runs, keeping draft
-                # KV warm for when the batch shrinks / entropy drops.
+            # === entropy_gate_v5: ASYMMETRIC gate, same shrunk tree ==========
+            # v5 reuses v4's degraded state EXACTLY -- the same shrunk
+            # SpecRuntimeState, built from the same
+            # entropy_gate_v4_shrunk_depth by the same
+            # _entropy_gate_v4_ensure_shrunk_state, applied by the same
+            # apply_runtime_state call below (the shape-switch block is
+            # shared, not duplicated). v5's ONLY contribution is WHEN the
+            # mode leaves that state.
+            #
+            #   ENTRY  (normal -> shrunk): _step_h_mean > cutoff. Bit-
+            #     identical to v4's rule, on the same shared calibrated
+            #     cutoff (should_enter_shrink_v5 delegates to v4's
+            #     effective-cutoff helper), so the two modes differ on the
+            #     exit rule ALONE and the A/B is clean.
+            #   EXIT   (shrunk -> normal): NOT the negation of entry.
+            #     Requires a FULL rolling window of realized per-step
+            #     saturation fractions to average at or above
+            #     entropy_gate_v5_exit_saturation -- see
+            #     should_exit_shrink_v5. Entropy is not consulted at all
+            #     while degraded.
+            #
+            # This is why v5 needs a LATCH (_entropy_gate_v5_shrunk) where
+            # v4 needs none: under v4 "shrunk" is a pure function of this
+            # step's entropy and is recomputed from nothing each step; under
+            # v5 the two directions read different signals, so the current
+            # state genuinely has to be remembered.
+            #
+            # The window is CLEARED on entry (below), which is what makes
+            # the mechanism hysteresis rather than a re-tuned instantaneous
+            # check: fresh into the degraded state, v5 is structurally
+            # unable to promote for at least entropy_gate_v5_exit_window
+            # real steps, no matter what entropy does. v4 can promote on
+            # the very next step. That difference is the entire experiment.
+            #
+            # Guarded on the same conditions as v4's shrink (real-draft
+            # step, non-idle, mode+flag), and the latch is force-cleared
+            # when those guards fail so the mode can never be left latched
+            # into a degraded state it is not actually running.
+            _entropy_gate_v5_mode = _mvss_gate.mode == "entropy_gate_v5"
+            _entropy_gate_v5_eligible = (
+                _entropy_gate_v5_mode
+                and self._launch_speculative_num_steps != 0
+                and not batch.forward_mode.is_idle()
+            )
+            _entropy_gate_v5_shrink = False
+            if _entropy_gate_v5_eligible:
+                if self._entropy_gate_v5_shrunk:
+                    # Already degraded: entropy is IGNORED. The only way
+                    # out is sustained realized-acceptance evidence.
+                    if _mvss_gate.should_exit_shrink_v5(
+                        self._entropy_gate_v5_accept_window
+                    ):
+                        self._entropy_gate_v5_shrunk = False
+                        self._entropy_gate_v5_accept_window = []
+                    else:
+                        _entropy_gate_v5_shrink = True
+                elif _mvss_gate.should_enter_shrink_v5(_step_h_mean):
+                    # Normal -> degraded. Clear the window so the exit rule
+                    # starts from zero evidence for THIS episode; carrying
+                    # a previous episode's samples over would let a stale
+                    # window promote almost immediately.
+                    self._entropy_gate_v5_shrunk = True
+                    self._entropy_gate_v5_accept_window = []
+                    _entropy_gate_v5_shrink = True
+            elif _entropy_gate_v5_mode:
+                self._entropy_gate_v5_shrunk = False
+                self._entropy_gate_v5_accept_window = []
+
+            # === entropy_gate_v6: SAME LATCH, ENTROPY AS THE EXIT SIGNAL =====
+            # Structurally a line-for-line copy of the v5 block directly
+            # above -- same eligibility guards, same latch, same
+            # clear-the-window-on-entry, same force-clear when the guards
+            # fail, same shared shrunk shape applied by the same
+            # apply_runtime_state call below. That duplication is
+            # deliberate and is the experiment: v6 answers "was v5's
+            # failure the LATCH MECHANISM or the SATURATION SIGNAL?" by
+            # keeping every other line the same and swapping only the
+            # signal the exit rule reads (see the entropy_gate_v6 block in
+            # sglang_budget_gate.py).
+            #
+            #   ENTRY (normal -> shrunk): _step_h_mean > cutoff. Bit-
+            #     identical to v4's and v5's rule, same shared calibrated
+            #     cutoff via the same effective-cutoff helper.
+            #   EXIT  (shrunk -> normal): the WINDOWED MEAN of the last
+            #     entropy_gate_v6_exit_window _step_h_mean readings falls
+            #     BELOW that same cutoff. v5 instead required a window of
+            #     realized accept-length saturation to rise above a
+            #     SEPARATE 0.75 threshold -- which measured min 0.172 /
+            #     mean 0.471 / max 0.656 and so never fired once.
+            #
+            # WHERE THE WINDOW IS APPENDED, and why it is here rather than
+            # after verify(). v5's evidence (accept_lens) does not exist
+            # until verify() returns, so v5 appends post-verify and its
+            # decision necessarily reads only PRIOR steps' outcomes. v6's
+            # evidence is _step_h_mean, which is already in hand at the top
+            # of the step -- so appending here, BEFORE the exit check, is
+            # both possible and correct: the window then includes THIS
+            # step's reading, which is the freshest evidence available and
+            # exactly what an entropy-driven exit should consult. It does
+            # NOT create lookahead: _step_h_mean is derived from
+            # spec_info.topk_p carried in from the PREVIOUS step's
+            # draft-extend, so it is a measurement of the past either way.
+            #
+            # Appended only while ALREADY SHRUNK (inside the latch branch),
+            # never on a full-tree step. Two reasons, one of which is
+            # subtle: (1) the window is per-degraded-episode by
+            # construction, cleared on entry, so mixing in full-tree steps
+            # would let a previous episode's readings promote a fresh one
+            # almost immediately; (2) more importantly, _step_h_mean is not
+            # shape-independent -- it is the entropy of the DRAFT model's
+            # top-k distribution at the tree root, and the shrunk and full
+            # trees run different draft shapes, so full-tree readings are
+            # not drawn from the same distribution as shrunk-tree ones.
+            # Comparing a mixed-shape average against a cutoff calibrated
+            # on one shape would silently change what the threshold means.
+            _entropy_gate_v6_mode = _mvss_gate.mode == "entropy_gate_v6"
+            _entropy_gate_v6_eligible = (
+                _entropy_gate_v6_mode
+                and self._launch_speculative_num_steps != 0
+                and not batch.forward_mode.is_idle()
+            )
+            _entropy_gate_v6_shrink = False
+            if _entropy_gate_v6_eligible:
+                if self._entropy_gate_v6_shrunk:
+                    # Already degraded. Record this step's entropy, then ask
+                    # whether the SMOOTHED signal has come back down. A
+                    # single sub-cutoff reading cannot promote -- it moves
+                    # an 8-sample mean by an eighth -- which is the whole
+                    # difference from v4's instantaneous recheck.
+                    if _step_h_mean is not None:
+                        self._entropy_gate_v6_h_window.append(float(_step_h_mean))
+                        # Bound the buffer: should_exit_shrink_v6 only reads
+                        # the last entropy_gate_v6_exit_window entries, and
+                        # a degraded episode can run for thousands of steps
+                        # if the batch stays hard (v5's did exactly that),
+                        # which would grow this list without limit. Same
+                        # trim v5's accept window uses.
+                        _v6_keep = max(1, int(_mvss_gate.entropy_gate_v6_exit_window))
+                        if len(self._entropy_gate_v6_h_window) > _v6_keep:
+                            del self._entropy_gate_v6_h_window[:-_v6_keep]
+                    if _mvss_gate.should_exit_shrink_v6(
+                        self._entropy_gate_v6_h_window
+                    ):
+                        self._entropy_gate_v6_shrunk = False
+                        self._entropy_gate_v6_h_window = []
+                    else:
+                        _entropy_gate_v6_shrink = True
+                elif _mvss_gate.should_enter_shrink_v6(_step_h_mean):
+                    # Normal -> degraded. Clear the window so this episode
+                    # starts from zero evidence, exactly as v5 does; a
+                    # carried-over window could promote on the very next
+                    # step and the mechanism would stop being hysteresis.
+                    self._entropy_gate_v6_shrunk = True
+                    self._entropy_gate_v6_h_window = []
+                    _entropy_gate_v6_shrink = True
+            elif _entropy_gate_v6_mode:
+                self._entropy_gate_v6_shrunk = False
+                self._entropy_gate_v6_h_window = []
+
+            # Shape-switch counter, for the v4-vs-v5-vs-v6 flapping
+            # comparison (see _entropy_gate_shape_switches in __init__).
+            # Counts an actual CHANGE of active shape, in whichever of the
+            # three modes is live, so all three are counted by identical
+            # logic. For v6 this counter IS the headline measurement, not a
+            # diagnostic: v5 proved throughput alone cannot tell a working
+            # hysteresis gate from a one-way latch (its 622 tok/s came with
+            # 0 transitions), so "does v6 actually exit and re-enter" has to
+            # be COUNTED. Identical counting logic across modes is what
+            # makes v6's count directly comparable to v5's measured 0.
+            if _entropy_gate_v4_mode or _entropy_gate_v5_mode or _entropy_gate_v6_mode:
+                _entropy_gate_cur_shrunk = (
+                    _entropy_gate_v6_shrink if _entropy_gate_v6_mode
+                    else (
+                        _entropy_gate_v5_shrink if _entropy_gate_v5_mode
+                        else _entropy_gate_v4_shrink
+                    )
+                )
+                if _entropy_gate_cur_shrunk != self._entropy_gate_prev_shrunk:
+                    self._entropy_gate_shape_switches += 1
+                    self._entropy_gate_prev_shrunk = _entropy_gate_cur_shrunk
+
+            # === entropy_gate_v2: PER-ROW exclusion ==========================
+            # Unlike entropy_gate (one SPEC-or-BYPASS verdict for the whole
+            # batch from _step_h_mean), v2 asks entropy_gate_h_cutoff of
+            # each row's OWN entropy and drops the above-cutoff rows from
+            # THIS forward entirely -- see select_kept_rows_by_entropy and
+            # entropy_gate_v2_min_kept_rows in sglang_budget_gate.py.
+            #
+            # Excluded rows get NO work at all: no draft, no verify, not
+            # even a trivial 1-node verify. That is the structural
+            # difference from entropy_gate's bypass, and the reason this
+            # mode does not reach the confirmed-unfixed
+            # extend_attention_fwd illegal-memory-access (which requires a
+            # draft_token_num=1 verify to follow real spec steps for the
+            # same request -- a shape transition v2 never performs).
+            #
+            # SAFETY: filtering is skipped entirely on any step that isn't
+            # a real draft()+verify() step -- an idle batch, the static
+            # _launch_speculative_num_steps==0 config, or (defensively) a
+            # concurrent entropy_gate bypass. Those paths build their
+            # verify input from batch-wide state whose row count must stay
+            # exactly as the scheduler handed it over.
+            #
+            # === entropy_gate_v3: PER-ROW DEMOTION ==========================
+            # v3 computes the IDENTICAL split (same helper, same cutoff,
+            # same floor -- see select_kept_rows_by_entropy_v3) and reuses
+            # this whole filter block unchanged, because narrowing the
+            # batch to the kept rows is exactly what both modes need before
+            # the real draft()+verify(). The modes diverge only AFTER that
+            # verify: v2 synthesizes a no-op for the non-kept rows, while
+            # v3 runs them through a second, cheap trivial verify so they
+            # decode a real token in this same step (see
+            # _entropy_gate_v3_run_excluded and the entropy_gate_v3 block
+            # comment in sglang_budget_gate.py for why that one change is
+            # the entire difference).
+            #
+            # v3 needs one thing v2 does not: a runnable ScheduleBatch view
+            # of the EXCLUDED rows. That view is built from the same
+            # pre-filter snapshots taken here (_eg2_orig_*), so nothing
+            # extra is captured -- the snapshot list below is already
+            # exactly what the second sub-batch has to be reconstructed
+            # from.
+            _eg2_kept = None
+            _eg2_orig_reqs = None
+            _eg2_orig_seq_lens = None
+            _eg2_orig_spec_info = None
+            _eg2_orig_req_pool_indices = None
+            _eg2_orig_seq_lens_cpu = None
+            _eg2_orig_sampling = None
+            _eg3_excluded = None
+            if (
+                (_eg2_mode or _eg3_mode)
+                and _step_row_h is not None
+                and self._launch_speculative_num_steps != 0
+                and not _entropy_gate_bypass
+                and not batch.forward_mode.is_idle()
+            ):
+                _eg2_kept = (
+                    _mvss_gate.select_kept_rows_by_entropy(_step_row_h)
+                    if _eg2_mode
+                    else _mvss_gate.select_kept_rows_by_entropy_v3(_step_row_h)
+                )
+            if _eg2_kept is not None:
+                if _eg3_mode:
+                    # The complement, in ORIGINAL row order -- the rows the
+                    # second (trivial) verify will run, and the order every
+                    # merge scatter below indexes them by.
+                    _kept_lookup = set(_eg2_kept)
+                    _eg3_excluded = [
+                        _i for _i in range(len(batch.reqs)) if _i not in _kept_lookup
+                    ]
+                    # Snapshot the row-indexed batch fields the excluded
+                    # sub-batch must be rebuilt from, BEFORE filter_batch
+                    # narrows them in place -- this is the last point they
+                    # are still full-M.
+                    #
+                    # out_cache_loc is deliberately NOT among them: the
+                    # verify path allocates its own. eagle_prepare_for_
+                    # verify (eagle_utils.py) sets batch.out_cache_loc =
+                    # assign_extend_cache_locs_func(req_pool_indices,
+                    # req_to_token, start_offset=seq_lens, end_offset=
+                    # seq_lens + draft_token_num, ...), i.e. the KV slots
+                    # for a verify are derived fresh from the sub-batch's
+                    # OWN req_pool_indices/seq_lens on every call. So the
+                    # excluded sub-batch gets correct, non-overlapping KV
+                    # slots for its 1-token write purely by carrying the
+                    # right req_pool_indices and seq_lens -- no manual slot
+                    # arithmetic, and no risk of aliasing the kept half's
+                    # tree region (which was allocated from the same
+                    # function against a disjoint set of req_pool_indices).
+                    _eg2_orig_req_pool_indices = batch.req_pool_indices
+                    _eg2_orig_seq_lens_cpu = batch.seq_lens_cpu
+                # Snapshot everything the re-expansion needs BEFORE the
+                # filter mutates batch in place. batch.seq_lens is the
+                # full-M pre-step length vector, and an excluded row's
+                # new_seq_lens is exactly its OLD seq_len (it advances by
+                # zero tokens). spec_info holds this step's incoming
+                # topk_p/topk_index/hidden_states/bonus_tokens, which for
+                # an excluded row must be relayed forward UNCHANGED --
+                # FutureMap.stash writes those buffers unconditionally for
+                # every published row (overlap_utils.py), so an excluded
+                # row that is not re-supplied here would have its relay
+                # slot overwritten with another row's values. Carrying its
+                # own previous values through is what makes the exclusion
+                # a true no-op rather than a corruption.
+                _eg2_orig_reqs = list(batch.reqs)
+                _eg2_orig_seq_lens = batch.seq_lens
+                _eg2_orig_spec_info = batch.spec_info
+                _eg2_keep_dev = torch.tensor(
+                    _eg2_kept, dtype=torch.int64, device=batch.seq_lens.device
+                )
+                # In-place; deliberately NOT batch.copy() (a partial
+                # snapshot, not a runnable batch). The scheduler's
+                # _forward_isolation already snapshots every ScheduleBatch
+                # dataclass field before this call and restores them in a
+                # finally block, so the full-M batch the scheduler sees
+                # after we return is restored for us.
+                #
+                # NOTE: ScheduleBatch.filter_batch DOES delegate to
+                # spec_info.filter_batch, but EagleDraftInput.filter_batch
+                # early-returns after filtering ONLY future_indices
+                # whenever future_indices is set (eagle_info.py) -- and in
+                # the overlap path it is ALWAYS set and never cleared
+                # (scheduler.py assigns it every iteration; nothing in
+                # managers/ or speculative/ ever sets it back to None).
+                # _resolve_spec_extras has by this point already
+                # materialized real full-M topk_p / topk_index /
+                # bonus_tokens / hidden_states from the FutureMap buffers,
+                # so that early return would leave exactly the tensors
+                # draft() consumes at the OLD width while req_pool_indices
+                # / seq_lens moved to the new one -- a silent row-count
+                # mismatch feeding the draft attention kernels. Filter
+                # them explicitly here instead, on a fresh EagleDraftInput
+                # so the caller's object (restored by _forward_isolation)
+                # is never mutated.
+                # Detach spec_info AND sampling_info across the
+                # filter_batch call, then handle each explicitly below.
+                #
+                # spec_info: ScheduleBatch.filter_batch does delegate to
+                # spec_info.filter_batch, but that would double-filter
+                # what the explicit gather below already does.
+                #
+                # sampling_info: delegation here CRASHES. Confirmed live
+                # (AttributeError: 'NoneType' object has no attribute
+                # 'filter', sampling_batch_info.py:300). SamplingBatchInfo.
+                # filter_batch opens with an UNCONDITIONAL
+                # self.penalizer_orchestrator.filter(...), because it was
+                # written for the scheduler's own between-iteration
+                # filtering, where the orchestrator is live. Inside a
+                # forward it never is: _forward_isolation's step 2
+                # deliberately swaps in sampling_info.copy_for_forward(),
+                # which is `dataclasses.replace(self,
+                # penalizer_orchestrator=None)` after folding the
+                # penalties into a pre-allocated buffer -- precisely so
+                # the forward has no orchestrator dependency. So the
+                # orchestrator is None BY DESIGN at this point and there
+                # is nothing to filter on it; the accumulated penalty
+                # BUFFERS it left behind (acc_additive_penalties /
+                # acc_scaling_penalties) are row-indexed and DO need
+                # filtering, which is what the loop below does. Doing it
+                # here rather than fixing sampling_batch_info.py keeps
+                # this change inside the two patched files.
+                # sampling_info cannot simply be set to None across the
+                # call the way spec_info can: ScheduleBatch.filter_batch
+                # guards spec_info with `if self.spec_info:` but calls
+                # self.sampling_info.filter_batch(...) UNCONDITIONALLY.
+                # Stand in a no-op shim for the duration so the batch-level
+                # filter completes, then install the correctly-filtered
+                # copy below.
+                _eg2_orig_sampling = batch.sampling_info
+                batch.spec_info = None
+                batch.sampling_info = _EntropyGateV2NoopSamplingFilter()
+                batch.filter_batch(keep_indices=_eg2_kept)
+                if _eg2_orig_sampling is not None:
+                    _eg2_si_new = copy.copy(_eg2_orig_sampling)
+                    for _f in (
+                        "temperatures",
+                        "top_ps",
+                        "top_ks",
+                        "min_ps",
+                        "sampling_seed",
+                        "logit_bias",
+                        "acc_additive_penalties",
+                        "acc_scaling_penalties",
+                        "rids_int",
+                        "bootstrap_room_ids_int",
+                    ):
+                        _v = getattr(_eg2_si_new, _f, None)
+                        if isinstance(_v, torch.Tensor) and _v.shape[0] == len(_eg2_orig_reqs):
+                            setattr(_eg2_si_new, _f, _v[_eg2_keep_dev])
+                    for _f in ("grammars", "custom_params", "return_sampling_masks"):
+                        _v = getattr(_eg2_si_new, _f, None)
+                        if isinstance(_v, list) and len(_v) == len(_eg2_orig_reqs):
+                            setattr(_eg2_si_new, _f, [_v[_i] for _i in _eg2_kept])
+                    batch.sampling_info = _eg2_si_new
+                _eg2_si = _eg2_orig_spec_info
+                _eg2_new_si = copy.copy(_eg2_si)
+                for _f in ("topk_p", "topk_index", "hidden_states",
+                           "bonus_tokens", "draft_probs", "dsa_topk_indices",
+                           "future_indices"):
+                    _v = getattr(_eg2_si, _f, None)
+                    if isinstance(_v, torch.Tensor) and _v.shape[0] == len(_eg2_orig_reqs):
+                        setattr(_eg2_new_si, _f, _v[_eg2_keep_dev])
+                batch.spec_info = _eg2_new_si
+
+            if _step_time_log_on:
+                # None on any step that skips draft() entirely (static
+                # steps==0 config, or entropy_gate bypass) -- only the
+                # real-draft() branch below sets this to an actual
+                # elapsed time. Distinguishes "no drafter cost this step"
+                # from "drafter cost not measured."
+                _step_draft_elapsed = None
+            if self._launch_speculative_num_steps == 0:
+                # Drafting statically disabled at BOOT (high batch size) --
+                # unrelated static config path, unchanged from before this
+                # redesign. Checked against the immutable launch-time value,
+                # NOT self.speculative_num_steps (see
+                # _launch_speculative_num_steps's field comment for why:
+                # that attribute is mutated by apply_runtime_state, so using
+                # it here would make entropy_gate's own bypass state
+                # indistinguishable from this static config and lock the
+                # gate into permanent bypass).
+                verify_input = self._build_trivial_verify_input(batch)
+            elif _entropy_gate_bypass:
+                # build_adaptive_runtime_state's _override_worker_state
+                # fully restores the worker to its pre-call state in its
+                # own finally block, so after the (possibly no-op) build
+                # the worker is still at normal (steps=8) -- switch to
+                # bypass explicitly for THIS step.
+                self._entropy_gate_ensure_shape_states()
+                self.apply_runtime_state(self._entropy_gate_bypass_state)
                 verify_input = self._build_trivial_verify_input(batch)
             else:
+                if _entropy_gate_v4_mode or _entropy_gate_v5_mode or _entropy_gate_v6_mode:
+                    # entropy_gate_v4 / v5 / v6: pick the shape for
+                    # THIS step and then
+                    # fall straight through to the ordinary draft() call
+                    # below -- that fall-through is the whole point, and the
+                    # reason this branch is ~5 lines rather than a parallel
+                    # copy of the bypass path. Both v4 shapes run a real
+                    # draft()+verify(); only speculative_num_steps /
+                    # speculative_num_draft_tokens differ, and
+                    # apply_runtime_state swaps those together with their
+                    # attention backends and graph runners atomically, so
+                    # everything downstream (verify, draft_extend, the
+                    # result merge) reads a consistent shape without knowing
+                    # which one it got.
+                    #
+                    # Building the shrunk state is unconditional once the
+                    # mode is live, not deferred to the first above-cutoff
+                    # step: build_adaptive_runtime_state captures CUDA
+                    # graphs and initializes attention backends, which is
+                    # seconds of work, and paying it inside a decode step
+                    # mid-request would show up as a latency spike attributed
+                    # to whatever request happened to be first past the
+                    # cutoff. It also guarantees the NORMAL state exists
+                    # before any switch, which is what makes the
+                    # switch-back below safe.
+                    #
+                    # v5 AND v6 share this block verbatim, reading the SAME
+                    # entropy_gate_v4_shrunk_depth field and the SAME
+                    # cached shrunk state -- both are experiments on the
+                    # exit RULE, so their degraded SHAPE must be identical
+                    # to v4's or the comparison measures two things at
+                    # once. v6 in particular is a single-variable A/B
+                    # against v5, so sharing the shape here (rather than
+                    # giving v6 its own depth field or its own cached
+                    # state) is what guarantees the ONLY difference between
+                    # the two modes is which signal the exit rule reads.
+                    _v4_depth = max(1, int(_mvss_gate.entropy_gate_v4_shrunk_depth))
+                    self._entropy_gate_v4_ensure_shrunk_state(_v4_depth)
+                    _entropy_gate_use_shrunk = (
+                        _entropy_gate_v6_shrink if _entropy_gate_v6_mode
+                        else (
+                            _entropy_gate_v5_shrink if _entropy_gate_v5_mode
+                            else _entropy_gate_v4_shrink
+                        )
+                    )
+                    self.apply_runtime_state(
+                        self._entropy_gate_v4_shrunk_state
+                        if _entropy_gate_use_shrunk
+                        else self._entropy_gate_normal_state
+                    )
+                elif self._entropy_gate_normal_state is not None:
+                    # Switch back from a prior bypass step before drafting --
+                    # apply_runtime_state no-ops if already at this state
+                    # (see its own early-return check), so this is free on
+                    # every step that wasn't preceded by a bypass.
+                    self.apply_runtime_state(self._entropy_gate_normal_state)
+                if _step_time_log_on:
+                    torch.cuda.synchronize()
+                    _step_draft_t0 = time.perf_counter()
                 with (
                     self.draft_worker.draft_tp_context(
                         self.draft_worker.draft_runner.tp_group
@@ -1933,12 +2981,163 @@ class EAGLEWorkerV2(BaseSpecWorker):
                     spec_stage_span("draft"),
                 ):
                     verify_input: EagleVerifyInput = self.draft_worker.draft(batch)
+                if _step_time_log_on:
+                    torch.cuda.synchronize()
+                    _step_draft_elapsed = time.perf_counter() - _step_draft_t0
                 if _mvss_gate.mode == "entropy_gate":
                     for _r in batch.reqs:
                         _r._entropy_gate_drafted = True
             assert verify_input.is_verify_input()
             batch.spec_info = verify_input
+            if _step_time_log_on:
+                torch.cuda.synchronize()
+                _step_verify_t0 = time.perf_counter()
             batch_output = self.verify(batch)
+            if _step_time_log_on:
+                torch.cuda.synchronize()
+                _step_verify_elapsed = time.perf_counter() - _step_verify_t0
+
+            # === entropy_gate_v5: feed the rolling evidence window =========
+            # THIS is the step's ground truth: accept_lens is a first-class
+            # GenerationBatchResult field that verify() has just filled in,
+            # one entry per row, already used by STEP_TIME_LOG's
+            # mean_accept_len -- no new tensor, no extra forward, no extra
+            # D2H sync beyond the one .tolist() the diagnostic path already
+            # demonstrates is cheap at this batch size.
+            #
+            # Recorded ONLY on steps that actually ran the shrunk tree.
+            # A full-tree step's accept lengths are measured against a
+            # DIFFERENT ceiling (8+1 rather than depth+1), so mixing them
+            # into the window would compare saturation fractions computed
+            # against two different denominators and make the threshold
+            # meaningless. The window is per-degraded-episode by
+            # construction (cleared on entry), so it only ever holds
+            # samples from one shape.
+            #
+            # The fraction stored is "rows at the shrunk tree's own
+            # ceiling / rows", not the mean accept length -- see
+            # should_exit_shrink_v5 and entropy_gate_v5_exit_saturation for
+            # why the mean is close to uninformative when the degraded
+            # state caps it, and why running out of DEPTH is the signal
+            # that actually means "a bigger tree would accept more".
+            #
+            # Appended AFTER the decision at the top of this step, so the
+            # decision only ever reads PRIOR steps' outcomes. That lag is
+            # intended, not a limitation: it is what makes the exit signal
+            # a record of what really happened rather than a prediction.
+            if _entropy_gate_v5_shrink and batch_output.accept_lens is not None:
+                _v5_ceiling = _mvss_gate.entropy_gate_v5_shrunk_accept_ceiling()
+                _v5_lens = batch_output.accept_lens.tolist()
+                if _v5_lens:
+                    self._entropy_gate_v5_accept_window.append(
+                        sum(1 for _al in _v5_lens if _al >= _v5_ceiling)
+                        / len(_v5_lens)
+                    )
+                    # Bound the buffer. should_exit_shrink_v5 only ever
+                    # reads the last entropy_gate_v5_exit_window entries,
+                    # so anything older is dead weight -- and a degraded
+                    # episode can in principle run for thousands of steps
+                    # (a batch that stays hard never exits), which would
+                    # grow this list without limit.
+                    _v5_keep = max(1, int(_mvss_gate.entropy_gate_v5_exit_window))
+                    if len(self._entropy_gate_v5_accept_window) > _v5_keep:
+                        del self._entropy_gate_v5_accept_window[:-_v5_keep]
+
+            # === entropy_gate_v3: SECOND (trivial) verify, same step =========
+            # The kept rows have just completed their real tree verify. Now
+            # give the above-cutoff rows their cheap 1-node verify so they
+            # decode a real token too, instead of v2's stall. Sequential
+            # rather than concurrent BECAUSE IT HAS TO BE: apply_runtime_
+            # state is global worker mutation (it rebinds
+            # self.speculative_num_steps/draft_tokens, the draft worker's
+            # attention backends and cuda-graph runners, and the TARGET
+            # model runner's attn_backend + decode_cuda_graph_runner --
+            # single-valued fields on one worker), so "two tree shapes live
+            # at once" has no representation. Same step is what matters:
+            # v2's deficit came from deferring an excluded row's progress
+            # to a LATER scheduler iteration, and nothing here defers
+            # anything.
+            #
+            # ORDERING -- the second verify runs HERE, but its results are
+            # NOT merged into batch_output here. CONFIRMED BY CRASH: an
+            # earlier revision merged immediately at this point and the
+            # scheduler died in _draft_extend_for_decode with
+            # "RuntimeError: The size of tensor a (512) must match the size
+            # of tensor b (64) at non-singleton dimension 0"
+            # (cuda_graph_buffer_registry._foreach_copy). Cause:
+            # _draft_extend_for_decode reads batch_result.accept_lens and
+            # batch_result.next_token_ids and indexes them against
+            # batch.seq_lens -- which is still the narrowed KEPT view, by
+            # design, since that is the half whose tree verify produced the
+            # hidden states it consumes. Widening those two fields to M
+            # rows before it runs hands it 8*64=512 token slots where it
+            # expects 1*64=64. So the merge is deferred until after
+            # draft_extend (see the _entropy_gate_v3_merge_outputs call
+            # further down), and the ONLY thing widened early is
+            # new_seq_lens, which draft_extend never reads and on_publish
+            # requires at full M width.
+            #
+            # The worker is switched BACK to the normal shape immediately
+            # after the trivial verify so draft_extend runs against the
+            # same shape its kept-half hidden states were produced at.
+            _eg3_excl_output = None
+            if _eg3_mode and _eg3_excluded:
+                self._entropy_gate_ensure_shape_states()
+                self.apply_runtime_state(self._entropy_gate_bypass_state)
+                try:
+                    _eg3_excl_output = self._entropy_gate_v3_run_excluded(
+                        batch,
+                        _eg3_excluded,
+                        _eg2_orig_reqs,
+                        _eg2_orig_seq_lens,
+                        _eg2_orig_seq_lens_cpu,
+                        _eg2_orig_req_pool_indices,
+                        _eg2_orig_spec_info,
+                        _eg2_orig_sampling,
+                    )
+                finally:
+                    # Restore unconditionally: leaving the worker at the
+                    # steps=0 shape would make the NEXT step's draft() run
+                    # against a 1-wide attention backend -- the exact
+                    # shape-drift class that produced the confirmed
+                    # extend_attention_fwd illegal memory access documented
+                    # above.
+                    self.apply_runtime_state(self._entropy_gate_normal_state)
+            # entropy_gate: while bypassed, the draft model's own entropy
+            # signal (_step_h_mean, from spec_info.topk_p) goes stale --
+            # it only gets refreshed on periodic probe steps (see
+            # entropy_gate_probe_interval's docstring). The TARGET model's
+            # own next_token_logits, by contrast, is computed fresh on
+            # EVERY bypassed step anyway (needed for the trivial verify's
+            # own sampling); entropy over the full vocabulary from that
+            # tensor was tried as a free, always-fresh replacement signal,
+            # but measured to correlate with mean_accept_len at only
+            # r=-0.243 vs the draft's own top-k entropy's r=-0.854 -- the
+            # wrong proxy, not a bad threshold. Computed and logged below
+            # PURELY as an ongoing diagnostic now; the actual gate
+            # decision never consults it.
+            if _mvss_gate.mode == "entropy_gate" and _step_time_log_on:
+                # DIAGNOSTIC (correlation check): compute the SAME vocab
+                # entropy on the ROOT position for BOTH spec and bypass
+                # steps, to test whether it actually correlates with
+                # mean_accept_len (i.e. whether it's a valid proxy at all
+                # for "should we return to spec") -- not used for the
+                # actual gate decision here, only logged. Root position =
+                # index 0 of each row's draft_token_num-wide block.
+                _ntl_diag = batch_output.logits_output.next_token_logits
+                _dtn = verify_input.draft_token_num
+                _bs_diag = _ntl_diag.shape[0] // _dtn
+                _root_logits = _ntl_diag.view(_bs_diag, _dtn, -1)[:, 0, :]
+                _root_probs = torch.softmax(_root_logits.float(), dim=-1)
+                self._entropy_gate_vocab_h_diag = float(
+                    (-(_root_probs * _root_probs.clamp_min(1e-30).log()).sum(dim=-1)).mean().item()
+                )
+            if _mvss_gate.mode == "entropy_gate" and _entropy_gate_bypass:
+                _ntl = batch_output.logits_output.next_token_logits
+                _probs = torch.softmax(_ntl.float(), dim=-1)
+                self._entropy_gate_vocab_h = float(
+                    (-(_probs * _probs.clamp_min(1e-30).log()).sum(dim=-1)).mean().item()
+                )
             # FEATURE_LOG only: join this call's per-row draft-time features
             # (stashed by draft_forward on self.draft_worker) against
             # batch_output.accept_lens -- already a first-class
@@ -1948,7 +3147,7 @@ class EAGLEWorkerV2(BaseSpecWorker):
             # in eagle_worker_common.py; per-request accept_lens is the
             # ground truth actually available here). Row order is stable:
             # same batch, no reordering between draft() and verify().
-            if _feature_log_on:
+            if _feature_log_on():
                 _pending = getattr(self.draft_worker, '_feature_log_pending', None)
                 if _pending is not None and batch_output.accept_lens is not None:
                     _accept_lens = batch_output.accept_lens.tolist()
@@ -1969,6 +3168,32 @@ class EAGLEWorkerV2(BaseSpecWorker):
                         })
                     _feature_log_write(_rows)
                 self.draft_worker._feature_log_pending = None
+            # TAU_CALIB only: same join pattern as FEATURE_LOG above -- for
+            # each row, at each calibration depth d, "accepted_past_d" is
+            # True iff the row's real accept_len exceeds d, i.e. whether the
+            # token drafted at depth d actually got used in the accepted
+            # path. NaN confidence (row never reached depth d, either cut
+            # earlier by a non-uniform mode or the tree ended first) is
+            # skipped rather than logged as a spurious data point.
+            if _tau_calib_on():
+                _pending = getattr(self.draft_worker, '_tau_calib_pending', None)
+                if _pending is not None and batch_output.accept_lens is not None:
+                    _accept_lens = batch_output.accept_lens.tolist()
+                    _rows = []
+                    for _ri, _al in enumerate(_accept_lens):
+                        for _di, _d in enumerate(_TAU_CALIB_DEPTHS):
+                            _conf = _pending["conf"][_ri][_di]
+                            if _conf != _conf:  # NaN check without importing math
+                                continue
+                            _rows.append({
+                                "mode": _pending["mode"],
+                                "depth": _d,
+                                "confidence": _conf,
+                                "accept_len": _al,
+                                "accepted_past_depth": _al > _d,
+                            })
+                    _tau_calib_log_write(_rows)
+                self.draft_worker._tau_calib_pending = None
             # TREE_DUMP only: same join pattern as FEATURE_LOG above, but
             # carries the full per-depth tree structure instead of scalar
             # aggregates. accept_lens gives each request's accepted-token
@@ -1990,14 +3215,128 @@ class EAGLEWorkerV2(BaseSpecWorker):
                         "accept_lens": _accept_lens2,
                     }])
                 self.draft_worker._tree_dump_pending = None
+            # entropy_gate_v2: on_publish is called by the scheduler with
+            # future_indices captured BEFORE this method ran, i.e. the
+            # FULL-M batch.req_pool_indices (scheduler.py: `future_indices
+            # = batch.req_pool_indices` sits just inside _forward_isolation
+            # and above the forward_batch_generation call, so our in-place
+            # filter cannot have narrowed it). FutureMap.publish does
+            # `new_seq_lens_buf[indices] = new_seq_lens`, an elementwise
+            # scatter that requires new_seq_lens to be M-long and in the
+            # ORIGINAL row order. verify() produced an N-long one for the
+            # kept subset, so new_seq_lens specifically must be re-expanded
+            # HERE, ahead of the publish -- the remaining row-indexed
+            # fields are re-expanded after draft_extend (which itself must
+            # run on the still-filtered N-row view). An excluded row's
+            # published length is its UNCHANGED pre-step seq_len: it
+            # accepted no tokens and committed nothing to KV.
+            #
+            # entropy_gate_v3 does NOT take this branch: its merge above
+            # has already widened new_seq_lens to M rows, and each excluded
+            # row's published length there is its verify's REAL output
+            # (pre-step length + 1, because the row decoded a token) rather
+            # than the unchanged pre-step length v2 carries through. Using
+            # v2's fill here would publish a length one short of what the
+            # row actually committed to KV.
+            if _eg2_mode and _eg2_kept is not None and batch_output.new_seq_lens is not None:
+                batch_output.new_seq_lens = self._entropy_gate_v2_scatter_rows(
+                    batch_output.new_seq_lens,
+                    _eg2_kept,
+                    len(_eg2_orig_reqs),
+                    excluded_fill=_eg2_orig_seq_lens,
+                )
+            # entropy_gate_v3: widen ONLY new_seq_lens ahead of on_publish.
+            # It is the one row-indexed output the publish fence needs at
+            # full M width and the one _draft_extend_for_decode never reads
+            # -- accept_lens and next_token_ids must stay narrow until
+            # draft_extend has run (see the crash documented at the second
+            # verify above). Each excluded row's published length is its
+            # trivial verify's REAL output: it decoded a token, so its
+            # length advanced by one and its KV holds that token.
+            if (
+                _eg3_mode
+                and _eg3_excl_output is not None
+                and batch_output.new_seq_lens is not None
+                and _eg3_excl_output.new_seq_lens is not None
+            ):
+                _eg3_nsl = self._entropy_gate_v2_scatter_rows(
+                    batch_output.new_seq_lens,
+                    _eg2_kept,
+                    len(_eg2_orig_reqs),
+                    excluded_fill=0,
+                )
+                _eg3_nsl[
+                    torch.as_tensor(
+                        _eg3_excluded, dtype=torch.int64, device=_eg3_nsl.device
+                    )
+                ] = _eg3_excl_output.new_seq_lens.to(dtype=_eg3_nsl.dtype)
+                batch_output.new_seq_lens = _eg3_nsl
             # Publish before draft_extend so the fence is at verify-end.
             if on_publish is not None:
                 on_publish(batch_output.new_seq_lens)
+            # Strategy A vs B (see sglang_budget_gate.py's entropy_gate_
+            # warm_drafter_on_bypass docstring): Strategy A (default,
+            # implemented first per explicit user instruction) runs
+            # _draft_extend_for_decode unconditionally on every bypassed
+            # step, at the cost of a full extra draft-model forward pass
+            # (measured: ~33-38% throughput overhead vs genuine no-spec
+            # decoding, entirely explained by this one extra forward --
+            # see results/entropy_gate_vs_echo_full_by_bin.json vs
+            # results/nospec_throughput_by_bin.json at high h). Strategy B
+            # (entropy_gate_warm_drafter_on_bypass=False) skips it instead.
+            #
+            # NOT routed through SGLang's own _stub_skipped_draft_extend
+            # (used by the static steps==0+SGLANG_SPEC_SKIP_ZERO_STEP_
+            # DRAFT_EXTEND config) -- that stub ZEROES topk_p, which is
+            # correct THERE (that path never returns to spec, so a stale
+            # signal is never read again) but is a genuine bug for
+            # entropy_gate: a zeroed topk_p normalizes to a UNIFORM
+            # distribution, i.e. MAXIMUM possible entropy (ln(topk)), which
+            # is always above any reasonable h_cutoff -- confirmed
+            # empirically: this caused a permanent bypass lock-in, stuck at
+            # MAT~1.0 even at the lowest-entropy bin (h=1.047, cutoff=1.35),
+            # since every post-bypass entropy READING was itself corrupted
+            # by the previous bypass's zeroing, a self-reinforcing loop.
+            # entropy_gate's own stub instead CACHES and RESTORES the last
+            # REAL topk_p/topk_index/hidden_states (captured right before
+            # entering a bypass streak, in the draft() branch below) --
+            # stale for the tree-draft's sake (same documented cold-
+            # recovery cost as the static config), but genuine enough for
+            # should_bypass_speculation to keep reading real signal and
+            # correctly decide to return to SPEC once entropy actually
+            # drops, instead of being locked out by its own artifact.
+            # Periodic REAL probe (see entropy_gate_probe_interval's
+            # docstring): the target-vocab entropy signal correlates only
+            # -0.243 with mean_accept_len (measured), far weaker than the
+            # draft model's own top-k entropy at -0.854 -- confirming the
+            # "free" target-derived signal is simply the wrong proxy, not
+            # a threshold-tuning problem. Since the draft model's forward
+            # pass is a single indivisible GPU operation (it both catches
+            # up the draft KV cache AND produces topk_p; there is no
+            # cheaper sub-operation to extract just the entropy), the
+            # fix is to run that REAL forward pass periodically while
+            # bypassed (every entropy_gate_probe_interval-th bypassed
+            # step) instead of never (pure Strategy B) or always
+            # (Strategy A) -- trading some skipped-forward-pass savings
+            # for a genuinely strong, correctly-correlated signal at a
+            # regular cadence.
+            _entropy_gate_is_probe_step = (
+                _entropy_gate_bypass
+                and _mvss_gate.entropy_gate_probe_interval > 0
+                and (self._entropy_gate_bypass_streak % _mvss_gate.entropy_gate_probe_interval) == 0
+            )
+            _entropy_gate_skip_extend = (
+                _entropy_gate_bypass
+                and not _mvss_gate.entropy_gate_warm_drafter_on_bypass
+                and not _entropy_gate_is_probe_step
+            )
             if (
                 self.speculative_num_steps == 0
                 and envs.SGLANG_SPEC_SKIP_ZERO_STEP_DRAFT_EXTEND.get()
             ):
                 self._stub_skipped_draft_extend(batch, batch_output)
+            elif _entropy_gate_skip_extend:
+                self._entropy_gate_stub_skipped_draft_extend(batch, batch_output)
             else:
                 with (
                     self.draft_worker.draft_tp_context(
@@ -2008,6 +3347,61 @@ class EAGLEWorkerV2(BaseSpecWorker):
                     spec_stage_span("draft_extend"),
                 ):
                     self.draft_worker._draft_extend_for_decode(batch, batch_output)
+                if _mvss_gate.mode == "entropy_gate":
+                    # Cache this call's REAL (freshly-computed) next_draft_
+                    # input fields -- the ones _entropy_gate_stub_skipped_
+                    # draft_extend restores instead of zeroing on a future
+                    # bypassed step. Overwritten every time a real draft-
+                    # extend runs, so it always holds the MOST RECENT
+                    # genuine reading, not a first-ever snapshot.
+                    _ndi = batch_output.next_draft_input
+                    self._entropy_gate_last_topk_p = _ndi.topk_p
+                    self._entropy_gate_last_topk_index = _ndi.topk_index
+                    self._entropy_gate_last_hidden_states = _ndi.hidden_states
+
+            # entropy_gate_v2: restore batch_output to the ORIGINAL M rows
+            # in the ORIGINAL order, now that every stage that had to see
+            # the narrowed N-row view (draft, verify, draft_extend) has
+            # run. Everything downstream -- the FutureMap stash, the
+            # scheduler's `batch.spec_info = batch_result.next_draft_input`
+            # assignment, and batch_result_processor's
+            # `for i, req in enumerate(batch.reqs)` loop -- indexes these
+            # tensors positionally against the full-M batch that
+            # _forward_isolation restores the moment we return. See
+            # _entropy_gate_v2_reexpand_output for the per-field
+            # treatment and for why each excluded row's no-op result is
+            # built the way it is.
+            if _eg2_mode and _eg2_kept is not None:
+                self._entropy_gate_v2_reexpand_output(
+                    batch_output,
+                    _eg2_kept,
+                    _eg2_orig_reqs,
+                    _eg2_orig_seq_lens,
+                    _eg2_orig_spec_info,
+                )
+            elif _eg3_mode and _eg2_kept is not None and _eg3_excl_output is not None:
+                # v3's counterpart, and it MUST run here rather than right
+                # after the second verify: _draft_extend_for_decode indexes
+                # batch_output.accept_lens / next_token_ids against the
+                # narrowed kept batch, so widening them any earlier crashes
+                # it (confirmed -- see the second verify's ordering note).
+                # By this point draft_extend is done with them and
+                # next_draft_input exists, so both merges can run together.
+                self._entropy_gate_v3_merge_outputs(
+                    batch_output,
+                    _eg3_excl_output,
+                    _eg2_kept,
+                    _eg3_excluded,
+                    len(_eg2_orig_reqs),
+                )
+                self._entropy_gate_v3_merge_draft_input(
+                    batch_output,
+                    _eg3_excl_output,
+                    _eg2_kept,
+                    _eg3_excluded,
+                    len(_eg2_orig_reqs),
+                    _eg2_orig_spec_info,
+                )
 
             if _step_time_log_on:
                 torch.cuda.synchronize()
@@ -2026,6 +3420,17 @@ class EAGLEWorkerV2(BaseSpecWorker):
                     "spec_steps": self.speculative_num_steps,
                     "batch_size": int(batch.seq_lens.shape[0]),
                     "h_mean": _step_h_mean,
+                    # The PER-ROW entropy vector h_mean is the .mean() of,
+                    # one float per active row in batch.reqs order (None on
+                    # steps with no entropy signal -- idle batch, topk<=1,
+                    # or no spec_info). Logged because every cutoff in this
+                    # project so far was calibrated against batch MEANS
+                    # (results/entropy_bins_45.json) while entropy_gate_v2
+                    # and _v3 both threshold PER-ROW values; flattening this
+                    # field across a real run is the only way to know what
+                    # percentile a given cutoff actually sits at for the
+                    # distribution those modes really see.
+                    "row_h_values": _step_row_h,
                     "elapsed_s": _step_elapsed,
                     # mean accepted tokens PER ROW this step (includes the
                     # bonus token, same convention as accept_lens elsewhere
@@ -2036,9 +3441,757 @@ class EAGLEWorkerV2(BaseSpecWorker):
                     # several accepted tokens per step where bypass produces
                     # exactly 1.
                     "mean_accept_len": _step_mean_accept,
+                    # Fresh target-vocab entropy for THIS step, if it was
+                    # an entropy_gate bypass (None otherwise) -- DIAGNOSTIC
+                    # ONLY now (see the field comment in __init__): proven
+                    # to correlate with mean_accept_len at only r=-0.243,
+                    # too weak to gate on, kept just for ongoing visibility.
+                    "vocab_h_mean": self._entropy_gate_vocab_h if _mvss_gate.mode == "entropy_gate" else None,
+                    # DIAGNOSTIC: root-position vocab entropy on EVERY
+                    # step (spec or bypass), for the vocab_h-vs-accept_len
+                    # correlation check -- not used for any gate decision.
+                    "vocab_h_diag": getattr(self, "_entropy_gate_vocab_h_diag", None) if _mvss_gate.mode == "entropy_gate" else None,
+                    # Per-step drafter/verifier wall-clock split, each
+                    # bracketed by its own torch.cuda.synchronize() so the
+                    # two numbers are independently meaningful (not just
+                    # a share of one combined async region). draft_elapsed_s
+                    # is None on any step that skipped draft() entirely
+                    # (static steps==0, or entropy_gate bypass) -- see
+                    # _step_draft_elapsed's initialization above.
+                    "draft_elapsed_s": _step_draft_elapsed,
+                    "verify_elapsed_s": _step_verify_elapsed,
+                    # entropy_gate_v4/v5 state-machine trace. `shrunk` is
+                    # whether THIS step ran the shrunk tree (spec_steps
+                    # above already implies it, but only indirectly and
+                    # only while the depth happens to differ); `switches`
+                    # is the cumulative count of actual normal<->shrunk
+                    # changes, which is the number v5's whole hypothesis is
+                    # about -- hysteresis should produce measurably FEWER
+                    # of these than v4 on the same workload. Counted by
+                    # identical logic for both modes so the comparison is
+                    # apples to apples. `v5_window` is how much evidence
+                    # the exit rule has accumulated for the current
+                    # degraded episode, for confirming the window really
+                    # is being cleared on entry and filled while shrunk.
+                    "shrunk": (
+                        _entropy_gate_v6_shrink if _entropy_gate_v6_mode
+                        else (
+                            _entropy_gate_v5_shrink if _entropy_gate_v5_mode
+                            else (_entropy_gate_v4_shrink if _entropy_gate_v4_mode else None)
+                        )
+                    ),
+                    "switches": (
+                        self._entropy_gate_shape_switches
+                        if (_entropy_gate_v4_mode or _entropy_gate_v5_mode
+                            or _entropy_gate_v6_mode) else None
+                    ),
+                    "v5_window": (
+                        list(self._entropy_gate_v5_accept_window)
+                        if _entropy_gate_v5_mode else None
+                    ),
+                    # entropy_gate_v6's exit evidence, logged for the same
+                    # reason v5_window is: to confirm from the trace that
+                    # the window really is cleared on entry and filled
+                    # while shrunk, and -- the point of the whole mode --
+                    # to read off the ACTUAL windowed-average entropy the
+                    # exit rule is seeing, so a v6 that never exits can be
+                    # diagnosed as "the average genuinely never dropped
+                    # below the cutoff" rather than left ambiguous. v5's
+                    # equivalent trace is exactly what proved its 0.75
+                    # threshold sat outside the signal's realized support
+                    # (min 0.172 / mean 0.471 / max 0.656); this field is
+                    # what makes the same diagnosis possible for v6.
+                    "v6_window": (
+                        list(self._entropy_gate_v6_h_window)
+                        if _entropy_gate_v6_mode else None
+                    ),
+                    "v6_window_avg": (
+                        (sum(self._entropy_gate_v6_h_window)
+                         / len(self._entropy_gate_v6_h_window))
+                        if (_entropy_gate_v6_mode and self._entropy_gate_v6_h_window)
+                        else None
+                    ),
                 })
 
             return batch_output
+
+    def _entropy_gate_v3_run_excluded(
+        self,
+        batch: ScheduleBatch,
+        excluded: List[int],
+        orig_reqs: list,
+        orig_seq_lens: torch.Tensor,
+        orig_seq_lens_cpu,
+        orig_req_pool_indices: torch.Tensor,
+        orig_spec_info: EagleDraftInput,
+        orig_sampling_info,
+    ) -> GenerationBatchResult:
+        """`entropy_gate_v3` only: run the ABOVE-cutoff rows through the
+        cheap 1-node trivial verify -- the exact mechanism entropy_gate
+        uses for its whole-batch bypass -- and return their real
+        GenerationBatchResult.
+
+        This is v3's whole difference from v2. A v2 excluded row gets a
+        synthesized accept_len=0 no-op and makes no progress at all; a v3
+        "excluded" row is really only DEMOTED, and comes back from here
+        with a genuinely sampled token (accept_len=1, seq_len += 1),
+        having skipped nothing but the draft tree.
+
+        WHY A SEPARATE ScheduleBatch RATHER THAN RE-FILTERING `batch`.
+        The caller's `batch` has already been narrowed in place to the KEPT
+        rows and is still needed in that state -- _draft_extend_for_decode
+        runs on it after we return, and it must see exactly the rows whose
+        tree verify produced the hidden states it consumes. Re-filtering it
+        to the complement would destroy that. copy.copy gives an
+        independent field namespace over the same tensors (nothing here
+        mutates a tensor in place; every assignment rebinds), and is
+        preferred over ScheduleBatch.copy(), which is documented in
+        schedule_batch.py as carrying "only fields that will be used by
+        process_batch_result" -- it omits seq_lens and sampling_info, both
+        of which a verify forward reads.
+
+        WHY THE ROW-INDEXED FIELDS ARE RE-DERIVED FROM THE PRE-FILTER
+        SNAPSHOTS. Every tensor below is gathered at `excluded` out of the
+        FULL-M originals captured before filter_batch ran, not out of the
+        narrowed batch (which no longer contains these rows at all).
+        seq_lens in particular must be each excluded row's true pre-step
+        length: eagle_prepare_for_verify derives this sub-batch's KV write
+        slots as [seq_lens, seq_lens + 1) per row, so a wrong length here
+        would write the new token into the wrong KV position -- the exact
+        silent corruption the determinism check exists to catch.
+
+        SHAPE STATE. The caller has already switched the worker to the
+        cached steps=0/draft_tokens=1 bypass state (apply_runtime_state is
+        global worker mutation -- see the entropy_gate_v3 block comment in
+        sglang_budget_gate.py -- so the two shapes are necessarily
+        sequential, not concurrent). _build_trivial_verify_input +
+        self.verify then run at draft_token_num=1, and self.verify reads
+        that width off batch.spec_info rather than the worker's static
+        constant (see its own BUGFIX comment), so the compaction inside
+        run_eagle_verify is correctly shaped for the 1-node tree.
+        """
+        _sub = copy.copy(batch)
+        _idx = torch.as_tensor(
+            excluded, dtype=torch.int64, device=orig_seq_lens.device
+        )
+
+        _sub.reqs = [orig_reqs[_i] for _i in excluded]
+        _sub.req_pool_indices = orig_req_pool_indices[_idx]
+        _sub.seq_lens = orig_seq_lens[_idx]
+        if isinstance(orig_seq_lens_cpu, torch.Tensor):
+            _sub.seq_lens_cpu = orig_seq_lens_cpu[_idx.cpu()]
+        _sub.seq_lens_sum = int(_sub.seq_lens.sum().item())
+        # Freshly allocated by eagle_prepare_for_verify from this
+        # sub-batch's own req_pool_indices/seq_lens; carrying the kept
+        # half's slots over would alias their tree region.
+        _sub.out_cache_loc = None
+
+        # sampling_info: same row-indexed field set entropy_gate_v2's
+        # filter path handles (see the block comment at its filter_batch
+        # call for why SamplingBatchInfo.filter_batch cannot be used inside
+        # a forward -- penalizer_orchestrator is None by design there).
+        # Gathered rather than filtered, for the same reason.
+        if orig_sampling_info is not None:
+            _sub_si = copy.copy(orig_sampling_info)
+            for _f in (
+                "temperatures",
+                "top_ps",
+                "top_ks",
+                "min_ps",
+                "sampling_seed",
+                "logit_bias",
+                "acc_additive_penalties",
+                "acc_scaling_penalties",
+                "rids_int",
+                "bootstrap_room_ids_int",
+            ):
+                _v = getattr(_sub_si, _f, None)
+                if isinstance(_v, torch.Tensor) and _v.shape[0] == len(orig_reqs):
+                    setattr(_sub_si, _f, _v[_idx])
+            for _f in ("grammars", "custom_params", "return_sampling_masks"):
+                _v = getattr(_sub_si, _f, None)
+                if isinstance(_v, list) and len(_v) == len(orig_reqs):
+                    setattr(_sub_si, _f, [_v[_i] for _i in excluded])
+            _sub.sampling_info = _sub_si
+
+        # spec_info: the trivial verify roots its single node at
+        # bonus_tokens (see _build_trivial_verify_input), so that field is
+        # load-bearing and must be this sub-batch's own rows. The rest are
+        # gathered too so nothing downstream can read a stale full-M width.
+        _sub_di = copy.copy(orig_spec_info)
+        for _f in ("topk_p", "topk_index", "hidden_states", "bonus_tokens",
+                   "draft_probs", "dsa_topk_indices", "future_indices"):
+            _v = getattr(orig_spec_info, _f, None)
+            if isinstance(_v, torch.Tensor) and _v.shape[0] == len(orig_reqs):
+                setattr(_sub_di, _f, _v[_idx])
+        _sub.spec_info = _sub_di
+
+        _verify_input = self._build_trivial_verify_input(_sub)
+        assert _verify_input.is_verify_input()
+        _sub.spec_info = _verify_input
+        return self.verify(_sub)
+
+    def _entropy_gate_v3_merge_outputs(
+        self,
+        kept_output: GenerationBatchResult,
+        excl_output: GenerationBatchResult,
+        kept_indices: List[int],
+        excluded: List[int],
+        orig_bs: int,
+    ) -> None:
+        """`entropy_gate_v3` only: merge the excluded rows' REAL trivial-
+        verify result into the kept rows' REAL tree-verify result, in
+        original row order. Mutates kept_output in place (it is the object
+        the caller returns).
+
+        HOW THIS DIFFERS FROM v2's RE-EXPANSION, which is the new work in
+        this mode. v2 widened ONE real result and filled the gaps with a
+        synthesized no-op, so every excluded row's value was a constant
+        (0) or a carried-through copy of its own input. Here both halves
+        are genuine results, produced at DIFFERENT tree widths, so each
+        row-indexed field needs its two real halves interleaved -- and the
+        flat token buffer needs re-striding first, because the two halves
+        do not even agree on what a "row" is wide.
+
+        FIELD BY FIELD:
+
+        accept_lens -- 1-D, one entry per row, directly interleavable.
+          Every value from BOTH halves is >= 1 (a trivial verify always
+          accepts its root and samples a bonus token), which is why the
+          negative-histogram-index bug v2 had to pre-compensate for cannot
+          occur in this mode: the result processor's
+          num_correct_drafts = accept_len - 1 is >= 0 for every row, so
+          `hist[n] += 1` is never handed n = -1 and the stock bounds guard
+          (which only extends for too-LARGE n) is sufficient. No
+          pre-compensation is applied here, deliberately -- unlike v2's
+          cancelled write, a v3 demoted row's histogram entry is genuinely
+          correct, since a trivial verify IS a real verify round that
+          happened to have 0 correct drafts.
+
+        new_seq_lens -- 1-D, interleaved the same way. An excluded row's
+          value is its own verify's real output (pre-step length + 1), NOT
+          a carried-through pre-step length as in v2.
+
+        next_token_ids -- the field that actually forces work. It is a
+          FLAT (rows * stride,) buffer read as
+          [i*stride : i*stride + accept_lens[i]], and the two halves have
+          DIFFERENT strides: the kept half's is
+          speculative_num_draft_tokens (the tree width, e.g. 64), the
+          excluded half's is 1 (its verify ran at draft_token_num=1). They
+          cannot be scattered into one buffer as-is. The merge therefore
+          adopts the WIDE stride for the output -- it must, since the
+          downstream reader uses batch_output.speculative_num_draft_tokens
+          as a single stride for all rows -- and copies each excluded row's
+          1 token into the FIRST slot of its wide row, leaving the rest
+          zero. That is exactly what the reader needs: with accept_len=1
+          the slice is [i*stride : i*stride + 1], i.e. only that first slot
+          is ever read.
+
+        next_draft_input -- row-indexed relay fields (bonus_tokens,
+          topk_p, topk_index, hidden_states, ...) that FutureMap.stash
+          writes unconditionally for every published row. Both halves
+          produce real values here, EXCEPT that only the kept half runs
+          _draft_extend_for_decode; the excluded half's next_draft_input
+          comes from its verify alone. Fields the excluded half genuinely
+          has (bonus_tokens above all -- the token its next trivial verify
+          would root on) are interleaved; fields it lacks fall back to the
+          v2 treatment of carrying the row's own incoming value through,
+          via the caller's orig_spec_info. Handled by the caller
+          (_entropy_gate_v3_merge_draft_input) because it needs that
+          snapshot.
+
+        Node-indexed fields (logits_output.hidden_states,
+        next_token_logits) are left alone for the same reason v2 leaves
+        them: they are (rows * draft_token_num) wide over two different
+        tree shapes, nothing downstream of this point indexes them
+        per-request, and the only consumer that does need them
+        (_draft_extend_for_decode) has already run on the correctly-sized
+        kept view.
+        """
+        # accept_lens / new_seq_lens: plain per-row interleave.
+        for _field in ("accept_lens", "new_seq_lens"):
+            _kv = getattr(kept_output, _field, None)
+            _ev = getattr(excl_output, _field, None)
+            if not isinstance(_kv, torch.Tensor):
+                continue
+            if _kv.shape[0] != len(kept_indices):
+                # Already widened (new_seq_lens may have been scattered
+                # ahead of on_publish) -- scatter only the excluded half in.
+                if _kv.shape[0] == orig_bs and isinstance(_ev, torch.Tensor):
+                    _kv[
+                        torch.as_tensor(
+                            excluded, dtype=torch.int64, device=_kv.device
+                        )
+                    ] = _ev.to(dtype=_kv.dtype)
+                continue
+            _out = self._entropy_gate_v2_scatter_rows(
+                _kv, kept_indices, orig_bs, excluded_fill=0
+            )
+            if isinstance(_ev, torch.Tensor):
+                _out[
+                    torch.as_tensor(excluded, dtype=torch.int64, device=_out.device)
+                ] = _ev.to(dtype=_out.dtype)
+            setattr(kept_output, _field, _out)
+
+        # next_token_ids: re-stride the narrow (excluded) half up to the
+        # wide (kept) stride, then interleave. See docstring.
+        _stride = kept_output.speculative_num_draft_tokens
+        _knti = kept_output.next_token_ids
+        _enti = excl_output.next_token_ids
+        if (
+            isinstance(_knti, torch.Tensor)
+            and _stride
+            and _knti.shape[0] == len(kept_indices) * _stride
+        ):
+            _kept_rows = _knti.reshape(len(kept_indices), _stride)
+            _merged = self._entropy_gate_v2_scatter_rows(
+                _kept_rows, kept_indices, orig_bs, excluded_fill=0
+            )
+            if isinstance(_enti, torch.Tensor) and excluded:
+                _e_stride = max(1, _enti.numel() // len(excluded))
+                _e_rows = _enti.reshape(len(excluded), _e_stride)
+                _e_idx = torch.as_tensor(
+                    excluded, dtype=torch.int64, device=_merged.device
+                )
+                # Copy only the leading min(stride) columns: the excluded
+                # half is 1 wide and only its column 0 is ever read (its
+                # accept_len is 1).
+                _w = min(_e_stride, _stride)
+                _merged[_e_idx, :_w] = _e_rows[:, :_w].to(dtype=_merged.dtype)
+            kept_output.next_token_ids = _merged.reshape(-1)
+
+    def _entropy_gate_v3_merge_draft_input(
+        self,
+        kept_output: GenerationBatchResult,
+        excl_output: GenerationBatchResult,
+        kept_indices: List[int],
+        excluded: List[int],
+        orig_bs: int,
+        orig_spec_info: EagleDraftInput,
+    ) -> None:
+        """`entropy_gate_v3` only: widen next_draft_input to M rows, taking
+        each row's values from whichever half actually produced them.
+
+        See _entropy_gate_v3_merge_outputs' docstring for the field-by-
+        field reasoning. The fallback for a field the excluded half did not
+        produce is v2's: carry that row's OWN incoming value through from
+        the pre-filter spec_info, which leaves its FutureMap relay slot
+        byte-identical to what it held before the step. That fallback is
+        load-bearing for topk_p/topk_index/hidden_states specifically,
+        because only the KEPT half runs _draft_extend_for_decode -- the
+        excluded half never ran the draft model at all this step, so it has
+        no fresh draft state to offer, exactly like a Strategy-B bypassed
+        step (whose own stub restores the last real values rather than
+        zeroing them, see _entropy_gate_stub_skipped_draft_extend for why
+        zeroing corrupts the entropy signal).
+        """
+        _ndi = kept_output.next_draft_input
+        if _ndi is None:
+            return
+        _e_ndi = getattr(excl_output, "next_draft_input", None)
+        _e_idx = torch.as_tensor(excluded, dtype=torch.int64) if excluded else None
+        for _field in (
+            "bonus_tokens",
+            "topk_p",
+            "topk_index",
+            "hidden_states",
+            "draft_probs",
+            "dsa_topk_indices",
+        ):
+            _kept_v = getattr(_ndi, _field, None)
+            if not isinstance(_kept_v, torch.Tensor):
+                continue
+            if _kept_v.shape[0] != len(kept_indices):
+                continue
+            _prev_v = getattr(orig_spec_info, _field, None)
+            _fill = (
+                _prev_v
+                if isinstance(_prev_v, torch.Tensor) and _prev_v.shape[0] == orig_bs
+                else 0
+            )
+            _out = self._entropy_gate_v2_scatter_rows(
+                _kept_v, kept_indices, orig_bs, excluded_fill=_fill
+            )
+            # Prefer the excluded half's REAL value where it produced one
+            # (bonus_tokens is the important case: it is the token its next
+            # trivial verify roots on, and carrying a stale one through
+            # would re-decode the previous token).
+            _e_v = getattr(_e_ndi, _field, None) if _e_ndi is not None else None
+            if (
+                _e_idx is not None
+                and isinstance(_e_v, torch.Tensor)
+                and _e_v.shape[0] == len(excluded)
+                and tuple(_e_v.shape[1:]) == tuple(_out.shape[1:])
+            ):
+                _out[_e_idx.to(_out.device)] = _e_v.to(
+                    dtype=_out.dtype, device=_out.device
+                )
+            setattr(_ndi, _field, _out)
+
+    def _entropy_gate_ensure_shape_states(self) -> None:
+        """Lazily build and cache the two SpecRuntimeStates the trivial-
+        verify path needs: the NORMAL (steps=N, draft_tokens=N+1) shape and
+        the BYPASS (steps=0, draft_tokens=1) shape.
+
+        Factored out of entropy_gate's own bypass branch so entropy_gate_v3
+        can reuse the identical states rather than building a second,
+        parallel pair -- these are expensive objects (each builds attention
+        backends and captures CUDA graphs) and there is no reason for two
+        modes that switch between the SAME two shapes to hold separate
+        copies. Both modes cache on the same two attributes, and only one
+        gate mode is ever live for a given control-file config anyway.
+
+        Leaves the worker at whatever state it was in on entry:
+        build_adaptive_runtime_state's _override_worker_state restores the
+        worker in its own finally block, so this method is purely a
+        constructor -- the caller performs the actual apply_runtime_state
+        switch it wants. (entropy_gate's original inline version switched
+        to bypass as a side effect of building; that switch now lives at
+        its call site, so the two callers can each choose.)
+        """
+        if self._entropy_gate_bypass_state is not None:
+            return
+        with (
+            self.draft_worker.draft_tp_context(
+                self.draft_worker.draft_runner.tp_group
+            ),
+            speculative_moe_backend_context(),
+            speculative_moe_a2a_backend_context(),
+        ):
+            self._entropy_gate_normal_state = self.build_adaptive_runtime_state(
+                self.speculative_num_steps, self.speculative_num_draft_tokens
+            )
+            self._entropy_gate_bypass_state = self.build_adaptive_runtime_state(
+                0, 1
+            )
+
+    def _entropy_gate_v4_ensure_shrunk_state(self, shrunk_depth: int) -> None:
+        """`entropy_gate_v4` only: lazily build and cache the SHRUNK shape
+        -- a small REAL tree at speculative_num_steps=shrunk_depth -- plus
+        the NORMAL shape v4 switches back to.
+
+        WHAT draft_tokens THE SHRUNK SHAPE GETS, AND WHY. The full shape is
+        steps=8, topk=8, num_draft_tokens=64 = steps * topk. The bypass
+        shape is steps=0, draft_tokens=1 -- i.e. the pair is ALWAYS chosen
+        together and never allowed to drift (AdaptiveController does the
+        same with draft_tokens=steps+1 for its topk=1 chains; see
+        apply_runtime_state's docstring and the shape-drift crash the
+        entropy_gate bypass branch documents). The shrunk shape follows the
+        full shape's own relation, steps * topk: depth 2 -> 16, depth 3 ->
+        24 draft tokens.
+
+        That is safe by construction against organize_draft_results, which
+        is the one place num_draft_tokens must fit the drafter's output:
+        it does torch.topk(score_list, num_draft_token - 1) over the
+        concatenated per-depth candidate pool, whose width for S steps at
+        topk=8 is 8 + (S-1)*64 -- 72 at S=2 and 200 at S=3, both far above
+        the 15 / 23 this asks for. So the shrunk tree is a genuine top-k
+        compaction of a real multi-depth candidate pool, not a padded or
+        truncated one.
+
+        Rebuilds when shrunk_depth changes (see the cache fields'
+        comment in __init__). The previous state is dropped rather than
+        kept in a per-depth dict: the sweep visits each depth once per
+        run, and holding several sets of attention backends + CUDA graph
+        captures alive at once is real GPU memory for no benefit.
+
+        Leaves the worker at whatever state it was in on entry --
+        build_adaptive_runtime_state's _override_worker_state restores it
+        in its own finally block -- so this is purely a constructor and
+        the caller performs the apply_runtime_state switch it wants,
+        exactly as _entropy_gate_ensure_shape_states does.
+        """
+        if (
+            self._entropy_gate_v4_shrunk_state is not None
+            and self._entropy_gate_v4_shrunk_depth_built == shrunk_depth
+        ):
+            return
+        _draft_tokens = max(2, int(shrunk_depth) * int(self.topk))
+        with (
+            self.draft_worker.draft_tp_context(
+                self.draft_worker.draft_runner.tp_group
+            ),
+            speculative_moe_backend_context(),
+            speculative_moe_a2a_backend_context(),
+        ):
+            if self._entropy_gate_normal_state is None:
+                # From the IMMUTABLE launch-time values, not
+                # self.speculative_num_steps/draft_tokens. Those two are
+                # mutated in place by apply_runtime_state (they ARE the
+                # "which shape is live right now" flags -- see
+                # _launch_speculative_num_steps's field comment for the
+                # bypass lock-in this same aliasing already caused once).
+                # _entropy_gate_ensure_shape_states can safely read them
+                # because it only ever runs before the first switch of the
+                # server's life; this method cannot make that assumption,
+                # since a control-file depth change re-enters it while the
+                # worker may still be parked at the OLD shrunk shape --
+                # which would capture a 2-step tree as the "normal" state
+                # and permanently cap the below-cutoff branch at depth 2.
+                self._entropy_gate_normal_state = self.build_adaptive_runtime_state(
+                    self._launch_speculative_num_steps,
+                    self._launch_speculative_num_draft_tokens,
+                )
+            self._entropy_gate_v4_shrunk_state = self.build_adaptive_runtime_state(
+                int(shrunk_depth), _draft_tokens
+            )
+        self._entropy_gate_v4_shrunk_depth_built = int(shrunk_depth)
+
+    @staticmethod
+    def _entropy_gate_v2_scatter_rows(
+        kept_tensor: torch.Tensor,
+        kept_indices: List[int],
+        orig_bs: int,
+        *,
+        excluded_fill,
+    ) -> torch.Tensor:
+        """Place `kept_tensor`'s N rows back at `kept_indices` inside a
+        fresh M-row tensor, filling the excluded rows from `excluded_fill`.
+
+        `excluded_fill` is either a scalar (broadcast into every excluded
+        row) or a full M-row tensor to take excluded rows FROM -- the
+        latter is how a row's own pre-step value is carried through
+        unchanged, which is what "this row did not run" has to mean for
+        seq_lens and for every relayed draft-input field.
+
+        Shape/dtype/device all follow `kept_tensor`, so this works
+        unchanged for 1-D (accept_lens, new_seq_lens, bonus_tokens) and
+        2-D (topk_p, topk_index, hidden_states) row-indexed tensors alike.
+        """
+        out_shape = (orig_bs,) + tuple(kept_tensor.shape[1:])
+        if isinstance(excluded_fill, torch.Tensor) and tuple(
+            excluded_fill.shape
+        ) == out_shape:
+            out = excluded_fill.to(
+                dtype=kept_tensor.dtype, device=kept_tensor.device
+            ).clone()
+        elif isinstance(excluded_fill, torch.Tensor):
+            # Fill tensor exists but its per-row shape does not match this
+            # tensor's (e.g. a field whose width changed this step) --
+            # fall back to the shape-valid zero stub rather than risk a
+            # wrong-shaped carry-through.
+            out = torch.zeros(
+                out_shape, dtype=kept_tensor.dtype, device=kept_tensor.device
+            )
+        else:
+            out = torch.full(
+                out_shape,
+                excluded_fill,
+                dtype=kept_tensor.dtype,
+                device=kept_tensor.device,
+            )
+        idx = torch.as_tensor(kept_indices, dtype=torch.int64, device=kept_tensor.device)
+        out[idx] = kept_tensor
+        return out
+
+    def _entropy_gate_v2_reexpand_output(
+        self,
+        batch_output: GenerationBatchResult,
+        kept_indices: List[int],
+        orig_reqs: list,
+        orig_seq_lens: torch.Tensor,
+        orig_spec_info: EagleDraftInput,
+    ) -> None:
+        """`entropy_gate_v2` only: widen an N-row batch_output back to the
+        original M rows, in original order, synthesizing a no-op result for
+        each excluded row. Mutates batch_output in place.
+
+        WHAT AN EXCLUDED ROW'S NO-OP RESULT IS. The closest existing
+        precedent for "this row must produce a syntactically valid result
+        without having really speculated" is the trivial-verify bypass
+        (_build_trivial_verify_input + _stub_skipped_draft_extend), and
+        this follows its shape conventions -- but with one deliberate,
+        load-bearing difference: that path still DECODES one real token
+        (accept_len=1, seq_len += 1), because it runs an actual 1-node
+        target forward. An entropy_gate_v2 excluded row runs no forward at
+        all, so its accept_len is 0, not 1. That is not a stylistic
+        choice; accept_lens is the single number the rest of the system
+        derives progress from:
+          * new_seq_lens = batch.seq_lens + accept_lens (eagle_worker_
+            common.run_eagle_verify) -- 0 keeps the row's length put.
+          * `req.kv_committed_len += num_accept_tokens` and the
+            `next_token_ids[i*stride : i*stride + accept_lens[i]]` slice
+            in batch_result_processor._resolve_spec_v2_tokens -- 0 yields
+            an EMPTY accepted-token list, so the row emits no text this
+            step and commits nothing to KV, which is exactly right for a
+            row whose KV cache was never written this forward.
+        Writing 1 here instead would claim a token that was never sampled
+        and advance kv_committed_len past the row's real KV contents --
+        precisely the silent corruption this re-expansion exists to
+        prevent.
+
+        THE ONE PLACE accept_len=0 LEAKS, AND HOW IT IS HANDLED. The
+        result processor derives num_correct_drafts_per_req_cpu as
+        `[x - 1 for x in accept_lens]`, so an excluded row's is -1, and it
+        feeds that straight into
+        Req.update_spec_correct_drafts_histogram, whose bounds guard only
+        covers indices that are too LARGE:
+
+            if len(hist) <= n: hist.extend([0] * (n - len(hist) + 1))
+            hist[n] += 1
+
+        For n=-1 that guard is False, so `hist[-1] += 1` runs -- which
+        raises IndexError on a request's FIRST decode step (hist is still
+        the empty list initialized at schedule_batch.py:1025) and, worse,
+        SILENTLY increments the wrong (last) bucket on every later step.
+        Both were confirmed live: the IndexError crashed the scheduler on
+        the first mixed-batch smoke run of this mode
+        (batch_result_processor.py:596 -> schedule_batch.py:1133).
+
+        accept_len=1 is not an available alternative -- it would claim a
+        token the row never sampled (see above) -- and the processor
+        cannot be patched, since this mode is constrained to the worker
+        and the gate policy file. So each excluded Req's histogram is
+        PRE-COMPENSATED here, immediately before the processor runs:
+        ensure the list is non-empty (so hist[-1] is addressable at all),
+        then DECREMENT the exact slot the processor's `hist[-1] += 1` is
+        about to increment. The two writes cancel, leaving the reported
+        histogram byte-identical to what it would be had the row never
+        been part of the step -- which is the correct accounting, since a
+        step a row sat out is not a verify round with -1 correct drafts,
+        it is not a verify round at all.
+
+        Two residual inaccuracies in this mode's REPORTED METRICS ONLY
+        (neither affects generated tokens or KV state), documented rather
+        than papered over, because correcting either would require
+        reaching into batch_result_processor.py:
+          * spec_verify_ct still increments for an excluded row (the
+            processor bumps it unconditionally for any non-finished req),
+            so it over-counts verify rounds by the number of steps a row
+            sat out. This inflates the denominator of the accept-length
+            figure reported in meta_info for entropy_gate_v2 runs.
+          * result.num_correct_drafts (the batch-level sum) absorbs a -1
+            per excluded row for the metrics reporter.
+        Throughput measured externally (tokens produced / wall time, as
+        the smoke and comparison scripts do) is unaffected by both.
+
+        WHY next_draft_input NEEDS EVERY FIELD, NOT JUST bonus_tokens.
+        FutureMap.stash (overlap_utils.py) writes output_tokens_buf,
+        topk_p_buf, topk_index_buf, hidden_states_buf and (when present)
+        draft_probs_buf / dsa_topk_indices_buf at the published
+        future_indices -- unconditionally, for every row in the M-row
+        index vector. A field left N-wide would either shape-error or,
+        worse, scatter the wrong rows' values into the excluded rows'
+        relay slots, and the corruption would only surface on the NEXT
+        step when those rows draft from another request's hidden state.
+        So every excluded row is re-supplied with its OWN incoming values,
+        taken from the pre-filter spec_info (which _resolve_spec_extras
+        had already materialized from those same buffers at the top of
+        this forward). Round-tripping a row's relay slot through itself
+        leaves it byte-identical to what it held before the step -- the
+        true definition of "this row did not advance."
+        """
+        orig_bs = len(orig_reqs)
+        _kept_set = set(kept_indices)
+
+        # accept_lens: 0 for excluded rows (see docstring).
+        if batch_output.accept_lens is not None:
+            batch_output.accept_lens = self._entropy_gate_v2_scatter_rows(
+                batch_output.accept_lens, kept_indices, orig_bs, excluded_fill=0
+            )
+
+        # Pre-compensate each excluded row's correct-drafts histogram for
+        # the processor's imminent `hist[-1] += 1` (num_correct_drafts =
+        # accept_len - 1 = -1). See this method's docstring for the full
+        # derivation; the two writes cancel exactly.
+        for _i, _req in enumerate(orig_reqs):
+            if _i in _kept_set:
+                continue
+            _hist = getattr(_req, "spec_correct_drafts_histogram", None)
+            if _hist is None:
+                continue
+            if not _hist:
+                # Empty on a request's first decode step -- hist[-1] would
+                # raise IndexError (the stock guard only extends for
+                # indices that are too large). Give it the bucket the
+                # processor's write needs.
+                _hist.append(0)
+            _hist[-1] -= 1
+
+        # new_seq_lens may already have been widened before on_publish;
+        # widen it here only if that did not happen (non-overlap path,
+        # where on_publish is None).
+        if (
+            batch_output.new_seq_lens is not None
+            and batch_output.new_seq_lens.shape[0] != orig_bs
+        ):
+            batch_output.new_seq_lens = self._entropy_gate_v2_scatter_rows(
+                batch_output.new_seq_lens,
+                kept_indices,
+                orig_bs,
+                excluded_fill=orig_seq_lens,
+            )
+
+        # next_token_ids ("predict") is NOT one row per request: it is a
+        # flat (bs * stride,) tensor read as `next_token_ids[i * stride :
+        # i * stride + accept_lens[i]]`, where stride is
+        # batch_output.speculative_num_draft_tokens. Re-expansion is
+        # therefore a reshape-to-(N, stride), row-scatter, flatten -- with
+        # excluded rows filled with 0, a value that is never read because
+        # their accept_lens is 0 and the slice above is empty. (Filling
+        # with a real token id would be no safer and would risk masking a
+        # bug where the slice IS read.)
+        _stride = batch_output.speculative_num_draft_tokens
+        if (
+            batch_output.next_token_ids is not None
+            and isinstance(batch_output.next_token_ids, torch.Tensor)
+            and _stride
+        ):
+            _nti = batch_output.next_token_ids
+            _kept_rows = _nti.reshape(len(kept_indices), _stride)
+            batch_output.next_token_ids = self._entropy_gate_v2_scatter_rows(
+                _kept_rows, kept_indices, orig_bs, excluded_fill=0
+            ).reshape(-1)
+
+        # next_draft_input: carry each excluded row's OWN incoming relay
+        # values straight back through (see docstring). Field list is
+        # taken from EagleDraftInput's actual row-indexed tensors --
+        # exactly the set RelayPayload.from_draft_input forwards into
+        # FutureMap.stash, plus bonus_tokens.
+        _ndi = batch_output.next_draft_input
+        if _ndi is not None:
+            for _field in (
+                "bonus_tokens",
+                "topk_p",
+                "topk_index",
+                "hidden_states",
+                "draft_probs",
+                "dsa_topk_indices",
+            ):
+                _kept_v = getattr(_ndi, _field, None)
+                if not isinstance(_kept_v, torch.Tensor):
+                    continue
+                if _kept_v.shape[0] != len(kept_indices):
+                    # Not row-indexed (or already full width) -- leave it.
+                    continue
+                _prev_v = getattr(orig_spec_info, _field, None)
+                if isinstance(_prev_v, torch.Tensor) and _prev_v.shape[0] == orig_bs:
+                    _fill = _prev_v
+                else:
+                    # No previous value to carry (e.g. a field this step
+                    # produced for the first time) -- zeros are the same
+                    # shape-valid stub _stub_skipped_draft_extend uses.
+                    _fill = 0
+                setattr(
+                    _ndi,
+                    _field,
+                    self._entropy_gate_v2_scatter_rows(
+                        _kept_v, kept_indices, orig_bs, excluded_fill=_fill
+                    ),
+                )
+
+        # logits_output.hidden_states is node-indexed over the verify tree
+        # (bs * num_draft_tokens rows), NOT one row per request, and is
+        # consumed only by _draft_extend_for_decode -- which has already
+        # run, on the correctly-sized filtered view -- and by
+        # return_hidden_states requests. Deliberately left alone: widening
+        # it would require inventing tree nodes for rows that have no
+        # tree, and nothing downstream of this point indexes it per-req.
+        # Likewise next_token_logits (also node-indexed) and the scalar /
+        # non-row fields (can_run_cuda_graph, speculative_num_draft_tokens,
+        # copy_done, extra_keep_alive_refs, the *_ct counters) need no
+        # treatment: they are either per-batch or derived downstream from
+        # the accept_lens this method already widened.
 
     def _build_trivial_verify_input(self, batch: ScheduleBatch) -> EagleVerifyInput:
         """Build a 1-node EagleVerifyInput rooted at the previous bonus token.
@@ -2126,6 +4279,46 @@ class EAGLEWorkerV2(BaseSpecWorker):
                 dtype=hidden_dtype,
                 device=device,
             )
+
+    def _entropy_gate_stub_skipped_draft_extend(
+        self, batch: ScheduleBatch, batch_output: GenerationBatchResult
+    ) -> None:
+        """entropy_gate Strategy B only: fill next_draft_input by RESTORING
+        the last real (cached) topk_p/topk_index/hidden_states, instead of
+        zeroing them the way _stub_skipped_draft_extend does.
+
+        Zeroing is correct for THAT stub's use case (the static steps==0
+        config, which never returns to spec, so a stale/meaningless signal
+        is genuinely never read again) but is a real bug here: a zeroed
+        topk_p normalizes to a UNIFORM distribution -- i.e. MAXIMUM
+        possible entropy (ln(topk)) -- which always reads as "should
+        bypass" to should_bypass_speculation, causing a self-reinforcing
+        lock-in (confirmed empirically: stuck at MAT~1.0 even at the
+        lowest-entropy bin, h=1.047, cutoff=1.35). Restoring the last
+        GENUINE reading instead keeps that decision honest: stale (same
+        documented cold-recovery cost as the static stub) but not
+        artificially maxed-out, so the gate correctly returns to SPEC once
+        entropy actually drops.
+
+        Falls back to _stub_skipped_draft_extend's zero-fill if the cache
+        is empty (should not happen in practice -- entropy_gate's
+        _entropy_gate_drafted guard ensures at least one real draft-extend
+        has populated the cache before any bypass is attempted) or if the
+        batch size has changed since the cache was captured (rows joined/
+        left between the caching step and now).
+        """
+        cached_p = self._entropy_gate_last_topk_p
+        cached_idx = self._entropy_gate_last_topk_index
+        bs = batch.seq_lens.shape[0]
+        if cached_p is None or cached_p.shape[0] != bs:
+            self._stub_skipped_draft_extend(batch, batch_output)
+            return
+        next_draft_input: EagleDraftInput = batch_output.next_draft_input
+        next_draft_input.topk_p = cached_p
+        next_draft_input.topk_index = cached_idx
+        cached_hidden = self._entropy_gate_last_hidden_states
+        if cached_hidden is not None and cached_hidden.shape[0] == bs:
+            next_draft_input.hidden_states = cached_hidden
 
     def on_verify_complete_cpu(
         self, num_correct_drafts_per_req: list[int], batch_size: int = 0

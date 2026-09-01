@@ -1,0 +1,62 @@
+
+=== group 0 (prompt idxs [4, 7, 11, 32]...) ===
+  echo_full_bd8        tput= 403.22 tok/s  e2e_p50= 2089.0ms  MAT=3.471  h_avg=0.907 (min=0.083 max=1.763, n=81)  fail=0
+  entropy_gate         tput= 404.62 tok/s  e2e_p50= 2089.4ms  MAT=3.459  h_avg=0.889 (min=0.083 max=1.764, n=84)  fail=0
+  entropy_gate_v4      tput= 417.61 tok/s  e2e_p50= 2013.2ms  MAT=3.436  h_avg=0.899 (min=0.073 max=1.763, n=81)  fail=0
+  entropy_gate_v5      tput= 688.57 tok/s  e2e_p50= 1324.7ms  MAT=2.547  h_avg=0.900 (min=0.097 max=1.763, n=87)  fail=0
+
+=== group 1 (prompt idxs [9, 10, 33, 69]...) ===
+  echo_full_bd8        tput= 388.23 tok/s  e2e_p50= 2202.4ms  MAT=3.368  h_avg=0.888 (min=0.395 max=1.827, n=84)  fail=0
+  entropy_gate         tput= 389.63 tok/s  e2e_p50= 2211.5ms  MAT=3.368  h_avg=0.871 (min=0.395 max=1.827, n=84)  fail=0
+  entropy_gate_v4      tput= 402.77 tok/s  e2e_p50= 2196.7ms  MAT=3.346  h_avg=0.925 (min=0.523 max=1.827, n=84)  fail=0
+  entropy_gate_v5      tput= 610.89 tok/s  e2e_p50= 1415.9ms  MAT=2.579  h_avg=0.919 (min=0.298 max=1.919, n=96)  fail=0
+
+=== group 2 (prompt idxs [0, 37, 80, 90]...) ===
+  echo_full_bd8        tput= 402.20 tok/s  e2e_p50= 2151.4ms  MAT=3.495  h_avg=1.048 (min=0.541 max=1.970, n=81)  fail=0
+  entropy_gate         tput= 411.19 tok/s  e2e_p50= 2151.7ms  MAT=3.483  h_avg=1.017 (min=0.547 max=1.963, n=81)  fail=0
+  entropy_gate_v4      tput= 426.80 tok/s  e2e_p50= 2083.2ms  MAT=3.543  h_avg=1.067 (min=0.500 max=1.978, n=81)  fail=0
+  entropy_gate_v5      tput= 699.44 tok/s  e2e_p50= 1203.6ms  MAT=2.504  h_avg=0.972 (min=0.616 max=1.956, n=96)  fail=0
+
+=== group 3 (prompt idxs [13, 29, 48, 62]...) ===
+  echo_full_bd8        tput= 431.63 tok/s  e2e_p50= 2089.3ms  MAT=3.657  h_avg=0.959 (min=0.381 max=1.764, n=72)  fail=0
+  entropy_gate         tput= 423.34 tok/s  e2e_p50= 2084.5ms  MAT=3.631  h_avg=0.954 (min=0.381 max=1.764, n=78)  fail=0
+  entropy_gate_v4      tput= 442.92 tok/s  e2e_p50= 2032.0ms  MAT=3.593  h_avg=0.996 (min=0.414 max=1.771, n=80)  fail=0
+  entropy_gate_v5      tput= 654.56 tok/s  e2e_p50= 1398.0ms  MAT=2.837  h_avg=0.958 (min=0.513 max=1.994, n=81)  fail=0
+
+=== group 4 (prompt idxs [3, 26, 27, 47]...) ===
+  echo_full_bd8        tput= 388.96 tok/s  e2e_p50= 2244.9ms  MAT=3.391  h_avg=0.991 (min=0.533 max=1.903, n=84)  fail=0
+  entropy_gate         tput= 386.23 tok/s  e2e_p50= 2251.9ms  MAT=3.380  h_avg=0.994 (min=0.533 max=1.903, n=87)  fail=0
+  entropy_gate_v4      tput= 404.74 tok/s  e2e_p50= 2179.1ms  MAT=3.368  h_avg=1.012 (min=0.530 max=1.912, n=84)  fail=0
+  entropy_gate_v5      tput= 730.51 tok/s  e2e_p50= 1305.9ms  MAT=2.516  h_avg=0.871 (min=0.236 max=1.837, n=84)  fail=0
+
+=== group 5 (prompt idxs [6, 36, 44, 66]...) ===
+  echo_full_bd8        tput= 391.58 tok/s  e2e_p50= 2271.6ms  MAT=3.282  h_avg=0.924 (min=0.362 max=1.799, n=81)  fail=0
+  entropy_gate         tput= 389.59 tok/s  e2e_p50= 2280.6ms  MAT=3.272  h_avg=0.931 (min=0.010 max=1.799, n=84)  fail=0
+  entropy_gate_v4      tput= 386.40 tok/s  e2e_p50= 2254.6ms  MAT=3.220  h_avg=0.881 (min=0.048 max=1.799, n=87)  fail=0
+  entropy_gate_v5      tput= 713.81 tok/s  e2e_p50= 1217.2ms  MAT=2.467  h_avg=0.948 (min=0.505 max=1.799, n=99)  fail=0
+
+=== group 6 (prompt idxs [25, 34, 43, 50]...) ===
+  echo_full_bd8        tput= 436.18 tok/s  e2e_p50= 2101.1ms  MAT=3.683  h_avg=0.803 (min=0.135 max=1.765, n=69)  fail=0
+  entropy_gate         tput= 438.79 tok/s  e2e_p50= 2104.8ms  MAT=3.683  h_avg=0.803 (min=0.135 max=1.765, n=69)  fail=0
+  entropy_gate_v4      tput= 450.07 tok/s  e2e_p50= 2038.2ms  MAT=3.670  h_avg=0.809 (min=0.133 max=1.765, n=69)  fail=0
+  entropy_gate_v5      tput= 680.63 tok/s  e2e_p50= 1383.8ms  MAT=2.775  h_avg=0.801 (min=0.373 max=1.765, n=78)  fail=0
+
+=== group 7 (prompt idxs [31, 40, 81, 102]...) ===
+  echo_full_bd8        tput= 422.23 tok/s  e2e_p50= 2284.6ms  MAT=3.448  h_avg=0.834 (min=0.143 max=1.720, n=69)  fail=0
+  entropy_gate         tput= 421.33 tok/s  e2e_p50= 2289.4ms  MAT=3.448  h_avg=0.834 (min=0.143 max=1.720, n=69)  fail=0
+  entropy_gate_v4      tput= 387.56 tok/s  e2e_p50= 2274.0ms  MAT=3.314  h_avg=0.857 (min=0.045 max=1.720, n=87)  fail=0
+  entropy_gate_v5      tput= 701.24 tok/s  e2e_p50= 1230.1ms  MAT=2.504  h_avg=0.847 (min=0.079 max=1.720, n=99)  fail=0
+
+=== group 8 (prompt idxs [14, 15, 17, 23]...) ===
+  echo_full_bd8        tput= 330.17 tok/s  e2e_p50= 2234.7ms  MAT=3.112  h_avg=1.130 (min=0.633 max=1.819, n=114)  fail=0
+  entropy_gate         tput= 337.96 tok/s  e2e_p50= 2233.3ms  MAT=3.021  h_avg=1.150 (min=0.633 max=1.887, n=123)  fail=0
+  entropy_gate_v4      tput= 357.31 tok/s  e2e_p50= 2156.0ms  MAT=3.057  h_avg=1.262 (min=0.703 max=2.001, n=120)  fail=0
+  entropy_gate_v5      tput= 611.31 tok/s  e2e_p50= 1219.3ms  MAT=2.317  h_avg=1.162 (min=0.670 max=1.968, n=123)  fail=0
+
+=== group 9 (prompt idxs [20, 30, 35, 45]...) ===
+  echo_full_bd8        tput= 429.13 tok/s  e2e_p50= 2155.5ms  MAT=3.543  h_avg=0.929 (min=0.437 max=1.680, n=69)  fail=0
+  entropy_gate         tput= 429.43 tok/s  e2e_p50= 2151.4ms  MAT=3.543  h_avg=0.929 (min=0.437 max=1.680, n=69)  fail=0
+  entropy_gate_v4      tput= 424.19 tok/s  e2e_p50= 2121.7ms  MAT=3.459  h_avg=0.953 (min=0.320 max=1.680, n=75)  fail=0
+  entropy_gate_v5      tput= 734.05 tok/s  e2e_p50= 1259.2ms  MAT=2.456  h_avg=0.959 (min=0.553 max=1.680, n=90)  fail=0
+
+saved to /home/ubuntu/projects/Speculative_decode_Echo/results/10randombins_v4v5_spec.json

@@ -1,0 +1,21 @@
+
+=== bin11 h=1.358 ===
+  pass0: MAT=4.3714 tput= 647.38 e2e_p50= 5145.0ms fail=0
+  pass1: MAT=4.6219 tput= 661.69 e2e_p50= 4790.0ms fail=0
+  pass2: MAT=4.3242 tput= 718.44 e2e_p50= 4844.4ms fail=0
+  pass3: MAT=4.7963 tput= 695.86 e2e_p50= 5078.3ms fail=0
+  median=678.77 min=647.38 max=718.44
+
+=== bin22 h=1.491 ===
+  pass0: MAT=2.9473 tput= 535.32 e2e_p50= 6156.1ms fail=0
+  pass1: MAT=3.0148 tput= 489.63 e2e_p50= 5607.1ms fail=0
+  pass2: MAT=3.3183 tput= 490.87 e2e_p50= 6071.7ms fail=0
+  pass3: MAT=3.0913 tput= 479.32 e2e_p50= 5886.2ms fail=0
+  median=490.25 min=479.32 max=535.32
+
+=== bin33 h=1.643 ===
+  pass0: MAT=1.5199 tput= 400.25 e2e_p50= 8362.0ms fail=0
+  pass1: MAT=1.1666 tput= 465.84 e2e_p50= 7957.7ms fail=0
+  pass2: MAT=1.1349 tput= 477.70 e2e_p50= 8243.7ms fail=0
+  pass3: MAT=1.5760 tput= 409.68 e2e_p50= 7770.7ms fail=0
+  median=437.76 min=400.25 max=477.70

@@ -36,6 +36,6 @@ python -m sglang.launch_server \
   --dtype bfloat16 \
   --port 30000 \
   --host 127.0.0.1 \
-  --mem-fraction-static 0.60 \
+  --mem-fraction-static 0.85 \
   --max-running-requests 64 \
   --enable-metrics

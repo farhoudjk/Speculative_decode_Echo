@@ -1,0 +1,17 @@
+
+=== group 0 (prompt idxs [2, 3, 15, 72]...) ===
+  nospec               tput= 631.10 tok/s  e2e_p50= 1609.3ms  MAT=n/a  h=n/a  fail=0
+
+=== group 1 (prompt idxs [17, 35, 62, 69]...) ===
+  nospec               tput= 629.23 tok/s  e2e_p50= 1613.7ms  MAT=n/a  h=n/a  fail=0
+
+=== group 2 (prompt idxs [7, 19, 25, 26]...) ===
+  nospec               tput= 637.85 tok/s  e2e_p50= 1592.2ms  MAT=n/a  h=n/a  fail=0
+
+=== group 3 (prompt idxs [0, 12, 42, 60]...) ===
+  nospec               tput= 632.28 tok/s  e2e_p50= 1605.4ms  MAT=n/a  h=n/a  fail=0
+
+=== group 4 (prompt idxs [16, 61, 67, 78]...) ===
+  nospec               tput= 633.66 tok/s  e2e_p50= 1599.3ms  MAT=n/a  h=n/a  fail=0
+
+saved to /home/ubuntu/projects/Speculative_decode_Echo/results/5randombins_v4v5_nospec.json

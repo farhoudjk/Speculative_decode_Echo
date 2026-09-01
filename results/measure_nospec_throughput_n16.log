@@ -1,0 +1,10 @@
+[pass 0] throughput=689.40 tok/s fail=0
+[pass 1] throughput=689.09 tok/s fail=0
+[pass 2] throughput=692.55 tok/s fail=0
+[pass 3] throughput=693.21 tok/s fail=0
+[pass 4] throughput=683.87 tok/s fail=0
+[pass 5] throughput=686.18 tok/s fail=0
+[pass 6] throughput=691.03 tok/s fail=0
+[pass 7] throughput=691.60 tok/s fail=0
+
+=== REAL no-spec throughput at n=16: median=690.21 tok/s, mean=689.62 tok/s ===

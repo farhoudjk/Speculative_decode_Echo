@@ -1,0 +1,300 @@
+{
+  "groups": [
+    [
+      4,
+      7,
+      11,
+      32,
+      59,
+      63,
+      82,
+      95,
+      104,
+      105,
+      129,
+      131,
+      186,
+      189,
+      209,
+      224
+    ],
+    [
+      9,
+      10,
+      33,
+      69,
+      100,
+      116,
+      123,
+      126,
+      133,
+      139,
+      146,
+      156,
+      181,
+      191,
+      205,
+      246
+    ],
+    [
+      0,
+      37,
+      80,
+      90,
+      98,
+      111,
+      151,
+      157,
+      161,
+      172,
+      194,
+      211,
+      216,
+      221,
+      231,
+      252
+    ],
+    [
+      13,
+      29,
+      48,
+      62,
+      74,
+      106,
+      125,
+      132,
+      142,
+      178,
+      198,
+      226,
+      241,
+      243,
+      250,
+      255
+    ],
+    [
+      3,
+      26,
+      27,
+      47,
+      57,
+      76,
+      87,
+      149,
+      160,
+      173,
+      195,
+      208,
+      212,
+      223,
+      233,
+      242
+    ]
+  ],
+  "results": {
+    "0": {
+      "echo_full_bd8": {
+        "error": "server disconnected after 3 retries"
+      },
+      "entropy_gate": {
+        "error": "server disconnected after 3 retries"
+      },
+      "entropy_gate_v4": {
+        "error": "server disconnected after 3 retries"
+      },
+      "entropy_gate_v5": {
+        "error": "server disconnected after 3 retries"
+      },
+      "entropy_gate_v6": {
+        "fail": 0,
+        "throughput": 343.7983025991957,
+        "mat": 2.2520868113522536,
+        "e2e_p50": 17.711118894996616,
+        "h_mean_avg": 1.2006741855904883,
+        "n_steps_logged": 1371,
+        "gate_steps": 1371,
+        "shrunk_frac": 0.7680525164113785
+      }
+    },
+    "1": {
+      "echo_full_bd8": {
+        "fail": 0,
+        "throughput": 258.90456457225514,
+        "mat": 2.721217887725975,
+        "e2e_p50": 20.579103132498858,
+        "h_mean_avg": 1.176248706672008,
+        "n_steps_logged": 1050,
+        "gate_steps": 0,
+        "shrunk_frac": null
+      },
+      "entropy_gate": {
+        "fail": 0,
+        "throughput": 242.2065992833319,
+        "mat": 2.233387358184765,
+        "e2e_p50": 14.404110864499671,
+        "h_mean_avg": 1.162180592470668,
+        "n_steps_logged": 1374,
+        "gate_steps": 0,
+        "shrunk_frac": null
+      },
+      "entropy_gate_v4": {
+        "error": "server disconnected after 3 retries"
+      },
+      "entropy_gate_v5": {
+        "error": "server disconnected after 3 retries"
+      },
+      "entropy_gate_v6": {
+        "fail": 1,
+        "throughput": 287.93473895955935,
+        "mat": 2.2527216174183513,
+        "e2e_p50": 13.413470194998808,
+        "h_mean_avg": 1.1678878767472325,
+        "n_steps_logged": 1471,
+        "gate_steps": 1471,
+        "shrunk_frac": 0.7777777777777778
+      }
+    },
+    "2": {
+      "echo_full_bd8": {
+        "fail": 0,
+        "throughput": 216.07769515296314,
+        "mat": 2.9065354884047787,
+        "e2e_p50": 10.58291795599871,
+        "h_mean_avg": 1.1250419450415183,
+        "n_steps_logged": 999,
+        "gate_steps": 0,
+        "shrunk_frac": null
+      },
+      "entropy_gate": {
+        "fail": 0,
+        "throughput": 225.66908648153927,
+        "mat": 2.3247422680412373,
+        "e2e_p50": 10.47374052950181,
+        "h_mean_avg": 1.1876723759094507,
+        "n_steps_logged": 1383,
+        "gate_steps": 0,
+        "shrunk_frac": null
+      },
+      "entropy_gate_v4": {
+        "fail": 0,
+        "throughput": 230.94071677549613,
+        "mat": 2.6995627732667082,
+        "e2e_p50": 9.098804774999735,
+        "h_mean_avg": 1.1428714765684378,
+        "n_steps_logged": 1141,
+        "gate_steps": 1141,
+        "shrunk_frac": 0.34554973821989526
+      },
+      "entropy_gate_v5": {
+        "error": "server disconnected after 3 retries"
+      },
+      "entropy_gate_v6": {
+        "fail": 0,
+        "throughput": 262.0344373509318,
+        "mat": 2.4709976798143853,
+        "e2e_p50": 8.290948201498395,
+        "h_mean_avg": 1.1110292496670995,
+        "n_steps_logged": 1197,
+        "gate_steps": 1197,
+        "shrunk_frac": 0.7092731829573935
+      }
+    },
+    "3": {
+      "echo_full_bd8": {
+        "fail": 0,
+        "throughput": 241.32206226416665,
+        "mat": 2.870552147239264,
+        "e2e_p50": 12.773143130998506,
+        "h_mean_avg": 1.0753935863426245,
+        "n_steps_logged": 981,
+        "gate_steps": 0,
+        "shrunk_frac": null
+      },
+      "entropy_gate": {
+        "fail": 0,
+        "throughput": 268.0365675549365,
+        "mat": 2.624593716143012,
+        "e2e_p50": 12.990525746998173,
+        "h_mean_avg": 1.046604336402448,
+        "n_steps_logged": 1011,
+        "gate_steps": 0,
+        "shrunk_frac": null
+      },
+      "entropy_gate_v4": {
+        "fail": 0,
+        "throughput": 229.16134440465495,
+        "mat": 2.7205982324949014,
+        "e2e_p50": 9.90148234300068,
+        "h_mean_avg": 1.1393489892436062,
+        "n_steps_logged": 1092,
+        "gate_steps": 1092,
+        "shrunk_frac": 0.3611111111111111
+      },
+      "entropy_gate_v5": {
+        "error": "server disconnected after 3 retries"
+      },
+      "entropy_gate_v6": {
+        "fail": 0,
+        "throughput": 239.43401865742112,
+        "mat": 2.3833705357142856,
+        "e2e_p50": 9.992414455500693,
+        "h_mean_avg": 1.0954450456308744,
+        "n_steps_logged": 1347,
+        "gate_steps": 1347,
+        "shrunk_frac": 0.732739420935412
+      }
+    },
+    "4": {
+      "echo_full_bd8": {
+        "fail": 0,
+        "throughput": 184.844140999363,
+        "mat": 2.561695278969957,
+        "e2e_p50": 11.676826267997967,
+        "h_mean_avg": 1.2009117099236395,
+        "n_steps_logged": 1340,
+        "gate_steps": 0,
+        "shrunk_frac": null
+      },
+      "entropy_gate": {
+        "fail": 0,
+        "throughput": 211.81547640993935,
+        "mat": 2.23348623853211,
+        "e2e_p50": 10.942101601500326,
+        "h_mean_avg": 1.1611508684807437,
+        "n_steps_logged": 1449,
+        "gate_steps": 0,
+        "shrunk_frac": null
+      },
+      "entropy_gate_v4": {
+        "fail": 0,
+        "throughput": 221.23318368481128,
+        "mat": 2.4676294820717133,
+        "e2e_p50": 12.182088698500593,
+        "h_mean_avg": 1.1766509998053076,
+        "n_steps_logged": 1377,
+        "gate_steps": 1377,
+        "shrunk_frac": 0.38344226579520696
+      },
+      "entropy_gate_v5": {
+        "fail": 0,
+        "throughput": 280.6880781726604,
+        "mat": 2.161690399632522,
+        "e2e_p50": 8.328734291499131,
+        "h_mean_avg": 1.077428864830867,
+        "n_steps_logged": 1392,
+        "gate_steps": 1392,
+        "shrunk_frac": 0.9073275862068966
+      },
+      "entropy_gate_v6": {
+        "fail": 0,
+        "throughput": 252.7424724340049,
+        "mat": 2.292026897214217,
+        "e2e_p50": 8.886600536498008,
+        "h_mean_avg": 1.1380920466736157,
+        "n_steps_logged": 1356,
+        "gate_steps": 1356,
+        "shrunk_frac": 0.7013274336283186
+      }
+    }
+  }
+}

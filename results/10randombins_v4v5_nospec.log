@@ -1,0 +1,32 @@
+
+=== group 0 (prompt idxs [4, 7, 11, 32]...) ===
+  nospec               tput= 632.46 tok/s  e2e_p50= 1605.3ms  MAT=n/a  h=n/a  fail=0
+
+=== group 1 (prompt idxs [9, 10, 33, 69]...) ===
+  nospec               tput= 631.07 tok/s  e2e_p50= 1609.3ms  MAT=n/a  h=n/a  fail=0
+
+=== group 2 (prompt idxs [0, 37, 80, 90]...) ===
+  nospec               tput= 641.73 tok/s  e2e_p50= 1583.2ms  MAT=n/a  h=n/a  fail=0
+
+=== group 3 (prompt idxs [13, 29, 48, 62]...) ===
+  nospec               tput= 643.25 tok/s  e2e_p50= 1579.0ms  MAT=n/a  h=n/a  fail=0
+
+=== group 4 (prompt idxs [3, 26, 27, 47]...) ===
+  nospec               tput= 636.10 tok/s  e2e_p50= 1596.2ms  MAT=n/a  h=n/a  fail=0
+
+=== group 5 (prompt idxs [6, 36, 44, 66]...) ===
+  nospec               tput= 641.17 tok/s  e2e_p50= 1582.5ms  MAT=n/a  h=n/a  fail=0
+
+=== group 6 (prompt idxs [25, 34, 43, 50]...) ===
+  nospec               tput= 628.88 tok/s  e2e_p50= 1612.6ms  MAT=n/a  h=n/a  fail=0
+
+=== group 7 (prompt idxs [31, 40, 81, 102]...) ===
+  nospec               tput= 629.71 tok/s  e2e_p50= 1608.7ms  MAT=n/a  h=n/a  fail=0
+
+=== group 8 (prompt idxs [14, 15, 17, 23]...) ===
+  nospec               tput= 648.79 tok/s  e2e_p50= 1562.3ms  MAT=n/a  h=n/a  fail=0
+
+=== group 9 (prompt idxs [20, 30, 35, 45]...) ===
+  nospec               tput= 636.41 tok/s  e2e_p50= 1595.3ms  MAT=n/a  h=n/a  fail=0
+
+saved to /home/ubuntu/projects/Speculative_decode_Echo/results/10randombins_v4v5_nospec.json

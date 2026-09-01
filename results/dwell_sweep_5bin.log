@@ -1,0 +1,33 @@
+
+=== bin0 h_mean=1.047 ===
+  dwell=0: MAT=6.3015 tput= 949.42 e2e_p50= 4053.1ms fail=0
+  dwell=2: MAT=1.0891 tput= 322.20 e2e_p50=12427.8ms fail=0
+  dwell=4: MAT=1.9321 tput= 635.68 e2e_p50= 5845.6ms fail=0
+
+=== bin11 h_mean=1.358 ===
+  dwell=0: MAT=5.0945 tput= 744.41 e2e_p50= 4882.2ms fail=0
+  dwell=2: MAT=1.0708 tput= 303.95 e2e_p50=12247.8ms fail=0
+  dwell=4: MAT=1.7051 tput= 514.64 e2e_p50= 6302.4ms fail=0
+
+=== bin22 h_mean=1.491 ===
+  dwell=0: MAT=3.5377 tput= 655.37 e2e_p50= 5780.2ms fail=0
+  dwell=2: MAT=1.1250 tput= 341.48 e2e_p50=11653.7ms fail=0
+  dwell=4: MAT=1.5663 tput= 542.43 e2e_p50= 6749.2ms fail=0
+
+=== bin33 h_mean=1.643 ===
+  dwell=0: MAT=1.4566 tput= 430.76 e2e_p50= 8033.0ms fail=0
+  dwell=2: MAT=1.1017 tput= 410.53 e2e_p50= 9474.9ms fail=0
+  dwell=4: MAT=1.0576 tput= 528.65 e2e_p50= 7533.4ms fail=0
+
+=== bin44 h_mean=1.809 ===
+  dwell=0: MAT=1.0059 tput= 576.57 e2e_p50= 7089.2ms fail=0
+  dwell=2: MAT=1.0134 tput= 551.55 e2e_p50= 7351.1ms fail=0
+  dwell=4: MAT=1.0084 tput= 570.43 e2e_p50= 7143.0ms fail=0
+
+=== SUMMARY (throughput) ===
+  bin      h dwell=  0 dwell=  2 dwell=  4
+    0  1.047     949.4     322.2     635.7
+   11  1.358     744.4     303.9     514.6
+   22  1.491     655.4     341.5     542.4
+   33  1.643     430.8     410.5     528.6
+   44  1.809     576.6     551.6     570.4

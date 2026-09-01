@@ -1,0 +1,156 @@
+{
+  "groups": [
+    [
+      2,
+      16,
+      31,
+      41,
+      43,
+      44,
+      51,
+      52,
+      53,
+      60,
+      61,
+      65,
+      66,
+      67,
+      73,
+      77
+    ],
+    [
+      0,
+      1,
+      3,
+      8,
+      11,
+      18,
+      22,
+      26,
+      33,
+      35,
+      38,
+      55,
+      57,
+      58,
+      70,
+      79
+    ],
+    [
+      4,
+      7,
+      13,
+      14,
+      17,
+      19,
+      21,
+      29,
+      37,
+      39,
+      46,
+      47,
+      48,
+      63,
+      75,
+      76
+    ],
+    [
+      5,
+      10,
+      12,
+      15,
+      20,
+      23,
+      25,
+      30,
+      34,
+      40,
+      49,
+      50,
+      54,
+      68,
+      71,
+      78
+    ],
+    [
+      6,
+      9,
+      24,
+      27,
+      28,
+      32,
+      36,
+      42,
+      45,
+      56,
+      59,
+      62,
+      64,
+      69,
+      72,
+      74
+    ]
+  ],
+  "results": {
+    "0": {
+      "nospec": {
+        "fail": 0,
+        "throughput": 628.4895311815392,
+        "mat": null,
+        "e2e_p50": 26.0496519504959,
+        "h_mean_avg": null,
+        "n_steps_logged": 0,
+        "gate_steps": 0,
+        "shrunk_frac": null
+      }
+    },
+    "1": {
+      "nospec": {
+        "fail": 0,
+        "throughput": 618.5190329157391,
+        "mat": null,
+        "e2e_p50": 25.90997486100241,
+        "h_mean_avg": null,
+        "n_steps_logged": 0,
+        "gate_steps": 0,
+        "shrunk_frac": null
+      }
+    },
+    "2": {
+      "nospec": {
+        "fail": 0,
+        "throughput": 631.7060267281965,
+        "mat": null,
+        "e2e_p50": 25.915609909017803,
+        "h_mean_avg": null,
+        "n_steps_logged": 0,
+        "gate_steps": 0,
+        "shrunk_frac": null
+      }
+    },
+    "3": {
+      "nospec": {
+        "fail": 0,
+        "throughput": 630.9175110147991,
+        "mat": null,
+        "e2e_p50": 25.949794137995923,
+        "h_mean_avg": null,
+        "n_steps_logged": 0,
+        "gate_steps": 0,
+        "shrunk_frac": null
+      }
+    },
+    "4": {
+      "nospec": {
+        "fail": 0,
+        "throughput": 616.5857018958426,
+        "mat": null,
+        "e2e_p50": 25.940182926002308,
+        "h_mean_avg": null,
+        "n_steps_logged": 0,
+        "gate_steps": 0,
+        "shrunk_frac": null
+      }
+    }
+  }
+}

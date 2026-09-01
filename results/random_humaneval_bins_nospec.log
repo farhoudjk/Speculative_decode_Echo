@@ -1,0 +1,55 @@
+
+=== group 0 (random HumanEval, no entropy label) ===
+  [pass0] nospec                     tput= 681.64 e2e_p50= 5988.1ms fail=0
+  [pass1] nospec                     tput= 681.14 e2e_p50= 5994.7ms fail=0
+  [pass2] nospec                     tput= 685.80 e2e_p50= 5954.1ms fail=0
+  [pass3] nospec                     tput= 681.20 e2e_p50= 5993.2ms fail=0
+  [pass4] nospec                     tput= 685.36 e2e_p50= 5956.7ms fail=0
+  group 0 MEDIAN over 5 passes:
+    nospec                     tput= 681.64 e2e_p50= 5988.1ms
+
+=== group 1 (random HumanEval, no entropy label) ===
+  [pass0] nospec                     tput= 683.53 e2e_p50= 5973.7ms fail=0
+  [pass1] nospec                     tput= 679.71 e2e_p50= 6006.8ms fail=0
+  [pass2] nospec                     tput= 681.18 e2e_p50= 5993.5ms fail=0
+  [pass3] nospec                     tput= 676.74 e2e_p50= 6031.4ms fail=0
+  [pass4] nospec                     tput= 683.77 e2e_p50= 5972.2ms fail=0
+  group 1 MEDIAN over 5 passes:
+    nospec                     tput= 681.18 e2e_p50= 5993.5ms
+
+=== group 2 (random HumanEval, no entropy label) ===
+  [pass0] nospec                     tput= 683.16 e2e_p50= 5973.7ms fail=0
+  [pass1] nospec                     tput= 685.49 e2e_p50= 5955.5ms fail=0
+  [pass2] nospec                     tput= 681.91 e2e_p50= 5987.0ms fail=0
+  [pass3] nospec                     tput= 688.29 e2e_p50= 5931.9ms fail=0
+  [pass4] nospec                     tput= 684.94 e2e_p50= 5961.0ms fail=0
+  group 2 MEDIAN over 5 passes:
+    nospec                     tput= 684.94 e2e_p50= 5961.0ms
+
+=== group 3 (random HumanEval, no entropy label) ===
+  [pass0] nospec                     tput= 680.24 e2e_p50= 5999.1ms fail=0
+  [pass1] nospec                     tput= 683.66 e2e_p50= 5972.7ms fail=0
+  [pass2] nospec                     tput= 681.20 e2e_p50= 5991.6ms fail=0
+  [pass3] nospec                     tput= 683.24 e2e_p50= 5976.1ms fail=0
+  [pass4] nospec                     tput= 676.05 e2e_p50= 6036.9ms fail=0
+  group 3 MEDIAN over 5 passes:
+    nospec                     tput= 681.20 e2e_p50= 5991.6ms
+
+=== group 4 (random HumanEval, no entropy label) ===
+  [pass0] nospec                     tput= 679.01 e2e_p50= 6012.2ms fail=0
+  [pass1] nospec                     tput= 677.79 e2e_p50= 6022.7ms fail=0
+  [pass2] nospec                     tput= 682.90 e2e_p50= 5977.8ms fail=0
+  [pass3] nospec                     tput= 680.64 e2e_p50= 5995.5ms fail=0
+  [pass4] nospec                     tput= 680.93 e2e_p50= 5993.8ms fail=0
+  group 4 MEDIAN over 5 passes:
+    nospec                     tput= 680.64 e2e_p50= 5995.5ms
+
+=== FULL SUMMARY: 5 random HumanEval groups (no-spec, n=16, rate=0) ===
+grp                     nospec
+  0                      681.6
+  1                      681.2
+  2                      684.9
+  3                      681.2
+  4                      680.6
+
+saved to /home/ubuntu/projects/Speculative_decode_Echo/results/random_humaneval_bins_nospec.json

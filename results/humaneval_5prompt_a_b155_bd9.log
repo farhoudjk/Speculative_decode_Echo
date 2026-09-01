@@ -1,0 +1,5 @@
+[pass0] entropy_gate_stratA        MAT=4.1499 tput= 602.74 e2e_p50= 6773.9ms fail=0
+[pass0] entropy_gate_stratB_hc155  MAT=4.1542 tput= 599.80 e2e_p50= 6770.5ms fail=0
+[pass0] echo_full_bd9              MAT=4.1332 tput= 582.21 e2e_p50= 6862.7ms fail=0
+[pass1] entropy_gate_stratB_hc155  MAT=3.9961 tput= 599.33 e2e_p50= 6188.5ms fail=0
+[pass1] echo_full_bd9              MAT=4.1457 tput= 593.63 e2e_p50= 6782.1ms fail=0

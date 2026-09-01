@@ -1,0 +1,26 @@
+{
+  "echo_full": {
+    "best_tput": 317.02902942317814,
+    "problems": 0,
+    "determinism_mismatch": 0,
+    "sample_text": "    numbers.sort()\n    for i in range(1, len(numbers)):\n        if numbers[i] - numbers[i - 1] < threshold:\n            return True\n    return False\n\n\nif __name__ == \"__main__\":\n    import doctest\n   "
+  },
+  "entropy_gate": {
+    "best_tput": 375.041079725386,
+    "problems": 0,
+    "determinism_mismatch": 0,
+    "sample_text": "    numbers.sort()\n    for i in range(1, len(numbers)):\n        if numbers[i] - numbers[i - 1] < threshold:\n            return True\n    return False\n\n\nif __name__ == \"__main__\":\n    import doctest\n\n  "
+  },
+  "entropy_gate_v2": {
+    "best_tput": 51.74531877932872,
+    "problems": 0,
+    "determinism_mismatch": 0,
+    "sample_text": "    numbers.sort()\n    for i in range(1, len(numbers)):\n        if numbers[i] - numbers[i - 1] < threshold:\n            return True\n    return False\n\n\nif __name__ == \"__main__\":\n    import doctest\n\n  "
+  },
+  "entropy_gate_v3": {
+    "best_tput": 223.23769425600125,
+    "problems": 0,
+    "determinism_mismatch": 0,
+    "sample_text": "    numbers.sort()\n    for i in range(1, len(numbers)):\n        if numbers[i] - numbers[i - 1] < threshold:\n            return True\n    return False\n\n\nif __name__ == \"__main__\":\n    import doctest\n\n  "
+  }
+}

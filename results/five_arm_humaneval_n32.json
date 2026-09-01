@@ -1,0 +1,27 @@
+{
+  "uniform": {
+    "mean_mat": 3.450204584063971,
+    "mean_tput": 446.9532181173636,
+    "n_groups": 8
+  },
+  "echo_full": {
+    "mean_mat": 3.4355347333615405,
+    "mean_tput": 445.3694163415754,
+    "n_groups": 8
+  },
+  "entropy_gate_v4": {
+    "mean_mat": 3.438028475788669,
+    "mean_tput": 468.3087770081518,
+    "n_groups": 8
+  },
+  "entropy_gate_v5": {
+    "mean_mat": 2.867828548028036,
+    "mean_tput": 679.7449847734696,
+    "n_groups": 8
+  },
+  "entropy_gate_v6": {
+    "mean_mat": 3.3160938694394493,
+    "mean_tput": 504.5032704896018,
+    "n_groups": 8
+  }
+}

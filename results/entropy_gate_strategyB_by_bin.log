@@ -1,0 +1,9 @@
+[bin 0 h=1.047 pass0] entropy_gate_stratB MAT=1.0074 tput= 583.76 e2e_p50= 6996.0ms fail=0
+[bin 0 h=1.047 pass1] entropy_gate_stratB MAT=1.0121 tput= 589.14 e2e_p50= 6906.2ms fail=0
+[bin 0 h=1.047 pass2] entropy_gate_stratB MAT=1.0519 tput= 560.50 e2e_p50= 7090.1ms fail=0
+[bin 0 h=1.047 pass3] entropy_gate_stratB MAT=1.0106 tput= 586.90 e2e_p50= 6936.9ms fail=0
+[bin 0 h=1.047 pass4] entropy_gate_stratB MAT=1.0119 tput= 583.92 e2e_p50= 6971.6ms fail=0
+
+=== bin 0 (h_mean~1.047) MEDIAN over 5 passes, best tput arm: entropy_gate_stratB ===
+  entropy_gate_stratB MAT=1.0119 tput= 583.92 e2e_p50= 6971.6ms
+

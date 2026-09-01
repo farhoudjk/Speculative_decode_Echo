@@ -1,0 +1,115 @@
+
+=== group 0 (random HumanEval, no entropy label) ===
+  [pass0] entropy_gate_stratA        MAT=4.3344 tput= 598.78 e2e_p50= 5954.6ms fail=0
+  [pass0] entropy_gate_stratB_hc155  MAT=4.6865 tput= 611.78 e2e_p50= 5727.8ms fail=0
+  [pass0] echo_full_bd9              MAT=4.4716 tput= 600.88 e2e_p50= 5922.2ms fail=0
+  [pass1] entropy_gate_stratB_hc155  MAT=5.0568 tput= 696.80 e2e_p50= 5472.1ms fail=0
+  [pass1] echo_full_bd9              MAT=4.6651 tput= 573.39 e2e_p50= 5287.9ms fail=0
+  [pass1] entropy_gate_stratA        MAT=4.5562 tput= 629.54 e2e_p50= 6032.7ms fail=0
+  [pass2] echo_full_bd9              MAT=4.5160 tput= 601.80 e2e_p50= 5863.6ms fail=0
+  [pass2] entropy_gate_stratA        MAT=4.7298 tput= 646.96 e2e_p50= 5782.1ms fail=0
+  [pass2] entropy_gate_stratB_hc155  MAT=4.2183 tput= 552.99 e2e_p50= 5500.0ms fail=0
+  [pass3] entropy_gate_stratA        MAT=5.0073 tput= 685.04 e2e_p50= 5524.4ms fail=0
+  [pass3] entropy_gate_stratB_hc155  MAT=4.5612 tput= 559.93 e2e_p50= 5625.8ms fail=0
+  [pass3] echo_full_bd9              MAT=4.9409 tput= 653.21 e2e_p50= 5495.6ms fail=0
+  [pass4] entropy_gate_stratB_hc155  MAT=4.1042 tput= 534.01 e2e_p50= 5682.2ms fail=0
+  [pass4] echo_full_bd9              MAT=4.3948 tput= 565.77 e2e_p50= 5581.9ms fail=0
+  [pass4] entropy_gate_stratA        MAT=4.2010 tput= 556.22 e2e_p50= 5760.1ms fail=0
+  group 0 MEDIAN over 5 passes:
+    entropy_gate_stratA        MAT=4.5562 tput= 629.54 e2e_p50= 5782.1ms
+    entropy_gate_stratB_hc155  MAT=4.5612 tput= 559.93 e2e_p50= 5625.8ms
+    echo_full_bd9              MAT=4.5160 tput= 600.88 e2e_p50= 5581.9ms
+
+=== group 1 (random HumanEval, no entropy label) ===
+  [pass0] entropy_gate_stratA        MAT=4.3667 tput= 558.12 e2e_p50= 6041.4ms fail=0
+  [pass0] entropy_gate_stratB_hc155  MAT=4.1249 tput= 557.52 e2e_p50= 6692.2ms fail=0
+  [pass0] echo_full_bd9              MAT=4.3436 tput= 553.04 e2e_p50= 5649.6ms fail=0
+  [pass1] entropy_gate_stratB_hc155  MAT=5.2312 tput= 666.45 e2e_p50= 5293.6ms fail=0
+  [pass1] echo_full_bd9              MAT=4.2667 tput= 541.64 e2e_p50= 6483.9ms fail=0
+  [pass1] entropy_gate_stratA        MAT=4.5061 tput= 565.23 e2e_p50= 5690.6ms fail=0
+  [pass2] echo_full_bd9              MAT=4.8473 tput= 640.87 e2e_p50= 5685.4ms fail=0
+  [pass2] entropy_gate_stratA        MAT=4.6919 tput= 630.65 e2e_p50= 5850.6ms fail=0
+  [pass2] entropy_gate_stratB_hc155  MAT=4.2490 tput= 539.32 e2e_p50= 5480.3ms fail=0
+  [pass3] entropy_gate_stratA        MAT=4.5971 tput= 571.98 e2e_p50= 5444.1ms fail=0
+  [pass3] entropy_gate_stratB_hc155  MAT=3.8209 tput= 522.50 e2e_p50= 6606.4ms fail=0
+  [pass3] echo_full_bd9              MAT=4.6598 tput= 619.68 e2e_p50= 5872.0ms fail=0
+  [pass4] entropy_gate_stratB_hc155  MAT=4.6811 tput= 633.54 e2e_p50= 5657.2ms fail=0
+  [pass4] echo_full_bd9              MAT=4.3116 tput= 541.69 e2e_p50= 5791.4ms fail=0
+  [pass4] entropy_gate_stratA        MAT=4.6022 tput= 631.09 e2e_p50= 5684.4ms fail=0
+  group 1 MEDIAN over 5 passes:
+    entropy_gate_stratA        MAT=4.5971 tput= 571.98 e2e_p50= 5690.6ms
+    entropy_gate_stratB_hc155  MAT=4.2490 tput= 557.52 e2e_p50= 5657.2ms
+    echo_full_bd9              MAT=4.3436 tput= 553.04 e2e_p50= 5791.4ms
+
+=== group 2 (random HumanEval, no entropy label) ===
+  [pass0] entropy_gate_stratA        MAT=4.1001 tput= 486.23 e2e_p50= 6486.5ms fail=0
+  [pass0] entropy_gate_stratB_hc155  MAT=4.6493 tput= 599.86 e2e_p50= 5585.6ms fail=0
+  [pass0] echo_full_bd9              MAT=3.7544 tput= 479.61 e2e_p50= 6598.7ms fail=0
+  [pass1] entropy_gate_stratB_hc155  MAT=4.2010 tput= 459.04 e2e_p50= 5980.3ms fail=0
+  [pass1] echo_full_bd9              MAT=4.0434 tput= 491.33 e2e_p50= 5857.0ms fail=0
+  [pass1] entropy_gate_stratA        MAT=3.7926 tput= 482.23 e2e_p50= 6225.6ms fail=0
+  [pass2] echo_full_bd9              MAT=4.2756 tput= 488.79 e2e_p50= 6021.2ms fail=0
+  [pass2] entropy_gate_stratA        MAT=4.3667 tput= 573.69 e2e_p50= 6097.8ms fail=0
+  [pass2] entropy_gate_stratB_hc155  MAT=4.3436 tput= 509.75 e2e_p50= 5752.5ms fail=0
+  [pass3] entropy_gate_stratA        MAT=4.3344 tput= 475.40 e2e_p50= 5883.9ms fail=0
+  [pass3] entropy_gate_stratB_hc155  MAT=4.1249 tput= 477.02 e2e_p50= 6447.0ms fail=0
+  [pass3] echo_full_bd9              MAT=3.9883 tput= 485.69 e2e_p50= 6048.9ms fail=0
+  [pass4] entropy_gate_stratB_hc155  MAT=4.3714 tput= 490.59 e2e_p50= 5920.5ms fail=0
+  [pass4] echo_full_bd9              MAT=4.3436 tput= 498.62 e2e_p50= 6029.8ms fail=0
+  [pass4] entropy_gate_stratA        MAT=4.4667 tput= 594.01 e2e_p50= 6106.0ms fail=0
+  group 2 MEDIAN over 5 passes:
+    entropy_gate_stratA        MAT=4.3344 tput= 486.23 e2e_p50= 6106.0ms
+    entropy_gate_stratB_hc155  MAT=4.3436 tput= 490.59 e2e_p50= 5920.5ms
+    echo_full_bd9              MAT=4.0434 tput= 488.79 e2e_p50= 6029.8ms
+
+=== group 3 (random HumanEval, no entropy label) ===
+  [pass0] entropy_gate_stratA        MAT=4.9528 tput= 665.29 e2e_p50= 5621.9ms fail=0
+  [pass0] entropy_gate_stratB_hc155  MAT=4.8878 tput= 653.27 e2e_p50= 5685.3ms fail=0
+  [pass0] echo_full_bd9              MAT=5.1009 tput= 691.67 e2e_p50= 5390.9ms fail=0
+  [pass1] entropy_gate_stratB_hc155  MAT=4.8302 tput= 654.27 e2e_p50= 5769.8ms fail=0
+  [pass1] echo_full_bd9              MAT=4.9172 tput= 663.35 e2e_p50= 5705.5ms fail=0
+  [pass1] entropy_gate_stratA        MAT=4.7963 tput= 646.53 e2e_p50= 6070.8ms fail=0
+  [pass2] echo_full_bd9              MAT=5.0073 tput= 670.91 e2e_p50= 5576.4ms fail=0
+  [pass2] entropy_gate_stratA        MAT=5.2920 tput= 707.34 e2e_p50= 5028.1ms fail=0
+  [pass2] entropy_gate_stratB_hc155  MAT=5.1457 tput= 689.42 e2e_p50= 5097.5ms fail=0
+  [pass3] entropy_gate_stratA        MAT=5.1980 tput= 679.72 e2e_p50= 5422.4ms fail=0
+  [pass3] entropy_gate_stratB_hc155  MAT=5.0135 tput= 686.49 e2e_p50= 5627.2ms fail=0
+  [pass3] echo_full_bd9              MAT=4.6493 tput= 645.19 e2e_p50= 6010.3ms fail=0
+  [pass4] entropy_gate_stratB_hc155  MAT=5.1783 tput= 678.84 e2e_p50= 5395.7ms fail=0
+  [pass4] echo_full_bd9              MAT=5.0945 tput= 678.99 e2e_p50= 5416.9ms fail=0
+  [pass4] entropy_gate_stratA        MAT=4.8188 tput= 654.13 e2e_p50= 5712.1ms fail=0
+  group 3 MEDIAN over 5 passes:
+    entropy_gate_stratA        MAT=4.9528 tput= 665.29 e2e_p50= 5621.9ms
+    entropy_gate_stratB_hc155  MAT=5.0135 tput= 678.84 e2e_p50= 5627.2ms
+    echo_full_bd9              MAT=5.0073 tput= 670.91 e2e_p50= 5576.4ms
+
+=== group 4 (random HumanEval, no entropy label) ===
+  [pass0] entropy_gate_stratA        MAT=4.4619 tput= 576.65 e2e_p50= 5704.5ms fail=0
+  [pass0] entropy_gate_stratB_hc155  MAT=4.7462 tput= 593.10 e2e_p50= 5454.3ms fail=0
+  [pass0] echo_full_bd9              MAT=4.8416 tput= 641.02 e2e_p50= 5450.5ms fail=0
+  [pass1] entropy_gate_stratB_hc155  MAT=4.4522 tput= 472.59 e2e_p50= 5677.8ms fail=0
+  [pass1] echo_full_bd9              MAT=4.9890 tput= 619.52 e2e_p50= 4908.0ms fail=0
+  [pass1] entropy_gate_stratA        MAT=4.9528 tput= 641.80 e2e_p50= 5637.4ms fail=0
+  [pass2] echo_full_bd9              MAT=5.0756 tput= 649.99 e2e_p50= 5441.8ms fail=0
+  [pass2] entropy_gate_stratA        MAT=4.5612 tput= 512.34 e2e_p50= 5627.3ms fail=0
+  [pass2] entropy_gate_stratB_hc155  MAT=4.2010 tput= 487.51 e2e_p50= 5677.7ms fail=0
+  [pass3] entropy_gate_stratA        MAT=4.6919 tput= 623.46 e2e_p50= 5630.3ms fail=0
+  [pass3] entropy_gate_stratB_hc155  MAT=4.6811 tput= 521.73 e2e_p50= 5307.1ms fail=0
+  [pass3] echo_full_bd9              MAT=4.1207 tput= 517.49 e2e_p50= 5731.2ms fail=0
+  [pass4] entropy_gate_stratB_hc155  MAT=4.2711 tput= 569.75 e2e_p50= 6169.7ms fail=0
+  [pass4] echo_full_bd9              MAT=4.7628 tput= 599.76 e2e_p50= 5474.6ms fail=0
+  [pass4] entropy_gate_stratA        MAT=4.0960 tput= 515.69 e2e_p50= 5346.4ms fail=0
+  group 4 MEDIAN over 5 passes:
+    entropy_gate_stratA        MAT=4.5612 tput= 576.65 e2e_p50= 5630.3ms
+    entropy_gate_stratB_hc155  MAT=4.4522 tput= 521.73 e2e_p50= 5677.7ms
+    echo_full_bd9              MAT=4.8416 tput= 619.52 e2e_p50= 5450.5ms
+
+=== FULL SUMMARY: 5 random HumanEval groups (spec arms, n=16, rate=0) ===
+grp        entropy_gate_stratA  entropy_gate_stratB_hc155              echo_full_bd9
+  0                      629.5                      559.9                      600.9
+  1                      572.0                      557.5                      553.0
+  2                      486.2                      490.6                      488.8
+  3                      665.3                      678.8                      670.9
+  4                      576.7                      521.7                      619.5
+
+saved to /home/ubuntu/projects/Speculative_decode_Echo/results/random_humaneval_bins_a_b155_bd9.json

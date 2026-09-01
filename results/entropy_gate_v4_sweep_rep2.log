@@ -1,0 +1,5 @@
+echo_full bd8               :   325.2 tok/s  mat=2.616  problems=0  det=16/16
+entropy_gate h=1.35         :   385.2 tok/s  mat=1.648  problems=0  det=16/16  vs_echo=10/16
+entropy_gate_v4 depth=2     :   506.1 tok/s  mat=2.299  problems=0  det=16/16  vs_echo=10/16
+entropy_gate_v4 depth=3     :   453.5 tok/s  mat=2.379  problems=0  det=16/16  vs_echo=7/16
+wrote /home/ubuntu/projects/Speculative_decode_Echo/results/entropy_gate_v4_sweep.json

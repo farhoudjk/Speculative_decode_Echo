@@ -1,0 +1,365 @@
+[bin 0 h=1.047 pass0] nospec_n8 tput= 354.14 e2e_p50= 5772.4ms fail=0
+[bin 0 h=1.047 pass1] nospec_n8 tput= 354.55 e2e_p50= 5766.8ms fail=0
+[bin 0 h=1.047 pass2] nospec_n8 tput= 352.66 e2e_p50= 5796.4ms fail=0
+[bin 0 h=1.047 pass3] nospec_n8 tput= 351.99 e2e_p50= 5807.0ms fail=0
+[bin 0 h=1.047 pass4] nospec_n8 tput= 353.58 e2e_p50= 5782.5ms fail=0
+=== bin 0 (h_mean~1.047) MEDIAN over 5 passes: tput=353.58 e2e_p50=5782.5ms ===
+
+[bin 1 h=1.130 pass0] nospec_n8 tput= 352.12 e2e_p50= 5806.1ms fail=0
+[bin 1 h=1.130 pass1] nospec_n8 tput= 351.34 e2e_p50= 5818.4ms fail=0
+[bin 1 h=1.130 pass2] nospec_n8 tput= 351.14 e2e_p50= 5821.8ms fail=0
+[bin 1 h=1.130 pass3] nospec_n8 tput= 352.52 e2e_p50= 5799.2ms fail=0
+[bin 1 h=1.130 pass4] nospec_n8 tput= 351.47 e2e_p50= 5817.3ms fail=0
+=== bin 1 (h_mean~1.130) MEDIAN over 5 passes: tput=351.47 e2e_p50=5817.3ms ===
+
+[bin 2 h=1.196 pass0] nospec_n8 tput= 353.51 e2e_p50= 5782.8ms fail=0
+[bin 2 h=1.196 pass1] nospec_n8 tput= 354.28 e2e_p50= 5770.9ms fail=0
+[bin 2 h=1.196 pass2] nospec_n8 tput= 354.17 e2e_p50= 5772.1ms fail=0
+[bin 2 h=1.196 pass3] nospec_n8 tput= 354.16 e2e_p50= 5772.5ms fail=0
+[bin 2 h=1.196 pass4] nospec_n8 tput= 353.47 e2e_p50= 5783.1ms fail=0
+=== bin 2 (h_mean~1.196) MEDIAN over 5 passes: tput=354.16 e2e_p50=5772.5ms ===
+
+[bin 3 h=1.232 pass0] nospec_n8 tput= 353.08 e2e_p50= 5790.3ms fail=0
+[bin 3 h=1.232 pass1] nospec_n8 tput= 352.50 e2e_p50= 5799.7ms fail=0
+[bin 3 h=1.232 pass2] nospec_n8 tput= 352.75 e2e_p50= 5794.4ms fail=0
+[bin 3 h=1.232 pass3] nospec_n8 tput= 352.15 e2e_p50= 5804.3ms fail=0
+[bin 3 h=1.232 pass4] nospec_n8 tput= 352.18 e2e_p50= 5804.0ms fail=0
+=== bin 3 (h_mean~1.232) MEDIAN over 5 passes: tput=352.50 e2e_p50=5799.7ms ===
+
+[bin 4 h=1.263 pass0] nospec_n8 tput= 354.28 e2e_p50= 5771.0ms fail=0
+[bin 4 h=1.263 pass1] nospec_n8 tput= 354.16 e2e_p50= 5772.3ms fail=0
+[bin 4 h=1.263 pass2] nospec_n8 tput= 353.69 e2e_p50= 5780.0ms fail=0
+[bin 4 h=1.263 pass3] nospec_n8 tput= 354.97 e2e_p50= 5760.0ms fail=0
+[bin 4 h=1.263 pass4] nospec_n8 tput= 354.22 e2e_p50= 5772.2ms fail=0
+=== bin 4 (h_mean~1.263) MEDIAN over 5 passes: tput=354.22 e2e_p50=5772.2ms ===
+
+[bin 5 h=1.285 pass0] nospec_n8 tput= 350.14 e2e_p50= 5838.8ms fail=0
+[bin 5 h=1.285 pass1] nospec_n8 tput= 352.30 e2e_p50= 5802.8ms fail=0
+[bin 5 h=1.285 pass2] nospec_n8 tput= 352.26 e2e_p50= 5803.4ms fail=0
+[bin 5 h=1.285 pass3] nospec_n8 tput= 349.25 e2e_p50= 5852.5ms fail=0
+[bin 5 h=1.285 pass4] nospec_n8 tput= 351.41 e2e_p50= 5817.9ms fail=0
+=== bin 5 (h_mean~1.285) MEDIAN over 5 passes: tput=351.41 e2e_p50=5817.9ms ===
+
+[bin 6 h=1.301 pass0] nospec_n8 tput= 353.72 e2e_p50= 5779.8ms fail=0
+[bin 6 h=1.301 pass1] nospec_n8 tput= 353.42 e2e_p50= 5784.6ms fail=0
+[bin 6 h=1.301 pass2] nospec_n8 tput= 353.31 e2e_p50= 5786.4ms fail=0
+[bin 6 h=1.301 pass3] nospec_n8 tput= 335.33 e2e_p50= 5784.0ms fail=0
+[bin 6 h=1.301 pass4] nospec_n8 tput= 353.49 e2e_p50= 5783.6ms fail=0
+=== bin 6 (h_mean~1.301) MEDIAN over 5 passes: tput=353.42 e2e_p50=5784.0ms ===
+
+[bin 7 h=1.311 pass0] nospec_n8 tput= 354.36 e2e_p50= 5768.9ms fail=0
+[bin 7 h=1.311 pass1] nospec_n8 tput= 352.07 e2e_p50= 5807.1ms fail=0
+[bin 7 h=1.311 pass2] nospec_n8 tput= 353.62 e2e_p50= 5781.6ms fail=0
+[bin 7 h=1.311 pass3] nospec_n8 tput= 353.70 e2e_p50= 5778.9ms fail=0
+[bin 7 h=1.311 pass4] nospec_n8 tput= 352.66 e2e_p50= 5797.0ms fail=0
+=== bin 7 (h_mean~1.311) MEDIAN over 5 passes: tput=353.62 e2e_p50=5781.6ms ===
+
+[bin 8 h=1.325 pass0] nospec_n8 tput= 354.45 e2e_p50= 5767.3ms fail=0
+[bin 8 h=1.325 pass1] nospec_n8 tput= 353.47 e2e_p50= 5782.4ms fail=0
+[bin 8 h=1.325 pass2] nospec_n8 tput= 352.26 e2e_p50= 5803.1ms fail=0
+[bin 8 h=1.325 pass3] nospec_n8 tput= 353.60 e2e_p50= 5781.4ms fail=0
+[bin 8 h=1.325 pass4] nospec_n8 tput= 320.36 e2e_p50= 5764.9ms fail=0
+=== bin 8 (h_mean~1.325) MEDIAN over 5 passes: tput=353.47 e2e_p50=5781.4ms ===
+
+[bin 9 h=1.336 pass0] nospec_n8 tput= 354.57 e2e_p50= 5765.2ms fail=0
+[bin 9 h=1.336 pass1] nospec_n8 tput= 353.84 e2e_p50= 5778.2ms fail=0
+[bin 9 h=1.336 pass2] nospec_n8 tput= 354.07 e2e_p50= 5774.3ms fail=0
+[bin 9 h=1.336 pass3] nospec_n8 tput= 353.08 e2e_p50= 5790.1ms fail=0
+[bin 9 h=1.336 pass4] nospec_n8 tput= 354.27 e2e_p50= 5770.8ms fail=0
+=== bin 9 (h_mean~1.336) MEDIAN over 5 passes: tput=354.07 e2e_p50=5774.3ms ===
+
+[bin10 h=1.348 pass0] nospec_n8 tput= 352.38 e2e_p50= 5801.4ms fail=0
+[bin10 h=1.348 pass1] nospec_n8 tput= 353.61 e2e_p50= 5781.9ms fail=0
+[bin10 h=1.348 pass2] nospec_n8 tput= 352.57 e2e_p50= 5798.4ms fail=0
+[bin10 h=1.348 pass3] nospec_n8 tput= 353.35 e2e_p50= 5785.8ms fail=0
+[bin10 h=1.348 pass4] nospec_n8 tput= 353.37 e2e_p50= 5784.8ms fail=0
+=== bin 10 (h_mean~1.348) MEDIAN over 5 passes: tput=353.35 e2e_p50=5785.8ms ===
+
+[bin11 h=1.358 pass0] nospec_n8 tput= 307.88 e2e_p50= 5765.4ms fail=0
+[bin11 h=1.358 pass1] nospec_n8 tput= 308.68 e2e_p50= 5750.8ms fail=0
+[bin11 h=1.358 pass2] nospec_n8 tput= 309.15 e2e_p50= 5741.4ms fail=0
+[bin11 h=1.358 pass3] nospec_n8 tput= 353.41 e2e_p50= 5784.7ms fail=0
+[bin11 h=1.358 pass4] nospec_n8 tput= 351.72 e2e_p50= 5812.5ms fail=0
+=== bin 11 (h_mean~1.358) MEDIAN over 5 passes: tput=309.15 e2e_p50=5765.4ms ===
+
+[bin12 h=1.372 pass0] nospec_n8 tput= 354.01 e2e_p50= 5774.6ms fail=0
+[bin12 h=1.372 pass1] nospec_n8 tput= 354.32 e2e_p50= 5769.5ms fail=0
+[bin12 h=1.372 pass2] nospec_n8 tput= 354.43 e2e_p50= 5767.6ms fail=0
+[bin12 h=1.372 pass3] nospec_n8 tput= 353.47 e2e_p50= 5783.2ms fail=0
+[bin12 h=1.372 pass4] nospec_n8 tput= 353.63 e2e_p50= 5781.5ms fail=0
+=== bin 12 (h_mean~1.372) MEDIAN over 5 passes: tput=354.01 e2e_p50=5774.6ms ===
+
+[bin13 h=1.386 pass0] nospec_n8 tput= 353.97 e2e_p50= 5775.2ms fail=0
+[bin13 h=1.386 pass1] nospec_n8 tput= 345.57 e2e_p50= 5788.8ms fail=0
+[bin13 h=1.386 pass2] nospec_n8 tput= 353.26 e2e_p50= 5787.4ms fail=0
+[bin13 h=1.386 pass3] nospec_n8 tput= 353.25 e2e_p50= 5787.7ms fail=0
+[bin13 h=1.386 pass4] nospec_n8 tput= 354.08 e2e_p50= 5773.1ms fail=0
+=== bin 13 (h_mean~1.386) MEDIAN over 5 passes: tput=353.26 e2e_p50=5787.4ms ===
+
+[bin14 h=1.398 pass0] nospec_n8 tput= 352.68 e2e_p50= 5795.2ms fail=0
+[bin14 h=1.398 pass1] nospec_n8 tput= 350.80 e2e_p50= 5827.3ms fail=0
+[bin14 h=1.398 pass2] nospec_n8 tput= 351.35 e2e_p50= 5817.3ms fail=0
+[bin14 h=1.398 pass3] nospec_n8 tput= 352.04 e2e_p50= 5806.7ms fail=0
+[bin14 h=1.398 pass4] nospec_n8 tput= 351.86 e2e_p50= 5809.5ms fail=0
+=== bin 14 (h_mean~1.398) MEDIAN over 5 passes: tput=351.86 e2e_p50=5809.5ms ===
+
+[bin15 h=1.409 pass0] nospec_n8 tput= 353.44 e2e_p50= 5783.8ms fail=0
+[bin15 h=1.409 pass1] nospec_n8 tput= 353.98 e2e_p50= 5775.0ms fail=0
+[bin15 h=1.409 pass2] nospec_n8 tput= 353.32 e2e_p50= 5785.5ms fail=0
+[bin15 h=1.409 pass3] nospec_n8 tput= 353.08 e2e_p50= 5789.9ms fail=0
+[bin15 h=1.409 pass4] nospec_n8 tput= 353.87 e2e_p50= 5776.7ms fail=0
+=== bin 15 (h_mean~1.409) MEDIAN over 5 passes: tput=353.44 e2e_p50=5783.8ms ===
+
+[bin16 h=1.422 pass0] nospec_n8 tput= 337.06 e2e_p50= 5765.8ms fail=0
+[bin16 h=1.422 pass1] nospec_n8 tput= 353.21 e2e_p50= 5788.4ms fail=0
+[bin16 h=1.422 pass2] nospec_n8 tput= 354.14 e2e_p50= 5773.0ms fail=0
+[bin16 h=1.422 pass3] nospec_n8 tput= 354.02 e2e_p50= 5774.7ms fail=0
+[bin16 h=1.422 pass4] nospec_n8 tput= 342.68 e2e_p50= 5762.3ms fail=0
+=== bin 16 (h_mean~1.422) MEDIAN over 5 passes: tput=353.21 e2e_p50=5773.0ms ===
+
+[bin17 h=1.432 pass0] nospec_n8 tput= 352.29 e2e_p50= 5803.5ms fail=0
+[bin17 h=1.432 pass1] nospec_n8 tput= 353.56 e2e_p50= 5781.6ms fail=0
+[bin17 h=1.432 pass2] nospec_n8 tput= 353.67 e2e_p50= 5780.6ms fail=0
+[bin17 h=1.432 pass3] nospec_n8 tput= 352.34 e2e_p50= 5802.1ms fail=0
+[bin17 h=1.432 pass4] nospec_n8 tput= 352.30 e2e_p50= 5802.1ms fail=0
+=== bin 17 (h_mean~1.432) MEDIAN over 5 passes: tput=352.34 e2e_p50=5802.1ms ===
+
+[bin18 h=1.444 pass0] nospec_n8 tput= 352.55 e2e_p50= 5797.8ms fail=0
+[bin18 h=1.444 pass1] nospec_n8 tput= 351.91 e2e_p50= 5808.8ms fail=0
+[bin18 h=1.444 pass2] nospec_n8 tput= 353.61 e2e_p50= 5780.4ms fail=0
+[bin18 h=1.444 pass3] nospec_n8 tput= 354.20 e2e_p50= 5771.4ms fail=0
+[bin18 h=1.444 pass4] nospec_n8 tput= 352.89 e2e_p50= 5792.6ms fail=0
+=== bin 18 (h_mean~1.444) MEDIAN over 5 passes: tput=352.89 e2e_p50=5792.6ms ===
+
+[bin19 h=1.456 pass0] nospec_n8 tput= 354.56 e2e_p50= 5765.2ms fail=0
+[bin19 h=1.456 pass1] nospec_n8 tput= 354.21 e2e_p50= 5772.3ms fail=0
+[bin19 h=1.456 pass2] nospec_n8 tput= 354.56 e2e_p50= 5766.3ms fail=0
+[bin19 h=1.456 pass3] nospec_n8 tput= 354.20 e2e_p50= 5771.5ms fail=0
+[bin19 h=1.456 pass4] nospec_n8 tput= 353.70 e2e_p50= 5780.1ms fail=0
+=== bin 19 (h_mean~1.456) MEDIAN over 5 passes: tput=354.21 e2e_p50=5771.5ms ===
+
+[bin20 h=1.469 pass0] nospec_n8 tput= 349.81 e2e_p50= 5842.7ms fail=0
+[bin20 h=1.469 pass1] nospec_n8 tput= 351.32 e2e_p50= 5817.9ms fail=0
+[bin20 h=1.469 pass2] nospec_n8 tput= 352.73 e2e_p50= 5795.4ms fail=0
+[bin20 h=1.469 pass3] nospec_n8 tput= 332.45 e2e_p50= 5789.0ms fail=0
+[bin20 h=1.469 pass4] nospec_n8 tput= 349.84 e2e_p50= 5842.1ms fail=0
+=== bin 20 (h_mean~1.469) MEDIAN over 5 passes: tput=349.84 e2e_p50=5817.9ms ===
+
+[bin21 h=1.481 pass0] nospec_n8 tput= 351.67 e2e_p50= 5813.2ms fail=0
+[bin21 h=1.481 pass1] nospec_n8 tput= 354.94 e2e_p50= 5759.7ms fail=0
+[bin21 h=1.481 pass2] nospec_n8 tput= 353.93 e2e_p50= 5776.3ms fail=0
+[bin21 h=1.481 pass3] nospec_n8 tput= 351.91 e2e_p50= 5809.0ms fail=0
+[bin21 h=1.481 pass4] nospec_n8 tput= 353.74 e2e_p50= 5778.1ms fail=0
+=== bin 21 (h_mean~1.481) MEDIAN over 5 passes: tput=353.74 e2e_p50=5778.1ms ===
+
+[bin22 h=1.491 pass0] nospec_n8 tput= 352.52 e2e_p50= 5798.5ms fail=0
+[bin22 h=1.491 pass1] nospec_n8 tput= 354.94 e2e_p50= 5759.4ms fail=0
+[bin22 h=1.491 pass2] nospec_n8 tput= 354.22 e2e_p50= 5771.4ms fail=0
+[bin22 h=1.491 pass3] nospec_n8 tput= 354.32 e2e_p50= 5770.3ms fail=0
+[bin22 h=1.491 pass4] nospec_n8 tput= 350.47 e2e_p50= 5785.8ms fail=0
+=== bin 22 (h_mean~1.491) MEDIAN over 5 passes: tput=354.22 e2e_p50=5771.4ms ===
+
+[bin23 h=1.501 pass0] nospec_n8 tput= 354.04 e2e_p50= 5774.5ms fail=0
+[bin23 h=1.501 pass1] nospec_n8 tput= 353.41 e2e_p50= 5785.1ms fail=0
+[bin23 h=1.501 pass2] nospec_n8 tput= 353.57 e2e_p50= 5782.2ms fail=0
+[bin23 h=1.501 pass3] nospec_n8 tput= 352.61 e2e_p50= 5797.6ms fail=0
+[bin23 h=1.501 pass4] nospec_n8 tput= 353.28 e2e_p50= 5787.3ms fail=0
+=== bin 23 (h_mean~1.501) MEDIAN over 5 passes: tput=353.41 e2e_p50=5785.1ms ===
+
+[bin24 h=1.512 pass0] nospec_n8 tput= 350.74 e2e_p50= 5827.9ms fail=0
+[bin24 h=1.512 pass1] nospec_n8 tput= 350.63 e2e_p50= 5830.3ms fail=0
+[bin24 h=1.512 pass2] nospec_n8 tput= 349.79 e2e_p50= 5844.0ms fail=0
+[bin24 h=1.512 pass3] nospec_n8 tput= 351.16 e2e_p50= 5820.4ms fail=0
+[bin24 h=1.512 pass4] nospec_n8 tput= 351.83 e2e_p50= 5809.7ms fail=0
+=== bin 24 (h_mean~1.512) MEDIAN over 5 passes: tput=350.74 e2e_p50=5827.9ms ===
+
+[bin25 h=1.530 pass0] nospec_n8 tput= 354.88 e2e_p50= 5761.6ms fail=0
+[bin25 h=1.530 pass1] nospec_n8 tput= 355.00 e2e_p50= 5759.4ms fail=0
+[bin25 h=1.530 pass2] nospec_n8 tput= 353.82 e2e_p50= 5778.4ms fail=0
+[bin25 h=1.530 pass3] nospec_n8 tput= 355.45 e2e_p50= 5751.7ms fail=0
+[bin25 h=1.530 pass4] nospec_n8 tput= 354.13 e2e_p50= 5773.2ms fail=0
+=== bin 25 (h_mean~1.530) MEDIAN over 5 passes: tput=354.88 e2e_p50=5761.6ms ===
+
+[bin26 h=1.546 pass0] nospec_n8 tput= 352.36 e2e_p50= 5802.1ms fail=0
+[bin26 h=1.546 pass1] nospec_n8 tput= 354.58 e2e_p50= 5765.9ms fail=0
+[bin26 h=1.546 pass2] nospec_n8 tput= 354.20 e2e_p50= 5772.1ms fail=0
+[bin26 h=1.546 pass3] nospec_n8 tput= 354.90 e2e_p50= 5760.8ms fail=0
+[bin26 h=1.546 pass4] nospec_n8 tput= 355.29 e2e_p50= 5753.8ms fail=0
+=== bin 26 (h_mean~1.546) MEDIAN over 5 passes: tput=354.58 e2e_p50=5765.9ms ===
+
+[bin27 h=1.562 pass0] nospec_n8 tput= 353.32 e2e_p50= 5785.6ms fail=0
+[bin27 h=1.562 pass1] nospec_n8 tput= 350.81 e2e_p50= 5826.6ms fail=0
+[bin27 h=1.562 pass2] nospec_n8 tput= 351.28 e2e_p50= 5818.6ms fail=0
+[bin27 h=1.562 pass3] nospec_n8 tput= 352.60 e2e_p50= 5798.1ms fail=0
+[bin27 h=1.562 pass4] nospec_n8 tput= 353.30 e2e_p50= 5786.3ms fail=0
+=== bin 27 (h_mean~1.562) MEDIAN over 5 passes: tput=352.60 e2e_p50=5798.1ms ===
+
+[bin28 h=1.576 pass0] nospec_n8 tput= 345.95 e2e_p50= 5762.7ms fail=0
+[bin28 h=1.576 pass1] nospec_n8 tput= 354.73 e2e_p50= 5763.6ms fail=0
+[bin28 h=1.576 pass2] nospec_n8 tput= 346.24 e2e_p50= 5763.2ms fail=0
+[bin28 h=1.576 pass3] nospec_n8 tput= 352.39 e2e_p50= 5801.7ms fail=0
+[bin28 h=1.576 pass4] nospec_n8 tput= 347.63 e2e_p50= 5766.7ms fail=0
+=== bin 28 (h_mean~1.576) MEDIAN over 5 passes: tput=347.63 e2e_p50=5763.6ms ===
+
+[bin29 h=1.596 pass0] nospec_n8 tput= 355.05 e2e_p50= 5758.6ms fail=0
+[bin29 h=1.596 pass1] nospec_n8 tput= 355.92 e2e_p50= 5744.1ms fail=0
+[bin29 h=1.596 pass2] nospec_n8 tput= 354.41 e2e_p50= 5767.9ms fail=0
+[bin29 h=1.596 pass3] nospec_n8 tput= 355.05 e2e_p50= 5758.1ms fail=0
+[bin29 h=1.596 pass4] nospec_n8 tput= 354.42 e2e_p50= 5768.8ms fail=0
+=== bin 29 (h_mean~1.596) MEDIAN over 5 passes: tput=355.05 e2e_p50=5758.6ms ===
+
+[bin30 h=1.613 pass0] nospec_n8 tput= 354.77 e2e_p50= 5762.9ms fail=0
+[bin30 h=1.613 pass1] nospec_n8 tput= 354.82 e2e_p50= 5761.7ms fail=0
+[bin30 h=1.613 pass2] nospec_n8 tput= 354.91 e2e_p50= 5759.9ms fail=0
+[bin30 h=1.613 pass3] nospec_n8 tput= 354.13 e2e_p50= 5772.0ms fail=0
+[bin30 h=1.613 pass4] nospec_n8 tput= 325.63 e2e_p50= 5741.6ms fail=0
+=== bin 30 (h_mean~1.613) MEDIAN over 5 passes: tput=354.77 e2e_p50=5761.7ms ===
+
+[bin31 h=1.625 pass0] nospec_n8 tput= 355.60 e2e_p50= 5749.8ms fail=0
+[bin31 h=1.625 pass1] nospec_n8 tput= 355.70 e2e_p50= 5747.8ms fail=0
+[bin31 h=1.625 pass2] nospec_n8 tput= 355.28 e2e_p50= 5754.4ms fail=0
+[bin31 h=1.625 pass3] nospec_n8 tput= 355.87 e2e_p50= 5745.5ms fail=0
+[bin31 h=1.625 pass4] nospec_n8 tput= 338.76 e2e_p50= 5747.1ms fail=0
+=== bin 31 (h_mean~1.625) MEDIAN over 5 passes: tput=355.60 e2e_p50=5747.8ms ===
+
+[bin32 h=1.636 pass0] nospec_n8 tput= 355.22 e2e_p50= 5755.4ms fail=0
+[bin32 h=1.636 pass1] nospec_n8 tput= 355.52 e2e_p50= 5750.6ms fail=0
+[bin32 h=1.636 pass2] nospec_n8 tput= 356.51 e2e_p50= 5735.1ms fail=0
+[bin32 h=1.636 pass3] nospec_n8 tput= 355.39 e2e_p50= 5753.5ms fail=0
+[bin32 h=1.636 pass4] nospec_n8 tput= 356.41 e2e_p50= 5736.4ms fail=0
+=== bin 32 (h_mean~1.636) MEDIAN over 5 passes: tput=355.52 e2e_p50=5750.6ms ===
+
+[bin33 h=1.643 pass0] nospec_n8 tput= 356.42 e2e_p50= 5736.1ms fail=0
+[bin33 h=1.643 pass1] nospec_n8 tput= 355.69 e2e_p50= 5748.2ms fail=0
+[bin33 h=1.643 pass2] nospec_n8 tput= 356.46 e2e_p50= 5735.9ms fail=0
+[bin33 h=1.643 pass3] nospec_n8 tput= 356.47 e2e_p50= 5735.6ms fail=0
+[bin33 h=1.643 pass4] nospec_n8 tput= 354.73 e2e_p50= 5762.8ms fail=0
+=== bin 33 (h_mean~1.643) MEDIAN over 5 passes: tput=356.42 e2e_p50=5736.1ms ===
+
+[bin34 h=1.665 pass0] nospec_n8 tput= 356.41 e2e_p50= 5736.5ms fail=0
+[bin34 h=1.665 pass1] nospec_n8 tput= 356.39 e2e_p50= 5736.5ms fail=0
+[bin34 h=1.665 pass2] nospec_n8 tput= 356.55 e2e_p50= 5734.2ms fail=0
+[bin34 h=1.665 pass3] nospec_n8 tput= 356.52 e2e_p50= 5734.7ms fail=0
+[bin34 h=1.665 pass4] nospec_n8 tput= 356.43 e2e_p50= 5735.8ms fail=0
+=== bin 34 (h_mean~1.665) MEDIAN over 5 passes: tput=356.43 e2e_p50=5735.8ms ===
+
+[bin35 h=1.680 pass0] nospec_n8 tput= 356.29 e2e_p50= 5738.3ms fail=0
+[bin35 h=1.680 pass1] nospec_n8 tput= 356.50 e2e_p50= 5735.5ms fail=0
+[bin35 h=1.680 pass2] nospec_n8 tput= 355.86 e2e_p50= 5745.4ms fail=0
+[bin35 h=1.680 pass3] nospec_n8 tput= 356.07 e2e_p50= 5741.9ms fail=0
+[bin35 h=1.680 pass4] nospec_n8 tput= 355.80 e2e_p50= 5746.0ms fail=0
+=== bin 35 (h_mean~1.680) MEDIAN over 5 passes: tput=356.07 e2e_p50=5741.9ms ===
+
+[bin36 h=1.694 pass0] nospec_n8 tput= 356.32 e2e_p50= 5737.5ms fail=0
+[bin36 h=1.694 pass1] nospec_n8 tput= 356.40 e2e_p50= 5736.3ms fail=0
+[bin36 h=1.694 pass2] nospec_n8 tput= 356.43 e2e_p50= 5736.0ms fail=0
+[bin36 h=1.694 pass3] nospec_n8 tput= 356.48 e2e_p50= 5735.0ms fail=0
+[bin36 h=1.694 pass4] nospec_n8 tput= 356.51 e2e_p50= 5735.3ms fail=0
+=== bin 36 (h_mean~1.694) MEDIAN over 5 passes: tput=356.43 e2e_p50=5736.0ms ===
+
+[bin37 h=1.703 pass0] nospec_n8 tput= 356.49 e2e_p50= 5735.5ms fail=0
+[bin37 h=1.703 pass1] nospec_n8 tput= 353.55 e2e_p50= 5735.3ms fail=0
+[bin37 h=1.703 pass2] nospec_n8 tput= 356.53 e2e_p50= 5735.0ms fail=0
+[bin37 h=1.703 pass3] nospec_n8 tput= 353.59 e2e_p50= 5734.5ms fail=0
+[bin37 h=1.703 pass4] nospec_n8 tput= 356.49 e2e_p50= 5735.1ms fail=0
+=== bin 37 (h_mean~1.703) MEDIAN over 5 passes: tput=356.49 e2e_p50=5735.1ms ===
+
+[bin38 h=1.712 pass0] nospec_n8 tput= 356.57 e2e_p50= 5734.1ms fail=0
+[bin38 h=1.712 pass1] nospec_n8 tput= 356.54 e2e_p50= 5735.1ms fail=0
+[bin38 h=1.712 pass2] nospec_n8 tput= 356.57 e2e_p50= 5734.2ms fail=0
+[bin38 h=1.712 pass3] nospec_n8 tput= 356.52 e2e_p50= 5735.5ms fail=0
+[bin38 h=1.712 pass4] nospec_n8 tput= 356.49 e2e_p50= 5735.6ms fail=0
+=== bin 38 (h_mean~1.712) MEDIAN over 5 passes: tput=356.54 e2e_p50=5735.1ms ===
+
+[bin39 h=1.722 pass0] nospec_n8 tput= 356.48 e2e_p50= 5735.9ms fail=0
+[bin39 h=1.722 pass1] nospec_n8 tput= 356.53 e2e_p50= 5734.5ms fail=0
+[bin39 h=1.722 pass2] nospec_n8 tput= 356.42 e2e_p50= 5736.1ms fail=0
+[bin39 h=1.722 pass3] nospec_n8 tput= 356.41 e2e_p50= 5736.4ms fail=0
+[bin39 h=1.722 pass4] nospec_n8 tput= 356.38 e2e_p50= 5736.9ms fail=0
+=== bin 39 (h_mean~1.722) MEDIAN over 5 passes: tput=356.42 e2e_p50=5736.1ms ===
+
+[bin40 h=1.730 pass0] nospec_n8 tput= 356.15 e2e_p50= 5741.1ms fail=0
+[bin40 h=1.730 pass1] nospec_n8 tput= 356.21 e2e_p50= 5739.4ms fail=0
+[bin40 h=1.730 pass2] nospec_n8 tput= 356.16 e2e_p50= 5740.4ms fail=0
+[bin40 h=1.730 pass3] nospec_n8 tput= 356.16 e2e_p50= 5740.5ms fail=0
+[bin40 h=1.730 pass4] nospec_n8 tput= 356.23 e2e_p50= 5739.3ms fail=0
+=== bin 40 (h_mean~1.730) MEDIAN over 5 passes: tput=356.16 e2e_p50=5740.4ms ===
+
+[bin41 h=1.742 pass0] nospec_n8 tput= 356.56 e2e_p50= 5734.2ms fail=0
+[bin41 h=1.742 pass1] nospec_n8 tput= 356.59 e2e_p50= 5733.6ms fail=0
+[bin41 h=1.742 pass2] nospec_n8 tput= 356.48 e2e_p50= 5735.1ms fail=0
+[bin41 h=1.742 pass3] nospec_n8 tput= 356.38 e2e_p50= 5737.1ms fail=0
+[bin41 h=1.742 pass4] nospec_n8 tput= 356.46 e2e_p50= 5736.0ms fail=0
+=== bin 41 (h_mean~1.742) MEDIAN over 5 passes: tput=356.48 e2e_p50=5735.1ms ===
+
+[bin42 h=1.753 pass0] nospec_n8 tput= 354.99 e2e_p50= 5759.6ms fail=0
+[bin42 h=1.753 pass1] nospec_n8 tput= 353.58 e2e_p50= 5781.5ms fail=0
+[bin42 h=1.753 pass2] nospec_n8 tput= 356.01 e2e_p50= 5742.8ms fail=0
+[bin42 h=1.753 pass3] nospec_n8 tput= 354.34 e2e_p50= 5769.5ms fail=0
+[bin42 h=1.753 pass4] nospec_n8 tput= 354.31 e2e_p50= 5769.5ms fail=0
+=== bin 42 (h_mean~1.753) MEDIAN over 5 passes: tput=354.34 e2e_p50=5769.5ms ===
+
+[bin43 h=1.769 pass0] nospec_n8 tput= 355.62 e2e_p50= 5749.0ms fail=0
+[bin43 h=1.769 pass1] nospec_n8 tput= 356.49 e2e_p50= 5734.8ms fail=0
+[bin43 h=1.769 pass2] nospec_n8 tput= 356.44 e2e_p50= 5735.5ms fail=0
+[bin43 h=1.769 pass3] nospec_n8 tput= 356.42 e2e_p50= 5735.8ms fail=0
+[bin43 h=1.769 pass4] nospec_n8 tput= 355.99 e2e_p50= 5743.1ms fail=0
+=== bin 43 (h_mean~1.769) MEDIAN over 5 passes: tput=356.42 e2e_p50=5735.8ms ===
+
+[bin44 h=1.809 pass0] nospec_n8 tput= 356.42 e2e_p50= 5736.4ms fail=0
+[bin44 h=1.809 pass1] nospec_n8 tput= 356.43 e2e_p50= 5736.3ms fail=0
+[bin44 h=1.809 pass2] nospec_n8 tput= 356.50 e2e_p50= 5734.8ms fail=0
+[bin44 h=1.809 pass3] nospec_n8 tput= 356.49 e2e_p50= 5734.6ms fail=0
+[bin44 h=1.809 pass4] nospec_n8 tput= 356.36 e2e_p50= 5737.3ms fail=0
+=== bin 44 (h_mean~1.809) MEDIAN over 5 passes: tput=356.43 e2e_p50=5736.3ms ===
+
+
+=== FULL SUMMARY: real no-spec throughput across 45 entropy bins (n=8, rate=0) ===
+bin  h_mean   throughput
+  0   1.047        353.6
+  1   1.130        351.5
+  2   1.196        354.2
+  3   1.232        352.5
+  4   1.263        354.2
+  5   1.285        351.4
+  6   1.301        353.4
+  7   1.311        353.6
+  8   1.325        353.5
+  9   1.336        354.1
+ 10   1.348        353.3
+ 11   1.358        309.1
+ 12   1.372        354.0
+ 13   1.386        353.3
+ 14   1.398        351.9
+ 15   1.409        353.4
+ 16   1.422        353.2
+ 17   1.432        352.3
+ 18   1.444        352.9
+ 19   1.456        354.2
+ 20   1.469        349.8
+ 21   1.481        353.7
+ 22   1.491        354.2
+ 23   1.501        353.4
+ 24   1.512        350.7
+ 25   1.530        354.9
+ 26   1.546        354.6
+ 27   1.562        352.6
+ 28   1.576        347.6
+ 29   1.596        355.1
+ 30   1.613        354.8
+ 31   1.625        355.6
+ 32   1.636        355.5
+ 33   1.643        356.4
+ 34   1.665        356.4
+ 35   1.680        356.1
+ 36   1.694        356.4
+ 37   1.703        356.5
+ 38   1.712        356.5
+ 39   1.722        356.4
+ 40   1.730        356.2
+ 41   1.742        356.5
+ 42   1.753        354.3
+ 43   1.769        356.4
+ 44   1.809        356.4
+
+saved to results/nospec_throughput_by_bin_n8.json

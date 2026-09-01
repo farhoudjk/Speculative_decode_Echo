@@ -1,0 +1,12 @@
+group 0: tput= 265.56  e2e_p50= 1775.8ms  MAT=2.653  h_avg=0.936  fail=0
+group 1: tput= 289.55  e2e_p50= 1567.6ms  MAT=2.977  h_avg=0.754  fail=0
+group 2: tput= 253.21  e2e_p50= 1651.2ms  MAT=2.783  h_avg=1.110  fail=0
+group 3: tput= 285.28  e2e_p50= 1616.4ms  MAT=2.860  h_avg=0.756  fail=0
+group 4: tput= 264.82  e2e_p50= 1635.9ms  MAT=2.844  h_avg=1.000  fail=0
+group 5: tput= 263.17  e2e_p50= 1704.5ms  MAT=2.695  h_avg=0.828  fail=0
+group 6: tput= 301.04  e2e_p50= 1567.1ms  MAT=3.084  h_avg=0.776  fail=0
+group 7: tput= 289.03  e2e_p50= 1686.3ms  MAT=2.860  h_avg=0.891  fail=0
+group 8: tput= 288.34  e2e_p50= 1604.7ms  MAT=2.943  h_avg=0.773  fail=0
+group 9: tput= 292.84  e2e_p50= 1642.4ms  MAT=2.943  h_avg=0.825  fail=0
+
+saved to /home/ubuntu/projects/Speculative_decode_Echo/results/echo_bd2_only_n8.json

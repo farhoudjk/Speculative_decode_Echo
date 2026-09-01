@@ -1,0 +1,33 @@
+=== group 4 (random HumanEval, 13 prompts), N=8 ===
+
+--- entropy_gate_stratA ---
+  throughput=393.32 tok/s  MAT=4.6972  e2e_p50=2984.9ms  fail=0
+  decode steps this run: 100 (drafted: 85, bypassed: 15)
+  h_mean: avg=0.8550 min=0.0088 max=2.0264
+  mean_accept_len avg: 4.4400
+  draft_elapsed:  avg=15.160ms/step  total=1.289s
+  verify_elapsed: avg=33.804ms/step  total=3.380s
+  total_elapsed:  avg=49.604ms/step  total=4.960s
+  drafter share of total wall time: 26.0%   verifier share: 68.1%
+
+--- entropy_gate_stratB_hc155 ---
+  throughput=335.95 tok/s  MAT=4.4233  e2e_p50=3010.3ms  fail=0
+  decode steps this run: 135 (drafted: 86, bypassed: 49)
+  h_mean: avg=1.1749 min=0.0204 max=2.0794
+  mean_accept_len avg: 3.3013
+  draft_elapsed:  avg=15.220ms/step  total=1.309s
+  verify_elapsed: avg=31.118ms/step  total=4.201s
+  total_elapsed:  avg=43.052ms/step  total=5.812s
+  drafter share of total wall time: 22.5%   verifier share: 72.3%
+
+--- echo_full_bd9 ---
+  throughput=369.63 tok/s  MAT=4.7739  e2e_p50=3005.7ms  fail=0
+  decode steps this run: 101 (drafted: 101, bypassed: 0)
+  h_mean: avg=0.9193 min=0.0150 max=2.0240
+  mean_accept_len avg: 4.4721
+  draft_elapsed:  avg=14.989ms/step  total=1.514s
+  verify_elapsed: avg=34.637ms/step  total=3.498s
+  total_elapsed:  avg=52.397ms/step  total=5.292s
+  drafter share of total wall time: 28.6%   verifier share: 66.1%
+
+saved full per-step trace to /home/ubuntu/projects/Speculative_decode_Echo/results/group4_n8_a_b155_bd9_steptrace.json

@@ -1,0 +1,240 @@
+
+=== bin 8 (h_mean_mean=1.3248, 13 prompts) ===
+  [entropy_gate_stratA ] prompt 0 ntok=256 verify_ct= 67 MAT= 3.821 e2e= 2558.9ms
+  [entropy_gate_stratA ] prompt 1 ntok=256 verify_ct= 45 MAT= 5.689 e2e= 1880.9ms
+  [entropy_gate_stratA ] prompt 2 ntok=256 verify_ct= 55 MAT= 4.655 e2e= 2135.2ms
+  [entropy_gate_stratA ] prompt 3 ntok=256 verify_ct= 61 MAT= 4.197 e2e= 2611.2ms
+  [entropy_gate_stratA ] prompt 4 ntok=256 verify_ct= 47 MAT= 5.447 e2e= 1907.8ms
+  [entropy_gate_stratA ] prompt 5 ntok=256 verify_ct= 52 MAT= 4.923 e2e= 2244.0ms
+  [entropy_gate_stratA ] prompt 6 ntok=256 verify_ct= 51 MAT= 5.020 e2e= 2062.2ms
+  [entropy_gate_stratA ] prompt 7 ntok=256 verify_ct= 41 MAT= 6.244 e2e= 1820.3ms
+  [entropy_gate_stratA ] prompt 8 ntok=256 verify_ct= 53 MAT= 4.830 e2e= 2267.3ms
+  [entropy_gate_stratA ] prompt 9 ntok=256 verify_ct= 43 MAT= 5.953 e2e= 1779.1ms
+  [entropy_gate_stratA ] prompt10 ntok=256 verify_ct= 61 MAT= 4.197 e2e= 2680.6ms
+  [entropy_gate_stratA ] prompt11 ntok=256 verify_ct= 41 MAT= 6.244 e2e= 1780.8ms
+  [entropy_gate_stratA ] prompt12 ntok=256 verify_ct= 52 MAT= 4.923 e2e= 2129.0ms
+  --> entropy_gate_stratA: MAT mean=5.088 min=3.821 max=6.244 stdev=0.755
+  [entropy_gate_stratB ] prompt 0 ntok=256 verify_ct= 89 MAT= 2.876 e2e= 2921.5ms
+  [entropy_gate_stratB ] prompt 1 ntok=256 verify_ct= 84 MAT= 3.048 e2e= 2736.4ms
+  [entropy_gate_stratB ] prompt 2 ntok=256 verify_ct= 70 MAT= 3.657 e2e= 2395.3ms
+  [entropy_gate_stratB ] prompt 3 ntok=256 verify_ct= 83 MAT= 3.084 e2e= 2997.8ms
+  [entropy_gate_stratB ] prompt 4 ntok=256 verify_ct= 81 MAT= 3.160 e2e= 2829.8ms
+  [entropy_gate_stratB ] prompt 5 ntok=256 verify_ct= 95 MAT= 2.695 e2e= 3234.1ms
+  [entropy_gate_stratB ] prompt 6 ntok=256 verify_ct= 74 MAT= 3.459 e2e= 2601.7ms
+  [entropy_gate_stratB ] prompt 7 ntok=256 verify_ct= 56 MAT= 4.571 e2e= 2125.1ms
+  [entropy_gate_stratB ] prompt 8 ntok=256 verify_ct= 68 MAT= 3.765 e2e= 2583.1ms
+  [entropy_gate_stratB ] prompt 9 ntok=256 verify_ct=107 MAT= 2.393 e2e= 3177.6ms
+  [entropy_gate_stratB ] prompt10 ntok=256 verify_ct= 63 MAT= 4.063 e2e= 2660.3ms
+  [entropy_gate_stratB ] prompt11 ntok=256 verify_ct= 58 MAT= 4.414 e2e= 2216.4ms
+  [entropy_gate_stratB ] prompt12 ntok=256 verify_ct= 79 MAT= 3.241 e2e= 2749.6ms
+  --> entropy_gate_stratB: MAT mean=3.417 min=2.393 max=4.571 stdev=0.628
+
+  bin 8 summary: how many of 13 prompts show MAT < 2.0 (i.e. spent meaningful time bypassed) per arm:
+    entropy_gate_stratA : 0/13 prompts
+    entropy_gate_stratB : 0/13 prompts
+
+=== bin 9 (h_mean_mean=1.3360, 13 prompts) ===
+  [entropy_gate_stratA ] prompt 0 ntok=256 verify_ct= 62 MAT= 4.129 e2e= 2452.9ms
+  [entropy_gate_stratA ] prompt 1 ntok=256 verify_ct= 68 MAT= 3.765 e2e= 2696.5ms
+  [entropy_gate_stratA ] prompt 2 ntok=256 verify_ct= 64 MAT= 4.000 e2e= 2409.0ms
+  [entropy_gate_stratA ] prompt 3 ntok=256 verify_ct= 59 MAT= 4.339 e2e= 2561.2ms
+  [entropy_gate_stratA ] prompt 4 ntok=256 verify_ct= 62 MAT= 4.129 e2e= 2348.3ms
+  [entropy_gate_stratA ] prompt 5 ntok=256 verify_ct= 55 MAT= 4.655 e2e= 2424.0ms
+  [entropy_gate_stratA ] prompt 6 ntok=256 verify_ct= 52 MAT= 4.923 e2e= 2049.6ms
+  [entropy_gate_stratA ] prompt 7 ntok=256 verify_ct= 42 MAT= 6.095 e2e= 1823.9ms
+  [entropy_gate_stratA ] prompt 8 ntok=256 verify_ct= 63 MAT= 4.063 e2e= 2440.2ms
+  [entropy_gate_stratA ] prompt 9 ntok=256 verify_ct= 59 MAT= 4.339 e2e= 2429.8ms
+  [entropy_gate_stratA ] prompt10 ntok=256 verify_ct= 46 MAT= 5.565 e2e= 1909.3ms
+  [entropy_gate_stratA ] prompt11 ntok=256 verify_ct= 53 MAT= 4.830 e2e= 2129.5ms
+  [entropy_gate_stratA ] prompt12 ntok=256 verify_ct= 55 MAT= 4.655 e2e= 2466.6ms
+  --> entropy_gate_stratA: MAT mean=4.576 min=3.765 max=6.095 stdev=0.635
+  [entropy_gate_stratB ] prompt 0 ntok=256 verify_ct=118 MAT= 2.169 e2e= 3603.4ms
+  [entropy_gate_stratB ] prompt 1 ntok=256 verify_ct= 83 MAT= 3.084 e2e= 3015.1ms
+  [entropy_gate_stratB ] prompt 2 ntok=256 verify_ct=157 MAT= 1.631 e2e= 4394.7ms
+  [entropy_gate_stratB ] prompt 3 ntok=256 verify_ct= 64 MAT= 4.000 e2e= 2548.2ms
+  [entropy_gate_stratB ] prompt 4 ntok=256 verify_ct=123 MAT= 2.081 e2e= 3661.3ms
+  [entropy_gate_stratB ] prompt 5 ntok=256 verify_ct= 80 MAT= 3.200 e2e= 3039.3ms
+  [entropy_gate_stratB ] prompt 6 ntok=256 verify_ct= 69 MAT= 3.710 e2e= 2395.2ms
+  [entropy_gate_stratB ] prompt 7 ntok=256 verify_ct= 59 MAT= 4.339 e2e= 2253.2ms
+  [entropy_gate_stratB ] prompt 8 ntok=256 verify_ct= 99 MAT= 2.586 e2e= 3249.1ms
+  [entropy_gate_stratB ] prompt 9 ntok=256 verify_ct=113 MAT= 2.265 e2e= 3695.7ms
+  [entropy_gate_stratB ] prompt10 ntok=256 verify_ct= 91 MAT= 2.813 e2e= 3104.2ms
+  [entropy_gate_stratB ] prompt11 ntok=256 verify_ct= 88 MAT= 2.909 e2e= 2903.6ms
+  [entropy_gate_stratB ] prompt12 ntok=256 verify_ct= 58 MAT= 4.414 e2e= 2524.5ms
+  --> entropy_gate_stratB: MAT mean=3.016 min=1.631 max=4.414 stdev=0.855
+
+  bin 9 summary: how many of 13 prompts show MAT < 2.0 (i.e. spent meaningful time bypassed) per arm:
+    entropy_gate_stratA : 0/13 prompts
+    entropy_gate_stratB : 1/13 prompts
+
+=== bin 10 (h_mean_mean=1.3480, 13 prompts) ===
+  [entropy_gate_stratA ] prompt 0 ntok=256 verify_ct= 72 MAT= 3.556 e2e= 2631.9ms
+  [entropy_gate_stratA ] prompt 1 ntok=256 verify_ct= 51 MAT= 5.020 e2e= 2083.1ms
+  [entropy_gate_stratA ] prompt 2 ntok=256 verify_ct= 59 MAT= 4.339 e2e= 2381.4ms
+  [entropy_gate_stratA ] prompt 3 ntok=256 verify_ct= 60 MAT= 4.267 e2e= 2503.4ms
+  [entropy_gate_stratA ] prompt 4 ntok=256 verify_ct= 48 MAT= 5.333 e2e= 1858.8ms
+  [entropy_gate_stratA ] prompt 5 ntok=256 verify_ct= 70 MAT= 3.657 e2e= 2555.2ms
+  [entropy_gate_stratA ] prompt 6 ntok=256 verify_ct= 51 MAT= 5.020 e2e= 2140.9ms
+  [entropy_gate_stratA ] prompt 7 ntok=256 verify_ct= 49 MAT= 5.224 e2e= 2119.2ms
+  [entropy_gate_stratA ] prompt 8 ntok=256 verify_ct= 64 MAT= 4.000 e2e= 2464.2ms
+  [entropy_gate_stratA ] prompt 9 ntok=256 verify_ct= 67 MAT= 3.821 e2e= 2449.8ms
+  [entropy_gate_stratA ] prompt10 ntok=256 verify_ct= 47 MAT= 5.447 e2e= 1956.9ms
+  [entropy_gate_stratA ] prompt11 ntok=256 verify_ct= 55 MAT= 4.655 e2e= 2441.9ms
+  [entropy_gate_stratA ] prompt12 ntok=256 verify_ct= 77 MAT= 3.325 e2e= 2893.3ms
+  --> entropy_gate_stratA: MAT mean=4.436 min=3.325 max=5.447 stdev=0.702
+  [entropy_gate_stratB ] prompt 0 ntok=256 verify_ct=105 MAT= 2.438 e2e= 3283.3ms
+  [entropy_gate_stratB ] prompt 1 ntok=256 verify_ct= 92 MAT= 2.783 e2e= 3089.0ms
+  [entropy_gate_stratB ] prompt 2 ntok=256 verify_ct= 70 MAT= 3.657 e2e= 2608.5ms
+  [entropy_gate_stratB ] prompt 3 ntok=256 verify_ct=125 MAT= 2.048 e2e= 3922.6ms
+  [entropy_gate_stratB ] prompt 4 ntok=256 verify_ct= 71 MAT= 3.606 e2e= 2396.9ms
+  [entropy_gate_stratB ] prompt 5 ntok=256 verify_ct=131 MAT= 1.954 e2e= 3928.6ms
+  [entropy_gate_stratB ] prompt 6 ntok=256 verify_ct= 69 MAT= 3.710 e2e= 2385.3ms
+  [entropy_gate_stratB ] prompt 7 ntok=256 verify_ct= 54 MAT= 4.741 e2e= 2192.0ms
+  [entropy_gate_stratB ] prompt 8 ntok=256 verify_ct=127 MAT= 2.016 e2e= 3836.1ms
+  [entropy_gate_stratB ] prompt 9 ntok=256 verify_ct=119 MAT= 2.151 e2e= 3572.1ms
+  [entropy_gate_stratB ] prompt10 ntok=256 verify_ct= 73 MAT= 3.507 e2e= 2629.3ms
+  [entropy_gate_stratB ] prompt11 ntok=256 verify_ct= 61 MAT= 4.197 e2e= 2578.2ms
+  [entropy_gate_stratB ] prompt12 ntok=256 verify_ct= 80 MAT= 3.200 e2e= 2860.2ms
+  --> entropy_gate_stratB: MAT mean=3.077 min=1.954 max=4.741 stdev=0.879
+
+  bin 10 summary: how many of 13 prompts show MAT < 2.0 (i.e. spent meaningful time bypassed) per arm:
+    entropy_gate_stratA : 0/13 prompts
+    entropy_gate_stratB : 1/13 prompts
+
+=== bin 11 (h_mean_mean=1.3579, 13 prompts) ===
+  [entropy_gate_stratA ] prompt 0 ntok=256 verify_ct= 52 MAT= 4.923 e2e= 2090.9ms
+  [entropy_gate_stratA ] prompt 1 ntok=256 verify_ct= 53 MAT= 4.830 e2e= 2144.6ms
+  [entropy_gate_stratA ] prompt 2 ntok=256 verify_ct= 53 MAT= 4.830 e2e= 2213.6ms
+  [entropy_gate_stratA ] prompt 3 ntok=256 verify_ct= 62 MAT= 4.129 e2e= 2553.9ms
+  [entropy_gate_stratA ] prompt 4 ntok=256 verify_ct= 52 MAT= 4.923 e2e= 2156.5ms
+  [entropy_gate_stratA ] prompt 5 ntok=256 verify_ct= 48 MAT= 5.333 e2e= 1983.3ms
+  [entropy_gate_stratA ] prompt 6 ntok=256 verify_ct= 62 MAT= 4.129 e2e= 2563.6ms
+  [entropy_gate_stratA ] prompt 7 ntok=256 verify_ct= 53 MAT= 4.830 e2e= 2074.2ms
+  [entropy_gate_stratA ] prompt 8 ntok=121 verify_ct= 27 MAT= 4.481 e2e= 1082.9ms
+  [entropy_gate_stratA ] prompt 9 ntok=256 verify_ct= 62 MAT= 4.129 e2e= 2284.7ms
+  [entropy_gate_stratA ] prompt10 ntok=256 verify_ct= 79 MAT= 3.241 e2e= 3192.3ms
+  [entropy_gate_stratA ] prompt11 ntok=256 verify_ct= 73 MAT= 3.507 e2e= 2627.5ms
+  [entropy_gate_stratA ] prompt12 ntok=256 verify_ct= 60 MAT= 4.267 e2e= 2356.9ms
+  --> entropy_gate_stratA: MAT mean=4.427 min=3.241 max=5.333 stdev=0.579
+  [entropy_gate_stratB ] prompt 0 ntok=256 verify_ct=109 MAT= 2.349 e2e= 3361.6ms
+  [entropy_gate_stratB ] prompt 1 ntok=256 verify_ct= 79 MAT= 3.241 e2e= 2638.7ms
+  [entropy_gate_stratB ] prompt 2 ntok=256 verify_ct= 65 MAT= 3.938 e2e= 2436.1ms
+  [entropy_gate_stratB ] prompt 3 ntok=256 verify_ct= 66 MAT= 3.879 e2e= 2476.8ms
+  [entropy_gate_stratB ] prompt 4 ntok=256 verify_ct= 61 MAT= 4.197 e2e= 2363.8ms
+  [entropy_gate_stratB ] prompt 5 ntok=256 verify_ct= 70 MAT= 3.657 e2e= 2498.9ms
+  [entropy_gate_stratB ] prompt 6 ntok=256 verify_ct= 97 MAT= 2.639 e2e= 3367.9ms
+  [entropy_gate_stratB ] prompt 7 ntok=256 verify_ct= 70 MAT= 3.657 e2e= 2504.6ms
+  [entropy_gate_stratB ] prompt 8 ntok=121 verify_ct= 40 MAT= 3.025 e2e= 1344.8ms
+  [entropy_gate_stratB ] prompt 9 ntok=256 verify_ct=132 MAT= 1.939 e2e= 3968.6ms
+  [entropy_gate_stratB ] prompt10 ntok=256 verify_ct=104 MAT= 2.462 e2e= 3704.0ms
+  [entropy_gate_stratB ] prompt11 ntok=256 verify_ct=132 MAT= 1.939 e2e= 3872.7ms
+  [entropy_gate_stratB ] prompt12 ntok=256 verify_ct= 83 MAT= 3.084 e2e= 2909.9ms
+  --> entropy_gate_stratB: MAT mean=3.077 min=1.939 max=4.197 stdev=0.735
+
+  bin 11 summary: how many of 13 prompts show MAT < 2.0 (i.e. spent meaningful time bypassed) per arm:
+    entropy_gate_stratA : 0/13 prompts
+    entropy_gate_stratB : 2/13 prompts
+
+=== bin 12 (h_mean_mean=1.3720, 13 prompts) ===
+  [entropy_gate_stratA ] prompt 0 ntok=256 verify_ct= 83 MAT= 3.084 e2e= 2993.2ms
+  [entropy_gate_stratA ] prompt 1 ntok=256 verify_ct= 45 MAT= 5.689 e2e= 1876.4ms
+  [entropy_gate_stratA ] prompt 2 ntok=256 verify_ct= 55 MAT= 4.655 e2e= 2193.4ms
+  [entropy_gate_stratA ] prompt 3 ntok=256 verify_ct= 60 MAT= 4.267 e2e= 2414.1ms
+  [entropy_gate_stratA ] prompt 4 ntok=256 verify_ct= 46 MAT= 5.565 e2e= 1931.8ms
+  [entropy_gate_stratA ] prompt 5 ntok=256 verify_ct= 64 MAT= 4.000 e2e= 2655.9ms
+  [entropy_gate_stratA ] prompt 6 ntok=256 verify_ct= 54 MAT= 4.741 e2e= 2249.9ms
+  [entropy_gate_stratA ] prompt 7 ntok=256 verify_ct= 52 MAT= 4.923 e2e= 2086.8ms
+  [entropy_gate_stratA ] prompt 8 ntok=256 verify_ct= 49 MAT= 5.224 e2e= 1933.2ms
+  [entropy_gate_stratA ] prompt 9 ntok=256 verify_ct= 57 MAT= 4.491 e2e= 2219.2ms
+  [entropy_gate_stratA ] prompt10 ntok=256 verify_ct= 51 MAT= 5.020 e2e= 2267.5ms
+  [entropy_gate_stratA ] prompt11 ntok=256 verify_ct= 44 MAT= 5.818 e2e= 1866.0ms
+  [entropy_gate_stratA ] prompt12 ntok=256 verify_ct= 47 MAT= 5.447 e2e= 1839.2ms
+  --> entropy_gate_stratA: MAT mean=4.840 min=3.084 max=5.818 stdev=0.736
+  [entropy_gate_stratB ] prompt 0 ntok=256 verify_ct=133 MAT= 1.925 e2e= 3947.1ms
+  [entropy_gate_stratB ] prompt 1 ntok=256 verify_ct= 53 MAT= 4.830 e2e= 2164.9ms
+  [entropy_gate_stratB ] prompt 2 ntok=256 verify_ct= 79 MAT= 3.241 e2e= 2664.3ms
+  [entropy_gate_stratB ] prompt 3 ntok=256 verify_ct=152 MAT= 1.684 e2e= 4151.3ms
+  [entropy_gate_stratB ] prompt 4 ntok=256 verify_ct= 78 MAT= 3.282 e2e= 2622.9ms
+  [entropy_gate_stratB ] prompt 5 ntok=256 verify_ct= 83 MAT= 3.084 e2e= 2995.5ms
+  [entropy_gate_stratB ] prompt 6 ntok=256 verify_ct=103 MAT= 2.485 e2e= 3287.7ms
+  [entropy_gate_stratB ] prompt 7 ntok=256 verify_ct=140 MAT= 1.829 e2e= 4090.6ms
+  [entropy_gate_stratB ] prompt 8 ntok=256 verify_ct= 71 MAT= 3.606 e2e= 2397.8ms
+  [entropy_gate_stratB ] prompt 9 ntok=256 verify_ct= 89 MAT= 2.876 e2e= 2875.8ms
+  [entropy_gate_stratB ] prompt10 ntok=256 verify_ct= 65 MAT= 3.938 e2e= 2600.8ms
+  [entropy_gate_stratB ] prompt11 ntok=256 verify_ct= 71 MAT= 3.606 e2e= 2550.5ms
+  [entropy_gate_stratB ] prompt12 ntok=256 verify_ct= 94 MAT= 2.723 e2e= 2935.8ms
+  --> entropy_gate_stratB: MAT mean=3.008 min=1.684 max=4.830 stdev=0.865
+
+  bin 12 summary: how many of 13 prompts show MAT < 2.0 (i.e. spent meaningful time bypassed) per arm:
+    entropy_gate_stratA : 0/13 prompts
+    entropy_gate_stratB : 3/13 prompts
+
+=== bin 13 (h_mean_mean=1.3862, 13 prompts) ===
+  [entropy_gate_stratA ] prompt 0 ntok=256 verify_ct= 60 MAT= 4.267 e2e= 2556.7ms
+  [entropy_gate_stratA ] prompt 1 ntok=256 verify_ct= 65 MAT= 3.938 e2e= 2742.2ms
+  [entropy_gate_stratA ] prompt 2 ntok=256 verify_ct= 64 MAT= 4.000 e2e= 2672.8ms
+  [entropy_gate_stratA ] prompt 3 ntok=256 verify_ct= 45 MAT= 5.689 e2e= 1910.5ms
+  [entropy_gate_stratA ] prompt 4 ntok=256 verify_ct= 77 MAT= 3.325 e2e= 3226.6ms
+  [entropy_gate_stratA ] prompt 5 ntok=256 verify_ct= 85 MAT= 3.012 e2e= 2987.8ms
+  [entropy_gate_stratA ] prompt 6 ntok=256 verify_ct= 52 MAT= 4.923 e2e= 2045.4ms
+  [entropy_gate_stratA ] prompt 7 ntok=256 verify_ct= 57 MAT= 4.491 e2e= 2266.0ms
+  [entropy_gate_stratA ] prompt 8 ntok=256 verify_ct= 59 MAT= 4.339 e2e= 2397.9ms
+  [entropy_gate_stratA ] prompt 9 ntok=256 verify_ct= 61 MAT= 4.197 e2e= 2421.6ms
+  [entropy_gate_stratA ] prompt10 ntok=256 verify_ct= 59 MAT= 4.339 e2e= 2288.4ms
+  [entropy_gate_stratA ] prompt11 ntok=256 verify_ct= 64 MAT= 4.000 e2e= 2462.4ms
+  [entropy_gate_stratA ] prompt12 ntok=256 verify_ct= 68 MAT= 3.765 e2e= 2736.0ms
+  --> entropy_gate_stratA: MAT mean=4.176 min=3.012 max=5.689 stdev=0.643
+  [entropy_gate_stratB ] prompt 0 ntok=256 verify_ct= 88 MAT= 2.909 e2e= 3339.0ms
+  [entropy_gate_stratB ] prompt 1 ntok=256 verify_ct= 83 MAT= 3.084 e2e= 3598.4ms
+  [entropy_gate_stratB ] prompt 2 ntok=256 verify_ct= 83 MAT= 3.084 e2e= 3005.3ms
+  [entropy_gate_stratB ] prompt 3 ntok=256 verify_ct= 76 MAT= 3.368 e2e= 2572.7ms
+  [entropy_gate_stratB ] prompt 4 ntok=256 verify_ct=109 MAT= 2.349 e2e= 3748.9ms
+  [entropy_gate_stratB ] prompt 5 ntok=256 verify_ct=133 MAT= 1.925 e2e= 3851.8ms
+  [entropy_gate_stratB ] prompt 6 ntok=256 verify_ct= 96 MAT= 2.667 e2e= 3089.5ms
+  [entropy_gate_stratB ] prompt 7 ntok=256 verify_ct= 87 MAT= 2.943 e2e= 3010.7ms
+  [entropy_gate_stratB ] prompt 8 ntok=256 verify_ct=103 MAT= 2.485 e2e= 3490.6ms
+  [entropy_gate_stratB ] prompt 9 ntok=256 verify_ct=118 MAT= 2.169 e2e= 3667.8ms
+  [entropy_gate_stratB ] prompt10 ntok=256 verify_ct= 97 MAT= 2.639 e2e= 3057.2ms
+  [entropy_gate_stratB ] prompt11 ntok=256 verify_ct=124 MAT= 2.065 e2e= 3662.6ms
+  [entropy_gate_stratB ] prompt12 ntok=256 verify_ct= 88 MAT= 2.909 e2e= 3315.4ms
+  --> entropy_gate_stratB: MAT mean=2.661 min=1.925 max=3.368 stdev=0.423
+
+  bin 13 summary: how many of 13 prompts show MAT < 2.0 (i.e. spent meaningful time bypassed) per arm:
+    entropy_gate_stratA : 0/13 prompts
+    entropy_gate_stratB : 1/13 prompts
+
+=== bin 14 (h_mean_mean=1.3976, 13 prompts) ===
+  [entropy_gate_stratA ] prompt 0 ntok=256 verify_ct= 56 MAT= 4.571 e2e= 2194.8ms
+  [entropy_gate_stratA ] prompt 1 ntok=256 verify_ct= 55 MAT= 4.655 e2e= 2253.2ms
+  [entropy_gate_stratA ] prompt 2 ntok=256 verify_ct= 46 MAT= 5.565 e2e= 1998.2ms
+  [entropy_gate_stratA ] prompt 3 ntok=256 verify_ct= 56 MAT= 4.571 e2e= 2404.6ms
+  [entropy_gate_stratA ] prompt 4 ntok=256 verify_ct= 67 MAT= 3.821 e2e= 2497.3ms
+  [entropy_gate_stratA ] prompt 5 ntok=256 verify_ct= 56 MAT= 4.571 e2e= 2394.3ms
+  [entropy_gate_stratA ] prompt 6 ntok=256 verify_ct= 64 MAT= 4.000 e2e= 2456.5ms
+  [entropy_gate_stratA ] prompt 7 ntok=256 verify_ct= 50 MAT= 5.120 e2e= 2057.5ms
+  [entropy_gate_stratA ] prompt 8 ntok=256 verify_ct= 93 MAT= 2.753 e2e= 3417.6ms
+  [entropy_gate_stratA ] prompt 9 ntok=256 verify_ct= 75 MAT= 3.413 e2e= 2769.8ms
+  [entropy_gate_stratA ] prompt10 ntok=256 verify_ct= 63 MAT= 4.063 e2e= 2420.9ms
+  [entropy_gate_stratA ] prompt11 ntok=256 verify_ct= 69 MAT= 3.710 e2e= 2606.2ms
+  [entropy_gate_stratA ] prompt12 ntok=256 verify_ct= 47 MAT= 5.447 e2e= 1868.5ms
+  --> entropy_gate_stratA: MAT mean=4.328 min=2.753 max=5.565 stdev=0.776
+  [entropy_gate_stratB ] prompt 0 ntok=256 verify_ct= 86 MAT= 2.977 e2e= 2901.0ms
+  [entropy_gate_stratB ] prompt 1 ntok=256 verify_ct=103 MAT= 2.485 e2e= 3243.9ms
+  [entropy_gate_stratB ] prompt 2 ntok=256 verify_ct= 66 MAT= 3.879 e2e= 2492.4ms
+  [entropy_gate_stratB ] prompt 3 ntok=256 verify_ct= 69 MAT= 3.710 e2e= 2570.7ms
+  [entropy_gate_stratB ] prompt 4 ntok=256 verify_ct= 64 MAT= 4.000 e2e= 2329.6ms
+  [entropy_gate_stratB ] prompt 5 ntok=256 verify_ct= 69 MAT= 3.710 e2e= 2558.5ms
+  [entropy_gate_stratB ] prompt 6 ntok=256 verify_ct=111 MAT= 2.306 e2e= 3375.1ms
+  [entropy_gate_stratB ] prompt 7 ntok=256 verify_ct= 54 MAT= 4.741 e2e= 2188.1ms
+  [entropy_gate_stratB ] prompt 8 ntok=256 verify_ct= 81 MAT= 3.160 e2e= 2908.0ms
+  [entropy_gate_stratB ] prompt 9 ntok=256 verify_ct=122 MAT= 2.098 e2e= 3703.3ms
+  [entropy_gate_stratB ] prompt10 ntok=256 verify_ct= 88 MAT= 2.909 e2e= 2807.9ms
+  [entropy_gate_stratB ] prompt11 ntok=256 verify_ct=112 MAT= 2.286 e2e= 3475.5ms
+  [entropy_gate_stratB ] prompt12 ntok=256 verify_ct=101 MAT= 2.535 e2e= 3157.1ms
+  --> entropy_gate_stratB: MAT mean=3.138 min=2.098 max=4.741 stdev=0.779
+
+  bin 14 summary: how many of 13 prompts show MAT < 2.0 (i.e. spent meaningful time bypassed) per arm:
+    entropy_gate_stratA : 0/13 prompts
+    entropy_gate_stratB : 0/13 prompts
+
+saved to results/n1_per_request_trace.json
