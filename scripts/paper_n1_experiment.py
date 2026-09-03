@@ -13,17 +13,25 @@
   - entropy_gate_v6
 
 Datasets: humaneval, gsm8k, alpaca, cnn, mtbench.
-Models: llama (Llama-3.1-8B), qwen (Qwen3-8B) -- selected via --model,
-since each needs its own server binary launched separately by the caller.
+Models: llama (Llama-3.1-8B), qwen (Qwen3-8B), deepseek
+(DeepSeek-R1-Distill-Llama-8B), qwen32b (Qwen3-32B) -- selected via
+--model, since each needs its own server binary launched separately by
+the caller.
 
 Each arm group below needs a DIFFERENT server:
   - "nospec"  : launch_server_llama31_nospec.sh / launch_server_qwen3_8b_nospec_ctx4096.sh
+                / launch_server_qwen3_32b_nospec_ctx4096.sh
   - "gate"    : launch_server_llama31.sh / launch_server_qwen3_8b_ctx4096.sh
+                / launch_server_qwen3_32b_ctx4096.sh
                 (echo_full_bd8, entropy_gate, entropy_gate_v4, entropy_gate_v5, entropy_gate_v6)
   - "depth2"  : launch_server_llama31_depth2.sh / launch_server_qwen3_8b_depth2.sh
+                / launch_server_qwen3_32b_depth2.sh
   - "depth8"  : launch_server_llama31.sh (same server as "gate", uniform mode)
                 / launch_server_qwen3_8b_depth8.sh (Qwen has its own,
                 identical spec config to "gate" but run in uniform mode)
+                / launch_server_qwen3_32b_ctx4096.sh (Qwen3-32B has no
+                separate depth8 script -- reuses the "gate" server in
+                uniform mode, same pattern as Llama)
 
 This script only measures whichever arm-group matches the CURRENTLY
 RUNNING server, selected via --arm-group. Loop over datasets with --dataset
@@ -53,7 +61,17 @@ NPASS = 3
 NUM_GROUPS = 5          # reduced from the project's usual 10, per this experiment's scale
 N = 16                  # group CONTENT size, matches the project's N<=16 convention
 N_CONCURRENT = 1
-MT = 1024
+# Per-dataset max_new_tokens: humaneval completions are short (function
+# bodies), so MT=64 avoids wasting compute on padding past a natural EOS;
+# the other 4 datasets (gsm8k/alpaca/cnn/mtbench) use MT=256, matching the
+# project's collect_tau_calib_data.py convention for the same datasets.
+MT_BY_DATASET = {
+    "humaneval": 64,
+    "gsm8k": 256,
+    "alpaca": 256,
+    "cnn": 256,
+    "mtbench": 256,
+}
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(ROOT, "results", "paper_n1")
@@ -70,6 +88,16 @@ V6_BY_MODEL = {
     # entropy_v6-family modes toward the shallow/width branch on DeepSeek.
     "deepseek": {"entropy_v6_h_ref": 1.737, "entropy_v6_sensitivity": 0.5,
                  "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5},
+    # Qwen3-32B: calibrated 2026-09-01 on THIS H100 NVL pod (median h_mean,
+    # n=12669 uniform-mode decode steps, results/feature_log.jsonl via
+    # scripts/calibrate_h_ref.py, 240 real N-concurrent requests across
+    # humaneval/gsm8k/alpaca). A prior session calibrated this same model's
+    # draft pairing (AngelSlim/Qwen3-32B_eagle3) at h_ref=1.7446 on
+    # different hardware (docs/ENTROPY_CALIBRATION_METHOD.md) -- NOT reused
+    # here per that doc's own warning that this constant is
+    # throughput-profile dependent, not just (base, draft) model dependent.
+    "qwen32b": {"entropy_v6_h_ref": 1.5870, "entropy_v6_sensitivity": 0.5,
+                "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5},
 }
 V6 = V6_BY_MODEL["llama"]  # module-level default, overwritten in main() from --model
 
@@ -84,7 +112,15 @@ V6 = V6_BY_MODEL["llama"]  # module-level default, overwritten in main() from --
 # measured mean throughput of {1.2..1.7}, see
 # results/deepseek_h_cutoff_calibration.json). Qwen reuses Llama's 1.35
 # as an unvalidated approximation (not yet separately calibrated).
-H_CUTOFF_BY_MODEL = {"llama": 1.35, "qwen": 1.35, "deepseek": 1.3}
+# qwen32b: 1.4 calibrated on THIS H100 NVL pod 2026-09-01 via the same
+# 7-point sweep (1.3-1.9, scripts/calibrate_qwen32b_h_cutoff.py, N=8,
+# 5 groups/cutoff, results/qwen32b_h_cutoff_calibration.json). This is the
+# "maximize entropy_gate's own throughput" definition, not the fuller
+# real-nospec-server bin-crossover method the field's docstring in
+# sglang_budget_gate.py describes. The swept curve was very flat
+# (151.5-154.8 tok/s across all 7 points, ~2% spread) with 1.4 nominally
+# best; treat as a reasonable working value, not a sharp break-even.
+H_CUTOFF_BY_MODEL = {"llama": 1.35, "qwen": 1.35, "deepseek": 1.3, "qwen32b": 1.4}
 H_CUTOFF = H_CUTOFF_BY_MODEL["llama"]  # module-level default, overwritten in main() from --model
 
 DATASET_FILES = {
@@ -181,14 +217,14 @@ def read_lines_from(start_line):
     return out
 
 
-async def one_pass(s, label, prompts, is_nospec, warm):
+async def one_pass(s, label, prompts, is_nospec, warm, mt):
     if not is_nospec and not warm:
         set_arm(label)
         await asyncio.sleep(0.5)
     await flush(s)
     start_line = line_count()
     t0 = time.monotonic()
-    res = await asyncio.gather(*[one(s, p, MT) for p in prompts], return_exceptions=True)
+    res = await asyncio.gather(*[one(s, p, mt) for p in prompts], return_exceptions=True)
     wall = time.monotonic() - t0
     steps = read_lines_from(start_line)
 
@@ -217,17 +253,17 @@ async def one_pass(s, label, prompts, is_nospec, warm):
     }
 
 
-async def measure(s, label, prompts, is_nospec):
+async def measure(s, label, prompts, is_nospec, mt):
     if not is_nospec:
         set_arm(label)
         await asyncio.sleep(0.5)
     await flush(s)
-    _ = await asyncio.gather(*[one(s, p, min(24, MT)) for p in prompts], return_exceptions=True)
+    _ = await asyncio.gather(*[one(s, p, min(24, mt)) for p in prompts], return_exceptions=True)
     await flush(s)
 
     passes = []
     for p_idx in range(NPASS):
-        r = await one_pass(s, label, prompts, is_nospec, warm=True)
+        r = await one_pass(s, label, prompts, is_nospec, warm=True, mt=mt)
         if "error" in r:
             return r
         passes.append(r)
@@ -260,16 +296,17 @@ async def run_one_dataset(s, model, dataset_name, arm_group, arms, is_nospec, al
     with open(os.path.join(ROOT, "prompts", DATASET_FILES[dataset_name])) as f:
         all_prompts = json.load(f)
     groups = make_groups(all_prompts)
+    mt = MT_BY_DATASET[dataset_name]
 
     all_results[dataset_name] = {}
     for gi, idxs in enumerate(groups):
         prompts = [all_prompts[i] for i in idxs[:N_CONCURRENT]]
-        print(f"\n=== {model} {dataset_name} N=1 MT={MT} [{arm_group}] group {gi} (idx {idxs[0]}) ===", flush=True)
+        print(f"\n=== {model} {dataset_name} N=1 MT={mt} [{arm_group}] group {gi} (idx {idxs[0]}) ===", flush=True)
         all_results[dataset_name][gi] = {}
         for label in arms:
             for attempt in range(3):
                 try:
-                    r = await measure(s, label, prompts, is_nospec)
+                    r = await measure(s, label, prompts, is_nospec, mt)
                     break
                 except aiohttp.ClientConnectionError as e:
                     print(f"  {label:20s} connection error (attempt {attempt+1}/3): {e} -- retrying", flush=True)
@@ -294,7 +331,7 @@ async def run_one_dataset(s, model, dataset_name, arm_group, arms, is_nospec, al
 async def main():
     global V6, H_CUTOFF
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", choices=["llama", "qwen", "deepseek"], required=True)
+    parser.add_argument("--model", choices=["llama", "qwen", "deepseek", "qwen32b"], required=True)
     parser.add_argument("--arm-group", choices=list(ARM_GROUPS.keys()), required=True)
     parser.add_argument("--dataset", choices=ALL_DATASETS + ["all"], default="all")
     args = parser.parse_args()

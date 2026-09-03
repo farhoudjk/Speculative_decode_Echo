@@ -53,7 +53,14 @@ NPASS = 3
 NUM_GROUPS = 5          # reduced from the project's usual 10, per this experiment's scale
 N = 16                  # group CONTENT size, matches the project's N<=16 convention
 N_CONCURRENT = 8
-MT = 1024
+MT_BY_DATASET = {
+    "humaneval": 64,
+    "gsm8k": 256,
+    "alpaca": 256,
+    "cnn": 256,
+    "mtbench": 256,
+}
+MT = 1024  # module-level default, overwritten per-dataset in run_one_dataset
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(ROOT, "results", "paper_n8")
@@ -70,6 +77,13 @@ V6_BY_MODEL = {
     # entropy_v6-family modes toward the shallow/width branch on DeepSeek.
     "deepseek": {"entropy_v6_h_ref": 1.737, "entropy_v6_sensitivity": 0.5,
                  "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5},
+    # Qwen3-32B on this H100 pod: freshly calibrated this session
+    # (entropy_v6_h_ref=1.5870, median h_mean, n=12669 uniform-mode rows,
+    # via scripts/calibrate_h_ref.py) -- see paper_n1_experiment.py's
+    # V6_BY_MODEL["qwen32b"] for the same constant, reused here unchanged
+    # since h_ref is model+draft+GPU-profile specific, not N-specific.
+    "qwen32b": {"entropy_v6_h_ref": 1.5870, "entropy_v6_sensitivity": 0.5,
+                "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5},
 }
 V6 = V6_BY_MODEL["llama"]  # module-level default, overwritten in main() from --model
 
@@ -84,7 +98,10 @@ V6 = V6_BY_MODEL["llama"]  # module-level default, overwritten in main() from --
 # measured mean throughput of {1.2..1.7}, see
 # results/deepseek_h_cutoff_calibration.json). Qwen reuses Llama's 1.35
 # as an unvalidated approximation (not yet separately calibrated).
-H_CUTOFF_BY_MODEL = {"llama": 1.35, "qwen": 1.35, "deepseek": 1.3}
+# qwen32b's 1.4 reused from paper_n1_experiment.py's H_CUTOFF_BY_MODEL --
+# a 7-point sweep (1.3-1.9) at N=1 there found a flat throughput curve
+# (151.5-154.8 tok/s), 1.4 was the best point on that curve.
+H_CUTOFF_BY_MODEL = {"llama": 1.35, "qwen": 1.35, "deepseek": 1.3, "qwen32b": 1.4}
 H_CUTOFF = H_CUTOFF_BY_MODEL["llama"]  # module-level default, overwritten in main() from --model
 
 DATASET_FILES = {
@@ -181,14 +198,14 @@ def read_lines_from(start_line):
     return out
 
 
-async def one_pass(s, label, prompts, is_nospec, warm):
+async def one_pass(s, label, prompts, is_nospec, warm, mt):
     if not is_nospec and not warm:
         set_arm(label)
         await asyncio.sleep(0.5)
     await flush(s)
     start_line = line_count()
     t0 = time.monotonic()
-    res = await asyncio.gather(*[one(s, p, MT) for p in prompts], return_exceptions=True)
+    res = await asyncio.gather(*[one(s, p, mt) for p in prompts], return_exceptions=True)
     wall = time.monotonic() - t0
     steps = read_lines_from(start_line)
 
@@ -217,17 +234,17 @@ async def one_pass(s, label, prompts, is_nospec, warm):
     }
 
 
-async def measure(s, label, prompts, is_nospec):
+async def measure(s, label, prompts, is_nospec, mt):
     if not is_nospec:
         set_arm(label)
         await asyncio.sleep(0.5)
     await flush(s)
-    _ = await asyncio.gather(*[one(s, p, min(24, MT)) for p in prompts], return_exceptions=True)
+    _ = await asyncio.gather(*[one(s, p, min(24, mt)) for p in prompts], return_exceptions=True)
     await flush(s)
 
     passes = []
     for p_idx in range(NPASS):
-        r = await one_pass(s, label, prompts, is_nospec, warm=True)
+        r = await one_pass(s, label, prompts, is_nospec, warm=True, mt=mt)
         if "error" in r:
             return r
         passes.append(r)
@@ -260,16 +277,17 @@ async def run_one_dataset(s, model, dataset_name, arm_group, arms, is_nospec, al
     with open(os.path.join(ROOT, "prompts", DATASET_FILES[dataset_name])) as f:
         all_prompts = json.load(f)
     groups = make_groups(all_prompts)
+    mt = MT_BY_DATASET[dataset_name]
 
     all_results[dataset_name] = {}
     for gi, idxs in enumerate(groups):
         prompts = [all_prompts[i] for i in idxs[:N_CONCURRENT]]
-        print(f"\n=== {model} {dataset_name} N=8 MT={MT} [{arm_group}] group {gi} (idx {idxs[0]}) ===", flush=True)
+        print(f"\n=== {model} {dataset_name} N=8 MT={mt} [{arm_group}] group {gi} (idx {idxs[0]}) ===", flush=True)
         all_results[dataset_name][gi] = {}
         for label in arms:
             for attempt in range(3):
                 try:
-                    r = await measure(s, label, prompts, is_nospec)
+                    r = await measure(s, label, prompts, is_nospec, mt)
                     break
                 except aiohttp.ClientConnectionError as e:
                     print(f"  {label:20s} connection error (attempt {attempt+1}/3): {e} -- retrying", flush=True)
@@ -294,7 +312,7 @@ async def run_one_dataset(s, model, dataset_name, arm_group, arms, is_nospec, al
 async def main():
     global V6, H_CUTOFF
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", choices=["llama", "qwen", "deepseek"], required=True)
+    parser.add_argument("--model", choices=["llama", "qwen", "deepseek", "qwen32b"], required=True)
     parser.add_argument("--arm-group", choices=list(ARM_GROUPS.keys()), required=True)
     parser.add_argument("--dataset", choices=ALL_DATASETS + ["all"], default="all")
     args = parser.parse_args()

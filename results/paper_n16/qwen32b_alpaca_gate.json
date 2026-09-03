@@ -1,0 +1,356 @@
+{
+  "groups": [
+    [
+      4,
+      7,
+      11,
+      32,
+      59,
+      63,
+      82,
+      95,
+      104,
+      105,
+      129,
+      131,
+      186,
+      189,
+      209,
+      224
+    ],
+    [
+      9,
+      10,
+      33,
+      69,
+      100,
+      116,
+      123,
+      126,
+      133,
+      139,
+      146,
+      156,
+      181,
+      191,
+      205,
+      246
+    ],
+    [
+      0,
+      37,
+      80,
+      90,
+      98,
+      111,
+      151,
+      157,
+      161,
+      172,
+      194,
+      211,
+      216,
+      221,
+      231,
+      252
+    ],
+    [
+      13,
+      29,
+      48,
+      62,
+      74,
+      106,
+      125,
+      132,
+      142,
+      178,
+      198,
+      226,
+      241,
+      243,
+      250,
+      255
+    ],
+    [
+      3,
+      26,
+      27,
+      47,
+      57,
+      76,
+      87,
+      149,
+      160,
+      173,
+      195,
+      208,
+      212,
+      223,
+      233,
+      242
+    ]
+  ],
+  "results": {
+    "0": {
+      "echo_full_bd8": {
+        "fail": 0,
+        "throughput": 138.08404204480456,
+        "mat": 2.1227795193312433,
+        "e2e_p50": 28.2127389049856,
+        "h_mean_avg": 1.1920614953551973,
+        "n_steps_logged": 420,
+        "gate_steps": 0,
+        "shrunk_frac": null
+      },
+      "entropy_gate": {
+        "fail": 0,
+        "throughput": 144.27391849772263,
+        "mat": 2.133017875920084,
+        "e2e_p50": 27.21919833996799,
+        "h_mean_avg": 1.174885464140347,
+        "n_steps_logged": 420,
+        "gate_steps": 0,
+        "shrunk_frac": null
+      },
+      "entropy_gate_v4": {
+        "fail": 0,
+        "throughput": 148.31155753341395,
+        "mat": 2.169247197010144,
+        "e2e_p50": 25.990130246966146,
+        "h_mean_avg": 1.1635340160603145,
+        "n_steps_logged": 417,
+        "gate_steps": 417,
+        "shrunk_frac": 0.08633093525179857
+      },
+      "entropy_gate_v5": {
+        "fail": 0,
+        "throughput": 365.0107829984544,
+        "mat": 1.886688162137264,
+        "e2e_p50": 10.447344006039202,
+        "h_mean_avg": 1.1633104989731233,
+        "n_steps_logged": 459,
+        "gate_steps": 459,
+        "shrunk_frac": 1.0
+      },
+      "entropy_gate_v6": {
+        "fail": 0,
+        "throughput": 182.65273567825793,
+        "mat": 2.0597243491577335,
+        "e2e_p50": 21.155011870432645,
+        "h_mean_avg": 1.1630021948497613,
+        "n_steps_logged": 430,
+        "gate_steps": 430,
+        "shrunk_frac": 0.4375
+      }
+    },
+    "1": {
+      "echo_full_bd8": {
+        "fail": 0,
+        "throughput": 144.39062126912134,
+        "mat": 2.253819036427732,
+        "e2e_p50": 25.166221111547202,
+        "h_mean_avg": 1.1247382591168085,
+        "n_steps_logged": 405,
+        "gate_steps": 0,
+        "shrunk_frac": null
+      },
+      "entropy_gate": {
+        "fail": 0,
+        "throughput": 144.05794998105625,
+        "mat": 2.1815126050420166,
+        "e2e_p50": 25.526613251655363,
+        "h_mean_avg": 1.104126798584927,
+        "n_steps_logged": 429,
+        "gate_steps": 0,
+        "shrunk_frac": null
+      },
+      "entropy_gate_v4": {
+        "fail": 0,
+        "throughput": 146.32657005830407,
+        "mat": 2.2055427251732103,
+        "e2e_p50": 24.788377739023417,
+        "h_mean_avg": 1.1615460168385336,
+        "n_steps_logged": 423,
+        "gate_steps": 423,
+        "shrunk_frac": 0.10638297872340426
+      },
+      "entropy_gate_v5": {
+        "fail": 0,
+        "throughput": 369.12262556519954,
+        "mat": 1.9569672131147542,
+        "e2e_p50": 9.446237809490412,
+        "h_mean_avg": 1.1133072715179593,
+        "n_steps_logged": 459,
+        "gate_steps": 459,
+        "shrunk_frac": 1.0
+      },
+      "entropy_gate_v6": {
+        "fail": 0,
+        "throughput": 167.42669776407251,
+        "mat": 2.1785510553337137,
+        "e2e_p50": 22.5838790894486,
+        "h_mean_avg": 1.1234993287524977,
+        "n_steps_logged": 424,
+        "gate_steps": 424,
+        "shrunk_frac": 0.2553191489361702
+      }
+    },
+    "2": {
+      "echo_full_bd8": {
+        "fail": 0,
+        "throughput": 143.8035745140441,
+        "mat": 2.177993527508091,
+        "e2e_p50": 26.99320310493931,
+        "h_mean_avg": 1.1854124660778762,
+        "n_steps_logged": 399,
+        "gate_steps": 0,
+        "shrunk_frac": null
+      },
+      "entropy_gate": {
+        "fail": 0,
+        "throughput": 145.1503546811759,
+        "mat": 2.13111342351717,
+        "e2e_p50": 26.800928211887367,
+        "h_mean_avg": 1.196063837749046,
+        "n_steps_logged": 447,
+        "gate_steps": 0,
+        "shrunk_frac": null
+      },
+      "entropy_gate_v4": {
+        "fail": 0,
+        "throughput": 146.018875184477,
+        "mat": 2.198656966983772,
+        "e2e_p50": 25.53107388562057,
+        "h_mean_avg": 1.1543472850595722,
+        "n_steps_logged": 393,
+        "gate_steps": 393,
+        "shrunk_frac": 0.03816793893129771
+      },
+      "entropy_gate_v5": {
+        "fail": 0,
+        "throughput": 374.59380254087165,
+        "mat": 1.9466158245948522,
+        "e2e_p50": 10.101018751622178,
+        "h_mean_avg": 1.1316038744648298,
+        "n_steps_logged": 450,
+        "gate_steps": 450,
+        "shrunk_frac": 1.0
+      },
+      "entropy_gate_v6": {
+        "fail": 0,
+        "throughput": 160.1593926895172,
+        "mat": 2.1649540292049756,
+        "e2e_p50": 23.915691864443943,
+        "h_mean_avg": 1.1292476824906876,
+        "n_steps_logged": 417,
+        "gate_steps": 417,
+        "shrunk_frac": 0.2302158273381295
+      }
+    },
+    "3": {
+      "echo_full_bd8": {
+        "fail": 0,
+        "throughput": 137.22539151403961,
+        "mat": 2.10781517398745,
+        "e2e_p50": 25.873176291934215,
+        "h_mean_avg": 1.238913302620252,
+        "n_steps_logged": 396,
+        "gate_steps": 0,
+        "shrunk_frac": null
+      },
+      "entropy_gate": {
+        "fail": 0,
+        "throughput": 142.3501569466487,
+        "mat": 1.9408163265306122,
+        "e2e_p50": 25.324334634351544,
+        "h_mean_avg": 1.2277721569036981,
+        "n_steps_logged": 471,
+        "gate_steps": 0,
+        "shrunk_frac": null
+      },
+      "entropy_gate_v4": {
+        "fail": 0,
+        "throughput": 151.3055604214566,
+        "mat": 2.0980725623582765,
+        "e2e_p50": 23.487147119478323,
+        "h_mean_avg": 1.220244032495162,
+        "n_steps_logged": 408,
+        "gate_steps": 408,
+        "shrunk_frac": 0.16176470588235295
+      },
+      "entropy_gate_v5": {
+        "fail": 0,
+        "throughput": 355.34745662796695,
+        "mat": 1.8947630922693266,
+        "e2e_p50": 9.945056905969977,
+        "h_mean_avg": 1.2002540968068234,
+        "n_steps_logged": 462,
+        "gate_steps": 462,
+        "shrunk_frac": 1.0
+      },
+      "entropy_gate_v6": {
+        "fail": 0,
+        "throughput": 194.5754970216645,
+        "mat": 2.0073878627968336,
+        "e2e_p50": 18.71319133893121,
+        "h_mean_avg": 1.2050000844885491,
+        "n_steps_logged": 428,
+        "gate_steps": 428,
+        "shrunk_frac": 0.5
+      }
+    },
+    "4": {
+      "echo_full_bd8": {
+        "fail": 0,
+        "throughput": 139.86344643692271,
+        "mat": 2.1663652802893307,
+        "e2e_p50": 23.953988833120093,
+        "h_mean_avg": 1.2091321740924512,
+        "n_steps_logged": 447,
+        "gate_steps": 0,
+        "shrunk_frac": null
+      },
+      "entropy_gate": {
+        "fail": 0,
+        "throughput": 142.76700712647263,
+        "mat": 2.0448756822316554,
+        "e2e_p50": 22.433534698560834,
+        "h_mean_avg": 1.217144343975588,
+        "n_steps_logged": 423,
+        "gate_steps": 0,
+        "shrunk_frac": null
+      },
+      "entropy_gate_v4": {
+        "fail": 0,
+        "throughput": 148.76793956585743,
+        "mat": 2.1864406779661016,
+        "e2e_p50": 22.788574415026233,
+        "h_mean_avg": 1.224364797870318,
+        "n_steps_logged": 450,
+        "gate_steps": 450,
+        "shrunk_frac": 0.14666666666666667
+      },
+      "entropy_gate_v5": {
+        "fail": 0,
+        "throughput": 338.4272682011964,
+        "mat": 1.868565169769989,
+        "e2e_p50": 9.34621836047154,
+        "h_mean_avg": 1.1703807293395898,
+        "n_steps_logged": 471,
+        "gate_steps": 471,
+        "shrunk_frac": 1.0
+      },
+      "entropy_gate_v6": {
+        "fail": 0,
+        "throughput": 191.82440582918213,
+        "mat": 1.9694524495677233,
+        "e2e_p50": 16.75114249647595,
+        "h_mean_avg": 1.2160316132544693,
+        "n_steps_logged": 443,
+        "gate_steps": 443,
+        "shrunk_frac": 0.5490196078431373
+      }
+    }
+  }
+}
