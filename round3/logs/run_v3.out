@@ -1,0 +1,2359 @@
+SERVER: /root/Speculative_decode_Echo/.venv/bin/python -m sglang.launch_server --model-path meta-llama/Llama-3.1-8B-Instruct --speculative-algorithm EAGLE3 --speculative-draft-model-path lmsys/SGLang-EAGLE3-Llama-3.1-8B-Instruct-SpecForge --speculative-num-steps 10 --speculative-eagle-topk 8 --speculative-num-draft-tokens 80 --context-length 4096 --disable-cuda-graph --attention-backend triton --speculative-draft-attention-backend triton --dtype bfloat16 --port 30000 --host 127.0.0.1 --mem-fraction-static 0.85 --max-running-requests 320 --enable-metrics
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 10}
+humaneval n=1 eagle3 g0 p0: 101.3 tok/s MAT 4.51
+humaneval n=1 eagle3 g1 p0: 145.9 tok/s MAT 6.52
+humaneval n=1 eagle3 g2 p0: 171.8 tok/s MAT 7.59
+humaneval n=1 eagle3 g3 p0: 160.6 tok/s MAT 7.06
+humaneval n=1 eagle3 g4 p0: 169.8 tok/s MAT 7.47
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true}
+humaneval n=1 hedge_H1.6 g0 p0: 108.7 tok/s MAT 4.68
+humaneval n=1 hedge_H1.6 g1 p0: 143.0 tok/s MAT 6.28
+humaneval n=1 hedge_H1.6 g2 p0: 163.1 tok/s MAT 7.16
+humaneval n=1 hedge_H1.6 g3 p0: 160.0 tok/s MAT 6.74
+humaneval n=1 hedge_H1.6 g4 p0: 163.4 tok/s MAT 6.92
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+humaneval n=1 hedge_async_H1.6 g0 p0: 110.0 tok/s MAT 4.68
+humaneval n=1 hedge_async_H1.6 g1 p0: 142.6 tok/s MAT 6.06
+humaneval n=1 hedge_async_H1.6 g2 p0: 169.8 tok/s MAT 7.26
+humaneval n=1 hedge_async_H1.6 g3 p0: 158.8 tok/s MAT 6.69
+humaneval n=1 hedge_async_H1.6 g4 p0: 165.1 tok/s MAT 6.92
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 10}
+gsm8k n=1 eagle3 g0 p0: 145.1 tok/s MAT 6.36
+gsm8k n=1 eagle3 g1 p0: 189.2 tok/s MAT 8.33
+gsm8k n=1 eagle3 g2 p0: 203.4 tok/s MAT 8.98
+gsm8k n=1 eagle3 g3 p0: 179.2 tok/s MAT 7.88
+gsm8k n=1 eagle3 g4 p0: 195.8 tok/s MAT 8.61
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true}
+gsm8k n=1 hedge_H1.6 g0 p0: 142.6 tok/s MAT 5.79
+gsm8k n=1 hedge_H1.6 g1 p0: 181.7 tok/s MAT 7.53
+gsm8k n=1 hedge_H1.6 g2 p0: 195.6 tok/s MAT 8.46
+gsm8k n=1 hedge_H1.6 g3 p0: 173.7 tok/s MAT 6.97
+gsm8k n=1 hedge_H1.6 g4 p0: 73.5 tok/s MAT 2.32
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+gsm8k n=1 hedge_async_H1.6 g0 p0: 144.0 tok/s MAT 5.79
+gsm8k n=1 hedge_async_H1.6 g1 p0: 188.9 tok/s MAT 7.70
+gsm8k n=1 hedge_async_H1.6 g2 p0: 202.3 tok/s MAT 8.83
+gsm8k n=1 hedge_async_H1.6 g3 p0: 177.2 tok/s MAT 7.01
+gsm8k n=1 hedge_async_H1.6 g4 p0: 188.8 tok/s MAT 7.82
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 10}
+alpaca n=1 eagle3 g0 p0: 119.9 tok/s MAT 5.22
+alpaca n=1 eagle3 g1 p0: 60.9 tok/s MAT 2.65
+alpaca n=1 eagle3 g2 p0: 59.9 tok/s MAT 2.62
+alpaca n=1 eagle3 g3 p0: 97.5 tok/s MAT 4.27
+alpaca n=1 eagle3 g4 p0: 89.5 tok/s MAT 3.89
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true}
+alpaca n=1 hedge_H1.6 g0 p0: 129.1 tok/s MAT 4.85
+alpaca n=1 hedge_H1.6 g1 p0: 73.1 tok/s MAT 2.31
+alpaca n=1 hedge_H1.6 g2 p0: 98.3 tok/s MAT 3.19
+alpaca n=1 hedge_H1.6 g3 p0: 159.9 tok/s MAT 5.99
+alpaca n=1 hedge_H1.6 g4 p0: 96.6 tok/s MAT 3.67
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+alpaca n=1 hedge_async_H1.6 g0 p0: 127.6 tok/s MAT 4.74
+alpaca n=1 hedge_async_H1.6 g1 p0: 74.3 tok/s MAT 2.41
+alpaca n=1 hedge_async_H1.6 g2 p0: 74.0 tok/s MAT 2.39
+alpaca n=1 hedge_async_H1.6 g3 p0: 160.1 tok/s MAT 5.89
+alpaca n=1 hedge_async_H1.6 g4 p0: 97.0 tok/s MAT 3.67
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 10}
+cnn_dailymail n=1 eagle3 g0 p0: 113.2 tok/s MAT 5.04
+cnn_dailymail n=1 eagle3 g1 p0: 108.0 tok/s MAT 4.83
+cnn_dailymail n=1 eagle3 g2 p0: 133.0 tok/s MAT 5.92
+cnn_dailymail n=1 eagle3 g3 p0: 111.9 tok/s MAT 5.04
+cnn_dailymail n=1 eagle3 g4 p0: 139.8 tok/s MAT 6.17
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true}
+cnn_dailymail n=1 hedge_H1.6 g0 p0: 118.9 tok/s MAT 4.41
+cnn_dailymail n=1 hedge_H1.6 g1 p0: 109.3 tok/s MAT 4.02
+cnn_dailymail n=1 hedge_H1.6 g2 p0: 124.7 tok/s MAT 4.70
+cnn_dailymail n=1 hedge_H1.6 g3 p0: 112.8 tok/s MAT 4.45
+cnn_dailymail n=1 hedge_H1.6 g4 p0: 168.6 tok/s MAT 6.65
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+cnn_dailymail n=1 hedge_async_H1.6 g0 p0: 118.6 tok/s MAT 4.47
+cnn_dailymail n=1 hedge_async_H1.6 g1 p0: 108.0 tok/s MAT 4.00
+cnn_dailymail n=1 hedge_async_H1.6 g2 p0: 125.8 tok/s MAT 4.74
+cnn_dailymail n=1 hedge_async_H1.6 g3 p0: 112.9 tok/s MAT 4.41
+cnn_dailymail n=1 hedge_async_H1.6 g4 p0: 144.6 tok/s MAT 5.75
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 10}
+mtbench n=1 eagle3 g0 p0: 82.1 tok/s MAT 3.59
+mtbench n=1 eagle3 g1 p0: 166.5 tok/s MAT 7.37
+mtbench n=1 eagle3 g2 p0: 135.2 tok/s MAT 5.92
+mtbench n=1 eagle3 g3 p0: 96.2 tok/s MAT 4.20
+mtbench n=1 eagle3 g4 p0: 123.8 tok/s MAT 5.45
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true}
+mtbench n=1 hedge_H1.6 g0 p0: 89.1 tok/s MAT 3.13
+mtbench n=1 hedge_H1.6 g1 p0: 163.3 tok/s MAT 6.48
+mtbench n=1 hedge_H1.6 g2 p0: 124.4 tok/s MAT 4.79
+mtbench n=1 hedge_H1.6 g3 p0: 70.9 tok/s MAT 2.33
+mtbench n=1 hedge_H1.6 g4 p0: 124.6 tok/s MAT 5.07
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+mtbench n=1 hedge_async_H1.6 g0 p0: 88.1 tok/s MAT 3.05
+mtbench n=1 hedge_async_H1.6 g1 p0: 154.4 tok/s MAT 6.40
+mtbench n=1 hedge_async_H1.6 g2 p0: 126.3 tok/s MAT 4.95
+mtbench n=1 hedge_async_H1.6 g3 p0: 139.9 tok/s MAT 5.42
+mtbench n=1 hedge_async_H1.6 g4 p0: 91.7 tok/s MAT 3.46
+SERVER: /root/Speculative_decode_Echo/.venv/bin/python -m sglang.launch_server --model-path meta-llama/Llama-3.1-8B-Instruct --speculative-algorithm EAGLE3 --speculative-draft-model-path lmsys/SGLang-EAGLE3-Llama-3.1-8B-Instruct-SpecForge --speculative-num-steps 10 --speculative-eagle-topk 8 --speculative-num-draft-tokens 80 --context-length 4096 --disable-cuda-graph --attention-backend triton --speculative-draft-attention-backend triton --dtype bfloat16 --port 30000 --host 127.0.0.1 --mem-fraction-static 0.85 --max-running-requests 320 --enable-metrics
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 10}
+humaneval n=1 eagle3 g0 p0: 98.5 tok/s MAT 4.51
+humaneval n=1 eagle3 g0 p1: 98.9 tok/s MAT 4.51
+humaneval n=1 eagle3 g0 p2: 100.5 tok/s MAT 4.51
+humaneval n=1 eagle3 g1 p0: 144.9 tok/s MAT 6.52
+humaneval n=1 eagle3 g1 p1: 145.5 tok/s MAT 6.52
+humaneval n=1 eagle3 g1 p2: 146.0 tok/s MAT 6.52
+humaneval n=1 eagle3 g2 p0: 172.1 tok/s MAT 7.59
+humaneval n=1 eagle3 g2 p1: 171.8 tok/s MAT 7.59
+humaneval n=1 eagle3 g2 p2: 172.2 tok/s MAT 7.59
+humaneval n=1 eagle3 g3 p0: 160.6 tok/s MAT 7.06
+humaneval n=1 eagle3 g3 p1: 160.7 tok/s MAT 7.06
+humaneval n=1 eagle3 g3 p2: 160.5 tok/s MAT 7.06
+humaneval n=1 eagle3 g4 p0: 169.6 tok/s MAT 7.47
+humaneval n=1 eagle3 g4 p1: 169.6 tok/s MAT 7.47
+humaneval n=1 eagle3 g4 p2: 168.1 tok/s MAT 7.47
+humaneval n=1 eagle3 g5 p0: 104.2 tok/s MAT 4.63
+humaneval n=1 eagle3 g5 p1: 104.2 tok/s MAT 4.63
+humaneval n=1 eagle3 g5 p2: 104.9 tok/s MAT 4.63
+humaneval n=1 eagle3 g6 p0: 132.1 tok/s MAT 5.85
+humaneval n=1 eagle3 g6 p1: 132.2 tok/s MAT 5.85
+humaneval n=1 eagle3 g6 p2: 132.2 tok/s MAT 5.85
+humaneval n=1 eagle3 g7 p0: 133.7 tok/s MAT 5.89
+humaneval n=1 eagle3 g7 p1: 133.5 tok/s MAT 5.89
+humaneval n=1 eagle3 g7 p2: 133.6 tok/s MAT 5.89
+humaneval n=1 eagle3 g8 p0: 158.7 tok/s MAT 7.01
+humaneval n=1 eagle3 g8 p1: 158.7 tok/s MAT 7.01
+humaneval n=1 eagle3 g8 p2: 159.0 tok/s MAT 7.01
+humaneval n=1 eagle3 g9 p0: 173.2 tok/s MAT 7.64
+humaneval n=1 eagle3 g9 p1: 173.4 tok/s MAT 7.64
+humaneval n=1 eagle3 g9 p2: 173.3 tok/s MAT 7.64
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "echo_full", "budget_depth": 10}
+humaneval n=1 echo g0 p0: 101.0 tok/s MAT 4.51
+humaneval n=1 echo g0 p1: 101.1 tok/s MAT 4.51
+humaneval n=1 echo g0 p2: 101.0 tok/s MAT 4.51
+humaneval n=1 echo g1 p0: 145.0 tok/s MAT 6.52
+humaneval n=1 echo g1 p1: 145.1 tok/s MAT 6.52
+humaneval n=1 echo g1 p2: 145.2 tok/s MAT 6.52
+humaneval n=1 echo g2 p0: 171.0 tok/s MAT 7.59
+humaneval n=1 echo g2 p1: 170.7 tok/s MAT 7.59
+humaneval n=1 echo g2 p2: 170.9 tok/s MAT 7.59
+humaneval n=1 echo g3 p0: 159.4 tok/s MAT 7.06
+humaneval n=1 echo g3 p1: 159.2 tok/s MAT 7.06
+humaneval n=1 echo g3 p2: 158.8 tok/s MAT 7.06
+humaneval n=1 echo g4 p0: 167.9 tok/s MAT 7.47
+humaneval n=1 echo g4 p1: 168.2 tok/s MAT 7.47
+humaneval n=1 echo g4 p2: 168.3 tok/s MAT 7.47
+humaneval n=1 echo g5 p0: 104.9 tok/s MAT 4.63
+humaneval n=1 echo g5 p1: 104.9 tok/s MAT 4.63
+humaneval n=1 echo g5 p2: 104.9 tok/s MAT 4.63
+humaneval n=1 echo g6 p0: 131.0 tok/s MAT 5.85
+humaneval n=1 echo g6 p1: 131.0 tok/s MAT 5.85
+humaneval n=1 echo g6 p2: 131.1 tok/s MAT 5.85
+humaneval n=1 echo g7 p0: 132.5 tok/s MAT 5.89
+humaneval n=1 echo g7 p1: 132.5 tok/s MAT 5.89
+humaneval n=1 echo g7 p2: 132.6 tok/s MAT 5.89
+humaneval n=1 echo g8 p0: 157.6 tok/s MAT 7.01
+humaneval n=1 echo g8 p1: 157.7 tok/s MAT 7.01
+humaneval n=1 echo g8 p2: 157.5 tok/s MAT 7.01
+humaneval n=1 echo g9 p0: 171.8 tok/s MAT 7.64
+humaneval n=1 echo g9 p1: 171.9 tok/s MAT 7.64
+humaneval n=1 echo g9 p2: 171.9 tok/s MAT 7.64
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+humaneval n=1 hedge g0 p0: 110.1 tok/s MAT 4.68
+humaneval n=1 hedge g0 p1: 109.9 tok/s MAT 4.68
+humaneval n=1 hedge g0 p2: 109.8 tok/s MAT 4.68
+humaneval n=1 hedge g1 p0: 142.7 tok/s MAT 6.06
+humaneval n=1 hedge g1 p1: 144.8 tok/s MAT 6.13
+humaneval n=1 hedge g1 p2: 144.9 tok/s MAT 6.13
+humaneval n=1 hedge g2 p0: 170.1 tok/s MAT 7.26
+humaneval n=1 hedge g2 p1: 169.9 tok/s MAT 7.26
+humaneval n=1 hedge g2 p2: 169.9 tok/s MAT 7.26
+humaneval n=1 hedge g3 p0: 158.7 tok/s MAT 6.69
+humaneval n=1 hedge g3 p1: 158.7 tok/s MAT 6.69
+humaneval n=1 hedge g3 p2: 158.6 tok/s MAT 6.69
+humaneval n=1 hedge g4 p0: 164.7 tok/s MAT 6.92
+humaneval n=1 hedge g4 p1: 165.0 tok/s MAT 6.92
+humaneval n=1 hedge g4 p2: 164.5 tok/s MAT 6.92
+humaneval n=1 hedge g5 p0: 83.7 tok/s MAT 2.91
+humaneval n=1 hedge g5 p1: 83.6 tok/s MAT 2.91
+humaneval n=1 hedge g5 p2: 83.7 tok/s MAT 2.91
+humaneval n=1 hedge g6 p0: 116.7 tok/s MAT 4.53
+humaneval n=1 hedge g6 p1: 116.0 tok/s MAT 4.49
+humaneval n=1 hedge g6 p2: 116.1 tok/s MAT 4.49
+humaneval n=1 hedge g7 p0: 130.4 tok/s MAT 5.39
+humaneval n=1 hedge g7 p1: 130.3 tok/s MAT 5.39
+humaneval n=1 hedge g7 p2: 130.6 tok/s MAT 5.39
+humaneval n=1 hedge g8 p0: 157.5 tok/s MAT 6.74
+humaneval n=1 hedge g8 p1: 157.0 tok/s MAT 6.74
+humaneval n=1 hedge g8 p2: 157.3 tok/s MAT 6.74
+humaneval n=1 hedge g9 p0: 169.4 tok/s MAT 7.21
+humaneval n=1 hedge g9 p1: 170.2 tok/s MAT 7.21
+humaneval n=1 hedge g9 p2: 170.1 tok/s MAT 7.21
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 10}
+gsm8k n=1 eagle3 g0 p0: 145.5 tok/s MAT 6.36
+gsm8k n=1 eagle3 g0 p1: 145.3 tok/s MAT 6.36
+gsm8k n=1 eagle3 g0 p2: 145.5 tok/s MAT 6.36
+gsm8k n=1 eagle3 g1 p0: 189.5 tok/s MAT 8.33
+gsm8k n=1 eagle3 g1 p1: 189.6 tok/s MAT 8.33
+gsm8k n=1 eagle3 g1 p2: 189.2 tok/s MAT 8.33
+gsm8k n=1 eagle3 g2 p0: 203.2 tok/s MAT 8.98
+gsm8k n=1 eagle3 g2 p1: 203.5 tok/s MAT 8.98
+gsm8k n=1 eagle3 g2 p2: 203.4 tok/s MAT 8.98
+gsm8k n=1 eagle3 g3 p0: 179.3 tok/s MAT 7.88
+gsm8k n=1 eagle3 g3 p1: 179.2 tok/s MAT 7.88
+gsm8k n=1 eagle3 g3 p2: 179.2 tok/s MAT 7.88
+gsm8k n=1 eagle3 g4 p0: 195.9 tok/s MAT 8.61
+gsm8k n=1 eagle3 g4 p1: 195.9 tok/s MAT 8.61
+gsm8k n=1 eagle3 g4 p2: 195.5 tok/s MAT 8.61
+gsm8k n=1 eagle3 g5 p0: 199.4 tok/s MAT 8.75
+gsm8k n=1 eagle3 g5 p1: 199.5 tok/s MAT 8.75
+gsm8k n=1 eagle3 g5 p2: 199.3 tok/s MAT 8.75
+gsm8k n=1 eagle3 g6 p0: 118.0 tok/s MAT 5.20
+gsm8k n=1 eagle3 g6 p1: 118.0 tok/s MAT 5.20
+gsm8k n=1 eagle3 g6 p2: 117.9 tok/s MAT 5.20
+gsm8k n=1 eagle3 g7 p0: 175.6 tok/s MAT 7.70
+gsm8k n=1 eagle3 g7 p1: 175.5 tok/s MAT 7.70
+gsm8k n=1 eagle3 g7 p2: 175.3 tok/s MAT 7.70
+gsm8k n=1 eagle3 g8 p0: 203.8 tok/s MAT 8.98
+gsm8k n=1 eagle3 g8 p1: 203.9 tok/s MAT 8.98
+gsm8k n=1 eagle3 g8 p2: 203.8 tok/s MAT 8.98
+gsm8k n=1 eagle3 g9 p0: 204.5 tok/s MAT 8.98
+gsm8k n=1 eagle3 g9 p1: 204.4 tok/s MAT 8.98
+gsm8k n=1 eagle3 g9 p2: 204.4 tok/s MAT 8.98
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "echo_full", "budget_depth": 10}
+gsm8k n=1 echo g0 p0: 144.0 tok/s MAT 6.36
+gsm8k n=1 echo g0 p1: 143.9 tok/s MAT 6.36
+gsm8k n=1 echo g0 p2: 143.2 tok/s MAT 6.36
+gsm8k n=1 echo g1 p0: 187.3 tok/s MAT 8.33
+gsm8k n=1 echo g1 p1: 187.8 tok/s MAT 8.33
+gsm8k n=1 echo g1 p2: 187.7 tok/s MAT 8.33
+gsm8k n=1 echo g2 p0: 201.5 tok/s MAT 8.98
+gsm8k n=1 echo g2 p1: 201.5 tok/s MAT 8.98
+gsm8k n=1 echo g2 p2: 201.7 tok/s MAT 8.98
+gsm8k n=1 echo g3 p0: 177.3 tok/s MAT 7.88
+gsm8k n=1 echo g3 p1: 177.4 tok/s MAT 7.88
+gsm8k n=1 echo g3 p2: 177.5 tok/s MAT 7.88
+gsm8k n=1 echo g4 p0: 193.8 tok/s MAT 8.61
+gsm8k n=1 echo g4 p1: 193.9 tok/s MAT 8.61
+gsm8k n=1 echo g4 p2: 194.0 tok/s MAT 8.61
+gsm8k n=1 echo g5 p0: 197.4 tok/s MAT 8.75
+gsm8k n=1 echo g5 p1: 195.2 tok/s MAT 8.75
+gsm8k n=1 echo g5 p2: 194.6 tok/s MAT 8.75
+gsm8k n=1 echo g6 p0: 116.6 tok/s MAT 5.20
+gsm8k n=1 echo g6 p1: 115.6 tok/s MAT 5.20
+gsm8k n=1 echo g6 p2: 115.8 tok/s MAT 5.20
+gsm8k n=1 echo g7 p0: 172.7 tok/s MAT 7.70
+gsm8k n=1 echo g7 p1: 172.8 tok/s MAT 7.70
+gsm8k n=1 echo g7 p2: 171.1 tok/s MAT 7.70
+gsm8k n=1 echo g8 p0: 199.4 tok/s MAT 8.98
+gsm8k n=1 echo g8 p1: 200.3 tok/s MAT 8.98
+gsm8k n=1 echo g8 p2: 199.4 tok/s MAT 8.98
+gsm8k n=1 echo g9 p0: 201.3 tok/s MAT 8.98
+gsm8k n=1 echo g9 p1: 202.0 tok/s MAT 8.98
+gsm8k n=1 echo g9 p2: 201.6 tok/s MAT 8.98
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+gsm8k n=1 hedge g0 p0: 143.3 tok/s MAT 5.79
+gsm8k n=1 hedge g0 p1: 143.7 tok/s MAT 5.79
+gsm8k n=1 hedge g0 p2: 143.9 tok/s MAT 5.79
+gsm8k n=1 hedge g1 p0: 188.8 tok/s MAT 7.70
+gsm8k n=1 hedge g1 p1: 188.6 tok/s MAT 7.70
+gsm8k n=1 hedge g1 p2: 188.8 tok/s MAT 7.70
+gsm8k n=1 hedge g2 p0: 202.1 tok/s MAT 8.83
+gsm8k n=1 hedge g2 p1: 202.5 tok/s MAT 8.83
+gsm8k n=1 hedge g2 p2: 202.4 tok/s MAT 8.83
+gsm8k n=1 hedge g3 p0: 177.1 tok/s MAT 7.01
+gsm8k n=1 hedge g3 p1: 177.1 tok/s MAT 7.01
+gsm8k n=1 hedge g3 p2: 177.3 tok/s MAT 7.01
+gsm8k n=1 hedge g4 p0: 189.1 tok/s MAT 7.82
+gsm8k n=1 hedge g4 p1: 189.0 tok/s MAT 7.82
+gsm8k n=1 hedge g4 p2: 188.9 tok/s MAT 7.82
+gsm8k n=1 hedge g5 p0: 194.0 tok/s MAT 7.76
+gsm8k n=1 hedge g5 p1: 193.8 tok/s MAT 7.76
+gsm8k n=1 hedge g5 p2: 193.8 tok/s MAT 7.76
+gsm8k n=1 hedge g6 p0: 110.5 tok/s MAT 4.51
+gsm8k n=1 hedge g6 p1: 118.3 tok/s MAT 4.73
+gsm8k n=1 hedge g6 p2: 118.3 tok/s MAT 4.73
+gsm8k n=1 hedge g7 p0: 185.1 tok/s MAT 7.94
+gsm8k n=1 hedge g7 p1: 185.2 tok/s MAT 7.94
+gsm8k n=1 hedge g7 p2: 185.0 tok/s MAT 7.94
+gsm8k n=1 hedge g8 p0: 194.8 tok/s MAT 8.19
+gsm8k n=1 hedge g8 p1: 196.3 tok/s MAT 8.26
+gsm8k n=1 hedge g8 p2: 196.4 tok/s MAT 8.26
+gsm8k n=1 hedge g9 p0: 208.3 tok/s MAT 8.90
+gsm8k n=1 hedge g9 p1: 203.9 tok/s MAT 8.90
+gsm8k n=1 hedge g9 p2: 203.8 tok/s MAT 8.90
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 10}
+alpaca n=1 eagle3 g0 p0: 119.9 tok/s MAT 5.22
+alpaca n=1 eagle3 g0 p1: 119.8 tok/s MAT 5.22
+alpaca n=1 eagle3 g0 p2: 120.0 tok/s MAT 5.22
+alpaca n=1 eagle3 g1 p0: 61.0 tok/s MAT 2.65
+alpaca n=1 eagle3 g1 p1: 61.0 tok/s MAT 2.65
+alpaca n=1 eagle3 g1 p2: 61.0 tok/s MAT 2.65
+alpaca n=1 eagle3 g2 p0: 60.1 tok/s MAT 2.62
+alpaca n=1 eagle3 g2 p1: 60.1 tok/s MAT 2.62
+alpaca n=1 eagle3 g2 p2: 60.1 tok/s MAT 2.62
+alpaca n=1 eagle3 g3 p0: 97.9 tok/s MAT 4.27
+alpaca n=1 eagle3 g3 p1: 97.9 tok/s MAT 4.27
+alpaca n=1 eagle3 g3 p2: 98.0 tok/s MAT 4.27
+alpaca n=1 eagle3 g4 p0: 89.6 tok/s MAT 3.89
+alpaca n=1 eagle3 g4 p1: 89.6 tok/s MAT 3.89
+alpaca n=1 eagle3 g4 p2: 89.6 tok/s MAT 3.89
+alpaca n=1 eagle3 g5 p0: 106.2 tok/s MAT 4.63
+alpaca n=1 eagle3 g5 p1: 106.2 tok/s MAT 4.63
+alpaca n=1 eagle3 g5 p2: 106.2 tok/s MAT 4.63
+alpaca n=1 eagle3 g6 p0: 159.6 tok/s MAT 6.97
+alpaca n=1 eagle3 g6 p1: 159.4 tok/s MAT 6.97
+alpaca n=1 eagle3 g6 p2: 159.5 tok/s MAT 6.97
+alpaca n=1 eagle3 g7 p0: 151.0 tok/s MAT 6.61
+alpaca n=1 eagle3 g7 p1: 151.0 tok/s MAT 6.61
+alpaca n=1 eagle3 g7 p2: 151.0 tok/s MAT 6.61
+alpaca n=1 eagle3 g8 p0: 164.8 tok/s MAT 7.21
+alpaca n=1 eagle3 g8 p1: 164.6 tok/s MAT 7.21
+alpaca n=1 eagle3 g8 p2: 164.7 tok/s MAT 7.21
+alpaca n=1 eagle3 g9 p0: 102.8 tok/s MAT 4.47
+alpaca n=1 eagle3 g9 p1: 102.7 tok/s MAT 4.47
+alpaca n=1 eagle3 g9 p2: 102.8 tok/s MAT 4.47
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "echo_full", "budget_depth": 10}
+alpaca n=1 echo g0 p0: 118.8 tok/s MAT 5.22
+alpaca n=1 echo g0 p1: 118.9 tok/s MAT 5.22
+alpaca n=1 echo g0 p2: 118.9 tok/s MAT 5.22
+alpaca n=1 echo g1 p0: 60.4 tok/s MAT 2.65
+alpaca n=1 echo g1 p1: 60.4 tok/s MAT 2.65
+alpaca n=1 echo g1 p2: 60.4 tok/s MAT 2.65
+alpaca n=1 echo g2 p0: 59.5 tok/s MAT 2.62
+alpaca n=1 echo g2 p1: 59.4 tok/s MAT 2.62
+alpaca n=1 echo g2 p2: 59.5 tok/s MAT 2.62
+alpaca n=1 echo g3 p0: 97.0 tok/s MAT 4.27
+alpaca n=1 echo g3 p1: 97.1 tok/s MAT 4.27
+alpaca n=1 echo g3 p2: 97.0 tok/s MAT 4.27
+alpaca n=1 echo g4 p0: 88.7 tok/s MAT 3.89
+alpaca n=1 echo g4 p1: 88.7 tok/s MAT 3.89
+alpaca n=1 echo g4 p2: 88.7 tok/s MAT 3.89
+alpaca n=1 echo g5 p0: 105.3 tok/s MAT 4.63
+alpaca n=1 echo g5 p1: 105.3 tok/s MAT 4.63
+alpaca n=1 echo g5 p2: 105.2 tok/s MAT 4.63
+alpaca n=1 echo g6 p0: 157.8 tok/s MAT 6.97
+alpaca n=1 echo g6 p1: 157.8 tok/s MAT 6.97
+alpaca n=1 echo g6 p2: 157.9 tok/s MAT 6.97
+alpaca n=1 echo g7 p0: 149.4 tok/s MAT 6.61
+alpaca n=1 echo g7 p1: 149.4 tok/s MAT 6.61
+alpaca n=1 echo g7 p2: 149.1 tok/s MAT 6.61
+alpaca n=1 echo g8 p0: 162.9 tok/s MAT 7.21
+alpaca n=1 echo g8 p1: 163.1 tok/s MAT 7.21
+alpaca n=1 echo g8 p2: 163.2 tok/s MAT 7.21
+alpaca n=1 echo g9 p0: 101.8 tok/s MAT 4.47
+alpaca n=1 echo g9 p1: 101.8 tok/s MAT 4.47
+alpaca n=1 echo g9 p2: 101.8 tok/s MAT 4.47
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+alpaca n=1 hedge g0 p0: 127.7 tok/s MAT 4.74
+alpaca n=1 hedge g0 p1: 128.6 tok/s MAT 4.79
+alpaca n=1 hedge g0 p2: 128.6 tok/s MAT 4.79
+alpaca n=1 hedge g1 p0: 74.4 tok/s MAT 2.41
+alpaca n=1 hedge g1 p1: 76.5 tok/s MAT 2.41
+alpaca n=1 hedge g1 p2: 76.5 tok/s MAT 2.41
+alpaca n=1 hedge g2 p0: 74.0 tok/s MAT 2.39
+alpaca n=1 hedge g2 p1: 79.7 tok/s MAT 2.60
+alpaca n=1 hedge g2 p2: 79.8 tok/s MAT 2.60
+alpaca n=1 hedge g3 p0: 160.2 tok/s MAT 5.89
+alpaca n=1 hedge g3 p1: 83.6 tok/s MAT 2.72
+alpaca n=1 hedge g3 p2: 83.6 tok/s MAT 2.72
+alpaca n=1 hedge g4 p0: 97.1 tok/s MAT 3.67
+alpaca n=1 hedge g4 p1: 67.9 tok/s MAT 2.25
+alpaca n=1 hedge g4 p2: 67.9 tok/s MAT 2.25
+alpaca n=1 hedge g5 p0: 110.8 tok/s MAT 3.91
+alpaca n=1 hedge g5 p1: 141.0 tok/s MAT 5.12
+alpaca n=1 hedge g5 p2: 141.0 tok/s MAT 5.12
+alpaca n=1 hedge g6 p0: 108.4 tok/s MAT 4.00
+alpaca n=1 hedge g6 p1: 93.6 tok/s MAT 3.27
+alpaca n=1 hedge g6 p2: 93.6 tok/s MAT 3.27
+alpaca n=1 hedge g7 p0: 140.7 tok/s MAT 5.48
+alpaca n=1 hedge g7 p1: 138.8 tok/s MAT 5.25
+alpaca n=1 hedge g7 p2: 139.0 tok/s MAT 5.25
+alpaca n=1 hedge g8 p0: 163.1 tok/s MAT 6.69
+alpaca n=1 hedge g8 p1: 169.2 tok/s MAT 6.87
+alpaca n=1 hedge g8 p2: 169.2 tok/s MAT 6.87
+alpaca n=1 hedge g9 p0: 88.7 tok/s MAT 3.02
+alpaca n=1 hedge g9 p1: 89.4 tok/s MAT 3.05
+alpaca n=1 hedge g9 p2: 89.3 tok/s MAT 3.05
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 10}
+cnn_dailymail n=1 eagle3 g0 p0: 113.2 tok/s MAT 5.04
+cnn_dailymail n=1 eagle3 g0 p1: 113.1 tok/s MAT 5.04
+cnn_dailymail n=1 eagle3 g0 p2: 113.3 tok/s MAT 5.04
+cnn_dailymail n=1 eagle3 g1 p0: 108.2 tok/s MAT 4.83
+cnn_dailymail n=1 eagle3 g1 p1: 108.0 tok/s MAT 4.83
+cnn_dailymail n=1 eagle3 g1 p2: 108.0 tok/s MAT 4.83
+cnn_dailymail n=1 eagle3 g2 p0: 133.1 tok/s MAT 5.92
+cnn_dailymail n=1 eagle3 g2 p1: 133.0 tok/s MAT 5.92
+cnn_dailymail n=1 eagle3 g2 p2: 132.8 tok/s MAT 5.92
+cnn_dailymail n=1 eagle3 g3 p0: 112.0 tok/s MAT 5.04
+cnn_dailymail n=1 eagle3 g3 p1: 112.1 tok/s MAT 5.04
+cnn_dailymail n=1 eagle3 g3 p2: 112.2 tok/s MAT 5.04
+cnn_dailymail n=1 eagle3 g4 p0: 140.2 tok/s MAT 6.17
+cnn_dailymail n=1 eagle3 g4 p1: 140.2 tok/s MAT 6.17
+cnn_dailymail n=1 eagle3 g4 p2: 140.0 tok/s MAT 6.17
+cnn_dailymail n=1 eagle3 g5 p0: 126.2 tok/s MAT 5.60
+cnn_dailymail n=1 eagle3 g5 p1: 126.0 tok/s MAT 5.60
+cnn_dailymail n=1 eagle3 g5 p2: 126.2 tok/s MAT 5.60
+cnn_dailymail n=1 eagle3 g6 p0: 86.3 tok/s MAT 3.85
+cnn_dailymail n=1 eagle3 g6 p1: 86.3 tok/s MAT 3.85
+cnn_dailymail n=1 eagle3 g6 p2: 86.0 tok/s MAT 3.85
+cnn_dailymail n=1 eagle3 g7 p0: 163.5 tok/s MAT 7.26
+cnn_dailymail n=1 eagle3 g7 p1: 163.4 tok/s MAT 7.26
+cnn_dailymail n=1 eagle3 g7 p2: 163.4 tok/s MAT 7.26
+cnn_dailymail n=1 eagle3 g8 p0: 150.1 tok/s MAT 6.69
+cnn_dailymail n=1 eagle3 g8 p1: 150.2 tok/s MAT 6.69
+cnn_dailymail n=1 eagle3 g8 p2: 150.0 tok/s MAT 6.69
+cnn_dailymail n=1 eagle3 g9 p0: 115.1 tok/s MAT 5.15
+cnn_dailymail n=1 eagle3 g9 p1: 115.1 tok/s MAT 5.15
+cnn_dailymail n=1 eagle3 g9 p2: 115.0 tok/s MAT 5.15
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "echo_full", "budget_depth": 10}
+cnn_dailymail n=1 echo g0 p0: 112.1 tok/s MAT 5.04
+cnn_dailymail n=1 echo g0 p1: 112.1 tok/s MAT 5.04
+cnn_dailymail n=1 echo g0 p2: 112.0 tok/s MAT 5.04
+cnn_dailymail n=1 echo g1 p0: 106.9 tok/s MAT 4.83
+cnn_dailymail n=1 echo g1 p1: 106.9 tok/s MAT 4.83
+cnn_dailymail n=1 echo g1 p2: 107.0 tok/s MAT 4.83
+cnn_dailymail n=1 echo g2 p0: 131.8 tok/s MAT 5.92
+cnn_dailymail n=1 echo g2 p1: 131.7 tok/s MAT 5.92
+cnn_dailymail n=1 echo g2 p2: 131.9 tok/s MAT 5.92
+cnn_dailymail n=1 echo g3 p0: 111.1 tok/s MAT 5.04
+cnn_dailymail n=1 echo g3 p1: 111.2 tok/s MAT 5.04
+cnn_dailymail n=1 echo g3 p2: 111.0 tok/s MAT 5.04
+cnn_dailymail n=1 echo g4 p0: 138.8 tok/s MAT 6.17
+cnn_dailymail n=1 echo g4 p1: 138.8 tok/s MAT 6.17
+cnn_dailymail n=1 echo g4 p2: 138.7 tok/s MAT 6.17
+cnn_dailymail n=1 echo g5 p0: 125.1 tok/s MAT 5.60
+cnn_dailymail n=1 echo g5 p1: 125.1 tok/s MAT 5.60
+cnn_dailymail n=1 echo g5 p2: 125.0 tok/s MAT 5.60
+cnn_dailymail n=1 echo g6 p0: 85.5 tok/s MAT 3.85
+cnn_dailymail n=1 echo g6 p1: 85.5 tok/s MAT 3.85
+cnn_dailymail n=1 echo g6 p2: 85.3 tok/s MAT 3.85
+cnn_dailymail n=1 echo g7 p0: 161.7 tok/s MAT 7.26
+cnn_dailymail n=1 echo g7 p1: 161.7 tok/s MAT 7.26
+cnn_dailymail n=1 echo g7 p2: 161.8 tok/s MAT 7.26
+cnn_dailymail n=1 echo g8 p0: 149.1 tok/s MAT 6.69
+cnn_dailymail n=1 echo g8 p1: 149.1 tok/s MAT 6.69
+cnn_dailymail n=1 echo g8 p2: 149.0 tok/s MAT 6.69
+cnn_dailymail n=1 echo g9 p0: 113.9 tok/s MAT 5.15
+cnn_dailymail n=1 echo g9 p1: 114.0 tok/s MAT 5.15
+cnn_dailymail n=1 echo g9 p2: 114.1 tok/s MAT 5.15
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+cnn_dailymail n=1 hedge g0 p0: 118.8 tok/s MAT 4.47
+cnn_dailymail n=1 hedge g0 p1: 131.2 tok/s MAT 5.20
+cnn_dailymail n=1 hedge g0 p2: 131.2 tok/s MAT 5.20
+cnn_dailymail n=1 hedge g1 p0: 108.1 tok/s MAT 4.00
+cnn_dailymail n=1 hedge g1 p1: 120.2 tok/s MAT 4.47
+cnn_dailymail n=1 hedge g1 p2: 120.1 tok/s MAT 4.47
+cnn_dailymail n=1 hedge g2 p0: 125.7 tok/s MAT 4.74
+cnn_dailymail n=1 hedge g2 p1: 125.9 tok/s MAT 4.74
+cnn_dailymail n=1 hedge g2 p2: 126.0 tok/s MAT 4.74
+cnn_dailymail n=1 hedge g3 p0: 113.3 tok/s MAT 4.41
+cnn_dailymail n=1 hedge g3 p1: 113.4 tok/s MAT 4.41
+cnn_dailymail n=1 hedge g3 p2: 113.3 tok/s MAT 4.41
+cnn_dailymail n=1 hedge g4 p0: 145.4 tok/s MAT 5.75
+cnn_dailymail n=1 hedge g4 p1: 145.4 tok/s MAT 5.75
+cnn_dailymail n=1 hedge g4 p2: 145.3 tok/s MAT 5.75
+cnn_dailymail n=1 hedge g5 p0: 142.0 tok/s MAT 5.57
+cnn_dailymail n=1 hedge g5 p1: 126.2 tok/s MAT 4.85
+cnn_dailymail n=1 hedge g5 p2: 126.2 tok/s MAT 4.85
+cnn_dailymail n=1 hedge g6 p0: 107.9 tok/s MAT 3.92
+cnn_dailymail n=1 hedge g6 p1: 101.1 tok/s MAT 3.64
+cnn_dailymail n=1 hedge g6 p2: 101.1 tok/s MAT 3.64
+cnn_dailymail n=1 hedge g7 p0: 147.3 tok/s MAT 5.69
+cnn_dailymail n=1 hedge g7 p1: 147.4 tok/s MAT 5.69
+cnn_dailymail n=1 hedge g7 p2: 147.4 tok/s MAT 5.69
+cnn_dailymail n=1 hedge g8 p0: 155.4 tok/s MAT 6.21
+cnn_dailymail n=1 hedge g8 p1: 155.3 tok/s MAT 6.21
+cnn_dailymail n=1 hedge g8 p2: 155.1 tok/s MAT 6.21
+cnn_dailymail n=1 hedge g9 p0: 120.3 tok/s MAT 4.38
+cnn_dailymail n=1 hedge g9 p1: 113.5 tok/s MAT 4.28
+cnn_dailymail n=1 hedge g9 p2: 113.1 tok/s MAT 4.28
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 10}
+mtbench n=1 eagle3 g0 p0: 82.5 tok/s MAT 3.59
+mtbench n=1 eagle3 g0 p1: 82.5 tok/s MAT 3.59
+mtbench n=1 eagle3 g0 p2: 82.5 tok/s MAT 3.59
+mtbench n=1 eagle3 g1 p0: 166.6 tok/s MAT 7.37
+mtbench n=1 eagle3 g1 p1: 166.7 tok/s MAT 7.37
+mtbench n=1 eagle3 g1 p2: 166.7 tok/s MAT 7.37
+mtbench n=1 eagle3 g2 p0: 135.3 tok/s MAT 5.92
+mtbench n=1 eagle3 g2 p1: 135.3 tok/s MAT 5.92
+mtbench n=1 eagle3 g2 p2: 135.3 tok/s MAT 5.92
+mtbench n=1 eagle3 g3 p0: 96.2 tok/s MAT 4.20
+mtbench n=1 eagle3 g3 p1: 96.2 tok/s MAT 4.20
+mtbench n=1 eagle3 g3 p2: 96.3 tok/s MAT 4.20
+mtbench n=1 eagle3 g4 p0: 123.9 tok/s MAT 5.45
+mtbench n=1 eagle3 g4 p1: 124.1 tok/s MAT 5.45
+mtbench n=1 eagle3 g4 p2: 124.0 tok/s MAT 5.45
+mtbench n=1 eagle3 g5 p0: 137.9 tok/s MAT 6.13
+mtbench n=1 eagle3 g5 p1: 137.9 tok/s MAT 6.13
+mtbench n=1 eagle3 g5 p2: 137.9 tok/s MAT 6.13
+mtbench n=1 eagle3 g6 p0: 81.3 tok/s MAT 3.56
+mtbench n=1 eagle3 g6 p1: 81.3 tok/s MAT 3.56
+mtbench n=1 eagle3 g6 p2: 81.3 tok/s MAT 3.56
+mtbench n=1 eagle3 g7 p0: 89.6 tok/s MAT 3.94
+mtbench n=1 eagle3 g7 p1: 89.7 tok/s MAT 3.94
+mtbench n=1 eagle3 g7 p2: 89.7 tok/s MAT 3.94
+mtbench n=1 eagle3 g8 p0: 104.6 tok/s MAT 4.57
+mtbench n=1 eagle3 g8 p1: 104.6 tok/s MAT 4.57
+mtbench n=1 eagle3 g8 p2: 104.6 tok/s MAT 4.57
+mtbench n=1 eagle3 g9 p0: 160.6 tok/s MAT 7.06
+mtbench n=1 eagle3 g9 p1: 160.5 tok/s MAT 7.06
+mtbench n=1 eagle3 g9 p2: 161.0 tok/s MAT 7.06
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "echo_full", "budget_depth": 10}
+mtbench n=1 echo g0 p0: 81.8 tok/s MAT 3.59
+mtbench n=1 echo g0 p1: 81.7 tok/s MAT 3.59
+mtbench n=1 echo g0 p2: 81.8 tok/s MAT 3.59
+mtbench n=1 echo g1 p0: 165.2 tok/s MAT 7.37
+mtbench n=1 echo g1 p1: 165.1 tok/s MAT 7.37
+mtbench n=1 echo g1 p2: 165.0 tok/s MAT 7.37
+mtbench n=1 echo g2 p0: 134.1 tok/s MAT 5.92
+mtbench n=1 echo g2 p1: 134.0 tok/s MAT 5.92
+mtbench n=1 echo g2 p2: 134.2 tok/s MAT 5.92
+mtbench n=1 echo g3 p0: 95.3 tok/s MAT 4.20
+mtbench n=1 echo g3 p1: 95.3 tok/s MAT 4.20
+mtbench n=1 echo g3 p2: 95.2 tok/s MAT 4.20
+mtbench n=1 echo g4 p0: 122.5 tok/s MAT 5.45
+mtbench n=1 echo g4 p1: 122.6 tok/s MAT 5.45
+mtbench n=1 echo g4 p2: 122.6 tok/s MAT 5.45
+mtbench n=1 echo g5 p0: 136.4 tok/s MAT 6.13
+mtbench n=1 echo g5 p1: 136.4 tok/s MAT 6.13
+mtbench n=1 echo g5 p2: 136.4 tok/s MAT 6.13
+mtbench n=1 echo g6 p0: 80.4 tok/s MAT 3.56
+mtbench n=1 echo g6 p1: 80.5 tok/s MAT 3.56
+mtbench n=1 echo g6 p2: 80.5 tok/s MAT 3.56
+mtbench n=1 echo g7 p0: 88.7 tok/s MAT 3.94
+mtbench n=1 echo g7 p1: 88.7 tok/s MAT 3.94
+mtbench n=1 echo g7 p2: 88.8 tok/s MAT 3.94
+mtbench n=1 echo g8 p0: 103.5 tok/s MAT 4.57
+mtbench n=1 echo g8 p1: 103.6 tok/s MAT 4.57
+mtbench n=1 echo g8 p2: 103.6 tok/s MAT 4.57
+mtbench n=1 echo g9 p0: 159.6 tok/s MAT 7.06
+mtbench n=1 echo g9 p1: 159.5 tok/s MAT 7.06
+mtbench n=1 echo g9 p2: 159.5 tok/s MAT 7.06
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+mtbench n=1 hedge g0 p0: 89.4 tok/s MAT 3.05
+mtbench n=1 hedge g0 p1: 89.5 tok/s MAT 3.05
+mtbench n=1 hedge g0 p2: 89.5 tok/s MAT 3.05
+mtbench n=1 hedge g1 p0: 163.4 tok/s MAT 6.40
+mtbench n=1 hedge g1 p1: 163.2 tok/s MAT 6.40
+mtbench n=1 hedge g1 p2: 163.3 tok/s MAT 6.40
+mtbench n=1 hedge g2 p0: 131.6 tok/s MAT 4.95
+mtbench n=1 hedge g2 p1: 79.1 tok/s MAT 2.46
+mtbench n=1 hedge g2 p2: 131.6 tok/s MAT 4.95
+mtbench n=1 hedge g3 p0: 146.8 tok/s MAT 5.42
+mtbench n=1 hedge g3 p1: 115.8 tok/s MAT 4.06
+mtbench n=1 hedge g3 p2: 115.8 tok/s MAT 4.06
+mtbench n=1 hedge g4 p0: 93.5 tok/s MAT 3.46
+mtbench n=1 hedge g4 p1: 129.2 tok/s MAT 5.07
+mtbench n=1 hedge g4 p2: 93.6 tok/s MAT 3.46
+mtbench n=1 hedge g5 p0: 131.3 tok/s MAT 5.57
+mtbench n=1 hedge g5 p1: 131.4 tok/s MAT 5.57
+mtbench n=1 hedge g5 p2: 131.1 tok/s MAT 5.57
+mtbench n=1 hedge g6 p0: 75.1 tok/s MAT 2.40
+mtbench n=1 hedge g6 p1: 75.0 tok/s MAT 2.40
+mtbench n=1 hedge g6 p2: 74.9 tok/s MAT 2.40
+mtbench n=1 hedge g7 p0: 85.2 tok/s MAT 3.00
+mtbench n=1 hedge g7 p1: 90.5 tok/s MAT 3.22
+mtbench n=1 hedge g7 p2: 90.7 tok/s MAT 3.22
+mtbench n=1 hedge g8 p0: 106.0 tok/s MAT 3.92
+mtbench n=1 hedge g8 p1: 106.7 tok/s MAT 3.94
+mtbench n=1 hedge g8 p2: 106.7 tok/s MAT 3.94
+mtbench n=1 hedge g9 p0: 141.9 tok/s MAT 5.57
+mtbench n=1 hedge g9 p1: 152.9 tok/s MAT 6.06
+mtbench n=1 hedge g9 p2: 152.6 tok/s MAT 6.06
+SERVER: /root/Speculative_decode_Echo/.venv/bin/python -m sglang.launch_server --model-path Qwen/Qwen3-8B --speculative-algorithm EAGLE3 --speculative-draft-model-path Tengyunw/qwen3_8b_eagle3 --speculative-num-steps 6 --speculative-eagle-topk 8 --speculative-num-draft-tokens 48 --context-length 4096 --disable-cuda-graph --attention-backend triton --speculative-draft-attention-backend triton --dtype bfloat16 --port 30000 --host 127.0.0.1 --mem-fraction-static 0.85 --max-running-requests 320 --enable-metrics
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 6}
+humaneval n=1 eagle3 g0 p0: 107.0 tok/s MAT 4.13
+humaneval n=1 eagle3 g0 p1: 110.0 tok/s MAT 4.13
+humaneval n=1 eagle3 g0 p2: 110.1 tok/s MAT 4.13
+humaneval n=1 eagle3 g1 p0: 95.3 tok/s MAT 3.59
+humaneval n=1 eagle3 g1 p1: 95.2 tok/s MAT 3.59
+humaneval n=1 eagle3 g1 p2: 94.9 tok/s MAT 3.59
+humaneval n=1 eagle3 g2 p0: 112.1 tok/s MAT 4.15
+humaneval n=1 eagle3 g2 p1: 112.1 tok/s MAT 4.15
+humaneval n=1 eagle3 g2 p2: 112.2 tok/s MAT 4.15
+humaneval n=1 eagle3 g3 p0: 104.5 tok/s MAT 3.86
+humaneval n=1 eagle3 g3 p1: 104.4 tok/s MAT 3.86
+humaneval n=1 eagle3 g3 p2: 104.5 tok/s MAT 3.86
+humaneval n=1 eagle3 g4 p0: 99.6 tok/s MAT 3.68
+humaneval n=1 eagle3 g4 p1: 99.5 tok/s MAT 3.68
+humaneval n=1 eagle3 g4 p2: 99.5 tok/s MAT 3.68
+humaneval n=1 eagle3 g5 p0: 96.6 tok/s MAT 3.57
+humaneval n=1 eagle3 g5 p1: 96.5 tok/s MAT 3.57
+humaneval n=1 eagle3 g5 p2: 96.6 tok/s MAT 3.57
+humaneval n=1 eagle3 g6 p0: 110.4 tok/s MAT 4.13
+humaneval n=1 eagle3 g6 p1: 110.5 tok/s MAT 4.13
+humaneval n=1 eagle3 g6 p2: 110.4 tok/s MAT 4.13
+humaneval n=1 eagle3 g7 p0: 140.6 tok/s MAT 5.20
+humaneval n=1 eagle3 g7 p1: 140.4 tok/s MAT 5.20
+humaneval n=1 eagle3 g7 p2: 140.5 tok/s MAT 5.20
+humaneval n=1 eagle3 g8 p0: 149.4 tok/s MAT 5.57
+humaneval n=1 eagle3 g8 p1: 149.4 tok/s MAT 5.57
+humaneval n=1 eagle3 g8 p2: 149.4 tok/s MAT 5.57
+humaneval n=1 eagle3 g9 p0: 102.0 tok/s MAT 3.78
+humaneval n=1 eagle3 g9 p1: 102.0 tok/s MAT 3.78
+humaneval n=1 eagle3 g9 p2: 102.0 tok/s MAT 3.78
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "echo_full", "budget_depth": 6}
+humaneval n=1 echo g0 p0: 109.6 tok/s MAT 4.13
+humaneval n=1 echo g0 p1: 109.6 tok/s MAT 4.13
+humaneval n=1 echo g0 p2: 109.6 tok/s MAT 4.13
+humaneval n=1 echo g1 p0: 94.9 tok/s MAT 3.59
+humaneval n=1 echo g1 p1: 95.0 tok/s MAT 3.59
+humaneval n=1 echo g1 p2: 95.0 tok/s MAT 3.59
+humaneval n=1 echo g2 p0: 111.4 tok/s MAT 4.15
+humaneval n=1 echo g2 p1: 111.4 tok/s MAT 4.15
+humaneval n=1 echo g2 p2: 111.5 tok/s MAT 4.15
+humaneval n=1 echo g3 p0: 103.9 tok/s MAT 3.86
+humaneval n=1 echo g3 p1: 103.8 tok/s MAT 3.86
+humaneval n=1 echo g3 p2: 103.7 tok/s MAT 3.86
+humaneval n=1 echo g4 p0: 98.8 tok/s MAT 3.68
+humaneval n=1 echo g4 p1: 98.7 tok/s MAT 3.68
+humaneval n=1 echo g4 p2: 98.8 tok/s MAT 3.68
+humaneval n=1 echo g5 p0: 96.1 tok/s MAT 3.57
+humaneval n=1 echo g5 p1: 96.1 tok/s MAT 3.57
+humaneval n=1 echo g5 p2: 95.9 tok/s MAT 3.57
+humaneval n=1 echo g6 p0: 109.7 tok/s MAT 4.13
+humaneval n=1 echo g6 p1: 109.7 tok/s MAT 4.13
+humaneval n=1 echo g6 p2: 109.8 tok/s MAT 4.13
+humaneval n=1 echo g7 p0: 139.7 tok/s MAT 5.20
+humaneval n=1 echo g7 p1: 139.7 tok/s MAT 5.20
+humaneval n=1 echo g7 p2: 139.8 tok/s MAT 5.20
+humaneval n=1 echo g8 p0: 148.5 tok/s MAT 5.57
+humaneval n=1 echo g8 p1: 148.5 tok/s MAT 5.57
+humaneval n=1 echo g8 p2: 148.4 tok/s MAT 5.57
+humaneval n=1 echo g9 p0: 101.5 tok/s MAT 3.78
+humaneval n=1 echo g9 p1: 101.5 tok/s MAT 3.78
+humaneval n=1 echo g9 p2: 101.4 tok/s MAT 3.78
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 6, "entropy_gate_h_cutoff": 1.2, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true}
+humaneval n=1 hedge g0 p0: 101.0 tok/s MAT 3.49
+humaneval n=1 hedge g0 p1: 104.3 tok/s MAT 3.63
+humaneval n=1 hedge g0 p2: 100.8 tok/s MAT 3.49
+humaneval n=1 hedge g1 p0: 94.5 tok/s MAT 3.24
+humaneval n=1 hedge g1 p1: 93.9 tok/s MAT 3.20
+humaneval n=1 hedge g1 p2: 94.0 tok/s MAT 3.20
+humaneval n=1 hedge g2 p0: 106.7 tok/s MAT 3.64
+humaneval n=1 hedge g2 p1: 106.6 tok/s MAT 3.64
+humaneval n=1 hedge g2 p2: 106.5 tok/s MAT 3.64
+humaneval n=1 hedge g3 p0: 99.4 tok/s MAT 3.35
+humaneval n=1 hedge g3 p1: 137.4 tok/s MAT 4.85
+humaneval n=1 hedge g3 p2: 137.3 tok/s MAT 4.85
+humaneval n=1 hedge g4 p0: 97.0 tok/s MAT 3.28
+humaneval n=1 hedge g4 p1: 96.9 tok/s MAT 3.28
+humaneval n=1 hedge g4 p2: 96.9 tok/s MAT 3.28
+humaneval n=1 hedge g5 p0: 93.0 tok/s MAT 3.08
+humaneval n=1 hedge g5 p1: 91.9 tok/s MAT 3.04
+humaneval n=1 hedge g5 p2: 93.0 tok/s MAT 3.08
+humaneval n=1 hedge g6 p0: 105.1 tok/s MAT 3.62
+humaneval n=1 hedge g6 p1: 105.1 tok/s MAT 3.62
+humaneval n=1 hedge g6 p2: 105.1 tok/s MAT 3.62
+humaneval n=1 hedge g7 p0: 135.8 tok/s MAT 4.74
+humaneval n=1 hedge g7 p1: 135.7 tok/s MAT 4.74
+humaneval n=1 hedge g7 p2: 135.7 tok/s MAT 4.74
+humaneval n=1 hedge g8 p0: 145.0 tok/s MAT 5.45
+humaneval n=1 hedge g8 p1: 145.1 tok/s MAT 5.45
+humaneval n=1 hedge g8 p2: 145.0 tok/s MAT 5.45
+humaneval n=1 hedge g9 p0: 97.3 tok/s MAT 3.39
+humaneval n=1 hedge g9 p1: 97.3 tok/s MAT 3.39
+humaneval n=1 hedge g9 p2: 97.4 tok/s MAT 3.39
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 6}
+gsm8k n=1 eagle3 g0 p0: 107.6 tok/s MAT 3.97
+gsm8k n=1 eagle3 g0 p1: 107.6 tok/s MAT 3.97
+gsm8k n=1 eagle3 g0 p2: 107.7 tok/s MAT 3.97
+gsm8k n=1 eagle3 g1 p0: 97.3 tok/s MAT 3.59
+gsm8k n=1 eagle3 g1 p1: 97.3 tok/s MAT 3.59
+gsm8k n=1 eagle3 g1 p2: 97.3 tok/s MAT 3.59
+gsm8k n=1 eagle3 g2 p0: 92.4 tok/s MAT 3.42
+gsm8k n=1 eagle3 g2 p1: 92.5 tok/s MAT 3.42
+gsm8k n=1 eagle3 g2 p2: 92.5 tok/s MAT 3.42
+gsm8k n=1 eagle3 g3 p0: 127.1 tok/s MAT 4.72
+gsm8k n=1 eagle3 g3 p1: 127.1 tok/s MAT 4.72
+gsm8k n=1 eagle3 g3 p2: 127.0 tok/s MAT 4.72
+gsm8k n=1 eagle3 g4 p0: 112.5 tok/s MAT 4.16
+gsm8k n=1 eagle3 g4 p1: 112.5 tok/s MAT 4.16
+gsm8k n=1 eagle3 g4 p2: 112.5 tok/s MAT 4.16
+gsm8k n=1 eagle3 g5 p0: 96.4 tok/s MAT 3.57
+gsm8k n=1 eagle3 g5 p1: 96.5 tok/s MAT 3.57
+gsm8k n=1 eagle3 g5 p2: 96.6 tok/s MAT 3.57
+gsm8k n=1 eagle3 g6 p0: 110.0 tok/s MAT 4.08
+gsm8k n=1 eagle3 g6 p1: 110.0 tok/s MAT 4.08
+gsm8k n=1 eagle3 g6 p2: 110.0 tok/s MAT 4.08
+gsm8k n=1 eagle3 g7 p0: 104.9 tok/s MAT 3.88
+gsm8k n=1 eagle3 g7 p1: 105.0 tok/s MAT 3.88
+gsm8k n=1 eagle3 g7 p2: 105.0 tok/s MAT 3.88
+gsm8k n=1 eagle3 g8 p0: 109.3 tok/s MAT 4.05
+gsm8k n=1 eagle3 g8 p1: 109.3 tok/s MAT 4.05
+gsm8k n=1 eagle3 g8 p2: 109.4 tok/s MAT 4.05
+gsm8k n=1 eagle3 g9 p0: 112.9 tok/s MAT 4.16
+gsm8k n=1 eagle3 g9 p1: 109.2 tok/s MAT 4.16
+gsm8k n=1 eagle3 g9 p2: 113.0 tok/s MAT 4.16
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "echo_full", "budget_depth": 6}
+gsm8k n=1 echo g0 p0: 107.0 tok/s MAT 3.97
+gsm8k n=1 echo g0 p1: 107.0 tok/s MAT 3.97
+gsm8k n=1 echo g0 p2: 107.0 tok/s MAT 3.97
+gsm8k n=1 echo g1 p0: 96.8 tok/s MAT 3.59
+gsm8k n=1 echo g1 p1: 96.8 tok/s MAT 3.59
+gsm8k n=1 echo g1 p2: 96.8 tok/s MAT 3.59
+gsm8k n=1 echo g2 p0: 92.0 tok/s MAT 3.42
+gsm8k n=1 echo g2 p1: 92.0 tok/s MAT 3.42
+gsm8k n=1 echo g2 p2: 92.0 tok/s MAT 3.42
+gsm8k n=1 echo g3 p0: 126.6 tok/s MAT 4.72
+gsm8k n=1 echo g3 p1: 126.7 tok/s MAT 4.72
+gsm8k n=1 echo g3 p2: 126.7 tok/s MAT 4.72
+gsm8k n=1 echo g4 p0: 111.9 tok/s MAT 4.16
+gsm8k n=1 echo g4 p1: 111.8 tok/s MAT 4.16
+gsm8k n=1 echo g4 p2: 111.9 tok/s MAT 4.16
+gsm8k n=1 echo g5 p0: 96.0 tok/s MAT 3.57
+gsm8k n=1 echo g5 p1: 96.0 tok/s MAT 3.57
+gsm8k n=1 echo g5 p2: 95.9 tok/s MAT 3.57
+gsm8k n=1 echo g6 p0: 109.2 tok/s MAT 4.08
+gsm8k n=1 echo g6 p1: 109.2 tok/s MAT 4.08
+gsm8k n=1 echo g6 p2: 109.3 tok/s MAT 4.08
+gsm8k n=1 echo g7 p0: 104.2 tok/s MAT 3.88
+gsm8k n=1 echo g7 p1: 104.3 tok/s MAT 3.88
+gsm8k n=1 echo g7 p2: 104.3 tok/s MAT 3.88
+gsm8k n=1 echo g8 p0: 108.7 tok/s MAT 4.05
+gsm8k n=1 echo g8 p1: 108.6 tok/s MAT 4.05
+gsm8k n=1 echo g8 p2: 108.7 tok/s MAT 4.05
+gsm8k n=1 echo g9 p0: 112.4 tok/s MAT 4.16
+gsm8k n=1 echo g9 p1: 112.3 tok/s MAT 4.16
+gsm8k n=1 echo g9 p2: 112.4 tok/s MAT 4.16
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 6, "entropy_gate_h_cutoff": 1.2, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true}
+gsm8k n=1 hedge g0 p0: 95.8 tok/s MAT 3.22
+gsm8k n=1 hedge g0 p1: 112.6 tok/s MAT 3.91
+gsm8k n=1 hedge g0 p2: 112.7 tok/s MAT 3.91
+gsm8k n=1 hedge g1 p0: 94.1 tok/s MAT 3.21
+gsm8k n=1 hedge g1 p1: 94.0 tok/s MAT 3.21
+gsm8k n=1 hedge g1 p2: 94.0 tok/s MAT 3.21
+gsm8k n=1 hedge g2 p0: 112.0 tok/s MAT 3.91
+gsm8k n=1 hedge g2 p1: 112.1 tok/s MAT 3.91
+gsm8k n=1 hedge g2 p2: 112.1 tok/s MAT 3.91
+gsm8k n=1 hedge g3 p0: 121.1 tok/s MAT 4.30
+gsm8k n=1 hedge g3 p1: 121.1 tok/s MAT 4.30
+gsm8k n=1 hedge g3 p2: 121.3 tok/s MAT 4.30
+gsm8k n=1 hedge g4 p0: 110.4 tok/s MAT 3.88
+gsm8k n=1 hedge g4 p1: 110.3 tok/s MAT 3.88
+gsm8k n=1 hedge g4 p2: 110.4 tok/s MAT 3.88
+gsm8k n=1 hedge g5 p0: 98.0 tok/s MAT 3.40
+gsm8k n=1 hedge g5 p1: 97.9 tok/s MAT 3.40
+gsm8k n=1 hedge g5 p2: 97.9 tok/s MAT 3.40
+gsm8k n=1 hedge g6 p0: 106.2 tok/s MAT 3.68
+gsm8k n=1 hedge g6 p1: 107.6 tok/s MAT 3.74
+gsm8k n=1 hedge g6 p2: 106.1 tok/s MAT 3.68
+gsm8k n=1 hedge g7 p0: 97.8 tok/s MAT 3.40
+gsm8k n=1 hedge g7 p1: 97.9 tok/s MAT 3.40
+gsm8k n=1 hedge g7 p2: 97.9 tok/s MAT 3.40
+gsm8k n=1 hedge g8 p0: 107.1 tok/s MAT 3.72
+gsm8k n=1 hedge g8 p1: 106.3 tok/s MAT 3.66
+gsm8k n=1 hedge g8 p2: 106.2 tok/s MAT 3.66
+gsm8k n=1 hedge g9 p0: 94.8 tok/s MAT 3.13
+gsm8k n=1 hedge g9 p1: 94.8 tok/s MAT 3.13
+gsm8k n=1 hedge g9 p2: 94.8 tok/s MAT 3.13
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 6}
+alpaca n=1 eagle3 g0 p0: 140.4 tok/s MAT 5.17
+alpaca n=1 eagle3 g0 p1: 140.4 tok/s MAT 5.17
+alpaca n=1 eagle3 g0 p2: 140.5 tok/s MAT 5.17
+alpaca n=1 eagle3 g1 p0: 152.5 tok/s MAT 5.63
+alpaca n=1 eagle3 g1 p1: 152.4 tok/s MAT 5.63
+alpaca n=1 eagle3 g1 p2: 152.5 tok/s MAT 5.63
+alpaca n=1 eagle3 g2 p0: 103.9 tok/s MAT 3.82
+alpaca n=1 eagle3 g2 p1: 103.9 tok/s MAT 3.82
+alpaca n=1 eagle3 g2 p2: 103.8 tok/s MAT 3.82
+alpaca n=1 eagle3 g3 p0: 139.1 tok/s MAT 5.12
+alpaca n=1 eagle3 g3 p1: 139.1 tok/s MAT 5.12
+alpaca n=1 eagle3 g3 p2: 139.1 tok/s MAT 5.12
+alpaca n=1 eagle3 g4 p0: 107.8 tok/s MAT 3.97
+alpaca n=1 eagle3 g4 p1: 107.8 tok/s MAT 3.97
+alpaca n=1 eagle3 g4 p2: 107.8 tok/s MAT 3.97
+alpaca n=1 eagle3 g5 p0: 99.0 tok/s MAT 3.64
+alpaca n=1 eagle3 g5 p1: 99.0 tok/s MAT 3.64
+alpaca n=1 eagle3 g5 p2: 99.0 tok/s MAT 3.64
+alpaca n=1 eagle3 g6 p0: 138.3 tok/s MAT 5.09
+alpaca n=1 eagle3 g6 p1: 138.3 tok/s MAT 5.09
+alpaca n=1 eagle3 g6 p2: 138.1 tok/s MAT 5.09
+alpaca n=1 eagle3 g7 p0: 162.1 tok/s MAT 5.99
+alpaca n=1 eagle3 g7 p1: 162.2 tok/s MAT 5.99
+alpaca n=1 eagle3 g7 p2: 162.2 tok/s MAT 5.99
+alpaca n=1 eagle3 g8 p0: 150.7 tok/s MAT 5.57
+alpaca n=1 eagle3 g8 p1: 150.8 tok/s MAT 5.57
+alpaca n=1 eagle3 g8 p2: 150.7 tok/s MAT 5.57
+alpaca n=1 eagle3 g9 p0: 87.6 tok/s MAT 3.23
+alpaca n=1 eagle3 g9 p1: 87.6 tok/s MAT 3.23
+alpaca n=1 eagle3 g9 p2: 87.7 tok/s MAT 3.23
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "echo_full", "budget_depth": 6}
+alpaca n=1 echo g0 p0: 139.7 tok/s MAT 5.17
+alpaca n=1 echo g0 p1: 139.7 tok/s MAT 5.17
+alpaca n=1 echo g0 p2: 139.7 tok/s MAT 5.17
+alpaca n=1 echo g1 p0: 151.7 tok/s MAT 5.63
+alpaca n=1 echo g1 p1: 151.7 tok/s MAT 5.63
+alpaca n=1 echo g1 p2: 151.8 tok/s MAT 5.63
+alpaca n=1 echo g2 p0: 103.3 tok/s MAT 3.82
+alpaca n=1 echo g2 p1: 103.2 tok/s MAT 3.82
+alpaca n=1 echo g2 p2: 103.2 tok/s MAT 3.82
+alpaca n=1 echo g3 p0: 138.3 tok/s MAT 5.12
+alpaca n=1 echo g3 p1: 138.2 tok/s MAT 5.12
+alpaca n=1 echo g3 p2: 138.3 tok/s MAT 5.12
+alpaca n=1 echo g4 p0: 107.2 tok/s MAT 3.97
+alpaca n=1 echo g4 p1: 107.1 tok/s MAT 3.97
+alpaca n=1 echo g4 p2: 107.2 tok/s MAT 3.97
+alpaca n=1 echo g5 p0: 98.4 tok/s MAT 3.64
+alpaca n=1 echo g5 p1: 98.4 tok/s MAT 3.64
+alpaca n=1 echo g5 p2: 98.5 tok/s MAT 3.64
+alpaca n=1 echo g6 p0: 137.6 tok/s MAT 5.09
+alpaca n=1 echo g6 p1: 137.6 tok/s MAT 5.09
+alpaca n=1 echo g6 p2: 137.5 tok/s MAT 5.09
+alpaca n=1 echo g7 p0: 161.2 tok/s MAT 5.99
+alpaca n=1 echo g7 p1: 161.2 tok/s MAT 5.99
+alpaca n=1 echo g7 p2: 161.3 tok/s MAT 5.99
+alpaca n=1 echo g8 p0: 150.0 tok/s MAT 5.57
+alpaca n=1 echo g8 p1: 150.0 tok/s MAT 5.57
+alpaca n=1 echo g8 p2: 150.0 tok/s MAT 5.57
+alpaca n=1 echo g9 p0: 87.2 tok/s MAT 3.23
+alpaca n=1 echo g9 p1: 87.2 tok/s MAT 3.23
+alpaca n=1 echo g9 p2: 87.2 tok/s MAT 3.23
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 6, "entropy_gate_h_cutoff": 1.2, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true}
+alpaca n=1 hedge g0 p0: 149.3 tok/s MAT 5.31
+alpaca n=1 hedge g0 p1: 149.4 tok/s MAT 5.31
+alpaca n=1 hedge g0 p2: 149.4 tok/s MAT 5.31
+alpaca n=1 hedge g1 p0: 127.1 tok/s MAT 4.38
+alpaca n=1 hedge g1 p1: 127.1 tok/s MAT 4.38
+alpaca n=1 hedge g1 p2: 127.0 tok/s MAT 4.38
+alpaca n=1 hedge g2 p0: 89.0 tok/s MAT 2.93
+alpaca n=1 hedge g2 p1: 89.0 tok/s MAT 2.91
+alpaca n=1 hedge g2 p2: 90.2 tok/s MAT 2.99
+alpaca n=1 hedge g3 p0: 157.0 tok/s MAT 5.60
+alpaca n=1 hedge g3 p1: 138.6 tok/s MAT 4.88
+alpaca n=1 hedge g3 p2: 138.4 tok/s MAT 4.88
+alpaca n=1 hedge g4 p0: 102.8 tok/s MAT 3.48
+alpaca n=1 hedge g4 p1: 102.9 tok/s MAT 3.48
+alpaca n=1 hedge g4 p2: 103.0 tok/s MAT 3.48
+alpaca n=1 hedge g5 p0: 102.8 tok/s MAT 3.46
+alpaca n=1 hedge g5 p1: 102.8 tok/s MAT 3.46
+alpaca n=1 hedge g5 p2: 102.8 tok/s MAT 3.46
+alpaca n=1 hedge g6 p0: 135.8 tok/s MAT 4.70
+alpaca n=1 hedge g6 p1: 135.8 tok/s MAT 4.70
+alpaca n=1 hedge g6 p2: 135.8 tok/s MAT 4.70
+alpaca n=1 hedge g7 p0: 158.2 tok/s MAT 5.75
+alpaca n=1 hedge g7 p1: 158.0 tok/s MAT 5.75
+alpaca n=1 hedge g7 p2: 158.1 tok/s MAT 5.75
+alpaca n=1 hedge g8 p0: 97.8 tok/s MAT 3.26
+alpaca n=1 hedge g8 p1: 97.7 tok/s MAT 3.26
+alpaca n=1 hedge g8 p2: 97.8 tok/s MAT 3.26
+alpaca n=1 hedge g9 p0: 87.5 tok/s MAT 2.86
+alpaca n=1 hedge g9 p1: 87.6 tok/s MAT 2.86
+alpaca n=1 hedge g9 p2: 87.6 tok/s MAT 2.86
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 6}
+cnn_dailymail n=1 eagle3 g0 p0: 140.7 tok/s MAT 5.33
+cnn_dailymail n=1 eagle3 g0 p1: 140.7 tok/s MAT 5.33
+cnn_dailymail n=1 eagle3 g0 p2: 140.8 tok/s MAT 5.33
+cnn_dailymail n=1 eagle3 g1 p0: 107.8 tok/s MAT 4.10
+cnn_dailymail n=1 eagle3 g1 p1: 107.8 tok/s MAT 4.10
+cnn_dailymail n=1 eagle3 g1 p2: 107.8 tok/s MAT 4.10
+cnn_dailymail n=1 eagle3 g2 p0: 114.0 tok/s MAT 4.28
+cnn_dailymail n=1 eagle3 g2 p1: 113.9 tok/s MAT 4.28
+cnn_dailymail n=1 eagle3 g2 p2: 113.9 tok/s MAT 4.28
+cnn_dailymail n=1 eagle3 g3 p0: 99.7 tok/s MAT 3.81
+cnn_dailymail n=1 eagle3 g3 p1: 99.7 tok/s MAT 3.81
+cnn_dailymail n=1 eagle3 g3 p2: 99.8 tok/s MAT 3.81
+cnn_dailymail n=1 eagle3 g4 p0: 128.7 tok/s MAT 4.79
+cnn_dailymail n=1 eagle3 g4 p1: 128.8 tok/s MAT 4.79
+cnn_dailymail n=1 eagle3 g4 p2: 128.7 tok/s MAT 4.79
+cnn_dailymail n=1 eagle3 g5 p0: 140.0 tok/s MAT 5.25
+cnn_dailymail n=1 eagle3 g5 p1: 140.0 tok/s MAT 5.25
+cnn_dailymail n=1 eagle3 g5 p2: 139.9 tok/s MAT 5.25
+cnn_dailymail n=1 eagle3 g6 p0: 105.6 tok/s MAT 4.02
+cnn_dailymail n=1 eagle3 g6 p1: 105.7 tok/s MAT 4.02
+cnn_dailymail n=1 eagle3 g6 p2: 105.7 tok/s MAT 4.02
+cnn_dailymail n=1 eagle3 g7 p0: 112.1 tok/s MAT 4.21
+cnn_dailymail n=1 eagle3 g7 p1: 112.0 tok/s MAT 4.21
+cnn_dailymail n=1 eagle3 g7 p2: 112.1 tok/s MAT 4.21
+cnn_dailymail n=1 eagle3 g8 p0: 102.6 tok/s MAT 3.86
+cnn_dailymail n=1 eagle3 g8 p1: 102.6 tok/s MAT 3.86
+cnn_dailymail n=1 eagle3 g8 p2: 102.6 tok/s MAT 3.86
+cnn_dailymail n=1 eagle3 g9 p0: 98.8 tok/s MAT 3.75
+cnn_dailymail n=1 eagle3 g9 p1: 98.8 tok/s MAT 3.75
+cnn_dailymail n=1 eagle3 g9 p2: 98.8 tok/s MAT 3.75
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "echo_full", "budget_depth": 6}
+cnn_dailymail n=1 echo g0 p0: 139.9 tok/s MAT 5.33
+cnn_dailymail n=1 echo g0 p1: 139.9 tok/s MAT 5.33
+cnn_dailymail n=1 echo g0 p2: 139.9 tok/s MAT 5.33
+cnn_dailymail n=1 echo g1 p0: 107.2 tok/s MAT 4.10
+cnn_dailymail n=1 echo g1 p1: 107.2 tok/s MAT 4.10
+cnn_dailymail n=1 echo g1 p2: 107.1 tok/s MAT 4.10
+cnn_dailymail n=1 echo g2 p0: 113.3 tok/s MAT 4.28
+cnn_dailymail n=1 echo g2 p1: 113.3 tok/s MAT 4.28
+cnn_dailymail n=1 echo g2 p2: 113.2 tok/s MAT 4.28
+cnn_dailymail n=1 echo g3 p0: 99.4 tok/s MAT 3.81
+cnn_dailymail n=1 echo g3 p1: 99.2 tok/s MAT 3.81
+cnn_dailymail n=1 echo g3 p2: 99.3 tok/s MAT 3.81
+cnn_dailymail n=1 echo g4 p0: 127.8 tok/s MAT 4.79
+cnn_dailymail n=1 echo g4 p1: 127.5 tok/s MAT 4.79
+cnn_dailymail n=1 echo g4 p2: 127.5 tok/s MAT 4.79
+cnn_dailymail n=1 echo g5 p0: 138.6 tok/s MAT 5.25
+cnn_dailymail n=1 echo g5 p1: 139.1 tok/s MAT 5.25
+cnn_dailymail n=1 echo g5 p2: 139.0 tok/s MAT 5.25
+cnn_dailymail n=1 echo g6 p0: 105.1 tok/s MAT 4.02
+cnn_dailymail n=1 echo g6 p1: 105.0 tok/s MAT 4.02
+cnn_dailymail n=1 echo g6 p2: 105.0 tok/s MAT 4.02
+cnn_dailymail n=1 echo g7 p0: 111.4 tok/s MAT 4.21
+cnn_dailymail n=1 echo g7 p1: 111.4 tok/s MAT 4.21
+cnn_dailymail n=1 echo g7 p2: 111.5 tok/s MAT 4.21
+cnn_dailymail n=1 echo g8 p0: 102.0 tok/s MAT 3.86
+cnn_dailymail n=1 echo g8 p1: 101.7 tok/s MAT 3.86
+cnn_dailymail n=1 echo g8 p2: 102.0 tok/s MAT 3.86
+cnn_dailymail n=1 echo g9 p0: 98.3 tok/s MAT 3.75
+cnn_dailymail n=1 echo g9 p1: 98.3 tok/s MAT 3.75
+cnn_dailymail n=1 echo g9 p2: 98.3 tok/s MAT 3.75
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 6, "entropy_gate_h_cutoff": 1.2, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true}
+cnn_dailymail n=1 hedge g0 p0: 138.6 tok/s MAT 5.09
+cnn_dailymail n=1 hedge g0 p1: 138.8 tok/s MAT 5.09
+cnn_dailymail n=1 hedge g0 p2: 138.8 tok/s MAT 5.09
+cnn_dailymail n=1 hedge g1 p0: 98.7 tok/s MAT 3.44
+cnn_dailymail n=1 hedge g1 p1: 102.7 tok/s MAT 3.63
+cnn_dailymail n=1 hedge g1 p2: 102.8 tok/s MAT 3.63
+cnn_dailymail n=1 hedge g2 p0: 123.0 tok/s MAT 4.43
+cnn_dailymail n=1 hedge g2 p1: 123.0 tok/s MAT 4.43
+cnn_dailymail n=1 hedge g2 p2: 123.2 tok/s MAT 4.43
+cnn_dailymail n=1 hedge g3 p0: 92.1 tok/s MAT 3.17
+cnn_dailymail n=1 hedge g3 p1: 96.0 tok/s MAT 3.36
+cnn_dailymail n=1 hedge g3 p2: 96.0 tok/s MAT 3.36
+cnn_dailymail n=1 hedge g4 p0: 125.3 tok/s MAT 4.41
+cnn_dailymail n=1 hedge g4 p1: 125.4 tok/s MAT 4.41
+cnn_dailymail n=1 hedge g4 p2: 125.3 tok/s MAT 4.41
+cnn_dailymail n=1 hedge g5 p0: 133.6 tok/s MAT 4.76
+cnn_dailymail n=1 hedge g5 p1: 133.6 tok/s MAT 4.76
+cnn_dailymail n=1 hedge g5 p2: 133.7 tok/s MAT 4.76
+cnn_dailymail n=1 hedge g6 p0: 124.2 tok/s MAT 4.51
+cnn_dailymail n=1 hedge g6 p1: 123.0 tok/s MAT 4.51
+cnn_dailymail n=1 hedge g6 p2: 123.0 tok/s MAT 4.51
+cnn_dailymail n=1 hedge g7 p0: 107.2 tok/s MAT 3.71
+cnn_dailymail n=1 hedge g7 p1: 107.3 tok/s MAT 3.71
+cnn_dailymail n=1 hedge g7 p2: 107.4 tok/s MAT 3.71
+cnn_dailymail n=1 hedge g8 p0: 107.8 tok/s MAT 3.79
+cnn_dailymail n=1 hedge g8 p1: 107.8 tok/s MAT 3.79
+cnn_dailymail n=1 hedge g8 p2: 107.7 tok/s MAT 3.79
+cnn_dailymail n=1 hedge g9 p0: 111.7 tok/s MAT 4.00
+cnn_dailymail n=1 hedge g9 p1: 111.9 tok/s MAT 4.00
+cnn_dailymail n=1 hedge g9 p2: 111.8 tok/s MAT 4.00
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 6}
+mtbench n=1 eagle3 g0 p0: 81.2 tok/s MAT 2.99
+mtbench n=1 eagle3 g0 p1: 81.2 tok/s MAT 2.99
+mtbench n=1 eagle3 g0 p2: 81.3 tok/s MAT 2.99
+mtbench n=1 eagle3 g1 p0: 116.9 tok/s MAT 4.36
+mtbench n=1 eagle3 g1 p1: 116.9 tok/s MAT 4.36
+mtbench n=1 eagle3 g1 p2: 116.9 tok/s MAT 4.36
+mtbench n=1 eagle3 g2 p0: 120.6 tok/s MAT 4.45
+mtbench n=1 eagle3 g2 p1: 120.5 tok/s MAT 4.45
+mtbench n=1 eagle3 g2 p2: 120.6 tok/s MAT 4.45
+mtbench n=1 eagle3 g3 p0: 89.3 tok/s MAT 3.30
+mtbench n=1 eagle3 g3 p1: 89.3 tok/s MAT 3.30
+mtbench n=1 eagle3 g3 p2: 89.2 tok/s MAT 3.30
+mtbench n=1 eagle3 g4 p0: 92.3 tok/s MAT 3.44
+mtbench n=1 eagle3 g4 p1: 92.4 tok/s MAT 3.44
+mtbench n=1 eagle3 g4 p2: 92.2 tok/s MAT 3.44
+mtbench n=1 eagle3 g5 p0: 87.1 tok/s MAT 3.27
+mtbench n=1 eagle3 g5 p1: 87.2 tok/s MAT 3.27
+mtbench n=1 eagle3 g5 p2: 87.0 tok/s MAT 3.27
+mtbench n=1 eagle3 g6 p0: 89.1 tok/s MAT 3.30
+mtbench n=1 eagle3 g6 p1: 89.1 tok/s MAT 3.30
+mtbench n=1 eagle3 g6 p2: 89.3 tok/s MAT 3.30
+mtbench n=1 eagle3 g7 p0: 146.0 tok/s MAT 5.45
+mtbench n=1 eagle3 g7 p1: 146.0 tok/s MAT 5.45
+mtbench n=1 eagle3 g7 p2: 146.2 tok/s MAT 5.45
+mtbench n=1 eagle3 g8 p0: 139.6 tok/s MAT 5.15
+mtbench n=1 eagle3 g8 p1: 139.5 tok/s MAT 5.15
+mtbench n=1 eagle3 g8 p2: 139.4 tok/s MAT 5.15
+mtbench n=1 eagle3 g9 p0: 100.2 tok/s MAT 3.70
+mtbench n=1 eagle3 g9 p1: 100.3 tok/s MAT 3.70
+mtbench n=1 eagle3 g9 p2: 100.3 tok/s MAT 3.70
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "echo_full", "budget_depth": 6}
+mtbench n=1 echo g0 p0: 80.9 tok/s MAT 2.99
+mtbench n=1 echo g0 p1: 80.9 tok/s MAT 2.99
+mtbench n=1 echo g0 p2: 80.9 tok/s MAT 2.99
+mtbench n=1 echo g1 p0: 116.1 tok/s MAT 4.36
+mtbench n=1 echo g1 p1: 116.2 tok/s MAT 4.36
+mtbench n=1 echo g1 p2: 115.9 tok/s MAT 4.36
+mtbench n=1 echo g2 p0: 119.9 tok/s MAT 4.45
+mtbench n=1 echo g2 p1: 120.0 tok/s MAT 4.45
+mtbench n=1 echo g2 p2: 120.0 tok/s MAT 4.45
+mtbench n=1 echo g3 p0: 88.6 tok/s MAT 3.30
+mtbench n=1 echo g3 p1: 88.8 tok/s MAT 3.30
+mtbench n=1 echo g3 p2: 88.8 tok/s MAT 3.30
+mtbench n=1 echo g4 p0: 91.9 tok/s MAT 3.44
+mtbench n=1 echo g4 p1: 92.0 tok/s MAT 3.44
+mtbench n=1 echo g4 p2: 91.9 tok/s MAT 3.44
+mtbench n=1 echo g5 p0: 86.5 tok/s MAT 3.27
+mtbench n=1 echo g5 p1: 86.6 tok/s MAT 3.27
+mtbench n=1 echo g5 p2: 86.6 tok/s MAT 3.27
+mtbench n=1 echo g6 p0: 88.7 tok/s MAT 3.30
+mtbench n=1 echo g6 p1: 88.8 tok/s MAT 3.30
+mtbench n=1 echo g6 p2: 88.8 tok/s MAT 3.30
+mtbench n=1 echo g7 p0: 145.2 tok/s MAT 5.45
+mtbench n=1 echo g7 p1: 145.2 tok/s MAT 5.45
+mtbench n=1 echo g7 p2: 145.3 tok/s MAT 5.45
+mtbench n=1 echo g8 p0: 138.8 tok/s MAT 5.15
+mtbench n=1 echo g8 p1: 138.9 tok/s MAT 5.15
+mtbench n=1 echo g8 p2: 138.9 tok/s MAT 5.15
+mtbench n=1 echo g9 p0: 99.7 tok/s MAT 3.70
+mtbench n=1 echo g9 p1: 99.6 tok/s MAT 3.70
+mtbench n=1 echo g9 p2: 99.6 tok/s MAT 3.70
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 6, "entropy_gate_h_cutoff": 1.2, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true}
+mtbench n=1 hedge g0 p0: 83.1 tok/s MAT 2.68
+mtbench n=1 hedge g0 p1: 82.3 tok/s MAT 2.65
+mtbench n=1 hedge g0 p2: 83.2 tok/s MAT 2.68
+mtbench n=1 hedge g1 p0: 107.9 tok/s MAT 3.79
+mtbench n=1 hedge g1 p1: 98.1 tok/s MAT 3.44
+mtbench n=1 hedge g1 p2: 98.2 tok/s MAT 3.44
+mtbench n=1 hedge g2 p0: 115.7 tok/s MAT 4.03
+mtbench n=1 hedge g2 p1: 112.0 tok/s MAT 3.91
+mtbench n=1 hedge g2 p2: 111.9 tok/s MAT 3.91
+mtbench n=1 hedge g3 p0: 84.8 tok/s MAT 2.74
+mtbench n=1 hedge g3 p1: 84.7 tok/s MAT 2.74
+mtbench n=1 hedge g3 p2: 84.8 tok/s MAT 2.74
+mtbench n=1 hedge g4 p0: 89.8 tok/s MAT 3.03
+mtbench n=1 hedge g4 p1: 91.2 tok/s MAT 3.06
+mtbench n=1 hedge g4 p2: 90.0 tok/s MAT 3.03
+mtbench n=1 hedge g5 p0: 84.9 tok/s MAT 2.83
+mtbench n=1 hedge g5 p1: 80.6 tok/s MAT 2.67
+mtbench n=1 hedge g5 p2: 84.9 tok/s MAT 2.83
+mtbench n=1 hedge g6 p0: 102.0 tok/s MAT 3.46
+mtbench n=1 hedge g6 p1: 89.4 tok/s MAT 2.93
+mtbench n=1 hedge g6 p2: 102.2 tok/s MAT 3.46
+mtbench n=1 hedge g7 p0: 141.3 tok/s MAT 5.07
+mtbench n=1 hedge g7 p1: 142.9 tok/s MAT 5.12
+mtbench n=1 hedge g7 p2: 142.7 tok/s MAT 5.12
+mtbench n=1 hedge g8 p0: 163.5 tok/s MAT 5.95
+mtbench n=1 hedge g8 p1: 163.7 tok/s MAT 5.95
+mtbench n=1 hedge g8 p2: 163.6 tok/s MAT 5.95
+mtbench n=1 hedge g9 p0: 95.8 tok/s MAT 3.18
+mtbench n=1 hedge g9 p1: 95.6 tok/s MAT 3.18
+mtbench n=1 hedge g9 p2: 95.6 tok/s MAT 3.18
+SERVER: /root/Speculative_decode_Echo/.venv/bin/python -m sglang.launch_server --model-path Qwen/Qwen3-8B --speculative-algorithm EAGLE3 --speculative-draft-model-path Tengyunw/qwen3_8b_eagle3 --speculative-num-steps 6 --speculative-eagle-topk 8 --speculative-num-draft-tokens 48 --context-length 4096 --disable-cuda-graph --attention-backend triton --speculative-draft-attention-backend triton --dtype bfloat16 --port 30000 --host 127.0.0.1 --mem-fraction-static 0.85 --max-running-requests 320 --enable-metrics
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 6}
+humaneval n=1 eagle3 g0 p0: 113.6 tok/s MAT 4.27
+humaneval n=1 eagle3 g0 p1: 102.2 tok/s MAT 3.84
+humaneval n=1 eagle3 g0 p2: 122.0 tok/s MAT 4.57
+humaneval n=1 eagle3 g1 p0: 86.8 tok/s MAT 3.27
+humaneval n=1 eagle3 g1 p1: 88.8 tok/s MAT 3.35
+humaneval n=1 eagle3 g1 p2: 85.7 tok/s MAT 3.23
+humaneval n=1 eagle3 g2 p0: 105.8 tok/s MAT 3.92
+humaneval n=1 eagle3 g2 p1: 105.3 tok/s MAT 3.91
+humaneval n=1 eagle3 g2 p2: 90.3 tok/s MAT 3.35
+humaneval n=1 eagle3 g3 p0: 95.6 tok/s MAT 3.54
+humaneval n=1 eagle3 g3 p1: 92.5 tok/s MAT 3.42
+humaneval n=1 eagle3 g3 p2: 88.3 tok/s MAT 3.27
+humaneval n=1 eagle3 g4 p0: 95.5 tok/s MAT 3.54
+humaneval n=1 eagle3 g4 p1: 93.6 tok/s MAT 3.47
+humaneval n=1 eagle3 g4 p2: 85.8 tok/s MAT 3.18
+humaneval n=1 eagle3 g5 p0: 37.1 tok/s MAT 1.37
+humaneval n=1 eagle3 g5 p1: 84.0 tok/s MAT 3.10
+humaneval n=1 eagle3 g5 p2: 83.5 tok/s MAT 3.08
+humaneval n=1 eagle3 g6 p0: 77.1 tok/s MAT 2.88
+humaneval n=1 eagle3 g6 p1: 89.5 tok/s MAT 3.35
+humaneval n=1 eagle3 g6 p2: 78.9 tok/s MAT 2.95
+humaneval n=1 eagle3 g7 p0: 109.2 tok/s MAT 4.05
+humaneval n=1 eagle3 g7 p1: 121.4 tok/s MAT 4.49
+humaneval n=1 eagle3 g7 p2: 83.3 tok/s MAT 3.08
+humaneval n=1 eagle3 g8 p0: 106.0 tok/s MAT 3.95
+humaneval n=1 eagle3 g8 p1: 107.5 tok/s MAT 4.00
+humaneval n=1 eagle3 g8 p2: 114.3 tok/s MAT 4.25
+humaneval n=1 eagle3 g9 p0: 92.8 tok/s MAT 3.44
+humaneval n=1 eagle3 g9 p1: 117.1 tok/s MAT 4.34
+humaneval n=1 eagle3 g9 p2: 116.8 tok/s MAT 4.34
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "echo_full", "budget_depth": 6}
+humaneval n=1 echo g0 p0: 116.8 tok/s MAT 4.41
+humaneval n=1 echo g0 p1: 95.8 tok/s MAT 3.62
+humaneval n=1 echo g0 p2: 106.3 tok/s MAT 4.02
+humaneval n=1 echo g1 p0: 88.2 tok/s MAT 3.35
+humaneval n=1 echo g1 p1: 85.6 tok/s MAT 3.25
+humaneval n=1 echo g1 p2: 78.5 tok/s MAT 2.98
+humaneval n=1 echo g2 p0: 102.4 tok/s MAT 3.82
+humaneval n=1 echo g2 p1: 99.8 tok/s MAT 3.72
+humaneval n=1 echo g2 p2: 105.3 tok/s MAT 3.94
+humaneval n=1 echo g3 p0: 102.1 tok/s MAT 3.81
+humaneval n=1 echo g3 p1: 99.3 tok/s MAT 3.71
+humaneval n=1 echo g3 p2: 81.1 tok/s MAT 3.02
+humaneval n=1 echo g4 p0: 96.3 tok/s MAT 3.61
+humaneval n=1 echo g4 p1: 106.3 tok/s MAT 3.97
+humaneval n=1 echo g4 p2: 87.5 tok/s MAT 3.27
+humaneval n=1 echo g5 p0: 81.7 tok/s MAT 3.05
+humaneval n=1 echo g5 p1: 90.6 tok/s MAT 3.38
+humaneval n=1 echo g5 p2: 82.6 tok/s MAT 3.08
+humaneval n=1 echo g6 p0: 72.8 tok/s MAT 2.74
+humaneval n=1 echo g6 p1: 83.2 tok/s MAT 3.13
+humaneval n=1 echo g6 p2: 81.1 tok/s MAT 3.06
+humaneval n=1 echo g7 p0: 96.2 tok/s MAT 3.59
+humaneval n=1 echo g7 p1: 90.1 tok/s MAT 3.36
+humaneval n=1 echo g7 p2: 123.3 tok/s MAT 4.59
+humaneval n=1 echo g8 p0: 87.2 tok/s MAT 3.27
+humaneval n=1 echo g8 p1: 105.9 tok/s MAT 3.97
+humaneval n=1 echo g8 p2: 106.2 tok/s MAT 3.98
+humaneval n=1 echo g9 p0: 84.8 tok/s MAT 3.17
+humaneval n=1 echo g9 p1: 27.6 tok/s MAT 1.03
+humaneval n=1 echo g9 p2: 131.9 tok/s MAT 4.92
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 6, "entropy_gate_h_cutoff": 1.2, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true}
+humaneval n=1 hedge g0 p0: 111.8 tok/s MAT 4.00
+humaneval n=1 hedge g0 p1: 108.6 tok/s MAT 3.86
+humaneval n=1 hedge g0 p2: 97.9 tok/s MAT 3.41
+humaneval n=1 hedge g1 p0: 81.1 tok/s MAT 2.68
+humaneval n=1 hedge g1 p1: 78.7 tok/s MAT 2.62
+humaneval n=1 hedge g1 p2: 84.4 tok/s MAT 2.88
+humaneval n=1 hedge g2 p0: 101.2 tok/s MAT 3.47
+humaneval n=1 hedge g2 p1: 99.0 tok/s MAT 3.37
+humaneval n=1 hedge g2 p2: 98.9 tok/s MAT 3.34
+humaneval n=1 hedge g3 p0: 92.6 tok/s MAT 3.01
+humaneval n=1 hedge g3 p1: 88.2 tok/s MAT 2.90
+humaneval n=1 hedge g3 p2: 88.0 tok/s MAT 2.91
+humaneval n=1 hedge g4 p0: 94.5 tok/s MAT 3.14
+humaneval n=1 hedge g4 p1: 89.4 tok/s MAT 2.99
+humaneval n=1 hedge g4 p2: 92.4 tok/s MAT 3.08
+humaneval n=1 hedge g5 p0: 87.1 tok/s MAT 2.85
+humaneval n=1 hedge g5 p1: 72.0 tok/s MAT 2.28
+humaneval n=1 hedge g5 p2: 88.7 tok/s MAT 2.91
+humaneval n=1 hedge g6 p0: 79.7 tok/s MAT 2.65
+humaneval n=1 hedge g6 p1: 82.0 tok/s MAT 2.67
+humaneval n=1 hedge g6 p2: 78.0 tok/s MAT 2.57
+humaneval n=1 hedge g7 p0: 84.3 tok/s MAT 2.73
+humaneval n=1 hedge g7 p1: 92.9 tok/s MAT 3.17
+humaneval n=1 hedge g7 p2: 118.1 tok/s MAT 4.03
+humaneval n=1 hedge g8 p0: 110.0 tok/s MAT 3.81
+humaneval n=1 hedge g8 p1: 105.0 tok/s MAT 3.52
+humaneval n=1 hedge g8 p2: 106.1 tok/s MAT 3.64
+humaneval n=1 hedge g9 p0: 132.5 tok/s MAT 4.55
+humaneval n=1 hedge g9 p1: 116.0 tok/s MAT 4.11
+humaneval n=1 hedge g9 p2: 94.5 tok/s MAT 3.24
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 6}
+gsm8k n=1 eagle3 g0 p0: 98.0 tok/s MAT 3.63
+gsm8k n=1 eagle3 g0 p1: 77.5 tok/s MAT 2.89
+gsm8k n=1 eagle3 g0 p2: 87.8 tok/s MAT 3.23
+gsm8k n=1 eagle3 g1 p0: 89.4 tok/s MAT 3.40
+gsm8k n=1 eagle3 g1 p1: 87.2 tok/s MAT 3.24
+gsm8k n=1 eagle3 g1 p2: 88.7 tok/s MAT 3.29
+gsm8k n=1 eagle3 g2 p0: 93.0 tok/s MAT 3.47
+gsm8k n=1 eagle3 g2 p1: 84.5 tok/s MAT 3.15
+gsm8k n=1 eagle3 g2 p2: 92.2 tok/s MAT 3.45
+gsm8k n=1 eagle3 g3 p0: 82.1 tok/s MAT 3.06
+gsm8k n=1 eagle3 g3 p1: 97.9 tok/s MAT 3.64
+gsm8k n=1 eagle3 g3 p2: 92.3 tok/s MAT 3.42
+gsm8k n=1 eagle3 g4 p0: 117.0 tok/s MAT 4.36
+gsm8k n=1 eagle3 g4 p1: 93.4 tok/s MAT 3.47
+gsm8k n=1 eagle3 g4 p2: 105.8 tok/s MAT 3.92
+gsm8k n=1 eagle3 g5 p0: 86.3 tok/s MAT 3.20
+gsm8k n=1 eagle3 g5 p1: 170.4 tok/s MAT 6.48
+gsm8k n=1 eagle3 g5 p2: 98.6 tok/s MAT 3.67
+gsm8k n=1 eagle3 g6 p0: 76.7 tok/s MAT 2.87
+gsm8k n=1 eagle3 g6 p1: 99.3 tok/s MAT 3.68
+gsm8k n=1 eagle3 g6 p2: 95.9 tok/s MAT 3.58
+gsm8k n=1 eagle3 g7 p0: 102.0 tok/s MAT 3.78
+gsm8k n=1 eagle3 g7 p1: 115.7 tok/s MAT 4.30
+gsm8k n=1 eagle3 g7 p2: 95.1 tok/s MAT 3.52
+gsm8k n=1 eagle3 g8 p0: 85.8 tok/s MAT 3.19
+gsm8k n=1 eagle3 g8 p1: 99.3 tok/s MAT 3.70
+gsm8k n=1 eagle3 g8 p2: 90.2 tok/s MAT 3.34
+gsm8k n=1 eagle3 g9 p0: 112.8 tok/s MAT 4.18
+gsm8k n=1 eagle3 g9 p1: 96.2 tok/s MAT 3.58
+gsm8k n=1 eagle3 g9 p2: 87.6 tok/s MAT 3.26
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "echo_full", "budget_depth": 6}
+gsm8k n=1 echo g0 p0: 90.3 tok/s MAT 3.36
+gsm8k n=1 echo g0 p1: 90.6 tok/s MAT 3.38
+gsm8k n=1 echo g0 p2: 91.9 tok/s MAT 3.42
+gsm8k n=1 echo g1 p0: 87.0 tok/s MAT 3.26
+gsm8k n=1 echo g1 p1: 88.6 tok/s MAT 3.31
+gsm8k n=1 echo g1 p2: 96.7 tok/s MAT 3.61
+gsm8k n=1 echo g2 p0: 102.8 tok/s MAT 3.82
+gsm8k n=1 echo g2 p1: 96.4 tok/s MAT 3.59
+gsm8k n=1 echo g2 p2: 95.4 tok/s MAT 3.57
+gsm8k n=1 echo g3 p0: 110.8 tok/s MAT 4.13
+gsm8k n=1 echo g3 p1: 86.1 tok/s MAT 3.20
+gsm8k n=1 echo g3 p2: 97.0 tok/s MAT 3.63
+gsm8k n=1 echo g4 p0: 100.8 tok/s MAT 3.76
+gsm8k n=1 echo g4 p1: 115.3 tok/s MAT 4.30
+gsm8k n=1 echo g4 p2: 104.1 tok/s MAT 3.89
+gsm8k n=1 echo g5 p0: 96.8 tok/s MAT 3.58
+gsm8k n=1 echo g5 p1: 104.9 tok/s MAT 3.91
+gsm8k n=1 echo g5 p2: 71.7 tok/s MAT 2.66
+gsm8k n=1 echo g6 p0: 81.8 tok/s MAT 3.07
+gsm8k n=1 echo g6 p1: 100.3 tok/s MAT 3.75
+gsm8k n=1 echo g6 p2: 103.7 tok/s MAT 3.88
+gsm8k n=1 echo g7 p0: 106.1 tok/s MAT 3.95
+gsm8k n=1 echo g7 p1: 63.5 tok/s MAT 2.34
+gsm8k n=1 echo g7 p2: 93.3 tok/s MAT 3.49
+gsm8k n=1 echo g8 p0: 104.6 tok/s MAT 3.92
+gsm8k n=1 echo g8 p1: 96.2 tok/s MAT 3.59
+gsm8k n=1 echo g8 p2: 98.4 tok/s MAT 3.68
+gsm8k n=1 echo g9 p0: 94.4 tok/s MAT 3.52
+gsm8k n=1 echo g9 p1: 90.7 tok/s MAT 3.36
+gsm8k n=1 echo g9 p2: 91.4 tok/s MAT 3.40
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 6, "entropy_gate_h_cutoff": 1.2, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true}
+gsm8k n=1 hedge g0 p0: 80.9 tok/s MAT 2.63
+gsm8k n=1 hedge g0 p1: 91.1 tok/s MAT 2.97
+gsm8k n=1 hedge g0 p2: 95.0 tok/s MAT 3.19
+gsm8k n=1 hedge g1 p0: 90.4 tok/s MAT 2.99
+gsm8k n=1 hedge g1 p1: 87.5 tok/s MAT 2.93
+gsm8k n=1 hedge g1 p2: 90.0 tok/s MAT 2.99
+gsm8k n=1 hedge g2 p0: 102.3 tok/s MAT 3.47
+gsm8k n=1 hedge g2 p1: 117.3 tok/s MAT 4.13
+gsm8k n=1 hedge g2 p2: 98.4 tok/s MAT 3.37
+gsm8k n=1 hedge g3 p0: 108.0 tok/s MAT 3.59
+gsm8k n=1 hedge g3 p1: 90.8 tok/s MAT 2.93
+gsm8k n=1 hedge g3 p2: 92.2 tok/s MAT 3.09
+gsm8k n=1 hedge g4 p0: 104.1 tok/s MAT 3.58
+gsm8k n=1 hedge g4 p1: 104.6 tok/s MAT 3.61
+gsm8k n=1 hedge g4 p2: 100.4 tok/s MAT 3.48
+gsm8k n=1 hedge g5 p0: 133.0 tok/s MAT 4.68
+gsm8k n=1 hedge g5 p1: 94.6 tok/s MAT 3.18
+gsm8k n=1 hedge g5 p2: 89.7 tok/s MAT 2.91
+gsm8k n=1 hedge g6 p0: 137.8 tok/s MAT 4.85
+gsm8k n=1 hedge g6 p1: 101.9 tok/s MAT 3.45
+gsm8k n=1 hedge g6 p2: 91.2 tok/s MAT 3.04
+gsm8k n=1 hedge g7 p0: 101.5 tok/s MAT 3.48
+gsm8k n=1 hedge g7 p1: 78.3 tok/s MAT 2.44
+gsm8k n=1 hedge g7 p2: 93.9 tok/s MAT 3.17
+gsm8k n=1 hedge g8 p0: 101.0 tok/s MAT 3.40
+gsm8k n=1 hedge g8 p1: 95.5 tok/s MAT 3.24
+gsm8k n=1 hedge g8 p2: 105.8 tok/s MAT 3.59
+gsm8k n=1 hedge g9 p0: 96.0 tok/s MAT 3.18
+gsm8k n=1 hedge g9 p1: 84.5 tok/s MAT 2.76
+gsm8k n=1 hedge g9 p2: 88.5 tok/s MAT 2.89
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 6}
+alpaca n=1 eagle3 g0 p0: 87.1 tok/s MAT 3.22
+alpaca n=1 eagle3 g0 p1: 88.5 tok/s MAT 3.27
+alpaca n=1 eagle3 g0 p2: 81.7 tok/s MAT 3.02
+alpaca n=1 eagle3 g1 p0: 117.7 tok/s MAT 4.34
+alpaca n=1 eagle3 g1 p1: 90.8 tok/s MAT 3.36
+alpaca n=1 eagle3 g1 p2: 103.8 tok/s MAT 3.84
+alpaca n=1 eagle3 g2 p0: 86.8 tok/s MAT 3.21
+alpaca n=1 eagle3 g2 p1: 92.4 tok/s MAT 3.41
+alpaca n=1 eagle3 g2 p2: 85.4 tok/s MAT 3.15
+alpaca n=1 eagle3 g3 p0: 85.4 tok/s MAT 3.15
+alpaca n=1 eagle3 g3 p1: 80.7 tok/s MAT 2.98
+alpaca n=1 eagle3 g3 p2: 93.7 tok/s MAT 3.46
+alpaca n=1 eagle3 g4 p0: 82.6 tok/s MAT 3.05
+alpaca n=1 eagle3 g4 p1: 89.4 tok/s MAT 3.30
+alpaca n=1 eagle3 g4 p2: 92.4 tok/s MAT 3.41
+alpaca n=1 eagle3 g5 p0: 81.7 tok/s MAT 3.02
+alpaca n=1 eagle3 g5 p1: 92.6 tok/s MAT 3.41
+alpaca n=1 eagle3 g5 p2: 90.1 tok/s MAT 3.32
+alpaca n=1 eagle3 g6 p0: 88.0 tok/s MAT 3.25
+alpaca n=1 eagle3 g6 p1: 79.6 tok/s MAT 2.94
+alpaca n=1 eagle3 g6 p2: 89.9 tok/s MAT 3.32
+alpaca n=1 eagle3 g7 p0: 83.2 tok/s MAT 3.08
+alpaca n=1 eagle3 g7 p1: 84.8 tok/s MAT 3.13
+alpaca n=1 eagle3 g7 p2: 79.0 tok/s MAT 2.92
+alpaca n=1 eagle3 g8 p0: 135.5 tok/s MAT 5.00
+alpaca n=1 eagle3 g8 p1: 92.2 tok/s MAT 3.40
+alpaca n=1 eagle3 g8 p2: 82.6 tok/s MAT 3.05
+alpaca n=1 eagle3 g9 p0: 76.3 tok/s MAT 2.81
+alpaca n=1 eagle3 g9 p1: 85.0 tok/s MAT 3.14
+alpaca n=1 eagle3 g9 p2: 77.3 tok/s MAT 2.85
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "echo_full", "budget_depth": 6}
+alpaca n=1 echo g0 p0: 89.2 tok/s MAT 3.31
+alpaca n=1 echo g0 p1: 96.4 tok/s MAT 3.58
+alpaca n=1 echo g0 p2: 88.3 tok/s MAT 3.27
+alpaca n=1 echo g1 p0: 83.4 tok/s MAT 3.09
+alpaca n=1 echo g1 p1: 112.7 tok/s MAT 4.18
+alpaca n=1 echo g1 p2: 82.5 tok/s MAT 3.06
+alpaca n=1 echo g2 p0: 82.6 tok/s MAT 3.07
+alpaca n=1 echo g2 p1: 101.0 tok/s MAT 3.75
+alpaca n=1 echo g2 p2: 84.3 tok/s MAT 3.13
+alpaca n=1 echo g3 p0: 85.2 tok/s MAT 3.16
+alpaca n=1 echo g3 p1: 87.6 tok/s MAT 3.25
+alpaca n=1 echo g3 p2: 71.7 tok/s MAT 2.67
+alpaca n=1 echo g4 p0: 88.3 tok/s MAT 3.28
+alpaca n=1 echo g4 p1: 88.7 tok/s MAT 3.29
+alpaca n=1 echo g4 p2: 42.8 tok/s MAT 1.60
+alpaca n=1 echo g5 p0: 87.8 tok/s MAT 3.26
+alpaca n=1 echo g5 p1: 84.2 tok/s MAT 3.12
+alpaca n=1 echo g5 p2: 86.9 tok/s MAT 3.23
+alpaca n=1 echo g6 p0: 82.6 tok/s MAT 3.07
+alpaca n=1 echo g6 p1: 91.0 tok/s MAT 3.38
+alpaca n=1 echo g6 p2: 84.8 tok/s MAT 3.15
+alpaca n=1 echo g7 p0: 81.7 tok/s MAT 3.04
+alpaca n=1 echo g7 p1: 79.4 tok/s MAT 2.95
+alpaca n=1 echo g7 p2: 85.1 tok/s MAT 3.16
+alpaca n=1 echo g8 p0: 81.1 tok/s MAT 3.01
+alpaca n=1 echo g8 p1: 82.1 tok/s MAT 3.05
+alpaca n=1 echo g8 p2: 96.3 tok/s MAT 3.57
+alpaca n=1 echo g9 p0: 81.1 tok/s MAT 3.01
+alpaca n=1 echo g9 p1: 81.3 tok/s MAT 3.02
+alpaca n=1 echo g9 p2: 85.4 tok/s MAT 3.17
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 6, "entropy_gate_h_cutoff": 1.2, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true}
+alpaca n=1 hedge g0 p0: 102.1 tok/s MAT 3.41
+alpaca n=1 hedge g0 p1: 97.2 tok/s MAT 3.20
+alpaca n=1 hedge g0 p2: 123.4 tok/s MAT 4.32
+alpaca n=1 hedge g1 p0: 79.8 tok/s MAT 2.56
+alpaca n=1 hedge g1 p1: 89.5 tok/s MAT 2.91
+alpaca n=1 hedge g1 p2: 98.6 tok/s MAT 3.25
+alpaca n=1 hedge g2 p0: 101.1 tok/s MAT 3.38
+alpaca n=1 hedge g2 p1: 80.2 tok/s MAT 2.55
+alpaca n=1 hedge g2 p2: 83.8 tok/s MAT 2.75
+alpaca n=1 hedge g3 p0: 88.4 tok/s MAT 2.88
+alpaca n=1 hedge g3 p1: 94.2 tok/s MAT 3.08
+alpaca n=1 hedge g3 p2: 90.9 tok/s MAT 3.01
+alpaca n=1 hedge g4 p0: 86.8 tok/s MAT 2.82
+alpaca n=1 hedge g4 p1: 80.3 tok/s MAT 2.53
+alpaca n=1 hedge g4 p2: 89.5 tok/s MAT 2.94
+alpaca n=1 hedge g5 p0: 91.3 tok/s MAT 2.98
+alpaca n=1 hedge g5 p1: 83.5 tok/s MAT 2.70
+alpaca n=1 hedge g5 p2: 84.5 tok/s MAT 2.77
+alpaca n=1 hedge g6 p0: 87.7 tok/s MAT 2.82
+alpaca n=1 hedge g6 p1: 85.3 tok/s MAT 2.75
+alpaca n=1 hedge g6 p2: 84.8 tok/s MAT 2.77
+alpaca n=1 hedge g7 p0: 99.0 tok/s MAT 3.31
+alpaca n=1 hedge g7 p1: 86.3 tok/s MAT 2.84
+alpaca n=1 hedge g7 p2: 82.3 tok/s MAT 2.63
+alpaca n=1 hedge g8 p0: 82.6 tok/s MAT 2.64
+alpaca n=1 hedge g8 p1: 79.3 tok/s MAT 2.51
+alpaca n=1 hedge g8 p2: 79.4 tok/s MAT 2.52
+alpaca n=1 hedge g9 p0: 79.3 tok/s MAT 2.53
+alpaca n=1 hedge g9 p1: 86.0 tok/s MAT 2.78
+alpaca n=1 hedge g9 p2: 85.7 tok/s MAT 2.73
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 6}
+cnn_dailymail n=1 eagle3 g0 p0: 91.1 tok/s MAT 3.45
+cnn_dailymail n=1 eagle3 g0 p1: 85.9 tok/s MAT 3.25
+cnn_dailymail n=1 eagle3 g0 p2: 98.3 tok/s MAT 3.72
+cnn_dailymail n=1 eagle3 g1 p0: 100.2 tok/s MAT 3.81
+cnn_dailymail n=1 eagle3 g1 p1: 97.2 tok/s MAT 3.70
+cnn_dailymail n=1 eagle3 g1 p2: 99.5 tok/s MAT 3.78
+cnn_dailymail n=1 eagle3 g2 p0: 93.0 tok/s MAT 3.51
+cnn_dailymail n=1 eagle3 g2 p1: 101.8 tok/s MAT 3.84
+cnn_dailymail n=1 eagle3 g2 p2: 83.9 tok/s MAT 3.16
+cnn_dailymail n=1 eagle3 g3 p0: 94.6 tok/s MAT 3.62
+cnn_dailymail n=1 eagle3 g3 p1: 90.3 tok/s MAT 3.45
+cnn_dailymail n=1 eagle3 g3 p2: 100.8 tok/s MAT 3.85
+cnn_dailymail n=1 eagle3 g4 p0: 106.4 tok/s MAT 3.97
+cnn_dailymail n=1 eagle3 g4 p1: 94.9 tok/s MAT 3.54
+cnn_dailymail n=1 eagle3 g4 p2: 94.0 tok/s MAT 3.51
+cnn_dailymail n=1 eagle3 g5 p0: 94.8 tok/s MAT 3.56
+cnn_dailymail n=1 eagle3 g5 p1: 105.3 tok/s MAT 3.95
+cnn_dailymail n=1 eagle3 g5 p2: 85.2 tok/s MAT 3.20
+cnn_dailymail n=1 eagle3 g6 p0: 96.1 tok/s MAT 3.64
+cnn_dailymail n=1 eagle3 g6 p1: 84.8 tok/s MAT 3.22
+cnn_dailymail n=1 eagle3 g6 p2: 101.7 tok/s MAT 3.86
+cnn_dailymail n=1 eagle3 g7 p0: 104.5 tok/s MAT 3.94
+cnn_dailymail n=1 eagle3 g7 p1: 96.5 tok/s MAT 3.63
+cnn_dailymail n=1 eagle3 g7 p2: 101.9 tok/s MAT 3.84
+cnn_dailymail n=1 eagle3 g8 p0: 107.0 tok/s MAT 4.03
+cnn_dailymail n=1 eagle3 g8 p1: 88.3 tok/s MAT 3.32
+cnn_dailymail n=1 eagle3 g8 p2: 96.9 tok/s MAT 3.66
+cnn_dailymail n=1 eagle3 g9 p0: 86.7 tok/s MAT 3.29
+cnn_dailymail n=1 eagle3 g9 p1: 92.4 tok/s MAT 3.51
+cnn_dailymail n=1 eagle3 g9 p2: 93.0 tok/s MAT 3.53
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "echo_full", "budget_depth": 6}
+cnn_dailymail n=1 echo g0 p0: 93.6 tok/s MAT 3.57
+cnn_dailymail n=1 echo g0 p1: 99.9 tok/s MAT 3.81
+cnn_dailymail n=1 echo g0 p2: 85.4 tok/s MAT 3.25
+cnn_dailymail n=1 echo g1 p0: 102.3 tok/s MAT 3.91
+cnn_dailymail n=1 echo g1 p1: 81.5 tok/s MAT 3.11
+cnn_dailymail n=1 echo g1 p2: 92.3 tok/s MAT 3.53
+cnn_dailymail n=1 echo g2 p0: 90.4 tok/s MAT 3.42
+cnn_dailymail n=1 echo g2 p1: 92.5 tok/s MAT 3.51
+cnn_dailymail n=1 echo g2 p2: 92.2 tok/s MAT 3.49
+cnn_dailymail n=1 echo g3 p0: 87.4 tok/s MAT 3.36
+cnn_dailymail n=1 echo g3 p1: 84.9 tok/s MAT 3.26
+cnn_dailymail n=1 echo g3 p2: 90.6 tok/s MAT 3.48
+cnn_dailymail n=1 echo g4 p0: 100.3 tok/s MAT 3.76
+cnn_dailymail n=1 echo g4 p1: 98.1 tok/s MAT 3.68
+cnn_dailymail n=1 echo g4 p2: 92.3 tok/s MAT 3.46
+cnn_dailymail n=1 echo g5 p0: 92.6 tok/s MAT 3.49
+cnn_dailymail n=1 echo g5 p1: 121.4 tok/s MAT 4.59
+cnn_dailymail n=1 echo g5 p2: 96.8 tok/s MAT 3.66
+cnn_dailymail n=1 echo g6 p0: 86.4 tok/s MAT 3.30
+cnn_dailymail n=1 echo g6 p1: 87.5 tok/s MAT 3.35
+cnn_dailymail n=1 echo g6 p2: 96.1 tok/s MAT 3.67
+cnn_dailymail n=1 echo g7 p0: 103.0 tok/s MAT 3.89
+cnn_dailymail n=1 echo g7 p1: 91.8 tok/s MAT 3.47
+cnn_dailymail n=1 echo g7 p2: 86.5 tok/s MAT 3.27
+cnn_dailymail n=1 echo g8 p0: 90.3 tok/s MAT 3.42
+cnn_dailymail n=1 echo g8 p1: 97.5 tok/s MAT 3.70
+cnn_dailymail n=1 echo g8 p2: 96.0 tok/s MAT 3.64
+cnn_dailymail n=1 echo g9 p0: 86.8 tok/s MAT 3.31
+cnn_dailymail n=1 echo g9 p1: 92.7 tok/s MAT 3.54
+cnn_dailymail n=1 echo g9 p2: 96.8 tok/s MAT 3.70
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 6, "entropy_gate_h_cutoff": 1.2, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true}
+cnn_dailymail n=1 hedge g0 p0: 86.8 tok/s MAT 2.98
+cnn_dailymail n=1 hedge g0 p1: 88.0 tok/s MAT 2.99
+cnn_dailymail n=1 hedge g0 p2: 84.5 tok/s MAT 2.84
+cnn_dailymail n=1 hedge g1 p0: 93.1 tok/s MAT 3.23
+cnn_dailymail n=1 hedge g1 p1: 92.7 tok/s MAT 3.24
+cnn_dailymail n=1 hedge g1 p2: 101.1 tok/s MAT 3.56
+cnn_dailymail n=1 hedge g2 p0: 87.0 tok/s MAT 2.90
+cnn_dailymail n=1 hedge g2 p1: 85.1 tok/s MAT 2.84
+cnn_dailymail n=1 hedge g2 p2: 87.8 tok/s MAT 2.93
+cnn_dailymail n=1 hedge g3 p0: 103.4 tok/s MAT 3.63
+cnn_dailymail n=1 hedge g3 p1: 86.8 tok/s MAT 2.96
+cnn_dailymail n=1 hedge g3 p2: 84.8 tok/s MAT 2.92
+cnn_dailymail n=1 hedge g4 p0: 97.5 tok/s MAT 3.34
+cnn_dailymail n=1 hedge g4 p1: 86.7 tok/s MAT 2.84
+cnn_dailymail n=1 hedge g4 p2: 90.9 tok/s MAT 2.99
+cnn_dailymail n=1 hedge g5 p0: 99.9 tok/s MAT 3.40
+cnn_dailymail n=1 hedge g5 p1: 85.5 tok/s MAT 2.87
+cnn_dailymail n=1 hedge g5 p2: 88.3 tok/s MAT 2.98
+cnn_dailymail n=1 hedge g6 p0: 89.7 tok/s MAT 3.10
+cnn_dailymail n=1 hedge g6 p1: 85.3 tok/s MAT 2.95
+cnn_dailymail n=1 hedge g6 p2: 84.0 tok/s MAT 2.87
+cnn_dailymail n=1 hedge g7 p0: 146.3 tok/s MAT 5.36
+cnn_dailymail n=1 hedge g7 p1: 99.7 tok/s MAT 3.40
+cnn_dailymail n=1 hedge g7 p2: 91.7 tok/s MAT 3.13
+cnn_dailymail n=1 hedge g8 p0: 95.8 tok/s MAT 3.26
+cnn_dailymail n=1 hedge g8 p1: 94.9 tok/s MAT 3.23
+cnn_dailymail n=1 hedge g8 p2: 91.5 tok/s MAT 3.11
+cnn_dailymail n=1 hedge g9 p0: 103.4 tok/s MAT 3.59
+cnn_dailymail n=1 hedge g9 p1: 91.3 tok/s MAT 3.16
+cnn_dailymail n=1 hedge g9 p2: 90.6 tok/s MAT 3.15
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 6}
+mtbench n=1 eagle3 g0 p0: 74.9 tok/s MAT 2.76
+mtbench n=1 eagle3 g0 p1: 81.9 tok/s MAT 3.02
+mtbench n=1 eagle3 g0 p2: 71.4 tok/s MAT 2.63
+mtbench n=1 eagle3 g1 p0: 100.0 tok/s MAT 3.74
+mtbench n=1 eagle3 g1 p1: 103.0 tok/s MAT 3.85
+mtbench n=1 eagle3 g1 p2: 100.7 tok/s MAT 3.76
+mtbench n=1 eagle3 g2 p0: 55.5 tok/s MAT 2.06
+mtbench n=1 eagle3 g2 p1: 99.7 tok/s MAT 3.68
+mtbench n=1 eagle3 g2 p2: 82.4 tok/s MAT 3.05
+mtbench n=1 eagle3 g3 p0: 83.9 tok/s MAT 3.10
+mtbench n=1 eagle3 g3 p1: 94.8 tok/s MAT 3.51
+mtbench n=1 eagle3 g3 p2: 82.0 tok/s MAT 3.03
+mtbench n=1 eagle3 g4 p0: 97.7 tok/s MAT 3.66
+mtbench n=1 eagle3 g4 p1: 93.2 tok/s MAT 3.48
+mtbench n=1 eagle3 g4 p2: 87.9 tok/s MAT 3.28
+mtbench n=1 eagle3 g5 p0: 63.1 tok/s MAT 2.37
+mtbench n=1 eagle3 g5 p1: 102.6 tok/s MAT 3.86
+mtbench n=1 eagle3 g5 p2: 111.6 tok/s MAT 4.21
+mtbench n=1 eagle3 g6 p0: 79.2 tok/s MAT 2.93
+mtbench n=1 eagle3 g6 p1: 85.6 tok/s MAT 3.17
+mtbench n=1 eagle3 g6 p2: 76.4 tok/s MAT 2.83
+mtbench n=1 eagle3 g7 p0: 96.9 tok/s MAT 3.62
+mtbench n=1 eagle3 g7 p1: 180.6 tok/s MAT 6.78
+mtbench n=1 eagle3 g7 p2: 88.1 tok/s MAT 3.29
+mtbench n=1 eagle3 g8 p0: 72.1 tok/s MAT 2.67
+mtbench n=1 eagle3 g8 p1: 109.4 tok/s MAT 4.05
+mtbench n=1 eagle3 g8 p2: 88.2 tok/s MAT 3.26
+mtbench n=1 eagle3 g9 p0: 82.1 tok/s MAT 3.04
+mtbench n=1 eagle3 g9 p1: 81.5 tok/s MAT 3.02
+mtbench n=1 eagle3 g9 p2: 90.2 tok/s MAT 3.35
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "echo_full", "budget_depth": 6}
+mtbench n=1 echo g0 p0: 63.5 tok/s MAT 2.36
+mtbench n=1 echo g0 p1: 70.7 tok/s MAT 2.63
+mtbench n=1 echo g0 p2: 79.2 tok/s MAT 2.94
+mtbench n=1 echo g1 p0: 95.2 tok/s MAT 3.58
+mtbench n=1 echo g1 p1: 124.3 tok/s MAT 4.68
+mtbench n=1 echo g1 p2: 115.9 tok/s MAT 4.36
+mtbench n=1 echo g2 p0: 83.6 tok/s MAT 3.11
+mtbench n=1 echo g2 p1: 87.7 tok/s MAT 3.27
+mtbench n=1 echo g2 p2: 86.2 tok/s MAT 3.21
+mtbench n=1 echo g3 p0: 73.2 tok/s MAT 2.73
+mtbench n=1 echo g3 p1: 75.9 tok/s MAT 2.82
+mtbench n=1 echo g3 p2: 85.0 tok/s MAT 3.17
+mtbench n=1 echo g4 p0: 100.0 tok/s MAT 3.75
+mtbench n=1 echo g4 p1: 89.1 tok/s MAT 3.35
+mtbench n=1 echo g4 p2: 83.6 tok/s MAT 3.14
+mtbench n=1 echo g5 p0: 74.8 tok/s MAT 2.83
+mtbench n=1 echo g5 p1: 100.6 tok/s MAT 3.81
+mtbench n=1 echo g5 p2: 86.0 tok/s MAT 3.26
+mtbench n=1 echo g6 p0: 80.2 tok/s MAT 2.99
+mtbench n=1 echo g6 p1: 87.7 tok/s MAT 3.27
+mtbench n=1 echo g6 p2: 83.3 tok/s MAT 3.11
+mtbench n=1 echo g7 p0: 88.9 tok/s MAT 3.34
+mtbench n=1 echo g7 p1: 111.0 tok/s MAT 4.16
+mtbench n=1 echo g7 p2: 103.7 tok/s MAT 3.89
+mtbench n=1 echo g8 p0: 89.7 tok/s MAT 3.34
+mtbench n=1 echo g8 p1: 100.3 tok/s MAT 3.75
+mtbench n=1 echo g8 p2: 132.2 tok/s MAT 4.92
+mtbench n=1 echo g9 p0: 77.0 tok/s MAT 2.87
+mtbench n=1 echo g9 p1: 79.9 tok/s MAT 2.99
+mtbench n=1 echo g9 p2: 81.5 tok/s MAT 3.14
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 6, "entropy_gate_h_cutoff": 1.2, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true}
+mtbench n=1 hedge g0 p0: 72.5 tok/s MAT 2.35
+mtbench n=1 hedge g0 p1: 71.8 tok/s MAT 2.30
+mtbench n=1 hedge g0 p2: 70.9 tok/s MAT 2.26
+mtbench n=1 hedge g1 p0: 85.3 tok/s MAT 2.96
+mtbench n=1 hedge g1 p1: 90.8 tok/s MAT 3.12
+mtbench n=1 hedge g1 p2: 96.8 tok/s MAT 3.47
+mtbench n=1 hedge g2 p0: 83.1 tok/s MAT 2.82
+mtbench n=1 hedge g2 p1: 84.3 tok/s MAT 2.81
+mtbench n=1 hedge g2 p2: 90.1 tok/s MAT 3.00
+mtbench n=1 hedge g3 p0: 77.8 tok/s MAT 2.52
+mtbench n=1 hedge g3 p1: 68.3 tok/s MAT 2.19
+mtbench n=1 hedge g3 p2: 75.3 tok/s MAT 2.38
+mtbench n=1 hedge g4 p0: 88.0 tok/s MAT 2.91
+mtbench n=1 hedge g4 p1: 82.2 tok/s MAT 2.78
+mtbench n=1 hedge g4 p2: 85.7 tok/s MAT 2.89
+mtbench n=1 hedge g5 p0: 100.9 tok/s MAT 3.56
+mtbench n=1 hedge g5 p1: 110.4 tok/s MAT 3.97
+mtbench n=1 hedge g5 p2: 92.4 tok/s MAT 3.22
+mtbench n=1 hedge g6 p0: 82.9 tok/s MAT 2.73
+mtbench n=1 hedge g6 p1: 86.5 tok/s MAT 2.88
+mtbench n=1 hedge g6 p2: 79.5 tok/s MAT 2.62
+mtbench n=1 hedge g7 p0: 133.2 tok/s MAT 5.25
+mtbench n=1 hedge g7 p1: 127.5 tok/s MAT 4.53
+mtbench n=1 hedge g7 p2: 115.7 tok/s MAT 4.05
+mtbench n=1 hedge g8 p0: 84.5 tok/s MAT 2.87
+mtbench n=1 hedge g8 p1: 93.0 tok/s MAT 3.16
+mtbench n=1 hedge g8 p2: 101.4 tok/s MAT 3.57
+mtbench n=1 hedge g9 p0: 87.9 tok/s MAT 2.93
+mtbench n=1 hedge g9 p1: 81.4 tok/s MAT 2.72
+mtbench n=1 hedge g9 p2: 86.4 tok/s MAT 2.93
+SERVER: /root/Speculative_decode_Echo/.venv/bin/python -m sglang.launch_server --model-path meta-llama/Llama-3.1-8B-Instruct --speculative-algorithm EAGLE3 --speculative-draft-model-path lmsys/SGLang-EAGLE3-Llama-3.1-8B-Instruct-SpecForge --speculative-num-steps 2 --speculative-eagle-topk 8 --speculative-num-draft-tokens 16 --context-length 4096 --disable-cuda-graph --attention-backend triton --speculative-draft-attention-backend triton --dtype bfloat16 --port 30000 --host 127.0.0.1 --mem-fraction-static 0.75 --max-running-requests 320 --enable-metrics
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 2}
+gsm8k n=1 eagle3 g0 p0: 100.4 tok/s MAT 2.75
+gsm8k n=1 eagle3 g1 p0: 105.5 tok/s MAT 2.92
+gsm8k n=1 eagle3 g2 p0: 105.5 tok/s MAT 2.93
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 2}
+cnn_dailymail n=1 eagle3 g0 p0: 90.0 tok/s MAT 2.57
+cnn_dailymail n=1 eagle3 g1 p0: 89.5 tok/s MAT 2.54
+cnn_dailymail n=1 eagle3 g2 p0: 95.1 tok/s MAT 2.68
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 2}
+gsm8k n=8 eagle3 g0 p0: 576.0 tok/s MAT 2.87
+gsm8k n=8 eagle3 g1 p0: 654.6 tok/s MAT 2.88
+gsm8k n=8 eagle3 g2 p0: 669.0 tok/s MAT 2.90
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 2}
+cnn_dailymail n=8 eagle3 g0 p0: 572.3 tok/s MAT 2.65
+cnn_dailymail n=8 eagle3 g1 p0: 540.0 tok/s MAT 2.59
+cnn_dailymail n=8 eagle3 g2 p0: 576.7 tok/s MAT 2.63
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 2}
+gsm8k n=32 eagle3 g0 p0: 1307.5 tok/s MAT 2.75
+gsm8k n=32 eagle3 g1 p0: 1379.7 tok/s MAT 2.76
+gsm8k n=32 eagle3 g2 p0: 1331.3 tok/s MAT 2.79
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 2}
+cnn_dailymail n=32 eagle3 g0 p0: 934.7 tok/s MAT 2.30
+cnn_dailymail n=32 eagle3 g1 p0: 937.5 tok/s MAT 2.33
+cnn_dailymail n=32 eagle3 g2 p0: 949.5 tok/s MAT 2.32
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 2}
+gsm8k n=64 eagle3 g0 p0: 1556.6 tok/s MAT 2.76
+gsm8k n=64 eagle3 g1 p0: 1504.6 tok/s MAT 2.76
+gsm8k n=64 eagle3 g2 p0: 1521.8 tok/s MAT 2.76
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 2}
+cnn_dailymail n=64 eagle3 g0 p0: 1051.3 tok/s MAT 2.33
+cnn_dailymail n=64 eagle3 g1 p0: 1063.8 tok/s MAT 2.34
+cnn_dailymail n=64 eagle3 g2 p0: 1062.6 tok/s MAT 2.33
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 2}
+gsm8k n=128 eagle3 g0 p0: 1672.1 tok/s MAT 2.76
+gsm8k n=128 eagle3 g1 p0: 1626.7 tok/s MAT 2.76
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 2}
+cnn_dailymail n=128 eagle3 g0 p0: 1110.4 tok/s MAT 2.34
+cnn_dailymail n=128 eagle3 g1 p0: 1148.3 tok/s MAT 2.34
+SERVER: /root/Speculative_decode_Echo/.venv/bin/python -m sglang.launch_server --model-path meta-llama/Llama-3.1-8B-Instruct --speculative-algorithm EAGLE3 --speculative-draft-model-path lmsys/SGLang-EAGLE3-Llama-3.1-8B-Instruct-SpecForge --speculative-num-steps 3 --speculative-eagle-topk 8 --speculative-num-draft-tokens 24 --context-length 4096 --disable-cuda-graph --attention-backend triton --speculative-draft-attention-backend triton --dtype bfloat16 --port 30000 --host 127.0.0.1 --mem-fraction-static 0.75 --max-running-requests 320 --enable-metrics
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 3}
+gsm8k n=1 eagle3 g0 p0: 117.7 tok/s MAT 3.59
+gsm8k n=1 eagle3 g1 p0: 123.4 tok/s MAT 3.81
+gsm8k n=1 eagle3 g2 p0: 123.1 tok/s MAT 3.84
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 3}
+cnn_dailymail n=1 eagle3 g0 p0: 98.5 tok/s MAT 3.09
+cnn_dailymail n=1 eagle3 g1 p0: 93.5 tok/s MAT 2.94
+cnn_dailymail n=1 eagle3 g2 p0: 105.5 tok/s MAT 3.34
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 3}
+gsm8k n=8 eagle3 g0 p0: 645.5 tok/s MAT 3.73
+gsm8k n=8 eagle3 g1 p0: 685.3 tok/s MAT 3.66
+gsm8k n=8 eagle3 g2 p0: 738.5 tok/s MAT 3.77
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 3}
+cnn_dailymail n=8 eagle3 g0 p0: 545.3 tok/s MAT 3.13
+cnn_dailymail n=8 eagle3 g1 p0: 594.1 tok/s MAT 3.22
+cnn_dailymail n=8 eagle3 g2 p0: 624.6 tok/s MAT 3.30
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 3}
+gsm8k n=32 eagle3 g0 p0: 1196.6 tok/s MAT 3.45
+gsm8k n=32 eagle3 g1 p0: 1189.2 tok/s MAT 3.48
+gsm8k n=32 eagle3 g2 p0: 1121.7 tok/s MAT 3.45
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 3}
+cnn_dailymail n=32 eagle3 g0 p0: 839.2 tok/s MAT 2.64
+cnn_dailymail n=32 eagle3 g1 p0: 824.6 tok/s MAT 2.69
+cnn_dailymail n=32 eagle3 g2 p0: 812.9 tok/s MAT 2.62
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 3}
+gsm8k n=64 eagle3 g0 p0: 1325.1 tok/s MAT 3.45
+gsm8k n=64 eagle3 g1 p0: 1333.0 tok/s MAT 3.44
+gsm8k n=64 eagle3 g2 p0: 1355.2 tok/s MAT 3.45
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 3}
+cnn_dailymail n=64 eagle3 g0 p0: 892.4 tok/s MAT 2.67
+cnn_dailymail n=64 eagle3 g1 p0: 886.5 tok/s MAT 2.66
+cnn_dailymail n=64 eagle3 g2 p0: 885.2 tok/s MAT 2.65
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 3}
+gsm8k n=128 eagle3 g0 p0: 1383.5 tok/s MAT 3.44
+gsm8k n=128 eagle3 g1 p0: 1390.9 tok/s MAT 3.43
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 3}
+cnn_dailymail n=128 eagle3 g0 p0: 928.5 tok/s MAT 2.65
+cnn_dailymail n=128 eagle3 g1 p0: 940.7 tok/s MAT 2.67
+SERVER: /root/Speculative_decode_Echo/.venv/bin/python -m sglang.launch_server --model-path meta-llama/Llama-3.1-8B-Instruct --speculative-algorithm EAGLE3 --speculative-draft-model-path lmsys/SGLang-EAGLE3-Llama-3.1-8B-Instruct-SpecForge --speculative-num-steps 4 --speculative-eagle-topk 8 --speculative-num-draft-tokens 32 --context-length 4096 --disable-cuda-graph --attention-backend triton --speculative-draft-attention-backend triton --dtype bfloat16 --port 30000 --host 127.0.0.1 --mem-fraction-static 0.75 --max-running-requests 320 --enable-metrics
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 4}
+gsm8k n=1 eagle3 g0 p0: 124.9 tok/s MAT 4.10
+gsm8k n=1 eagle3 g1 p0: 143.1 tok/s MAT 4.65
+gsm8k n=1 eagle3 g2 p0: 144.6 tok/s MAT 4.72
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 4}
+cnn_dailymail n=1 eagle3 g0 p0: 105.8 tok/s MAT 3.52
+cnn_dailymail n=1 eagle3 g1 p0: 109.5 tok/s MAT 3.64
+cnn_dailymail n=1 eagle3 g2 p0: 115.3 tok/s MAT 3.84
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 4}
+gsm8k n=8 eagle3 g0 p0: 686.6 tok/s MAT 4.37
+gsm8k n=8 eagle3 g1 p0: 749.8 tok/s MAT 4.48
+gsm8k n=8 eagle3 g2 p0: 820.7 tok/s MAT 4.61
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 4}
+cnn_dailymail n=8 eagle3 g0 p0: 544.5 tok/s MAT 3.68
+cnn_dailymail n=8 eagle3 g1 p0: 661.4 tok/s MAT 3.76
+cnn_dailymail n=8 eagle3 g2 p0: 686.0 tok/s MAT 3.86
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 4}
+gsm8k n=32 eagle3 g0 p0: 1041.1 tok/s MAT 3.92
+gsm8k n=32 eagle3 g1 p0: 1046.2 tok/s MAT 4.07
+gsm8k n=32 eagle3 g2 p0: 1052.9 tok/s MAT 4.09
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 4}
+cnn_dailymail n=32 eagle3 g0 p0: 675.5 tok/s MAT 2.83
+cnn_dailymail n=32 eagle3 g1 p0: 666.6 tok/s MAT 2.90
+cnn_dailymail n=32 eagle3 g2 p0: 701.8 tok/s MAT 2.81
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 4}
+gsm8k n=64 eagle3 g0 p0: 1243.5 tok/s MAT 4.01
+gsm8k n=64 eagle3 g1 p0: 1220.8 tok/s MAT 4.01
+gsm8k n=64 eagle3 g2 p0: 1211.9 tok/s MAT 3.99
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 4}
+cnn_dailymail n=64 eagle3 g0 p0: 780.7 tok/s MAT 2.87
+cnn_dailymail n=64 eagle3 g1 p0: 785.1 tok/s MAT 2.85
+cnn_dailymail n=64 eagle3 g2 p0: 787.8 tok/s MAT 2.89
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 4}
+gsm8k n=128 eagle3 g0 p0: 1234.9 tok/s MAT 4.01
+gsm8k n=128 eagle3 g1 p0: 1233.1 tok/s MAT 4.02
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 4}
+cnn_dailymail n=128 eagle3 g0 p0: 782.9 tok/s MAT 2.86
+cnn_dailymail n=128 eagle3 g1 p0: 780.8 tok/s MAT 2.86
+SERVER: /root/Speculative_decode_Echo/.venv/bin/python -m sglang.launch_server --model-path meta-llama/Llama-3.1-8B-Instruct --speculative-algorithm EAGLE3 --speculative-draft-model-path lmsys/SGLang-EAGLE3-Llama-3.1-8B-Instruct-SpecForge --speculative-num-steps 6 --speculative-eagle-topk 8 --speculative-num-draft-tokens 48 --context-length 4096 --disable-cuda-graph --attention-backend triton --speculative-draft-attention-backend triton --dtype bfloat16 --port 30000 --host 127.0.0.1 --mem-fraction-static 0.75 --max-running-requests 320 --enable-metrics
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 6}
+gsm8k n=1 eagle3 g0 p0: 137.7 tok/s MAT 5.00
+gsm8k n=1 eagle3 g1 p0: 170.3 tok/s MAT 6.21
+gsm8k n=1 eagle3 g2 p0: 172.7 tok/s MAT 6.32
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 6}
+cnn_dailymail n=1 eagle3 g0 p0: 127.9 tok/s MAT 4.74
+cnn_dailymail n=1 eagle3 g1 p0: 112.1 tok/s MAT 4.16
+cnn_dailymail n=1 eagle3 g2 p0: 135.9 tok/s MAT 5.02
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 6}
+gsm8k n=8 eagle3 g0 p0: 695.4 tok/s MAT 5.77
+gsm8k n=8 eagle3 g1 p0: 802.6 tok/s MAT 5.85
+gsm8k n=8 eagle3 g2 p0: 760.7 tok/s MAT 5.75
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 6}
+cnn_dailymail n=8 eagle3 g0 p0: 568.3 tok/s MAT 4.50
+cnn_dailymail n=8 eagle3 g1 p0: 566.7 tok/s MAT 4.37
+cnn_dailymail n=8 eagle3 g2 p0: 661.2 tok/s MAT 4.61
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 6}
+gsm8k n=32 eagle3 g0 p0: 921.9 tok/s MAT 4.80
+gsm8k n=32 eagle3 g1 p0: 918.0 tok/s MAT 4.82
+gsm8k n=32 eagle3 g2 p0: 962.0 tok/s MAT 5.06
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 6}
+cnn_dailymail n=32 eagle3 g0 p0: 532.0 tok/s MAT 3.09
+cnn_dailymail n=32 eagle3 g1 p0: 543.4 tok/s MAT 3.15
+cnn_dailymail n=32 eagle3 g2 p0: 555.5 tok/s MAT 3.12
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 6}
+gsm8k n=64 eagle3 g0 p0: 1002.6 tok/s MAT 4.86
+gsm8k n=64 eagle3 g1 p0: 973.3 tok/s MAT 4.80
+gsm8k n=64 eagle3 g2 p0: 992.1 tok/s MAT 4.86
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 6}
+cnn_dailymail n=64 eagle3 g0 p0: 608.4 tok/s MAT 3.18
+cnn_dailymail n=64 eagle3 g1 p0: 598.6 tok/s MAT 3.11
+cnn_dailymail n=64 eagle3 g2 p0: 619.6 tok/s MAT 3.24
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 6}
+gsm8k n=128 eagle3 g0 p0: 988.9 tok/s MAT 4.87
+gsm8k n=128 eagle3 g1 p0: 968.5 tok/s MAT 4.85
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 6}
+cnn_dailymail n=128 eagle3 g0 p0: 586.4 tok/s MAT 3.14
+cnn_dailymail n=128 eagle3 g1 p0: 580.3 tok/s MAT 3.17
+SERVER: /root/Speculative_decode_Echo/.venv/bin/python -m sglang.launch_server --model-path meta-llama/Llama-3.1-8B-Instruct --speculative-algorithm EAGLE3 --speculative-draft-model-path lmsys/SGLang-EAGLE3-Llama-3.1-8B-Instruct-SpecForge --speculative-num-steps 8 --speculative-eagle-topk 8 --speculative-num-draft-tokens 64 --context-length 4096 --disable-cuda-graph --attention-backend triton --speculative-draft-attention-backend triton --dtype bfloat16 --port 30000 --host 127.0.0.1 --mem-fraction-static 0.75 --max-running-requests 320 --enable-metrics
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 8}
+gsm8k n=1 eagle3 g0 p0: 147.2 tok/s MAT 5.85
+gsm8k n=1 eagle3 g1 p0: 185.8 tok/s MAT 7.42
+gsm8k n=1 eagle3 g2 p0: 190.7 tok/s MAT 7.64
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 8}
+cnn_dailymail n=1 eagle3 g0 p0: 132.0 tok/s MAT 5.36
+cnn_dailymail n=1 eagle3 g1 p0: 114.5 tok/s MAT 4.65
+cnn_dailymail n=1 eagle3 g2 p0: 142.1 tok/s MAT 5.75
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 8}
+gsm8k n=8 eagle3 g0 p0: 744.5 tok/s MAT 7.04
+gsm8k n=8 eagle3 g1 p0: 740.6 tok/s MAT 6.87
+gsm8k n=8 eagle3 g2 p0: 726.3 tok/s MAT 6.97
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 8}
+cnn_dailymail n=8 eagle3 g0 p0: 544.5 tok/s MAT 4.98
+cnn_dailymail n=8 eagle3 g1 p0: 554.4 tok/s MAT 5.06
+cnn_dailymail n=8 eagle3 g2 p0: 556.4 tok/s MAT 5.08
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 8}
+gsm8k n=32 eagle3 g0 p0: 808.3 tok/s MAT 5.30
+gsm8k n=32 eagle3 g1 p0: 832.0 tok/s MAT 5.56
+gsm8k n=32 eagle3 g2 p0: 772.5 tok/s MAT 5.50
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 8}
+cnn_dailymail n=32 eagle3 g0 p0: 471.2 tok/s MAT 3.27
+cnn_dailymail n=32 eagle3 g1 p0: 466.0 tok/s MAT 3.34
+cnn_dailymail n=32 eagle3 g2 p0: 469.6 tok/s MAT 3.28
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 8}
+gsm8k n=64 eagle3 g0 p0: 833.9 tok/s MAT 5.40
+gsm8k n=64 eagle3 g1 p0: 791.2 tok/s MAT 5.26
+gsm8k n=64 eagle3 g2 p0: 828.6 tok/s MAT 5.39
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 8}
+cnn_dailymail n=64 eagle3 g0 p0: 471.5 tok/s MAT 3.27
+cnn_dailymail n=64 eagle3 g1 p0: 469.7 tok/s MAT 3.23
+cnn_dailymail n=64 eagle3 g2 p0: 470.0 tok/s MAT 3.30
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 8}
+Traceback (most recent call last):
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1322, in _wrap_create_connection
+    sock = await aiohappyeyeballs.start_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 124, in start_connection
+    raise first_exception
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 75, in start_connection
+    sock = await _connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 210, in _connect_sock
+    await loop.sock_connect(sock, address)
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 651, in sock_connect
+    return await fut
+           ^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 691, in _sock_connect_cb
+    raise OSError(err, f'Connect call failed {address}')
+ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 30000)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/sglang_work/r3v3.py", line 24, in <module>
+    R.main()
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 341, in main
+    cmd_closed(a, steplog=(a.cmd == "steplog"))
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 209, in cmd_closed
+    asyncio.run(run_cells(a, cells, out_path, steplog))
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 171, in run_cells
+    r = await closed_pass(s, prompts, mnt, a.temperature,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 128, in closed_pass
+    await measure.flush_cache(s, registry.SERVER_URL)
+  File "/root/Speculative_decode_Echo/hedge_cli/measure.py", line 39, in flush_cache
+    async with session.post(f"{base_url}/flush_cache") as r:
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 854, in _connect_and_send_request
+    conn = await self._connector.connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 665, in connect
+    proto = await self._create_connection(req, traces, timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1263, in _create_connection
+    _, proto = await self._create_direct_connection(req, traces, timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1641, in _create_direct_connection
+    raise last_exc
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1610, in _create_direct_connection
+    transp, proto = await self._wrap_create_connection(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1345, in _wrap_create_connection
+    raise client_error(req.connection_key, exc) from exc
+aiohttp.client_exceptions.ClientConnectorError: Cannot connect to host 127.0.0.1:30000 ssl:default [Connect call failed ('127.0.0.1', 30000)]
+SERVER: /root/Speculative_decode_Echo/.venv/bin/python -m sglang.launch_server --model-path meta-llama/Llama-3.1-8B-Instruct --speculative-algorithm EAGLE3 --speculative-draft-model-path lmsys/SGLang-EAGLE3-Llama-3.1-8B-Instruct-SpecForge --speculative-num-steps 10 --speculative-eagle-topk 8 --speculative-num-draft-tokens 80 --context-length 4096 --disable-cuda-graph --attention-backend triton --speculative-draft-attention-backend triton --dtype bfloat16 --port 30000 --host 127.0.0.1 --mem-fraction-static 0.75 --max-running-requests 320 --enable-metrics
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+gsm8k n=1 hedge_K2_s0.75 g0 p0: 143.8 tok/s MAT 5.79
+gsm8k n=1 hedge_K2_s0.75 g1 p0: 188.5 tok/s MAT 7.70
+gsm8k n=1 hedge_K2_s0.75 g2 p0: 202.1 tok/s MAT 8.83
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 1.0, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+gsm8k n=1 hedge_K2_s1.0 g0 p0: 144.0 tok/s MAT 5.79
+gsm8k n=1 hedge_K2_s1.0 g1 p0: 188.9 tok/s MAT 7.70
+gsm8k n=1 hedge_K2_s1.0 g2 p0: 202.4 tok/s MAT 8.83
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 1.01, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+gsm8k n=1 latch g0 p0: 0.0 tok/s MAT 0.00
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 1013, in _read_ready__data_received
+    data = self._sock.recv(self.max_size)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [Errno 104] Connection reset by peer
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/sglang_work/r3v3.py", line 24, in <module>
+    R.main()
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 341, in main
+    cmd_closed(a, steplog=(a.cmd == "steplog"))
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 209, in cmd_closed
+    asyncio.run(run_cells(a, cells, out_path, steplog))
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 165, in run_cells
+    await measure.flush_cache(s, registry.SERVER_URL)
+  File "/root/Speculative_decode_Echo/hedge_cli/measure.py", line 39, in flush_cache
+    async with session.post(f"{base_url}/flush_cache") as r:
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 878, in _connect_and_send_request
+    await resp.start(conn)
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client_reqrep.py", line 745, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/streams.py", line 716, in read
+    await self._waiter
+aiohttp.client_exceptions.ClientOSError: [Errno 104] Connection reset by peer
+SERVER: /root/Speculative_decode_Echo/.venv/bin/python -m sglang.launch_server --model-path meta-llama/Llama-3.1-8B-Instruct --speculative-algorithm EAGLE3 --speculative-draft-model-path lmsys/SGLang-EAGLE3-Llama-3.1-8B-Instruct-SpecForge --speculative-num-steps 2 --speculative-eagle-topk 8 --speculative-num-draft-tokens 16 --context-length 4096 --disable-cuda-graph --attention-backend triton --speculative-draft-attention-backend triton --dtype bfloat16 --port 30000 --host 127.0.0.1 --mem-fraction-static 0.75 --max-running-requests 320 --enable-metrics
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 2}
+gsm8k n=1 eagle3 g0 p0: 93.3 tok/s MAT 2.75
+gsm8k n=1 eagle3 g1 p0: 98.9 tok/s MAT 2.92
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 2}
+gsm8k n=8 eagle3 g0 p0: 548.0 tok/s MAT 2.87
+gsm8k n=8 eagle3 g1 p0: 613.9 tok/s MAT 2.88
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 2}
+gsm8k n=32 eagle3 g0 p0: 1342.5 tok/s MAT 2.75
+gsm8k n=32 eagle3 g1 p0: 1344.1 tok/s MAT 2.76
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 2}
+gsm8k n=128 eagle3 g0 p0: 1640.4 tok/s MAT 2.76
+gsm8k n=128 eagle3 g1 p0: 1634.9 tok/s MAT 2.75
+SERVER: /root/Speculative_decode_Echo/.venv/bin/python -m sglang.launch_server --model-path meta-llama/Llama-3.1-8B-Instruct --speculative-algorithm EAGLE3 --speculative-draft-model-path lmsys/SGLang-EAGLE3-Llama-3.1-8B-Instruct-SpecForge --speculative-num-steps 4 --speculative-eagle-topk 8 --speculative-num-draft-tokens 32 --context-length 4096 --disable-cuda-graph --attention-backend triton --speculative-draft-attention-backend triton --dtype bfloat16 --port 30000 --host 127.0.0.1 --mem-fraction-static 0.75 --max-running-requests 320 --enable-metrics
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 4}
+gsm8k n=1 eagle3 g0 p0: 118.7 tok/s MAT 4.10
+gsm8k n=1 eagle3 g1 p0: 134.6 tok/s MAT 4.65
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 4}
+gsm8k n=8 eagle3 g0 p0: 653.5 tok/s MAT 4.37
+gsm8k n=8 eagle3 g1 p0: 737.2 tok/s MAT 4.48
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 4}
+gsm8k n=32 eagle3 g0 p0: 1035.8 tok/s MAT 3.91
+gsm8k n=32 eagle3 g1 p0: 1130.6 tok/s MAT 4.08
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 4}
+gsm8k n=128 eagle3 g0 p0: 1225.5 tok/s MAT 4.01
+gsm8k n=128 eagle3 g1 p0: 1211.9 tok/s MAT 4.00
+SERVER: /root/Speculative_decode_Echo/.venv/bin/python -m sglang.launch_server --model-path meta-llama/Llama-3.1-8B-Instruct --speculative-algorithm EAGLE3 --speculative-draft-model-path lmsys/SGLang-EAGLE3-Llama-3.1-8B-Instruct-SpecForge --speculative-num-steps 6 --speculative-eagle-topk 8 --speculative-num-draft-tokens 48 --context-length 4096 --disable-cuda-graph --attention-backend triton --speculative-draft-attention-backend triton --dtype bfloat16 --port 30000 --host 127.0.0.1 --mem-fraction-static 0.75 --max-running-requests 320 --enable-metrics
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 6}
+gsm8k n=1 eagle3 g0 p0: 128.4 tok/s MAT 5.00
+gsm8k n=1 eagle3 g1 p0: 159.2 tok/s MAT 6.21
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 6}
+gsm8k n=8 eagle3 g0 p0: 667.0 tok/s MAT 5.77
+gsm8k n=8 eagle3 g1 p0: 764.6 tok/s MAT 5.85
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 6}
+gsm8k n=32 eagle3 g0 p0: 926.6 tok/s MAT 4.87
+gsm8k n=32 eagle3 g1 p0: 919.7 tok/s MAT 4.92
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 6}
+gsm8k n=128 eagle3 g0 p0: 980.6 tok/s MAT 4.88
+gsm8k n=128 eagle3 g1 p0: 971.7 tok/s MAT 4.84
+SERVER: /root/Speculative_decode_Echo/.venv/bin/python -m sglang.launch_server --model-path meta-llama/Llama-3.1-8B-Instruct --speculative-algorithm EAGLE3 --speculative-draft-model-path lmsys/SGLang-EAGLE3-Llama-3.1-8B-Instruct-SpecForge --speculative-num-steps 8 --speculative-eagle-topk 8 --speculative-num-draft-tokens 64 --context-length 4096 --disable-cuda-graph --attention-backend triton --speculative-draft-attention-backend triton --dtype bfloat16 --port 30000 --host 127.0.0.1 --mem-fraction-static 0.75 --max-running-requests 320 --enable-metrics
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 8}
+gsm8k n=1 eagle3 g0 p0: 136.7 tok/s MAT 5.85
+gsm8k n=1 eagle3 g1 p0: 173.8 tok/s MAT 7.42
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 8}
+gsm8k n=8 eagle3 g0 p0: 718.3 tok/s MAT 7.04
+gsm8k n=8 eagle3 g1 p0: 708.1 tok/s MAT 6.87
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 8}
+gsm8k n=32 eagle3 g0 p0: 802.6 tok/s MAT 5.33
+gsm8k n=32 eagle3 g1 p0: 800.1 tok/s MAT 5.48
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 8}
+Traceback (most recent call last):
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1322, in _wrap_create_connection
+    sock = await aiohappyeyeballs.start_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 124, in start_connection
+    raise first_exception
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 75, in start_connection
+    sock = await _connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 210, in _connect_sock
+    await loop.sock_connect(sock, address)
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 651, in sock_connect
+    return await fut
+           ^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 691, in _sock_connect_cb
+    raise OSError(err, f'Connect call failed {address}')
+ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 30000)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/sglang_work/r3v3.py", line 24, in <module>
+    R.main()
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 341, in main
+    cmd_closed(a, steplog=(a.cmd == "steplog"))
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 209, in cmd_closed
+    asyncio.run(run_cells(a, cells, out_path, steplog))
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 171, in run_cells
+    r = await closed_pass(s, prompts, mnt, a.temperature,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 128, in closed_pass
+    await measure.flush_cache(s, registry.SERVER_URL)
+  File "/root/Speculative_decode_Echo/hedge_cli/measure.py", line 39, in flush_cache
+    async with session.post(f"{base_url}/flush_cache") as r:
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 854, in _connect_and_send_request
+    conn = await self._connector.connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 665, in connect
+    proto = await self._create_connection(req, traces, timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1263, in _create_connection
+    _, proto = await self._create_direct_connection(req, traces, timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1641, in _create_direct_connection
+    raise last_exc
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1610, in _create_direct_connection
+    transp, proto = await self._wrap_create_connection(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1345, in _wrap_create_connection
+    raise client_error(req.connection_key, exc) from exc
+aiohttp.client_exceptions.ClientConnectorError: Cannot connect to host 127.0.0.1:30000 ssl:default [Connect call failed ('127.0.0.1', 30000)]
+SERVER: /root/Speculative_decode_Echo/.venv/bin/python -m sglang.launch_server --model-path meta-llama/Llama-3.1-8B-Instruct --speculative-algorithm EAGLE3 --speculative-draft-model-path lmsys/SGLang-EAGLE3-Llama-3.1-8B-Instruct-SpecForge --speculative-num-steps 10 --speculative-eagle-topk 8 --speculative-num-draft-tokens 80 --context-length 4096 --disable-cuda-graph --attention-backend triton --speculative-draft-attention-backend triton --dtype bfloat16 --port 30000 --host 127.0.0.1 --mem-fraction-static 0.8 --max-running-requests 320 --enable-metrics
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 10}
+gsm8k n=1 eagle3 g0 p0: 145.5 tok/s MAT 6.36
+gsm8k n=1 eagle3 g0 p1: 145.5 tok/s MAT 6.36
+gsm8k n=1 eagle3 g0 p2: 145.3 tok/s MAT 6.36
+gsm8k n=1 eagle3 g1 p0: 189.7 tok/s MAT 8.33
+gsm8k n=1 eagle3 g1 p1: 189.5 tok/s MAT 8.33
+gsm8k n=1 eagle3 g1 p2: 189.4 tok/s MAT 8.33
+gsm8k n=1 eagle3 g2 p0: 202.6 tok/s MAT 8.98
+gsm8k n=1 eagle3 g2 p1: 200.9 tok/s MAT 8.98
+gsm8k n=1 eagle3 g2 p2: 203.3 tok/s MAT 8.98
+gsm8k n=1 eagle3 g3 p0: 178.6 tok/s MAT 7.88
+gsm8k n=1 eagle3 g3 p1: 179.0 tok/s MAT 7.88
+gsm8k n=1 eagle3 g3 p2: 179.0 tok/s MAT 7.88
+gsm8k n=1 eagle3 g4 p0: 195.5 tok/s MAT 8.61
+gsm8k n=1 eagle3 g4 p1: 195.6 tok/s MAT 8.61
+gsm8k n=1 eagle3 g4 p2: 195.7 tok/s MAT 8.61
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "echo_full", "budget_depth": 10}
+gsm8k n=1 echo g0 p0: 143.8 tok/s MAT 6.36
+gsm8k n=1 echo g0 p1: 144.1 tok/s MAT 6.36
+gsm8k n=1 echo g0 p2: 144.1 tok/s MAT 6.36
+gsm8k n=1 echo g1 p0: 187.7 tok/s MAT 8.33
+gsm8k n=1 echo g1 p1: 183.1 tok/s MAT 8.33
+gsm8k n=1 echo g1 p2: 186.9 tok/s MAT 8.33
+gsm8k n=1 echo g2 p0: 200.2 tok/s MAT 8.98
+gsm8k n=1 echo g2 p1: 199.6 tok/s MAT 8.98
+gsm8k n=1 echo g2 p2: 200.1 tok/s MAT 8.98
+gsm8k n=1 echo g3 p0: 176.8 tok/s MAT 7.88
+gsm8k n=1 echo g3 p1: 176.8 tok/s MAT 7.88
+gsm8k n=1 echo g3 p2: 176.7 tok/s MAT 7.88
+gsm8k n=1 echo g4 p0: 193.1 tok/s MAT 8.61
+gsm8k n=1 echo g4 p1: 193.7 tok/s MAT 8.61
+gsm8k n=1 echo g4 p2: 193.2 tok/s MAT 8.61
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+gsm8k n=1 hedge g0 p0: 143.9 tok/s MAT 5.79
+gsm8k n=1 hedge g0 p1: 143.5 tok/s MAT 5.79
+gsm8k n=1 hedge g0 p2: 144.0 tok/s MAT 5.79
+gsm8k n=1 hedge g1 p0: 188.8 tok/s MAT 7.70
+gsm8k n=1 hedge g1 p1: 188.6 tok/s MAT 7.70
+gsm8k n=1 hedge g1 p2: 188.8 tok/s MAT 7.70
+gsm8k n=1 hedge g2 p0: 201.8 tok/s MAT 8.83
+gsm8k n=1 hedge g2 p1: 201.7 tok/s MAT 8.83
+gsm8k n=1 hedge g2 p2: 199.8 tok/s MAT 8.83
+gsm8k n=1 hedge g3 p0: 176.1 tok/s MAT 7.01
+gsm8k n=1 hedge g3 p1: 174.5 tok/s MAT 7.01
+gsm8k n=1 hedge g3 p2: 173.2 tok/s MAT 7.01
+gsm8k n=1 hedge g4 p0: 185.8 tok/s MAT 7.82
+gsm8k n=1 hedge g4 p1: 185.6 tok/s MAT 7.82
+gsm8k n=1 hedge g4 p2: 187.5 tok/s MAT 7.82
+CONTROL: {"tau": "", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+gsm8k n=1 hedge_noecho g0 p0: 142.2 tok/s MAT 5.79
+gsm8k n=1 hedge_noecho g0 p1: 142.1 tok/s MAT 5.79
+gsm8k n=1 hedge_noecho g0 p2: 142.9 tok/s MAT 5.79
+gsm8k n=1 hedge_noecho g1 p0: 187.0 tok/s MAT 7.70
+gsm8k n=1 hedge_noecho g1 p1: 186.6 tok/s MAT 7.70
+gsm8k n=1 hedge_noecho g1 p2: 186.2 tok/s MAT 7.70
+gsm8k n=1 hedge_noecho g2 p0: 199.8 tok/s MAT 8.83
+gsm8k n=1 hedge_noecho g2 p1: 201.1 tok/s MAT 8.83
+gsm8k n=1 hedge_noecho g2 p2: 200.5 tok/s MAT 8.83
+gsm8k n=1 hedge_noecho g3 p0: 174.6 tok/s MAT 7.01
+gsm8k n=1 hedge_noecho g3 p1: 175.1 tok/s MAT 7.01
+gsm8k n=1 hedge_noecho g3 p2: 176.4 tok/s MAT 7.01
+gsm8k n=1 hedge_noecho g4 p0: 185.8 tok/s MAT 7.82
+gsm8k n=1 hedge_noecho g4 p1: 186.1 tok/s MAT 7.82
+gsm8k n=1 hedge_noecho g4 p2: 187.3 tok/s MAT 7.82
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 10}
+cnn_dailymail n=1 eagle3 g0 p0: 110.5 tok/s MAT 5.04
+cnn_dailymail n=1 eagle3 g0 p1: 110.9 tok/s MAT 5.04
+cnn_dailymail n=1 eagle3 g0 p2: 111.9 tok/s MAT 5.04
+cnn_dailymail n=1 eagle3 g1 p0: 106.0 tok/s MAT 4.83
+cnn_dailymail n=1 eagle3 g1 p1: 106.6 tok/s MAT 4.83
+cnn_dailymail n=1 eagle3 g1 p2: 107.6 tok/s MAT 4.83
+cnn_dailymail n=1 eagle3 g2 p0: 132.2 tok/s MAT 5.92
+cnn_dailymail n=1 eagle3 g2 p1: 131.5 tok/s MAT 5.92
+cnn_dailymail n=1 eagle3 g2 p2: 131.9 tok/s MAT 5.92
+cnn_dailymail n=1 eagle3 g3 p0: 111.9 tok/s MAT 5.04
+cnn_dailymail n=1 eagle3 g3 p1: 111.5 tok/s MAT 5.04
+cnn_dailymail n=1 eagle3 g3 p2: 111.5 tok/s MAT 5.04
+cnn_dailymail n=1 eagle3 g4 p0: 139.7 tok/s MAT 6.17
+cnn_dailymail n=1 eagle3 g4 p1: 138.9 tok/s MAT 6.17
+cnn_dailymail n=1 eagle3 g4 p2: 139.0 tok/s MAT 6.17
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "echo_full", "budget_depth": 10}
+cnn_dailymail n=1 echo g0 p0: 111.3 tok/s MAT 5.04
+cnn_dailymail n=1 echo g0 p1: 110.3 tok/s MAT 5.04
+cnn_dailymail n=1 echo g0 p2: 110.7 tok/s MAT 5.04
+cnn_dailymail n=1 echo g1 p0: 106.3 tok/s MAT 4.83
+cnn_dailymail n=1 echo g1 p1: 106.6 tok/s MAT 4.83
+cnn_dailymail n=1 echo g1 p2: 106.6 tok/s MAT 4.83
+cnn_dailymail n=1 echo g2 p0: 131.1 tok/s MAT 5.92
+cnn_dailymail n=1 echo g2 p1: 130.5 tok/s MAT 5.92
+cnn_dailymail n=1 echo g2 p2: 130.6 tok/s MAT 5.92
+cnn_dailymail n=1 echo g3 p0: 110.1 tok/s MAT 5.04
+cnn_dailymail n=1 echo g3 p1: 110.1 tok/s MAT 5.04
+cnn_dailymail n=1 echo g3 p2: 110.0 tok/s MAT 5.04
+cnn_dailymail n=1 echo g4 p0: 137.6 tok/s MAT 6.17
+cnn_dailymail n=1 echo g4 p1: 137.5 tok/s MAT 6.17
+cnn_dailymail n=1 echo g4 p2: 137.5 tok/s MAT 6.17
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+cnn_dailymail n=1 hedge g0 p0: 118.2 tok/s MAT 4.47
+cnn_dailymail n=1 hedge g0 p1: 130.7 tok/s MAT 5.20
+cnn_dailymail n=1 hedge g0 p2: 129.9 tok/s MAT 5.20
+cnn_dailymail n=1 hedge g1 p0: 106.7 tok/s MAT 4.00
+cnn_dailymail n=1 hedge g1 p1: 119.3 tok/s MAT 4.47
+cnn_dailymail n=1 hedge g1 p2: 118.8 tok/s MAT 4.47
+cnn_dailymail n=1 hedge g2 p0: 125.2 tok/s MAT 4.74
+cnn_dailymail n=1 hedge g2 p1: 125.3 tok/s MAT 4.74
+cnn_dailymail n=1 hedge g2 p2: 125.2 tok/s MAT 4.74
+cnn_dailymail n=1 hedge g3 p0: 113.0 tok/s MAT 4.41
+cnn_dailymail n=1 hedge g3 p1: 112.9 tok/s MAT 4.41
+cnn_dailymail n=1 hedge g3 p2: 112.9 tok/s MAT 4.41
+cnn_dailymail n=1 hedge g4 p0: 144.8 tok/s MAT 5.75
+cnn_dailymail n=1 hedge g4 p1: 144.8 tok/s MAT 5.75
+cnn_dailymail n=1 hedge g4 p2: 144.6 tok/s MAT 5.75
+CONTROL: {"tau": "", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+cnn_dailymail n=1 hedge_noecho g0 p0: 118.1 tok/s MAT 4.47
+cnn_dailymail n=1 hedge_noecho g0 p1: 130.1 tok/s MAT 5.20
+cnn_dailymail n=1 hedge_noecho g0 p2: 130.5 tok/s MAT 5.20
+cnn_dailymail n=1 hedge_noecho g1 p0: 107.5 tok/s MAT 4.00
+cnn_dailymail n=1 hedge_noecho g1 p1: 119.2 tok/s MAT 4.47
+cnn_dailymail n=1 hedge_noecho g1 p2: 119.2 tok/s MAT 4.47
+cnn_dailymail n=1 hedge_noecho g2 p0: 125.1 tok/s MAT 4.74
+cnn_dailymail n=1 hedge_noecho g2 p1: 125.1 tok/s MAT 4.74
+cnn_dailymail n=1 hedge_noecho g2 p2: 125.2 tok/s MAT 4.74
+cnn_dailymail n=1 hedge_noecho g3 p0: 112.7 tok/s MAT 4.41
+cnn_dailymail n=1 hedge_noecho g3 p1: 112.6 tok/s MAT 4.41
+cnn_dailymail n=1 hedge_noecho g3 p2: 112.6 tok/s MAT 4.41
+cnn_dailymail n=1 hedge_noecho g4 p0: 143.6 tok/s MAT 5.75
+cnn_dailymail n=1 hedge_noecho g4 p1: 144.2 tok/s MAT 5.75
+cnn_dailymail n=1 hedge_noecho g4 p2: 144.5 tok/s MAT 5.75
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 10}
+gsm8k n=8 eagle3 g0 p0: 645.9 tok/s MAT 7.95
+gsm8k n=8 eagle3 g0 p1: 646.4 tok/s MAT 7.95
+gsm8k n=8 eagle3 g0 p2: 649.1 tok/s MAT 7.95
+gsm8k n=8 eagle3 g1 p0: 645.7 tok/s MAT 7.52
+gsm8k n=8 eagle3 g1 p1: 647.6 tok/s MAT 7.52
+gsm8k n=8 eagle3 g1 p2: 647.4 tok/s MAT 7.52
+gsm8k n=8 eagle3 g2 p0: 725.8 tok/s MAT 8.15
+gsm8k n=8 eagle3 g2 p1: 725.3 tok/s MAT 8.15
+gsm8k n=8 eagle3 g2 p2: 726.3 tok/s MAT 8.15
+gsm8k n=8 eagle3 g3 p0: 667.3 tok/s MAT 7.69
+gsm8k n=8 eagle3 g3 p1: 670.7 tok/s MAT 7.69
+gsm8k n=8 eagle3 g3 p2: 671.4 tok/s MAT 7.69
+gsm8k n=8 eagle3 g4 p0: 826.8 tok/s MAT 8.74
+gsm8k n=8 eagle3 g4 p1: 827.4 tok/s MAT 8.74
+gsm8k n=8 eagle3 g4 p2: 823.4 tok/s MAT 8.74
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "echo_full", "budget_depth": 10}
+gsm8k n=8 echo g0 p0: 673.4 tok/s MAT 7.86
+gsm8k n=8 echo g0 p1: 673.2 tok/s MAT 7.86
+gsm8k n=8 echo g0 p2: 677.3 tok/s MAT 7.86
+gsm8k n=8 echo g1 p0: 636.2 tok/s MAT 7.54
+gsm8k n=8 echo g1 p1: 640.0 tok/s MAT 7.54
+gsm8k n=8 echo g1 p2: 639.4 tok/s MAT 7.54
+gsm8k n=8 echo g2 p0: 702.9 tok/s MAT 7.91
+gsm8k n=8 echo g2 p1: 706.1 tok/s MAT 7.91
+gsm8k n=8 echo g2 p2: 706.3 tok/s MAT 7.91
+gsm8k n=8 echo g3 p0: 744.2 tok/s MAT 8.20
+gsm8k n=8 echo g3 p1: 749.4 tok/s MAT 8.20
+gsm8k n=8 echo g3 p2: 750.0 tok/s MAT 8.20
+gsm8k n=8 echo g4 p0: 808.8 tok/s MAT 8.68
+gsm8k n=8 echo g4 p1: 807.9 tok/s MAT 8.68
+gsm8k n=8 echo g4 p2: 809.4 tok/s MAT 8.68
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+gsm8k n=8 hedge g0 p0: 639.9 tok/s MAT 7.64
+gsm8k n=8 hedge g0 p1: 642.0 tok/s MAT 7.64
+gsm8k n=8 hedge g0 p2: 642.4 tok/s MAT 7.64
+gsm8k n=8 hedge g1 p0: 645.4 tok/s MAT 7.41
+gsm8k n=8 hedge g1 p1: 648.5 tok/s MAT 7.41
+gsm8k n=8 hedge g1 p2: 648.0 tok/s MAT 7.41
+gsm8k n=8 hedge g2 p0: 665.7 tok/s MAT 7.88
+gsm8k n=8 hedge g2 p1: 659.9 tok/s MAT 7.88
+gsm8k n=8 hedge g2 p2: 660.8 tok/s MAT 7.88
+gsm8k n=8 hedge g3 p0: 769.0 tok/s MAT 8.09
+gsm8k n=8 hedge g3 p1: 768.5 tok/s MAT 8.09
+gsm8k n=8 hedge g3 p2: 763.1 tok/s MAT 8.09
+gsm8k n=8 hedge g4 p0: 704.3 tok/s MAT 8.08
+gsm8k n=8 hedge g4 p1: 707.4 tok/s MAT 8.08
+gsm8k n=8 hedge g4 p2: 706.7 tok/s MAT 8.08
+CONTROL: {"tau": "", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+gsm8k n=8 hedge_noecho g0 p0: 670.8 tok/s MAT 7.80
+gsm8k n=8 hedge_noecho g0 p1: 669.6 tok/s MAT 7.80
+gsm8k n=8 hedge_noecho g0 p2: 667.3 tok/s MAT 7.80
+gsm8k n=8 hedge_noecho g1 p0: 650.4 tok/s MAT 7.40
+gsm8k n=8 hedge_noecho g1 p1: 644.0 tok/s MAT 7.40
+gsm8k n=8 hedge_noecho g1 p2: 648.1 tok/s MAT 7.40
+gsm8k n=8 hedge_noecho g2 p0: 707.4 tok/s MAT 7.84
+gsm8k n=8 hedge_noecho g2 p1: 705.5 tok/s MAT 7.84
+gsm8k n=8 hedge_noecho g2 p2: 704.9 tok/s MAT 7.84
+gsm8k n=8 hedge_noecho g3 p0: 613.6 tok/s MAT 7.63
+gsm8k n=8 hedge_noecho g3 p1: 610.5 tok/s MAT 7.63
+gsm8k n=8 hedge_noecho g3 p2: 613.4 tok/s MAT 7.63
+gsm8k n=8 hedge_noecho g4 p0: 708.9 tok/s MAT 8.07
+gsm8k n=8 hedge_noecho g4 p1: 708.3 tok/s MAT 8.07
+gsm8k n=8 hedge_noecho g4 p2: 706.4 tok/s MAT 8.07
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 10}
+cnn_dailymail n=8 eagle3 g0 p0: 405.7 tok/s MAT 4.89
+cnn_dailymail n=8 eagle3 g0 p1: 408.2 tok/s MAT 4.89
+cnn_dailymail n=8 eagle3 g0 p2: 407.9 tok/s MAT 4.89
+cnn_dailymail n=8 eagle3 g1 p0: 487.3 tok/s MAT 5.43
+cnn_dailymail n=8 eagle3 g1 p1: 443.7 tok/s MAT 5.21
+cnn_dailymail n=8 eagle3 g1 p2: 442.3 tok/s MAT 5.21
+cnn_dailymail n=8 eagle3 g2 p0: 481.5 tok/s MAT 5.34
+cnn_dailymail n=8 eagle3 g2 p1: 484.6 tok/s MAT 5.34
+cnn_dailymail n=8 eagle3 g2 p2: 485.5 tok/s MAT 5.34
+cnn_dailymail n=8 eagle3 g3 p0: 509.7 tok/s MAT 5.84
+cnn_dailymail n=8 eagle3 g3 p1: 450.4 tok/s MAT 5.59
+cnn_dailymail n=8 eagle3 g3 p2: 450.2 tok/s MAT 5.59
+cnn_dailymail n=8 eagle3 g4 p0: 383.4 tok/s MAT 5.12
+cnn_dailymail n=8 eagle3 g4 p1: 477.4 tok/s MAT 5.51
+cnn_dailymail n=8 eagle3 g4 p2: 386.1 tok/s MAT 5.12
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "echo_full", "budget_depth": 10}
+cnn_dailymail n=8 echo g0 p0: 421.7 tok/s MAT 5.32
+cnn_dailymail n=8 echo g0 p1: 420.6 tok/s MAT 5.32
+cnn_dailymail n=8 echo g0 p2: 420.0 tok/s MAT 5.31
+cnn_dailymail n=8 echo g1 p0: 440.4 tok/s MAT 5.25
+cnn_dailymail n=8 echo g1 p1: 439.9 tok/s MAT 5.25
+cnn_dailymail n=8 echo g1 p2: 441.0 tok/s MAT 5.25
+cnn_dailymail n=8 echo g2 p0: 465.1 tok/s MAT 5.44
+cnn_dailymail n=8 echo g2 p1: 466.4 tok/s MAT 5.44
+cnn_dailymail n=8 echo g2 p2: 461.4 tok/s MAT 5.44
+cnn_dailymail n=8 echo g3 p0: 465.6 tok/s MAT 5.62
+cnn_dailymail n=8 echo g3 p1: 464.6 tok/s MAT 5.62
+cnn_dailymail n=8 echo g3 p2: 450.9 tok/s MAT 5.51
+cnn_dailymail n=8 echo g4 p0: 382.1 tok/s MAT 5.19
+cnn_dailymail n=8 echo g4 p1: 377.2 tok/s MAT 5.19
+cnn_dailymail n=8 echo g4 p2: 396.5 tok/s MAT 5.21
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+cnn_dailymail n=8 hedge g0 p0: 436.2 tok/s MAT 4.80
+cnn_dailymail n=8 hedge g0 p1: 436.2 tok/s MAT 4.80
+cnn_dailymail n=8 hedge g0 p2: 436.0 tok/s MAT 4.80
+cnn_dailymail n=8 hedge g1 p0: 475.3 tok/s MAT 4.82
+cnn_dailymail n=8 hedge g1 p1: 477.4 tok/s MAT 4.83
+cnn_dailymail n=8 hedge g1 p2: 475.3 tok/s MAT 4.82
+cnn_dailymail n=8 hedge g2 p0: 535.8 tok/s MAT 4.98
+cnn_dailymail n=8 hedge g2 p1: 537.4 tok/s MAT 4.98
+cnn_dailymail n=8 hedge g2 p2: 537.7 tok/s MAT 4.98
+cnn_dailymail n=8 hedge g3 p0: 570.0 tok/s MAT 5.11
+cnn_dailymail n=8 hedge g3 p1: 567.6 tok/s MAT 5.11
+cnn_dailymail n=8 hedge g3 p2: 600.9 tok/s MAT 5.11
+cnn_dailymail n=8 hedge g4 p0: 561.2 tok/s MAT 5.25
+cnn_dailymail n=8 hedge g4 p1: 524.1 tok/s MAT 4.94
+cnn_dailymail n=8 hedge g4 p2: 521.3 tok/s MAT 4.94
+CONTROL: {"tau": "", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+cnn_dailymail n=8 hedge_noecho g0 p0: 452.5 tok/s MAT 4.84
+cnn_dailymail n=8 hedge_noecho g0 p1: 451.6 tok/s MAT 4.84
+cnn_dailymail n=8 hedge_noecho g0 p2: 451.8 tok/s MAT 4.84
+cnn_dailymail n=8 hedge_noecho g1 p0: 484.8 tok/s MAT 4.83
+cnn_dailymail n=8 hedge_noecho g1 p1: 486.7 tok/s MAT 4.83
+cnn_dailymail n=8 hedge_noecho g1 p2: 486.8 tok/s MAT 4.83
+cnn_dailymail n=8 hedge_noecho g2 p0: 544.0 tok/s MAT 4.92
+cnn_dailymail n=8 hedge_noecho g2 p1: 543.7 tok/s MAT 4.92
+cnn_dailymail n=8 hedge_noecho g2 p2: 539.9 tok/s MAT 4.92
+cnn_dailymail n=8 hedge_noecho g3 p0: 568.8 tok/s MAT 5.04
+cnn_dailymail n=8 hedge_noecho g3 p1: 570.9 tok/s MAT 5.19
+cnn_dailymail n=8 hedge_noecho g3 p2: 571.0 tok/s MAT 5.19
+cnn_dailymail n=8 hedge_noecho g4 p0: 507.1 tok/s MAT 5.00
+cnn_dailymail n=8 hedge_noecho g4 p1: 504.4 tok/s MAT 5.02
+cnn_dailymail n=8 hedge_noecho g4 p2: 504.4 tok/s MAT 5.00
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 10}
+gsm8k n=64 eagle3 g0 p0: 679.2 tok/s MAT 5.66
+gsm8k n=64 eagle3 g0 p1: 643.3 tok/s MAT 5.64
+gsm8k n=64 eagle3 g0 p2: 698.7 tok/s MAT 5.75
+gsm8k n=64 eagle3 g1 p0: 683.1 tok/s MAT 5.66
+gsm8k n=64 eagle3 g1 p1: 675.5 tok/s MAT 5.63
+gsm8k n=64 eagle3 g1 p2: 676.7 tok/s MAT 5.69
+gsm8k n=64 eagle3 g2 p0: 642.0 tok/s MAT 5.62
+gsm8k n=64 eagle3 g2 p1: 662.5 tok/s MAT 5.58
+gsm8k n=64 eagle3 g2 p2: 651.9 tok/s MAT 5.60
+gsm8k n=64 eagle3 g3 p0: 689.8 tok/s MAT 5.76
+gsm8k n=64 eagle3 g3 p1: 607.4 tok/s MAT 5.56
+gsm8k n=64 eagle3 g3 p2: 615.8 tok/s MAT 5.58
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "echo_full", "budget_depth": 10}
+gsm8k n=64 echo g0 p0: 683.8 tok/s MAT 5.61
+gsm8k n=64 echo g0 p1: 668.0 tok/s MAT 5.60
+gsm8k n=64 echo g0 p2: 657.7 tok/s MAT 5.64
+gsm8k n=64 echo g1 p0: 644.8 tok/s MAT 5.47
+gsm8k n=64 echo g1 p1: 629.8 tok/s MAT 5.56
+gsm8k n=64 echo g1 p2: 677.3 tok/s MAT 5.60
+gsm8k n=64 echo g2 p0: 679.4 tok/s MAT 5.60
+gsm8k n=64 echo g2 p1: 644.2 tok/s MAT 5.48
+gsm8k n=64 echo g2 p2: 648.8 tok/s MAT 5.57
+gsm8k n=64 echo g3 p0: 683.9 tok/s MAT 5.65
+gsm8k n=64 echo g3 p1: 604.4 tok/s MAT 5.51
+gsm8k n=64 echo g3 p2: 674.7 tok/s MAT 5.65
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+gsm8k n=64 hedge g0 p0: 700.9 tok/s MAT 5.22
+gsm8k n=64 hedge g0 p1: 782.9 tok/s MAT 5.31
+gsm8k n=64 hedge g0 p2: 767.4 tok/s MAT 5.22
+gsm8k n=64 hedge g1 p0: 782.8 tok/s MAT 5.20
+gsm8k n=64 hedge g1 p1: 708.2 tok/s MAT 5.21
+gsm8k n=64 hedge g1 p2: 718.5 tok/s MAT 5.19
+gsm8k n=64 hedge g2 p0: 762.8 tok/s MAT 5.27
+gsm8k n=64 hedge g2 p1: 746.7 tok/s MAT 5.29
+gsm8k n=64 hedge g2 p2: 739.7 tok/s MAT 5.26
+gsm8k n=64 hedge g3 p0: 810.7 tok/s MAT 5.33
+gsm8k n=64 hedge g3 p1: 766.9 tok/s MAT 5.22
+gsm8k n=64 hedge g3 p2: 763.3 tok/s MAT 5.26
+CONTROL: {"tau": "", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+gsm8k n=64 hedge_noecho g0 p0: 756.0 tok/s MAT 5.20
+gsm8k n=64 hedge_noecho g0 p1: 765.6 tok/s MAT 5.24
+gsm8k n=64 hedge_noecho g0 p2: 760.5 tok/s MAT 5.19
+gsm8k n=64 hedge_noecho g1 p0: 739.5 tok/s MAT 5.24
+gsm8k n=64 hedge_noecho g1 p1: 749.0 tok/s MAT 5.30
+gsm8k n=64 hedge_noecho g1 p2: 792.6 tok/s MAT 5.29
+gsm8k n=64 hedge_noecho g2 p0: 734.0 tok/s MAT 5.28
+gsm8k n=64 hedge_noecho g2 p1: 738.6 tok/s MAT 5.25
+gsm8k n=64 hedge_noecho g2 p2: 754.4 tok/s MAT 5.26
+gsm8k n=64 hedge_noecho g3 p0: 815.7 tok/s MAT 5.27
+gsm8k n=64 hedge_noecho g3 p1: 783.5 tok/s MAT 5.11
+gsm8k n=64 hedge_noecho g3 p2: 810.2 tok/s MAT 5.32
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 10}
+cnn_dailymail n=64 eagle3 g0 p0: 381.5 tok/s MAT 3.39
+cnn_dailymail n=64 eagle3 g0 p1: 383.6 tok/s MAT 3.38
+cnn_dailymail n=64 eagle3 g0 p2: 385.0 tok/s MAT 3.40
+cnn_dailymail n=64 eagle3 g1 p0: 385.4 tok/s MAT 3.40
+cnn_dailymail n=64 eagle3 g1 p1: 378.4 tok/s MAT 3.36
+cnn_dailymail n=64 eagle3 g1 p2: 377.7 tok/s MAT 3.32
+cnn_dailymail n=64 eagle3 g2 p0: 385.6 tok/s MAT 3.41
+cnn_dailymail n=64 eagle3 g2 p1: 390.8 tok/s MAT 3.42
+cnn_dailymail n=64 eagle3 g2 p2: 382.8 tok/s MAT 3.39
+cnn_dailymail n=64 eagle3 g3 p0: 382.1 tok/s MAT 3.40
+cnn_dailymail n=64 eagle3 g3 p1: 389.0 tok/s MAT 3.42
+cnn_dailymail n=64 eagle3 g3 p2: 388.9 tok/s MAT 3.43
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "echo_full", "budget_depth": 10}
+cnn_dailymail n=64 echo g0 p0: 383.9 tok/s MAT 3.34
+cnn_dailymail n=64 echo g0 p1: 383.2 tok/s MAT 3.37
+cnn_dailymail n=64 echo g0 p2: 380.6 tok/s MAT 3.37
+cnn_dailymail n=64 echo g1 p0: 382.0 tok/s MAT 3.29
+cnn_dailymail n=64 echo g1 p1: 372.0 tok/s MAT 3.29
+cnn_dailymail n=64 echo g1 p2: 358.5 tok/s MAT 3.28
+cnn_dailymail n=64 echo g2 p0: 380.1 tok/s MAT 3.36
+cnn_dailymail n=64 echo g2 p1: 393.1 tok/s MAT 3.42
+cnn_dailymail n=64 echo g2 p2: 385.6 tok/s MAT 3.36
+cnn_dailymail n=64 echo g3 p0: 390.5 tok/s MAT 3.40
+cnn_dailymail n=64 echo g3 p1: 389.3 tok/s MAT 3.38
+cnn_dailymail n=64 echo g3 p2: 389.5 tok/s MAT 3.38
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+cnn_dailymail n=64 hedge g0 p0: 1005.8 tok/s MAT 2.34
+cnn_dailymail n=64 hedge g0 p1: 1052.6 tok/s MAT 2.34
+cnn_dailymail n=64 hedge g0 p2: 994.9 tok/s MAT 2.36
+cnn_dailymail n=64 hedge g1 p0: 804.9 tok/s MAT 2.62
+cnn_dailymail n=64 hedge g1 p1: 975.8 tok/s MAT 2.37
+cnn_dailymail n=64 hedge g1 p2: 962.6 tok/s MAT 2.37
+cnn_dailymail n=64 hedge g2 p0: 374.9 tok/s MAT 3.36
+cnn_dailymail n=64 hedge g2 p1: 473.8 tok/s MAT 2.92
+cnn_dailymail n=64 hedge g2 p2: 464.5 tok/s MAT 2.92
+cnn_dailymail n=64 hedge g3 p0: 675.0 tok/s MAT 2.75
+cnn_dailymail n=64 hedge g3 p1: 814.2 tok/s MAT 2.56
+cnn_dailymail n=64 hedge g3 p2: 725.3 tok/s MAT 2.75
+CONTROL: {"tau": "", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+cnn_dailymail n=64 hedge_noecho g0 p0: 842.1 tok/s MAT 2.54
+cnn_dailymail n=64 hedge_noecho g0 p1: 1004.2 tok/s MAT 2.36
+cnn_dailymail n=64 hedge_noecho g0 p2: 1040.1 tok/s MAT 2.34
+cnn_dailymail n=64 hedge_noecho g1 p0: 1010.1 tok/s MAT 2.34
+cnn_dailymail n=64 hedge_noecho g1 p1: 998.9 tok/s MAT 2.33
+cnn_dailymail n=64 hedge_noecho g1 p2: 968.8 tok/s MAT 2.39
+cnn_dailymail n=64 hedge_noecho g2 p0: 567.1 tok/s MAT 2.59
+cnn_dailymail n=64 hedge_noecho g2 p1: 557.0 tok/s MAT 2.59
+cnn_dailymail n=64 hedge_noecho g2 p2: 473.9 tok/s MAT 2.95
+cnn_dailymail n=64 hedge_noecho g3 p0: 714.6 tok/s MAT 2.74
+cnn_dailymail n=64 hedge_noecho g3 p1: 718.5 tok/s MAT 2.75
+cnn_dailymail n=64 hedge_noecho g3 p2: 706.7 tok/s MAT 2.75
+SERVER: /root/Speculative_decode_Echo/.venv/bin/python -m sglang.launch_server --model-path meta-llama/Llama-3.1-8B-Instruct --context-length 4096 --disable-cuda-graph --attention-backend triton --dtype bfloat16 --port 30000 --host 127.0.0.1 --mem-fraction-static 0.7 --max-running-requests 320 --enable-metrics
+nospec rate=0.6508915736799447 rep=0: TTFT p50 0.066s p99 0.097s  TPOT p50 22.6ms p99 23.6ms
+nospec rate=0.6508915736799447 rep=1: TTFT p50 0.066s p99 0.094s  TPOT p50 22.6ms p99 23.8ms
+nospec rate=1.3017831473598893 rep=0: TTFT p50 0.066s p99 0.095s  TPOT p50 23.3ms p99 25.5ms
+nospec rate=1.3017831473598893 rep=1: TTFT p50 0.067s p99 0.096s  TPOT p50 23.2ms p99 25.9ms
+nospec rate=1.952674721039834 rep=0: TTFT p50 0.068s p99 0.098s  TPOT p50 24.0ms p99 27.5ms
+nospec rate=1.952674721039834 rep=1: TTFT p50 0.067s p99 0.095s  TPOT p50 24.0ms p99 27.3ms
+nospec rate=2.6035662947197786 rep=0: TTFT p50 0.069s p99 0.096s  TPOT p50 25.6ms p99 28.1ms
+nospec rate=2.6035662947197786 rep=1: TTFT p50 0.068s p99 0.098s  TPOT p50 25.4ms p99 28.5ms
+nospec rate=3.254457868399723 rep=0: TTFT p50 0.070s p99 0.101s  TPOT p50 27.2ms p99 29.3ms
+nospec rate=3.254457868399723 rep=1: TTFT p50 0.070s p99 0.100s  TPOT p50 27.0ms p99 29.5ms
+SERVER: /root/Speculative_decode_Echo/.venv/bin/python -m sglang.launch_server --model-path meta-llama/Llama-3.1-8B-Instruct --speculative-algorithm EAGLE3 --speculative-draft-model-path lmsys/SGLang-EAGLE3-Llama-3.1-8B-Instruct-SpecForge --speculative-num-steps 10 --speculative-eagle-topk 8 --speculative-num-draft-tokens 80 --context-length 4096 --disable-cuda-graph --attention-backend triton --speculative-draft-attention-backend triton --dtype bfloat16 --port 30000 --host 127.0.0.1 --mem-fraction-static 0.7 --max-running-requests 320 --enable-metrics
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 10}
+eagle3 rate=0.6508915736799447 rep=0: TTFT p50 0.109s p99 0.203s  TPOT p50 13.4ms p99 36.5ms
+eagle3 rate=0.6508915736799447 rep=1: TTFT p50 0.103s p99 0.187s  TPOT p50 13.3ms p99 31.7ms
+eagle3 rate=1.3017831473598893 rep=0: TTFT p50 0.150s p99 0.340s  TPOT p50 23.0ms p99 70.1ms
+eagle3 rate=1.3017831473598893 rep=1: TTFT p50 0.145s p99 0.315s  TPOT p50 20.9ms p99 61.4ms
+eagle3 rate=1.952674721039834 rep=0: TTFT p50 0.498s p99 1.002s  TPOT p50 104.8ms p99 234.4ms
+eagle3 rate=1.952674721039834 rep=1: TTFT p50 0.349s p99 0.680s  TPOT p50 66.4ms p99 157.5ms
+eagle3 rate=2.6035662947197786 rep=0: TTFT p50 0.594s p99 1.848s  TPOT p50 88.0ms p99 189.6ms
+Traceback (most recent call last):
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1322, in _wrap_create_connection
+    sock = await aiohappyeyeballs.start_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 124, in start_connection
+    raise first_exception
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 75, in start_connection
+    sock = await _connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 210, in _connect_sock
+    await loop.sock_connect(sock, address)
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 651, in sock_connect
+    return await fut
+           ^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 691, in _sock_connect_cb
+    raise OSError(err, f'Connect call failed {address}')
+ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 30000)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/sglang_work/r3v3.py", line 24, in <module>
+    R.main()
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 339, in main
+    cmd_openloop(a)
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 292, in cmd_openloop
+    res, wall = asyncio.run(openloop_run(prompts, rate, a.max_new_tokens or 256,
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 249, in openloop_run
+    await measure.flush_cache(s, registry.SERVER_URL)
+  File "/root/Speculative_decode_Echo/hedge_cli/measure.py", line 39, in flush_cache
+    async with session.post(f"{base_url}/flush_cache") as r:
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 854, in _connect_and_send_request
+    conn = await self._connector.connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 665, in connect
+    proto = await self._create_connection(req, traces, timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1263, in _create_connection
+    _, proto = await self._create_direct_connection(req, traces, timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1641, in _create_direct_connection
+    raise last_exc
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1610, in _create_direct_connection
+    transp, proto = await self._wrap_create_connection(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1345, in _wrap_create_connection
+    raise client_error(req.connection_key, exc) from exc
+aiohttp.client_exceptions.ClientConnectorError: Cannot connect to host 127.0.0.1:30000 ssl:default [Connect call failed ('127.0.0.1', 30000)]

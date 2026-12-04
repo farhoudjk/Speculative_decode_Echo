@@ -1,0 +1,18 @@
+{
+ "qwen": {
+  "h": 1.2,
+  "groups": 25,
+  "ratio_async_over_sync": 0.997027640979238,
+  "sync_over_eagle3": 0.9707175544221938,
+  "async_over_eagle3": 0.9678322333426949,
+  "use_async": false
+ },
+ "llama": {
+  "h": 1.6,
+  "groups": 25,
+  "ratio_async_over_sync": 1.0401845510598402,
+  "sync_over_eagle3": 1.001875926832226,
+  "async_over_eagle3": 1.0421358611696403,
+  "use_async": true
+ }
+}

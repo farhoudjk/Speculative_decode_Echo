@@ -1,0 +1,330 @@
+SERVER: /root/Speculative_decode_Echo/.venv/bin/python -m sglang.launch_server --model-path meta-llama/Llama-3.1-8B-Instruct --speculative-algorithm EAGLE3 --speculative-draft-model-path lmsys/SGLang-EAGLE3-Llama-3.1-8B-Instruct-SpecForge --speculative-num-steps 10 --speculative-eagle-topk 8 --speculative-num-draft-tokens 80 --context-length 4096 --disable-cuda-graph --attention-backend triton --speculative-draft-attention-backend triton --dtype bfloat16 --port 30000 --host 127.0.0.1 --mem-fraction-static 0.75 --max-running-requests 320 --enable-metrics
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+gsm8k n=1 hedge_K2_s0.75 g0 p0: 143.1 tok/s MAT 5.79
+gsm8k n=1 hedge_K2_s0.75 g1 p0: 186.7 tok/s MAT 7.70
+gsm8k n=1 hedge_K2_s0.75 g2 p0: 199.4 tok/s MAT 8.83
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 1.0, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+gsm8k n=1 hedge_K2_s1.0 g0 p0: 143.2 tok/s MAT 5.79
+gsm8k n=1 hedge_K2_s1.0 g1 p0: 188.0 tok/s MAT 7.70
+gsm8k n=1 hedge_K2_s1.0 g2 p0: 201.3 tok/s MAT 8.83
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 1.01, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+gsm8k n=1 latch g0 p0: 96.9 tok/s MAT 2.75
+gsm8k n=1 latch g1 p0: 102.3 tok/s MAT 2.92
+gsm8k n=1 latch g2 p0: 102.7 tok/s MAT 2.93
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+cnn_dailymail n=1 hedge_K2_s0.75 g0 p0: 118.1 tok/s MAT 4.47
+cnn_dailymail n=1 hedge_K2_s0.75 g1 p0: 107.2 tok/s MAT 4.00
+cnn_dailymail n=1 hedge_K2_s0.75 g2 p0: 125.4 tok/s MAT 4.74
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 1.0, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+cnn_dailymail n=1 hedge_K2_s1.0 g0 p0: 118.1 tok/s MAT 4.47
+cnn_dailymail n=1 hedge_K2_s1.0 g1 p0: 107.5 tok/s MAT 4.00
+cnn_dailymail n=1 hedge_K2_s1.0 g2 p0: 124.3 tok/s MAT 4.74
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 1.01, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+cnn_dailymail n=1 latch g0 p0: 87.1 tok/s MAT 2.57
+cnn_dailymail n=1 latch g1 p0: 86.3 tok/s MAT 2.54
+cnn_dailymail n=1 latch g2 p0: 92.1 tok/s MAT 2.68
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+gsm8k n=8 hedge_K2_s0.75 g0 p0: 641.4 tok/s MAT 7.64
+gsm8k n=8 hedge_K2_s0.75 g1 p0: 647.0 tok/s MAT 7.41
+gsm8k n=8 hedge_K2_s0.75 g2 p0: 667.7 tok/s MAT 7.88
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 1.0, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+gsm8k n=8 hedge_K2_s1.0 g0 p0: 703.9 tok/s MAT 7.84
+gsm8k n=8 hedge_K2_s1.0 g1 p0: 648.2 tok/s MAT 6.88
+gsm8k n=8 hedge_K2_s1.0 g2 p0: 821.4 tok/s MAT 7.74
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 1.01, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+gsm8k n=8 latch g0 p0: 568.2 tok/s MAT 2.87
+gsm8k n=8 latch g1 p0: 638.3 tok/s MAT 2.88
+gsm8k n=8 latch g2 p0: 652.4 tok/s MAT 2.90
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+cnn_dailymail n=8 hedge_K2_s0.75 g0 p0: 441.5 tok/s MAT 4.80
+cnn_dailymail n=8 hedge_K2_s0.75 g1 p0: 482.5 tok/s MAT 4.83
+cnn_dailymail n=8 hedge_K2_s0.75 g2 p0: 538.6 tok/s MAT 4.98
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 1.0, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+cnn_dailymail n=8 hedge_K2_s1.0 g0 p0: 559.3 tok/s MAT 4.09
+cnn_dailymail n=8 hedge_K2_s1.0 g1 p0: 534.1 tok/s MAT 4.35
+cnn_dailymail n=8 hedge_K2_s1.0 g2 p0: 598.1 tok/s MAT 4.02
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 1.01, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+cnn_dailymail n=8 latch g0 p0: 557.9 tok/s MAT 2.65
+cnn_dailymail n=8 latch g1 p0: 555.3 tok/s MAT 2.64
+cnn_dailymail n=8 latch g2 p0: 564.3 tok/s MAT 2.66
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+gsm8k n=32 hedge_K2_s0.75 g0 p0: 752.6 tok/s MAT 5.11
+gsm8k n=32 hedge_K2_s0.75 g1 p0: 771.5 tok/s MAT 5.53
+gsm8k n=32 hedge_K2_s0.75 g2 p0: 703.3 tok/s MAT 5.31
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 1.0, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+gsm8k n=32 hedge_K2_s1.0 g0 p0: 1352.1 tok/s MAT 2.75
+gsm8k n=32 hedge_K2_s1.0 g1 p0: 1226.8 tok/s MAT 2.78
+gsm8k n=32 hedge_K2_s1.0 g2 p0: 1285.4 tok/s MAT 2.77
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 1.01, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+gsm8k n=32 latch g0 p0: 1360.3 tok/s MAT 2.75
+gsm8k n=32 latch g1 p0: 1341.5 tok/s MAT 2.73
+gsm8k n=32 latch g2 p0: 1326.0 tok/s MAT 2.77
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+cnn_dailymail n=32 hedge_K2_s0.75 g0 p0: 906.8 tok/s MAT 2.37
+cnn_dailymail n=32 hedge_K2_s0.75 g1 p0: 663.4 tok/s MAT 2.77
+cnn_dailymail n=32 hedge_K2_s0.75 g2 p0: 655.5 tok/s MAT 2.71
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 1.0, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+cnn_dailymail n=32 hedge_K2_s1.0 g0 p0: 925.1 tok/s MAT 2.30
+cnn_dailymail n=32 hedge_K2_s1.0 g1 p0: 937.6 tok/s MAT 2.33
+cnn_dailymail n=32 hedge_K2_s1.0 g2 p0: 961.0 tok/s MAT 2.32
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 1.01, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+cnn_dailymail n=32 latch g0 p0: 991.1 tok/s MAT 2.32
+cnn_dailymail n=32 latch g1 p0: 955.0 tok/s MAT 2.34
+cnn_dailymail n=32 latch g2 p0: 955.2 tok/s MAT 2.30
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+gsm8k n=64 hedge_K2_s0.75 g0 p0: 777.4 tok/s MAT 5.22
+gsm8k n=64 hedge_K2_s0.75 g1 p0: 773.6 tok/s MAT 5.29
+gsm8k n=64 hedge_K2_s0.75 g2 p0: 758.6 tok/s MAT 5.22
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 1.0, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+gsm8k n=64 hedge_K2_s1.0 g0 p0: 1536.8 tok/s MAT 2.76
+gsm8k n=64 hedge_K2_s1.0 g1 p0: 1488.8 tok/s MAT 2.77
+gsm8k n=64 hedge_K2_s1.0 g2 p0: 1449.7 tok/s MAT 2.75
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 1.01, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+gsm8k n=64 latch g0 p0: 1552.8 tok/s MAT 2.76
+gsm8k n=64 latch g1 p0: 1502.7 tok/s MAT 2.75
+gsm8k n=64 latch g2 p0: 1489.1 tok/s MAT 2.76
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+cnn_dailymail n=64 hedge_K2_s0.75 g0 p0: 1060.3 tok/s MAT 2.34
+cnn_dailymail n=64 hedge_K2_s0.75 g1 p0: 1049.7 tok/s MAT 2.34
+cnn_dailymail n=64 hedge_K2_s0.75 g2 p0: 386.9 tok/s MAT 3.35
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 1.0, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+cnn_dailymail n=64 hedge_K2_s1.0 g0 p0: 1062.0 tok/s MAT 2.33
+cnn_dailymail n=64 hedge_K2_s1.0 g1 p0: 1069.6 tok/s MAT 2.33
+cnn_dailymail n=64 hedge_K2_s1.0 g2 p0: 386.1 tok/s MAT 3.34
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 1.01, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+cnn_dailymail n=64 latch g0 p0: 1071.2 tok/s MAT 2.34
+cnn_dailymail n=64 latch g1 p0: 1083.1 tok/s MAT 2.34
+cnn_dailymail n=64 latch g2 p0: 1062.5 tok/s MAT 2.33
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+gsm8k n=128 hedge_K2_s0.75 g0 p0: 0.0 tok/s MAT 0.00
+Traceback (most recent call last):
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1322, in _wrap_create_connection
+    sock = await aiohappyeyeballs.start_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 124, in start_connection
+    raise first_exception
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 75, in start_connection
+    sock = await _connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 210, in _connect_sock
+    await loop.sock_connect(sock, address)
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 651, in sock_connect
+    return await fut
+           ^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 691, in _sock_connect_cb
+    raise OSError(err, f'Connect call failed {address}')
+ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 30000)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/sglang_work/r3v3.py", line 24, in <module>
+    R.main()
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 341, in main
+    cmd_closed(a, steplog=(a.cmd == "steplog"))
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 209, in cmd_closed
+    asyncio.run(run_cells(a, cells, out_path, steplog))
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 165, in run_cells
+    await measure.flush_cache(s, registry.SERVER_URL)
+  File "/root/Speculative_decode_Echo/hedge_cli/measure.py", line 39, in flush_cache
+    async with session.post(f"{base_url}/flush_cache") as r:
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 854, in _connect_and_send_request
+    conn = await self._connector.connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 665, in connect
+    proto = await self._create_connection(req, traces, timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1263, in _create_connection
+    _, proto = await self._create_direct_connection(req, traces, timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1641, in _create_direct_connection
+    raise last_exc
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1610, in _create_direct_connection
+    transp, proto = await self._wrap_create_connection(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1345, in _wrap_create_connection
+    raise client_error(req.connection_key, exc) from exc
+aiohttp.client_exceptions.ClientConnectorError: Cannot connect to host 127.0.0.1:30000 ssl:default [Connect call failed ('127.0.0.1', 30000)]
+SERVER: /root/Speculative_decode_Echo/.venv/bin/python -m sglang.launch_server --model-path meta-llama/Llama-3.1-8B-Instruct --speculative-algorithm EAGLE3 --speculative-draft-model-path lmsys/SGLang-EAGLE3-Llama-3.1-8B-Instruct-SpecForge --speculative-num-steps 8 --speculative-eagle-topk 8 --speculative-num-draft-tokens 64 --context-length 4096 --disable-cuda-graph --attention-backend triton --speculative-draft-attention-backend triton --dtype bfloat16 --port 30000 --host 127.0.0.1 --mem-fraction-static 0.75 --max-running-requests 320 --enable-metrics
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 8}
+Traceback (most recent call last):
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1322, in _wrap_create_connection
+    sock = await aiohappyeyeballs.start_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 124, in start_connection
+    raise first_exception
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 75, in start_connection
+    sock = await _connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 210, in _connect_sock
+    await loop.sock_connect(sock, address)
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 651, in sock_connect
+    return await fut
+           ^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 691, in _sock_connect_cb
+    raise OSError(err, f'Connect call failed {address}')
+ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 30000)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/sglang_work/r3v3.py", line 24, in <module>
+    R.main()
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 341, in main
+    cmd_closed(a, steplog=(a.cmd == "steplog"))
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 209, in cmd_closed
+    asyncio.run(run_cells(a, cells, out_path, steplog))
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 171, in run_cells
+    r = await closed_pass(s, prompts, mnt, a.temperature,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 128, in closed_pass
+    await measure.flush_cache(s, registry.SERVER_URL)
+  File "/root/Speculative_decode_Echo/hedge_cli/measure.py", line 39, in flush_cache
+    async with session.post(f"{base_url}/flush_cache") as r:
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 854, in _connect_and_send_request
+    conn = await self._connector.connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 665, in connect
+    proto = await self._create_connection(req, traces, timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1263, in _create_connection
+    _, proto = await self._create_direct_connection(req, traces, timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1641, in _create_direct_connection
+    raise last_exc
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1610, in _create_direct_connection
+    transp, proto = await self._wrap_create_connection(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1345, in _wrap_create_connection
+    raise client_error(req.connection_key, exc) from exc
+aiohttp.client_exceptions.ClientConnectorError: Cannot connect to host 127.0.0.1:30000 ssl:default [Connect call failed ('127.0.0.1', 30000)]
+SERVER: /root/Speculative_decode_Echo/.venv/bin/python -m sglang.launch_server --model-path meta-llama/Llama-3.1-8B-Instruct --speculative-algorithm EAGLE3 --speculative-draft-model-path lmsys/SGLang-EAGLE3-Llama-3.1-8B-Instruct-SpecForge --speculative-num-steps 10 --speculative-eagle-topk 8 --speculative-num-draft-tokens 80 --context-length 4096 --disable-cuda-graph --attention-backend triton --speculative-draft-attention-backend triton --dtype bfloat16 --port 30000 --host 127.0.0.1 --mem-fraction-static 0.75 --max-running-requests 320 --enable-metrics
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 10}
+gsm8k n=1 eagle3 g0 p0: 139.4 tok/s MAT 6.13
+gsm8k n=1 eagle3 g1 p0: 188.7 tok/s MAT 8.33
+gsm8k n=1 eagle3 g2 p0: 202.5 tok/s MAT 8.98
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 10}
+cnn_dailymail n=1 eagle3 g0 p0: 112.6 tok/s MAT 5.04
+cnn_dailymail n=1 eagle3 g1 p0: 107.7 tok/s MAT 4.83
+cnn_dailymail n=1 eagle3 g2 p0: 132.4 tok/s MAT 5.92
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 10}
+gsm8k n=8 eagle3 g0 p0: 656.8 tok/s MAT 7.95
+gsm8k n=8 eagle3 g1 p0: 648.7 tok/s MAT 7.52
+gsm8k n=8 eagle3 g2 p0: 725.2 tok/s MAT 8.15
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 10}
+cnn_dailymail n=8 eagle3 g0 p0: 407.9 tok/s MAT 4.89
+cnn_dailymail n=8 eagle3 g1 p0: 446.8 tok/s MAT 5.21
+cnn_dailymail n=8 eagle3 g2 p0: 489.1 tok/s MAT 5.34
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 10}
+gsm8k n=32 eagle3 g0 p0: 665.5 tok/s MAT 5.52
+gsm8k n=32 eagle3 g1 p0: 690.9 tok/s MAT 5.93
+gsm8k n=32 eagle3 g2 p0: 646.1 tok/s MAT 5.68
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 10}
+cnn_dailymail n=32 eagle3 g0 p0: 376.2 tok/s MAT 3.32
+cnn_dailymail n=32 eagle3 g1 p0: 376.7 tok/s MAT 3.43
+cnn_dailymail n=32 eagle3 g2 p0: 378.7 tok/s MAT 3.33
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 10}
+gsm8k n=64 eagle3 g0 p0: 698.0 tok/s MAT 5.71
+gsm8k n=64 eagle3 g1 p0: 667.5 tok/s MAT 5.56
+gsm8k n=64 eagle3 g2 p0: 669.4 tok/s MAT 5.57
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 10}
+cnn_dailymail n=64 eagle3 g0 p0: 386.2 tok/s MAT 3.38
+cnn_dailymail n=64 eagle3 g1 p0: 385.4 tok/s MAT 3.35
+cnn_dailymail n=64 eagle3 g2 p0: 394.7 tok/s MAT 3.43
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 10}
+Traceback (most recent call last):
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1322, in _wrap_create_connection
+    sock = await aiohappyeyeballs.start_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 124, in start_connection
+    raise first_exception
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 75, in start_connection
+    sock = await _connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 210, in _connect_sock
+    await loop.sock_connect(sock, address)
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 651, in sock_connect
+    return await fut
+           ^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 691, in _sock_connect_cb
+    raise OSError(err, f'Connect call failed {address}')
+ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 30000)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/sglang_work/r3v3.py", line 24, in <module>
+    R.main()
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 341, in main
+    cmd_closed(a, steplog=(a.cmd == "steplog"))
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 209, in cmd_closed
+    asyncio.run(run_cells(a, cells, out_path, steplog))
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 171, in run_cells
+    r = await closed_pass(s, prompts, mnt, a.temperature,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 128, in closed_pass
+    await measure.flush_cache(s, registry.SERVER_URL)
+  File "/root/Speculative_decode_Echo/hedge_cli/measure.py", line 39, in flush_cache
+    async with session.post(f"{base_url}/flush_cache") as r:
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 854, in _connect_and_send_request
+    conn = await self._connector.connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 665, in connect
+    proto = await self._create_connection(req, traces, timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1263, in _create_connection
+    _, proto = await self._create_direct_connection(req, traces, timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1641, in _create_direct_connection
+    raise last_exc
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1610, in _create_direct_connection
+    transp, proto = await self._wrap_create_connection(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1345, in _wrap_create_connection
+    raise client_error(req.connection_key, exc) from exc
+aiohttp.client_exceptions.ClientConnectorError: Cannot connect to host 127.0.0.1:30000 ssl:default [Connect call failed ('127.0.0.1', 30000)]

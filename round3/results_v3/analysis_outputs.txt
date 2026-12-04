@@ -1,0 +1,158 @@
+===== w6 results_round3_v3/closed_w6only.jsonl --baseline eagle3
+hedge vs eagle3: geo-mean ratio [95% CI], Wilcoxon p, groups
+  ('llama', 0.0, 'alpaca', 1): 0.970 [0.829, 1.125]  p=0.922  g=10
+  ('llama', 0.0, 'cnn_dailymail', 1): 1.033 [0.984, 1.086]  p=0.275  g=10
+  ('llama', 0.0, 'gsm8k', 1): 0.992 [0.979, 1.008]  p=0.131  g=10
+  ('llama', 0.0, 'humaneval', 1): 0.965 [0.914, 1.010]  p=0.0488  g=10
+  ('llama', 0.0, 'mtbench', 1): 0.979 [0.909, 1.047]  p=0.492  g=10
+  ('qwen', 0.0, 'alpaca', 1): 0.926 [0.843, 0.999]  p=0.131  g=10
+  ('qwen', 0.0, 'cnn_dailymail', 1): 1.019 [0.977, 1.066]  p=0.557  g=10
+  ('qwen', 0.0, 'gsm8k', 1): 0.984 [0.936, 1.043]  p=0.322  g=10
+  ('qwen', 0.0, 'humaneval', 1): 0.990 [0.950, 1.059]  p=0.084  g=10
+  ('qwen', 0.0, 'mtbench', 1): 0.990 [0.937, 1.050]  p=0.432  g=10
+  ('qwen', 1.0, 'alpaca', 1): 0.990 [0.934, 1.053]  p=0.922  g=10
+  ('qwen', 1.0, 'cnn_dailymail', 1): 0.946 [0.927, 0.963]  p=0.00195  g=10
+  ('qwen', 1.0, 'gsm8k', 1): 1.010 [0.970, 1.052]  p=0.77  g=10
+  ('qwen', 1.0, 'humaneval', 1): 0.964 [0.931, 0.994]  p=0.0371  g=10
+  ('qwen', 1.0, 'mtbench', 1): 1.009 [0.952, 1.082]  p=1  g=10
+mean over datasets (joint group resampling):
+  ('llama', 0.0, 1): 0.987 [0.949, 1.025]  p=0.846 Holm=0.846  groups=10 datasets=5
+  ('qwen', 0.0, 1): 0.981 [0.959, 1.003]  p=0.16 Holm=0.48  groups=10 datasets=5
+  ('qwen', 1.0, 1): 0.984 [0.967, 0.998]  p=0.232 Holm=0.48  groups=10 datasets=5
+===== w6 results_round3_v3/closed_w6only.jsonl --baseline echo
+hedge vs echo: geo-mean ratio [95% CI], Wilcoxon p, groups
+  ('llama', 0.0, 'alpaca', 1): 0.980 [0.837, 1.136]  p=1  g=10
+  ('llama', 0.0, 'cnn_dailymail', 1): 1.042 [0.993, 1.097]  p=0.16  g=10
+  ('llama', 0.0, 'gsm8k', 1): 1.006 [0.993, 1.023]  p=0.77  g=10
+  ('llama', 0.0, 'humaneval', 1): 0.968 [0.917, 1.011]  p=0.0488  g=10
+  ('llama', 0.0, 'mtbench', 1): 0.988 [0.918, 1.057]  p=0.77  g=10
+  ('qwen', 0.0, 'alpaca', 1): 0.932 [0.847, 1.004]  p=0.275  g=10
+  ('qwen', 0.0, 'cnn_dailymail', 1): 1.025 [0.983, 1.073]  p=0.557  g=10
+  ('qwen', 0.0, 'gsm8k', 1): 0.990 [0.941, 1.049]  p=0.432  g=10
+  ('qwen', 0.0, 'humaneval', 1): 0.995 [0.955, 1.065]  p=0.084  g=10
+  ('qwen', 0.0, 'mtbench', 1): 0.995 [0.942, 1.055]  p=0.557  g=10
+  ('qwen', 1.0, 'alpaca', 1): 1.030 [0.999, 1.065]  p=0.193  g=10
+  ('qwen', 1.0, 'cnn_dailymail', 1): 0.973 [0.945, 1.004]  p=0.105  g=10
+  ('qwen', 1.0, 'gsm8k', 1): 1.002 [0.984, 1.020]  p=0.695  g=10
+  ('qwen', 1.0, 'humaneval', 1): 1.009 [0.955, 1.089]  p=0.557  g=10
+  ('qwen', 1.0, 'mtbench', 1): 1.006 [0.934, 1.081]  p=1  g=10
+mean over datasets (joint group resampling):
+  ('llama', 0.0, 1): 0.997 [0.959, 1.033]  p=1 Holm=1  groups=10 datasets=5
+  ('qwen', 0.0, 1): 0.987 [0.965, 1.009]  p=0.375 Holm=1  groups=10 datasets=5
+  ('qwen', 1.0, 1): 1.004 [0.982, 1.029]  p=1 Holm=1  groups=10 datasets=5
+===== w3 results_round3_v3/closed.jsonl
+best static depth per n (tok/s), and each HEDGE config relative to it
+('llama', 0.0, 'alpaca', 1): best S=10 (111)   [S=10:111]
+     hedge@D10: 107 tok/s = 0.960x best static, 0.960x static at its D_full
+('llama', 0.0, 'cnn_dailymail', 1): best S=8 (130)   [S=2:92  S=3:99  S=4:110  S=6:125  S=8:130  S=10:125]
+     hedge@D10: 128 tok/s = 0.985x best static, 1.025x static at its D_full
+     hedge_K2_s0.75@D10: 117 tok/s = 0.902x best static, 0.938x static at its D_full
+     hedge_K2_s1.0@D10: 117 tok/s = 0.900x best static, 0.936x static at its D_full
+     hedge_noecho@D10: 126 tok/s = 0.975x best static, 1.014x static at its D_full
+     latch@D10: 88 tok/s = 0.683x best static, 0.710x static at its D_full
+('llama', 0.0, 'cnn_dailymail', 8): best S=4 (631)   [S=2:563  S=3:588  S=4:631  S=6:599  S=8:552  S=10:435]
+     hedge@D10: 509 tok/s = 0.807x best static, 1.169x static at its D_full
+     hedge_K2_s0.75@D10: 488 tok/s = 0.773x best static, 1.121x static at its D_full
+     hedge_K2_s1.0@D10: 564 tok/s = 0.894x best static, 1.296x static at its D_full
+     hedge_noecho@D10: 511 tok/s = 0.811x best static, 1.176x static at its D_full
+     latch@D10: 559 tok/s = 0.887x best static, 1.286x static at its D_full
+('llama', 0.0, 'cnn_dailymail', 32): best S=2 (941)   [S=2:941  S=3:826  S=4:681  S=6:544  S=8:469  S=10:377]
+     hedge_K2_s0.75@D10: 742 tok/s = 0.789x best static, 1.967x static at its D_full
+     hedge_K2_s1.0@D10: 941 tok/s = 1.001x best static, 2.495x static at its D_full
+     latch@D10: 967 tok/s = 1.028x best static, 2.564x static at its D_full
+('llama', 0.0, 'cnn_dailymail', 64): best S=2 (1059)   [S=2:1059  S=3:888  S=4:785  S=6:609  S=8:470  S=10:386]
+     hedge@D10: 790 tok/s = 0.745x best static, 2.046x static at its D_full
+     hedge_K2_s0.75@D10: 832 tok/s = 0.786x best static, 2.157x static at its D_full
+     hedge_K2_s1.0@D10: 839 tok/s = 0.792x best static, 2.175x static at its D_full
+     hedge_noecho@D10: 819 tok/s = 0.773x best static, 2.122x static at its D_full
+     latch@D10: 1072 tok/s = 1.012x best static, 2.779x static at its D_full
+('llama', 0.0, 'cnn_dailymail', 128): best S=2 (1129)   [S=2:1129  S=3:935  S=4:782  S=6:583]
+('llama', 0.0, 'gsm8k', 1): best S=10 (181)   [S=2:104  S=3:121  S=4:138  S=6:160  S=8:175  S=10:181]
+     hedge@D10: 180 tok/s = 0.990x best static, 0.990x static at its D_full
+     hedge_K2_s0.75@D10: 176 tok/s = 0.972x best static, 0.972x static at its D_full
+     hedge_K2_s1.0@D10: 177 tok/s = 0.978x best static, 0.978x static at its D_full
+     hedge_noecho@D10: 178 tok/s = 0.982x best static, 0.982x static at its D_full
+     latch@D10: 101 tok/s = 0.555x best static, 0.555x static at its D_full
+('llama', 0.0, 'gsm8k', 8): best S=6 (753)   [S=2:633  S=3:690  S=4:752  S=6:753  S=8:737  S=10:704]
+     hedge@D10: 685 tok/s = 0.910x best static, 0.974x static at its D_full
+     hedge_K2_s0.75@D10: 652 tok/s = 0.866x best static, 0.927x static at its D_full
+     hedge_K2_s1.0@D10: 725 tok/s = 0.962x best static, 1.030x static at its D_full
+     hedge_noecho@D10: 669 tok/s = 0.889x best static, 0.951x static at its D_full
+     latch@D10: 620 tok/s = 0.823x best static, 0.881x static at its D_full
+('llama', 0.0, 'gsm8k', 32): best S=2 (1339)   [S=2:1339  S=3:1169  S=4:1047  S=6:934  S=8:804  S=10:668]
+     hedge_K2_s0.75@D10: 742 tok/s = 0.554x best static, 1.112x static at its D_full
+     hedge_K2_s1.0@D10: 1288 tok/s = 0.962x best static, 1.930x static at its D_full
+     latch@D10: 1343 tok/s = 1.002x best static, 2.011x static at its D_full
+('llama', 0.0, 'gsm8k', 64): best S=2 (1528)   [S=2:1528  S=3:1338  S=4:1225  S=6:989  S=8:818  S=10:659]
+     hedge@D10: 750 tok/s = 0.491x best static, 1.137x static at its D_full
+     hedge_K2_s0.75@D10: 770 tok/s = 0.504x best static, 1.167x static at its D_full
+     hedge_K2_s1.0@D10: 1492 tok/s = 0.976x best static, 2.262x static at its D_full
+     hedge_noecho@D10: 765 tok/s = 0.500x best static, 1.159x static at its D_full
+     latch@D10: 1515 tok/s = 0.992x best static, 2.297x static at its D_full
+('llama', 0.0, 'gsm8k', 128): best S=2 (1649)   [S=2:1649  S=3:1387  S=4:1234  S=6:979]
+     hedge_K2_s0.75@D10: 0 tok/s = 0.000x best static, nanx static at its D_full
+('llama', 0.0, 'humaneval', 1): best S=10 (145)   [S=10:145]
+     hedge@D10: 141 tok/s = 0.970x best static, 0.970x static at its D_full
+('llama', 0.0, 'mtbench', 1): best S=10 (118)   [S=10:118]
+     hedge@D10: 115 tok/s = 0.975x best static, 0.975x static at its D_full
+('qwen', 0.0, 'alpaca', 1): best S=6 (128)   [S=6:128]
+     hedge@D6: 119 tok/s = 0.928x best static, 0.928x static at its D_full
+('qwen', 0.0, 'cnn_dailymail', 1): best S=6 (115)   [S=6:115]
+     hedge@D6: 117 tok/s = 1.017x best static, 1.017x static at its D_full
+('qwen', 0.0, 'gsm8k', 1): best S=6 (107)   [S=6:107]
+     hedge@D6: 105 tok/s = 0.984x best static, 0.984x static at its D_full
+('qwen', 0.0, 'humaneval', 1): best S=6 (112)   [S=6:112]
+     hedge@D6: 111 tok/s = 0.993x best static, 0.993x static at its D_full
+('qwen', 0.0, 'mtbench', 1): best S=6 (106)   [S=6:106]
+     hedge@D6: 106 tok/s = 0.995x best static, 0.995x static at its D_full
+('qwen', 1.0, 'alpaca', 1): best S=6 (88)   [S=6:88]
+     hedge@D6: 87 tok/s = 0.990x best static, 0.990x static at its D_full
+('qwen', 1.0, 'cnn_dailymail', 1): best S=6 (96)   [S=6:96]
+     hedge@D6: 90 tok/s = 0.946x best static, 0.946x static at its D_full
+('qwen', 1.0, 'gsm8k', 1): best S=6 (95)   [S=6:95]
+     hedge@D6: 96 tok/s = 1.010x best static, 1.010x static at its D_full
+('qwen', 1.0, 'humaneval', 1): best S=6 (99)   [S=6:99]
+     hedge@D6: 95 tok/s = 0.963x best static, 0.963x static at its D_full
+('qwen', 1.0, 'mtbench', 1): best S=6 (88)   [S=6:88]
+     hedge@D6: 90 tok/s = 1.016x best static, 1.016x static at its D_full
+===== w8 results_round3_v3/closed.jsonl
+2x2 interaction: (hedge/echo) vs (hedge_noecho/eagle3), same depth
+('llama', 0.0, 'cnn_dailymail', 1, 10): EAGLE3 125 ECHO 123 HEDGE 128 HEDGE-noECHO 126 | shape gain over ECHO 1.035, over plain 1.014, interaction 1.021
+('llama', 0.0, 'cnn_dailymail', 8, 10): EAGLE3 435 ECHO 435 HEDGE 509 HEDGE-noECHO 511 | shape gain over ECHO 1.170, over plain 1.176, interaction 0.995
+('llama', 0.0, 'cnn_dailymail', 64, 10): EAGLE3 386 ECHO 383 HEDGE 790 HEDGE-noECHO 819 | shape gain over ECHO 2.064, over plain 2.122, interaction 0.973
+('llama', 0.0, 'gsm8k', 1, 10): EAGLE3 181 ECHO 179 HEDGE 180 HEDGE-noECHO 178 | shape gain over ECHO 1.005, over plain 0.982, interaction 1.024
+('llama', 0.0, 'gsm8k', 8, 10): EAGLE3 704 ECHO 715 HEDGE 685 HEDGE-noECHO 669 | shape gain over ECHO 0.958, over plain 0.951, interaction 1.007
+('llama', 0.0, 'gsm8k', 64, 10): EAGLE3 659 ECHO 659 HEDGE 750 HEDGE-noECHO 765 | shape gain over ECHO 1.138, over plain 1.159, interaction 0.981
+===== w7 results_round3_v3/steplog.jsonl
+per batch bin: depth -> median step/draft/verify ms; affine fit t0, kappa, R^2
+('llama', 1, 1): t0=24.5 kappa=2.09 t0/kappa=11.72 R2=0.998 resid[-0.4 +0.3 +0.4 -0.1 -0.2]
+    D2:28.3/2.1/24.1 D4:33.1/5.3/25.6 D6:37.4/8.6/26.6 D8:41.1/12.0/26.7 D10:45.2/15.3/27.6
+('llama', 2, 2): t0=26.2 kappa=2.24 t0/kappa=11.70 R2=0.998 resid[+0.1 +0.0 -0.4 +0.3]
+    D4:35.3/5.4/27.6 D6:39.7/8.7/28.6 D8:43.8/12.1/29.2 D10:48.9/15.5/30.9
+('llama', 3, 4): t0=26.1 kappa=2.68 t0/kappa=9.75 R2=0.998 resid[+0.1 -0.2 +0.1]
+    D6:42.3/9.2/30.5 D8:47.3/12.9/31.8 D10:53.0/16.5/33.9
+('llama', 5, 8): t0=20.6 kappa=5.51 t0/kappa=3.75 R2=0.981 resid[+2.7 -1.5 -2.5 -1.3 +2.6]
+    D2:34.4/2.3/29.7 D4:41.2/5.9/32.6 D6:51.2/9.7/38.5 D8:63.4/13.6/46.3 D10:78.3/17.8/56.1
+('llama', 17, 32): t0=13.3 kappa=22.55 t0/kappa=0.59 R2=1.000 resid[-0.9 +0.6 +1.8 -1.9 +0.4]
+    D2:57.5/2.8/50.7 D4:104.1/7.5/90.2 D6:150.4/12.2/129.6 D8:191.7/16.9/163.9 D10:239.2/21.4/204.7
+('llama', 65, 128): t0=-0.8 kappa=97.28 t0/kappa=-0.01 R2=1.000 resid[+0.1 -0.2 +0.1]
+    D2:193.9/7.2/175.2 D4:388.2/20.4/346.3 D6:583.0/33.7/519.5
+===== w4 results_round3_v3/openloop.jsonl --slo-ttft 2.0 --slo-tpot 0.05
+arm rate | TTFT p50 p99 (s) | TPOT p50 p99 (ms) | E2E p50 p99 (s) | goodput req/s | SLO met %
+eagle3   0.65 | 0.105 0.195 | 13.4 35.1 | 3.51 9.04 | 0.616 | 100.0
+eagle3   1.30 | 0.147 0.336 | 22.3 66.2 | 5.82 17.02 | 1.155 | 94.1
+eagle3   1.95 | 0.405 0.988 | 86.7 224.3 | 22.35 57.52 | 0.254 | 14.8
+eagle3   2.60 | 0.255 0.815 | 86.2 192.9 | 22.21 49.41 | 0.052 | 2.0
+echo     0.65 | 0.109 0.189 | 14.0 35.3 | 3.70 9.11 | 0.615 | 99.9
+echo     1.30 | 0.151 0.356 | 23.4 68.3 | 6.12 17.57 | 1.137 | 92.8
+echo     1.95 | 0.394 0.942 | 88.1 224.8 | 22.88 57.70 | 0.233 | 13.5
+echo     2.60 | 0.244 0.864 | 92.7 198.3 | 23.82 50.90 | 0.052 | 2.0
+hedge    0.65 | 0.094 0.188 | 12.6 28.8 | 3.30 7.57 | 0.616 | 100.0
+hedge    1.30 | 0.130 0.321 | 18.7 65.5 | 4.88 16.93 | 1.170 | 95.4
+hedge    1.95 | 0.365 0.909 | 81.1 208.6 | 21.05 53.36 | 0.358 | 20.6
+hedge    2.60 | 0.292 0.766 | 82.4 196.5 | 21.55 49.35 | 0.142 | 5.5
+nospec   0.65 | 0.066 0.097 | 22.6 23.8 | 5.83 6.13 | 0.614 | 100.0
+nospec   1.30 | 0.066 0.096 | 23.3 25.8 | 6.00 6.64 | 1.219 | 100.0
+nospec   1.95 | 0.067 0.098 | 24.0 27.4 | 6.19 7.07 | 1.812 | 100.0
+nospec   2.60 | 0.069 0.097 | 25.5 28.4 | 6.57 7.31 | 2.395 | 100.0
+nospec   3.25 | 0.070 0.101 | 27.1 29.4 | 6.98 7.56 | 2.966 | 100.0

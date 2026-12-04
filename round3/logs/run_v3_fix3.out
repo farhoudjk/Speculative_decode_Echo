@@ -1,0 +1,213 @@
+SERVER: /root/Speculative_decode_Echo/.venv/bin/python -m sglang.launch_server --model-path meta-llama/Llama-3.1-8B-Instruct --speculative-algorithm EAGLE3 --speculative-draft-model-path lmsys/SGLang-EAGLE3-Llama-3.1-8B-Instruct-SpecForge --speculative-num-steps 10 --speculative-eagle-topk 8 --speculative-num-draft-tokens 80 --context-length 4096 --disable-cuda-graph --attention-backend triton --speculative-draft-attention-backend triton --dtype bfloat16 --port 30000 --host 127.0.0.1 --mem-fraction-static 0.7 --max-running-requests 320 --enable-metrics
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 10}
+eagle3 rate=2.6035662947197786 rep=0: TTFT p50 0.529s p99 1.371s  TPOT p50 85.0ms p99 192.9ms
+Traceback (most recent call last):
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1322, in _wrap_create_connection
+    sock = await aiohappyeyeballs.start_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 124, in start_connection
+    raise first_exception
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 75, in start_connection
+    sock = await _connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 210, in _connect_sock
+    await loop.sock_connect(sock, address)
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 651, in sock_connect
+    return await fut
+           ^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 691, in _sock_connect_cb
+    raise OSError(err, f'Connect call failed {address}')
+ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 30000)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/sglang_work/r3v3.py", line 24, in <module>
+    R.main()
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 339, in main
+    cmd_openloop(a)
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 292, in cmd_openloop
+    res, wall = asyncio.run(openloop_run(prompts, rate, a.max_new_tokens or 256,
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 249, in openloop_run
+    await measure.flush_cache(s, registry.SERVER_URL)
+  File "/root/Speculative_decode_Echo/hedge_cli/measure.py", line 39, in flush_cache
+    async with session.post(f"{base_url}/flush_cache") as r:
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 854, in _connect_and_send_request
+    conn = await self._connector.connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 665, in connect
+    proto = await self._create_connection(req, traces, timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1263, in _create_connection
+    _, proto = await self._create_direct_connection(req, traces, timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1641, in _create_direct_connection
+    raise last_exc
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1610, in _create_direct_connection
+    transp, proto = await self._wrap_create_connection(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1345, in _wrap_create_connection
+    raise client_error(req.connection_key, exc) from exc
+aiohttp.client_exceptions.ClientConnectorError: Cannot connect to host 127.0.0.1:30000 ssl:default [Connect call failed ('127.0.0.1', 30000)]
+SERVER: /root/Speculative_decode_Echo/.venv/bin/python -m sglang.launch_server --model-path meta-llama/Llama-3.1-8B-Instruct --speculative-algorithm EAGLE3 --speculative-draft-model-path lmsys/SGLang-EAGLE3-Llama-3.1-8B-Instruct-SpecForge --speculative-num-steps 10 --speculative-eagle-topk 8 --speculative-num-draft-tokens 80 --context-length 4096 --disable-cuda-graph --attention-backend triton --speculative-draft-attention-backend triton --dtype bfloat16 --port 30000 --host 127.0.0.1 --mem-fraction-static 0.7 --max-running-requests 320 --enable-metrics
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "echo_full", "budget_depth": 10}
+echo rate=0.6508915736799447 rep=0: TTFT p50 0.109s p99 0.188s  TPOT p50 14.1ms p99 37.7ms
+echo rate=0.6508915736799447 rep=1: TTFT p50 0.110s p99 0.189s  TPOT p50 14.0ms p99 33.9ms
+echo rate=1.3017831473598893 rep=0: TTFT p50 0.154s p99 0.358s  TPOT p50 24.1ms p99 73.1ms
+echo rate=1.3017831473598893 rep=1: TTFT p50 0.147s p99 0.329s  TPOT p50 22.6ms p99 66.6ms
+echo rate=1.952674721039834 rep=0: TTFT p50 0.489s p99 0.985s  TPOT p50 108.4ms p99 241.0ms
+echo rate=1.952674721039834 rep=1: TTFT p50 0.350s p99 0.666s  TPOT p50 67.7ms p99 153.7ms
+echo rate=2.6035662947197786 rep=0: TTFT p50 0.588s p99 2.039s  TPOT p50 92.7ms p99 198.3ms
+Traceback (most recent call last):
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1322, in _wrap_create_connection
+    sock = await aiohappyeyeballs.start_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 124, in start_connection
+    raise first_exception
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 75, in start_connection
+    sock = await _connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 210, in _connect_sock
+    await loop.sock_connect(sock, address)
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 651, in sock_connect
+    return await fut
+           ^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 691, in _sock_connect_cb
+    raise OSError(err, f'Connect call failed {address}')
+ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 30000)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/sglang_work/r3v3.py", line 24, in <module>
+    R.main()
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 339, in main
+    cmd_openloop(a)
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 292, in cmd_openloop
+    res, wall = asyncio.run(openloop_run(prompts, rate, a.max_new_tokens or 256,
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 249, in openloop_run
+    await measure.flush_cache(s, registry.SERVER_URL)
+  File "/root/Speculative_decode_Echo/hedge_cli/measure.py", line 39, in flush_cache
+    async with session.post(f"{base_url}/flush_cache") as r:
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 854, in _connect_and_send_request
+    conn = await self._connector.connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 665, in connect
+    proto = await self._create_connection(req, traces, timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1263, in _create_connection
+    _, proto = await self._create_direct_connection(req, traces, timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1641, in _create_direct_connection
+    raise last_exc
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1610, in _create_direct_connection
+    transp, proto = await self._wrap_create_connection(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1345, in _wrap_create_connection
+    raise client_error(req.connection_key, exc) from exc
+aiohttp.client_exceptions.ClientConnectorError: Cannot connect to host 127.0.0.1:30000 ssl:default [Connect call failed ('127.0.0.1', 30000)]
+SERVER: /root/Speculative_decode_Echo/.venv/bin/python -m sglang.launch_server --model-path meta-llama/Llama-3.1-8B-Instruct --speculative-algorithm EAGLE3 --speculative-draft-model-path lmsys/SGLang-EAGLE3-Llama-3.1-8B-Instruct-SpecForge --speculative-num-steps 10 --speculative-eagle-topk 8 --speculative-num-draft-tokens 80 --context-length 4096 --disable-cuda-graph --attention-backend triton --speculative-draft-attention-backend triton --dtype bfloat16 --port 30000 --host 127.0.0.1 --mem-fraction-static 0.7 --max-running-requests 320 --enable-metrics
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 10, "entropy_gate_h_cutoff": 1.6, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true, "entropy_gate_v5_async": true}
+hedge rate=0.6508915736799447 rep=0: TTFT p50 0.092s p99 0.181s  TPOT p50 12.8ms p99 23.9ms
+hedge rate=0.6508915736799447 rep=1: TTFT p50 0.096s p99 0.200s  TPOT p50 12.6ms p99 29.8ms
+hedge rate=1.3017831473598893 rep=0: TTFT p50 0.136s p99 0.347s  TPOT p50 19.7ms p99 72.6ms
+hedge rate=1.3017831473598893 rep=1: TTFT p50 0.124s p99 0.311s  TPOT p50 17.7ms p99 51.2ms
+hedge rate=1.952674721039834 rep=0: TTFT p50 0.456s p99 0.921s  TPOT p50 98.4ms p99 217.3ms
+hedge rate=1.952674721039834 rep=1: TTFT p50 0.321s p99 0.660s  TPOT p50 62.8ms p99 142.3ms
+hedge rate=2.6035662947197786 rep=0: TTFT p50 0.508s p99 1.542s  TPOT p50 82.4ms p99 196.5ms
+Traceback (most recent call last):
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1322, in _wrap_create_connection
+    sock = await aiohappyeyeballs.start_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 124, in start_connection
+    raise first_exception
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 75, in start_connection
+    sock = await _connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohappyeyeballs/impl.py", line 210, in _connect_sock
+    await loop.sock_connect(sock, address)
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 651, in sock_connect
+    return await fut
+           ^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/selector_events.py", line 691, in _sock_connect_cb
+    raise OSError(err, f'Connect call failed {address}')
+ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 30000)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/ubuntu/sglang_work/r3v3.py", line 24, in <module>
+    R.main()
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 339, in main
+    cmd_openloop(a)
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 292, in cmd_openloop
+    res, wall = asyncio.run(openloop_run(prompts, rate, a.max_new_tokens or 256,
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/round3_runs.py", line 249, in openloop_run
+    await measure.flush_cache(s, registry.SERVER_URL)
+  File "/root/Speculative_decode_Echo/hedge_cli/measure.py", line 39, in flush_cache
+    async with session.post(f"{base_url}/flush_cache") as r:
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/client.py", line 854, in _connect_and_send_request
+    conn = await self._connector.connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 665, in connect
+    proto = await self._create_connection(req, traces, timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1263, in _create_connection
+    _, proto = await self._create_direct_connection(req, traces, timeout)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1641, in _create_direct_connection
+    raise last_exc
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1610, in _create_direct_connection
+    transp, proto = await self._wrap_create_connection(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/Speculative_decode_Echo/.venv/lib/python3.12/site-packages/aiohttp/connector.py", line 1345, in _wrap_create_connection
+    raise client_error(req.connection_key, exc) from exc
+aiohttp.client_exceptions.ClientConnectorError: Cannot connect to host 127.0.0.1:30000 ssl:default [Connect call failed ('127.0.0.1', 30000)]

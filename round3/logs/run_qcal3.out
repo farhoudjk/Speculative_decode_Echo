@@ -1,0 +1,121 @@
+SERVER: /root/Speculative_decode_Echo/.venv/bin/python -m sglang.launch_server --model-path Qwen/Qwen3-8B --speculative-algorithm EAGLE3 --speculative-draft-model-path Tengyunw/qwen3_8b_eagle3 --speculative-num-steps 6 --speculative-eagle-topk 8 --speculative-num-draft-tokens 48 --context-length 4096 --disable-cuda-graph --attention-backend triton --speculative-draft-attention-backend triton --dtype bfloat16 --port 30000 --host 127.0.0.1 --mem-fraction-static 0.85 --max-running-requests 320 --enable-metrics
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 6}
+humaneval n=1 eagle3 g0 p0: 110.3 tok/s MAT 4.13
+humaneval n=1 eagle3 g1 p0: 95.6 tok/s MAT 3.59
+humaneval n=1 eagle3 g2 p0: 112.2 tok/s MAT 4.15
+humaneval n=1 eagle3 g3 p0: 104.5 tok/s MAT 3.86
+humaneval n=1 eagle3 g4 p0: 99.6 tok/s MAT 3.68
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 6, "entropy_gate_h_cutoff": 1.2, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.0, "entropy_gate_bypass_enabled": true}
+humaneval n=1 hedge_K2_s0.0_H1.2 g0 p0: 101.4 tok/s MAT 3.62
+humaneval n=1 hedge_K2_s0.0_H1.2 g1 p0: 95.4 tok/s MAT 3.36
+humaneval n=1 hedge_K2_s0.0_H1.2 g2 p0: 109.2 tok/s MAT 3.84
+humaneval n=1 hedge_K2_s0.0_H1.2 g3 p0: 104.0 tok/s MAT 3.63
+humaneval n=1 hedge_K2_s0.0_H1.2 g4 p0: 93.6 tok/s MAT 3.23
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 6, "entropy_gate_h_cutoff": 1.2, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.5, "entropy_gate_bypass_enabled": true}
+humaneval n=1 hedge_K2_s0.5_H1.2 g0 p0: 102.2 tok/s MAT 3.61
+humaneval n=1 hedge_K2_s0.5_H1.2 g1 p0: 91.6 tok/s MAT 3.17
+humaneval n=1 hedge_K2_s0.5_H1.2 g2 p0: 108.2 tok/s MAT 3.78
+humaneval n=1 hedge_K2_s0.5_H1.2 g3 p0: 103.6 tok/s MAT 3.59
+humaneval n=1 hedge_K2_s0.5_H1.2 g4 p0: 93.8 tok/s MAT 3.22
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 6, "entropy_gate_h_cutoff": 1.2, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true}
+humaneval n=1 hedge_K2_s0.75_H1.2 g0 p0: 101.2 tok/s MAT 3.49
+humaneval n=1 hedge_K2_s0.75_H1.2 g1 p0: 94.9 tok/s MAT 3.24
+humaneval n=1 hedge_K2_s0.75_H1.2 g2 p0: 106.9 tok/s MAT 3.64
+humaneval n=1 hedge_K2_s0.75_H1.2 g3 p0: 99.6 tok/s MAT 3.35
+humaneval n=1 hedge_K2_s0.75_H1.2 g4 p0: 97.3 tok/s MAT 3.28
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 6}
+gsm8k n=1 eagle3 g0 p0: 107.8 tok/s MAT 3.97
+gsm8k n=1 eagle3 g1 p0: 97.4 tok/s MAT 3.59
+gsm8k n=1 eagle3 g2 p0: 92.6 tok/s MAT 3.42
+gsm8k n=1 eagle3 g3 p0: 127.3 tok/s MAT 4.72
+gsm8k n=1 eagle3 g4 p0: 112.6 tok/s MAT 4.16
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 6, "entropy_gate_h_cutoff": 1.2, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.0, "entropy_gate_bypass_enabled": true}
+gsm8k n=1 hedge_K2_s0.0_H1.2 g0 p0: 112.9 tok/s MAT 4.02
+gsm8k n=1 hedge_K2_s0.0_H1.2 g1 p0: 89.9 tok/s MAT 3.11
+gsm8k n=1 hedge_K2_s0.0_H1.2 g2 p0: 99.5 tok/s MAT 3.52
+gsm8k n=1 hedge_K2_s0.0_H1.2 g3 p0: 123.8 tok/s MAT 4.49
+gsm8k n=1 hedge_K2_s0.0_H1.2 g4 p0: 111.7 tok/s MAT 4.00
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 6, "entropy_gate_h_cutoff": 1.2, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.5, "entropy_gate_bypass_enabled": true}
+gsm8k n=1 hedge_K2_s0.5_H1.2 g0 p0: 89.2 tok/s MAT 3.09
+gsm8k n=1 hedge_K2_s0.5_H1.2 g1 p0: 92.4 tok/s MAT 3.21
+gsm8k n=1 hedge_K2_s0.5_H1.2 g2 p0: 104.1 tok/s MAT 3.64
+gsm8k n=1 hedge_K2_s0.5_H1.2 g3 p0: 124.3 tok/s MAT 4.51
+gsm8k n=1 hedge_K2_s0.5_H1.2 g4 p0: 112.8 tok/s MAT 4.02
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 6, "entropy_gate_h_cutoff": 1.2, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true}
+gsm8k n=1 hedge_K2_s0.75_H1.2 g0 p0: 96.0 tok/s MAT 3.22
+gsm8k n=1 hedge_K2_s0.75_H1.2 g1 p0: 94.1 tok/s MAT 3.21
+gsm8k n=1 hedge_K2_s0.75_H1.2 g2 p0: 112.2 tok/s MAT 3.91
+gsm8k n=1 hedge_K2_s0.75_H1.2 g3 p0: 121.2 tok/s MAT 4.30
+gsm8k n=1 hedge_K2_s0.75_H1.2 g4 p0: 110.7 tok/s MAT 3.88
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 6}
+alpaca n=1 eagle3 g0 p0: 140.3 tok/s MAT 5.17
+alpaca n=1 eagle3 g1 p0: 152.9 tok/s MAT 5.63
+alpaca n=1 eagle3 g2 p0: 104.0 tok/s MAT 3.82
+alpaca n=1 eagle3 g3 p0: 139.2 tok/s MAT 5.12
+alpaca n=1 eagle3 g4 p0: 107.8 tok/s MAT 3.97
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 6, "entropy_gate_h_cutoff": 1.2, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.0, "entropy_gate_bypass_enabled": true}
+alpaca n=1 hedge_K2_s0.0_H1.2 g0 p0: 136.9 tok/s MAT 4.90
+alpaca n=1 hedge_K2_s0.0_H1.2 g1 p0: 152.7 tok/s MAT 5.57
+alpaca n=1 hedge_K2_s0.0_H1.2 g2 p0: 93.6 tok/s MAT 3.24
+alpaca n=1 hedge_K2_s0.0_H1.2 g3 p0: 126.7 tok/s MAT 4.49
+alpaca n=1 hedge_K2_s0.0_H1.2 g4 p0: 102.6 tok/s MAT 3.59
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 6, "entropy_gate_h_cutoff": 1.2, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.5, "entropy_gate_bypass_enabled": true}
+alpaca n=1 hedge_K2_s0.5_H1.2 g0 p0: 129.2 tok/s MAT 4.61
+alpaca n=1 hedge_K2_s0.5_H1.2 g1 p0: 147.3 tok/s MAT 5.31
+alpaca n=1 hedge_K2_s0.5_H1.2 g2 p0: 92.1 tok/s MAT 3.16
+alpaca n=1 hedge_K2_s0.5_H1.2 g3 p0: 137.0 tok/s MAT 4.92
+alpaca n=1 hedge_K2_s0.5_H1.2 g4 p0: 99.0 tok/s MAT 3.44
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 6, "entropy_gate_h_cutoff": 1.2, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true}
+alpaca n=1 hedge_K2_s0.75_H1.2 g0 p0: 149.3 tok/s MAT 5.31
+alpaca n=1 hedge_K2_s0.75_H1.2 g1 p0: 127.3 tok/s MAT 4.38
+alpaca n=1 hedge_K2_s0.75_H1.2 g2 p0: 89.3 tok/s MAT 2.93
+alpaca n=1 hedge_K2_s0.75_H1.2 g3 p0: 157.3 tok/s MAT 5.60
+alpaca n=1 hedge_K2_s0.75_H1.2 g4 p0: 103.1 tok/s MAT 3.48
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 6}
+cnn_dailymail n=1 eagle3 g0 p0: 140.5 tok/s MAT 5.33
+cnn_dailymail n=1 eagle3 g1 p0: 107.8 tok/s MAT 4.10
+cnn_dailymail n=1 eagle3 g2 p0: 113.9 tok/s MAT 4.28
+cnn_dailymail n=1 eagle3 g3 p0: 99.5 tok/s MAT 3.81
+cnn_dailymail n=1 eagle3 g4 p0: 129.0 tok/s MAT 4.79
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 6, "entropy_gate_h_cutoff": 1.2, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.0, "entropy_gate_bypass_enabled": true}
+cnn_dailymail n=1 hedge_K2_s0.0_H1.2 g0 p0: 138.8 tok/s MAT 5.15
+cnn_dailymail n=1 hedge_K2_s0.0_H1.2 g1 p0: 92.2 tok/s MAT 3.31
+cnn_dailymail n=1 hedge_K2_s0.0_H1.2 g2 p0: 123.5 tok/s MAT 4.47
+cnn_dailymail n=1 hedge_K2_s0.0_H1.2 g3 p0: 96.9 tok/s MAT 3.51
+cnn_dailymail n=1 hedge_K2_s0.0_H1.2 g4 p0: 127.2 tok/s MAT 4.59
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 6, "entropy_gate_h_cutoff": 1.2, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.5, "entropy_gate_bypass_enabled": true}
+cnn_dailymail n=1 hedge_K2_s0.5_H1.2 g0 p0: 139.9 tok/s MAT 5.17
+cnn_dailymail n=1 hedge_K2_s0.5_H1.2 g1 p0: 97.0 tok/s MAT 3.45
+cnn_dailymail n=1 hedge_K2_s0.5_H1.2 g2 p0: 129.6 tok/s MAT 4.70
+cnn_dailymail n=1 hedge_K2_s0.5_H1.2 g3 p0: 102.9 tok/s MAT 3.72
+cnn_dailymail n=1 hedge_K2_s0.5_H1.2 g4 p0: 117.8 tok/s MAT 4.20
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 6, "entropy_gate_h_cutoff": 1.2, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true}
+cnn_dailymail n=1 hedge_K2_s0.75_H1.2 g0 p0: 139.0 tok/s MAT 5.09
+cnn_dailymail n=1 hedge_K2_s0.75_H1.2 g1 p0: 99.1 tok/s MAT 3.44
+cnn_dailymail n=1 hedge_K2_s0.75_H1.2 g2 p0: 123.4 tok/s MAT 4.43
+cnn_dailymail n=1 hedge_K2_s0.75_H1.2 g3 p0: 92.1 tok/s MAT 3.17
+cnn_dailymail n=1 hedge_K2_s0.75_H1.2 g4 p0: 125.6 tok/s MAT 4.41
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "mode": "uniform", "budget_depth": 6}
+mtbench n=1 eagle3 g0 p0: 81.3 tok/s MAT 2.99
+mtbench n=1 eagle3 g1 p0: 117.1 tok/s MAT 4.36
+mtbench n=1 eagle3 g2 p0: 120.6 tok/s MAT 4.45
+mtbench n=1 eagle3 g3 p0: 89.3 tok/s MAT 3.30
+mtbench n=1 eagle3 g4 p0: 92.3 tok/s MAT 3.44
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 6, "entropy_gate_h_cutoff": 1.2, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.0, "entropy_gate_bypass_enabled": true}
+mtbench n=1 hedge_K2_s0.0_H1.2 g0 p0: 83.0 tok/s MAT 2.82
+mtbench n=1 hedge_K2_s0.0_H1.2 g1 p0: 104.2 tok/s MAT 3.72
+mtbench n=1 hedge_K2_s0.0_H1.2 g2 p0: 112.4 tok/s MAT 3.98
+mtbench n=1 hedge_K2_s0.0_H1.2 g3 p0: 82.3 tok/s MAT 2.78
+mtbench n=1 hedge_K2_s0.0_H1.2 g4 p0: 89.0 tok/s MAT 3.09
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 6, "entropy_gate_h_cutoff": 1.2, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.5, "entropy_gate_bypass_enabled": true}
+mtbench n=1 hedge_K2_s0.5_H1.2 g0 p0: 82.3 tok/s MAT 2.75
+mtbench n=1 hedge_K2_s0.5_H1.2 g1 p0: 96.4 tok/s MAT 3.41
+mtbench n=1 hedge_K2_s0.5_H1.2 g2 p0: 113.1 tok/s MAT 3.98
+mtbench n=1 hedge_K2_s0.5_H1.2 g3 p0: 84.5 tok/s MAT 2.82
+mtbench n=1 hedge_K2_s0.5_H1.2 g4 p0: 93.4 tok/s MAT 3.23
+CONTROL: {"tau": "0:0.36,2:0.07,4:0.04", "mvss_quantile": 0.5, "tau_floor": 0.02, "floor_scale": 0.05, "min_active": 0, "entropy_v6_h_ref": 1.372, "entropy_v6_sensitivity": 0.5, "entropy_v6_depth_min_scale": 0.6, "entropy_v6_depth_max_scale": 1.5, "mode": "entropy_gate_v5", "budget_depth": 6, "entropy_gate_h_cutoff": 1.2, "entropy_gate_v4_h_cutoff": -1.0, "entropy_gate_v4_shrunk_depth": 2, "entropy_gate_v5_exit_window": 2, "entropy_gate_v5_exit_saturation": 0.75, "entropy_gate_bypass_enabled": true}
+mtbench n=1 hedge_K2_s0.75_H1.2 g0 p0: 83.4 tok/s MAT 2.68
+mtbench n=1 hedge_K2_s0.75_H1.2 g1 p0: 108.1 tok/s MAT 3.79
+mtbench n=1 hedge_K2_s0.75_H1.2 g2 p0: 115.9 tok/s MAT 4.03
+mtbench n=1 hedge_K2_s0.75_H1.2 g3 p0: 85.1 tok/s MAT 2.74
+mtbench n=1 hedge_K2_s0.75_H1.2 g4 p0: 90.4 tok/s MAT 3.03
